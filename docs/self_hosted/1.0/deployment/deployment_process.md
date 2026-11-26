@@ -55,6 +55,7 @@ list
     PushDataBundles            Push self-hosted data bundles to the OCI registry
     PushImages                 Push Docker image archives to the OCI registry
     UpdatePlatformData         Update intake formats and rules catalog data releases
+    VersionsHistory            Show installation history
 
     Preflight checks
     CheckKubernetesCluster     Check the Kubernetes cluster is reachable and all nodes are Ready
@@ -67,6 +68,7 @@ list
     CheckS3Performance         Benchmark the S3 endpoint per worker node with warp and check thresholds
     CheckServerSpec            Check that servers meet hardware and OS requirements
     CheckServersAreReachable   Check SSH connectivity to all configured servers
+    CheckVersion               Check the target platform version
 
     Installation
     Install                    Run the full installation workflow
@@ -134,10 +136,12 @@ The `Install` command runs every module below, in order, grouped into four stage
 
 | Stage | Modules | What the stage does |
 | :--- | :--- | :--- |
-| `checks` | `CheckLocalConfig`, `CheckLocalGit`, `CheckLocalOCIRegistry`, `DownloadReleaseFiles`, `CheckLocalReleaseFiles`, `CheckServersAreReachable`, `CheckServerSpec`, `CheckLocalTools`, `CheckNodePortReachability` | Validates the configuration and the repositories, downloads the release files in online mode, then validates the local release directories, the controller tools, every node against the hardware, OS, storage, hostname, and time-sync requirements, and the network paths between nodes on the cluster ports. |
+| `checks` | `CheckVersion`, `CheckLocalConfig`, `CheckLocalGit`, `CheckLocalOCIRegistry`, `DownloadReleaseFiles`, `CheckLocalReleaseFiles`, `CheckServersAreReachable`, `CheckServerSpec`, `CheckLocalTools`, `CheckNodePortReachability` | Validates the target version, configuration, and repositories, downloads the release files in online mode, then validates the local release directories, the controller tools, every node against the hardware, OS, storage, hostname, and time-sync requirements, and the network paths between nodes on the cluster ports. |
 | `push` | `DownloadDataFiles`, `PushImages`, `PushDataBundles` | Resolves the security content bundles, then publishes the images and the detection rules and intake formats bundles to your local OCI registry. |
 | `kubernetes` | `K3SInstall`, `GetKubeconfig`, `HelmInstall`, `CheckKubernetesCluster` | Installs the K3s cluster and the cluster services, then verifies that every node is `Ready`. |
 | `platform` | `PushArgoStacks`, `PlatformConfigurationFile`, `PlatformInstallation`, `SyncRulesCatalog`, `SyncIntakeFormats`, `PlatformAccess`, `InstanceBootstrap`, `ScaleServices` | Publishes the Helm charts and the ArgoCD stacks to your local repositories, renders the installer values, runs the platform installer, deploys the detection rules catalog and the intake formats, returns the access credentials, provisions the default storage and ExaLog indexes, and scales the workers to their target replica count. |
+
+`CheckVersion` blocks an older target or another installation already in progress. You can reinstall the same version. Once `PushImages` starts, a failure does not allow a return to an older version: retry the target version or a newer one.
 
 `DownloadReleaseFiles` runs in the `checks` stage. In online mode, it downloads the release files from the Sekoia S3 bucket, so missing or invalid bucket credentials fail the installation at this point. In air-gapped mode, it uses the files extracted from the archive. `PushArgoStacks` runs after the cluster is installed, because it retrieves the cluster credentials and synchronizes the ArgoCD root application when it already exists.
 
@@ -147,8 +151,9 @@ Some modules invoke their prerequisites every time they run. Consequently, the l
 
 - `PushImages` and `PushCharts` invoke `DownloadReleaseFiles` first, and `PushDataBundles` invokes `DownloadDataFiles` first.
 - `PushArgoStacks` runs `PushCharts` to publish the Helm charts, then retrieves a current kubeconfig, before it publishes the stacks.
-- `HelmInstall`, `PlatformInstallation`, `PlatformAccess`, `DebugMissingSecrets`, and `CheckS3Performance` first run `CleanupHelmReleases`, which retrieves a current kubeconfig. See [Interrupted Helm operations](#interrupted-helm-operations).
-- `PlatformInstallation`, `PlatformAccess`, and `DebugMissingSecrets` also regenerate the platform configuration before running.
+- `HelmInstall`, `PlatformAccess`, `DebugMissingSecrets`, and `CheckS3Performance` first run `CleanupHelmReleases`, which retrieves a current kubeconfig. See [Interrupted Helm operations](#interrupted-helm-operations).
+- `PlatformAccess` and `DebugMissingSecrets` also regenerate the platform configuration before running.
+- `PlatformInstallation` prepares its configuration before Helm cleanup.
 - `SyncRulesCatalog` and `SyncIntakeFormats` each run `SyncArgoRootApp` first, so the ArgoCD root application applies the latest application definitions before the content synchronization.
 - `CheckKubernetesCluster`, `InstanceBootstrap`, `ScaleServices`, and the other modules that read the cluster retrieve a current kubeconfig before running.
 - `Diagnostic` retrieves a current kubeconfig before it queries Prometheus, except in a dry run or when `utils.prometheus.url` is set.

@@ -36,7 +36,7 @@ This procedure applies to every patch release of 1.0, from any earlier patch rel
 
     The `v1.0` tag moves to the new image, so the execution script `run-shc.sh` stays unchanged. To confirm, run `docker images sekoialab/self-hosted-controller-cli`: the `v1.0` tag has the same image ID as the image that you loaded.
 
-5. In `config.yml`, set `global.version.platform.version` to the new release:
+5. Copy the current configuration for the target release and point `SEKOIA_CONFIG_FILE` to that copy. Set the target version:
 
     ```yaml
     global:
@@ -49,6 +49,7 @@ This procedure applies to every patch release of 1.0, from any earlier patch rel
 
     ```bash
     exec CheckLocalConfig
+    exec CheckVersion
     config show global.version.platform.version
     ```
 
@@ -83,6 +84,7 @@ The platform runs the new patch release. The components listed for this release 
 ## Related links
 
 - [Release notes v1.0](/self_hosted/1.0/release_notes.md#patch-releases): Fixes and updated components of each patch release.
+- [Upgrade the platform](/self_hosted/1.0/deployment/upgrade_guide.md): Target-version configuration and interrupted-run recovery.
 - [Deploy the platform](/self_hosted/1.0/deployment/deployment_guide.md): Download, extraction, and SHC image steps that this procedure reuses.
 - [Apply a configuration change](/self_hosted/1.0/operations/apply_configuration_change.md): What a run of `Install` restarts on an installed platform.
 - [The deployment process](/self_hosted/1.0/deployment/deployment_process.md): Installation execution plan, idempotency, and resume after a failure.
