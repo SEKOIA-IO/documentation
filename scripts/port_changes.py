@@ -185,6 +185,10 @@ def main():
     if args.write:
         Path(".git/port_source_ref").write_text(src_ref)
         Path(".git/port_new_pages.tsv").write_text("".join(f"{a}\t{b}\n" for a, b in new_pages))
+        if new_pages:
+            known = SL.PORTED.read_text(encoding="utf-8").splitlines() if SL.PORTED.exists() else []
+            known += [f"{a}\t{b}" for a, b in new_pages if f"{a}\t{b}" not in known]
+            SL.PORTED.write_text("\n".join(known) + "\n", encoding="utf-8")
     sys.exit(2 if report["conflict"] else 0)
 
 

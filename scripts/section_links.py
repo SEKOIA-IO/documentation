@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 
 CONFIG = Path("migration/sections.yaml")
+PORTED = Path("migration/ported_pages.tsv")   # source path -> page created by the sync
 BASELINE = "gitbook-baseline"
 
 
@@ -77,6 +78,13 @@ def rename_map():
                     files[k] = new
             files.setdefault(old, new)
 
+    # Pages added by the sync: their source path never existed on this branch, so Git history
+    # cannot link it to the page; the sync records it (later moves are followed below)
+    if PORTED.exists():
+        for line in PORTED.read_text(encoding="utf-8").splitlines():
+            if "\t" in line:
+                src, dest = line.split("\t")
+                files[src] = dest
     follow(subprocess.run(["git", "log", "--reverse", "-M", "-l0", "--name-status", "--format=",
                            f"{BASELINE}..HEAD"], capture_output=True, text=True).stdout)
     # --cached: moves staged but not committed yet (during the section split)
