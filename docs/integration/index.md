@@ -1,45 +1,73 @@
 # Integrations
 
-Welcome to the Integrations section of our documentation! This section is designed to help you navigate and utilize our various integration methods, intake categories, and automation tools. Whether you're looking to ingest data, develop custom integrations, or automate your processes, you'll find the resources and guidance you need here.
+Use this section to connect external sources and services to the Sekoia SOC platform. Find the documentation you need to ingest data, configure intakes, run actions on third-party services, develop custom integrations, and use the Sekoia MCP Server with AI assistants.
 
-## Structure of the Integrations Section
+Start with the section that matches your use case.
 
-### MCP Server
+## Ingestion methods
 
-The [Sekoia MCP Server](/integration/mcp/overview.md) connects AI assistants such as Claude Code to your Sekoia data. Install the Sekoia plugins to explore threat intelligence, produce intelligence reports, check your telemetry, and work alerts, cases and SOL queries in plain language.
+[Ingestion methods](/integration/ingestion_methods/index.md) explain how to send or collect data for the Sekoia SOC platform.
 
-### Ingestion Methods
+Depending on the source, you can use:
 
-In this section, you'll find detailed information on the various methods (pushing on [HTTPS](/integration/ingestion_methods/https/overview.md) or [Syslog](/integration/ingestion_methods/syslog/overview.md), collecting [NetFlow](/integration/ingestion_methods/netflow/sekoiaio_netflow_concentrator.md) data, or pulling a [remote external cloud storage](/integration/ingestion_methods/cloud_saas/overview.md)) you can use to ingest data into Sekoia.io SOC Platform. We provide [comprehensive guides and examples](/integration/ingestion_methods/index.md) to help you set up and manage your data ingestion processes efficiently.
+- [HTTPS](/integration/ingestion_methods/https/overview.md)
+- [Syslog](/integration/ingestion_methods/syslog/overview.md)
+- [NetFlow](/integration/ingestion_methods/netflow/sekoiaio_netflow_concentrator.md)
+- [Cloud and SaaS storage](/integration/ingestion_methods/cloud_saas/overview.md)
 
-### Intake Categories
+Each method includes the required configuration and setup steps.
 
-This section offers an organized view of different [intake categories](/integration/categories/overview.md), that are used for log collection and processing purposes. You'll find documentation on various types of data (endpoint, network, email...) and how to configure each one, ensuring you a smooth BUILD phase of Third party logs collection.
+## Intake categories
 
-### Automation Categories
+[Intake categories](/integration/categories/overview.md) organize the formats used to collect and process logs.
 
-This section contains a wealth of [automation actions](/integration/action_library/overview.md) to interact with Third party directly from and without leaving the Sekoia.io SOC Platform. These resources are designed to help you streamline your workflows and automate repetitive tasks, allowing you to focus on more strategic activities.
+Browse the available categories by source type, including endpoint, network, email, and other technologies. Each category provides the configuration details required to collect and parse data.
 
-### How to Develop A New Integration
+## Automation categories
 
-For those looking to extend the capabilities of Sekoia.io SOC Platform, this section provides a [step-by-step guide on how to develop custom integrations](/integration/develop_integration/overview.md). You'll learn about our integration framework, best practices, and how to contribute to our ecosystem.
+[Automation actions](/integration/action_library/overview.md) let you interact with third-party services from the Sekoia SOC platform.
 
-### FAQ Section
+Use this section to find available actions, review their parameters, and configure them in your workflows.
 
-To assist users in quickly finding answers to common questions and issues, we have introduced an FAQ section within our Integrations documentation. This section is categorized to cover a wide range of topics, from general questions and setup guides to troubleshooting tips and best practices. Whether you're new to integrations or seeking advanced configuration guidance, our FAQ section is designed to provide comprehensive support.
+## Develop an integration
 
-## Valuable Resources
+[Developing an integration](/integration/develop_integration/overview.md) explains how to extend the capabilities of the Sekoia SOC platform.
 
-To enhance your experience and keep you informed about our latest developments, we recommend exploring the following resources:
+The guide covers the integration framework, development workflow, and contribution requirements.
 
-- **Integration Roadmap:** Stay updated on upcoming integrations and features by visiting our [Integration Roadmap](https://roadmap-integrations.sekoia.io/tabs/18-coming-next/tabs/5-under-consideration). Here, you can see what’s coming next.
+## MCP Server
 
-- **Integrations Changelog:** Keep track of new integrations, improvements, and bug fixes with our [Integrations Changelog](https://changelog.sekoia.com/?type=t650d50f380b21).
+The [Sekoia MCP Server](/integration/mcp/overview.md) connects AI assistants such as Claude Code to your Sekoia data and workflows.
 
-- **Intake Catalog GitHub Repository:** Access our intake formats (Parser, Smart description, metadata, tests) and contribute to the project on GitHub. Check out the repository [here](https://github.com/SEKOIA-IO/intake-formats).
+Use the Sekoia plugins to:
 
-- **Automation Library GitHub Repository:** Explore our automation modules or contribute your own, by visiting the [Automation Library on GitHub](https://github.com/SEKOIA-IO/automation-library).
+- query threat intelligence;
+- generate intelligence reports;
+- inspect telemetry;
+- work with alerts and cases;
+- run SOL queries using natural language.
 
-This documentation makes it easy to find the information and tools you need.
+## FAQ
 
-Happy integrating!
+The FAQ covers common questions about integration setup, configuration, and troubleshooting.
+
+Use it when you need a quick answer or when a configuration does not behave as expected.
+
+## External resources
+
+- [Integration roadmap](https://roadmap-integrations.sekoia.io/tabs/18-coming-next/tabs/5-under-consideration): See planned and proposed integrations.
+- [Integrations changelog](https://changelog.sekoia.com/?type=t650d50f380b21): Track new integrations, updates, and bug fixes.
+- [Intake Catalog on GitHub](https://github.com/SEKOIA-IO/intake-formats): Review intake formats, parsers, metadata, and tests, or contribute to the project.
+- [Automation Library on GitHub](https://github.com/SEKOIA-IO/automation-library): Browse automation modules or contribute a new one.
+
+## Related articles
+
+[Ingestion methods](/integration/ingestion_methods/index.md): Overview of the methods used to send or collect data.
+
+[Intake categories](/integration/categories/overview.md): Overview of the categories used to collect and process logs.
+
+[Automation actions](/integration/action_library/overview.md): Reference for actions available for third-party services.
+
+[Develop an integration](/integration/develop_integration/overview.md): How to create and contribute a custom integration.
+
+[Sekoia MCP Server](/integration/mcp/overview.md): How to connect AI assistants to Sekoia data and workflows.
