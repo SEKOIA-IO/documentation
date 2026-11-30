@@ -27,6 +27,11 @@
   (no `git merge`: changes are converted, then applied by `scripts/port_changes.py`).
   On conflict (exit code 2): resolve the `<<<<<<<` markers, then `FINISH=1 scripts/sync_from_branch.sh <source>`.
   NEVER run the normal sync again before running FINISH.
+  The sync from `main` never ports the Integrations content (`docs/integration/`,
+  `_shared_content/integration/`, `docs/assets/integration/`): it reaches `gitbook` through the
+  Integrations generators and branch only (`SKIP` variable of `sync_from_branch.sh`).
+  A daily GitHub workflow on `main` (`sync-gitbook.yml`) runs the sync from `main` and opens or
+  comments on the `gitbook-sync` issue when a conflict or a manual action needs me.
 
 On a sync conflict: explain each conflict to me file by file and propose a resolution.
 Default rule: structure and location = `gitbook` version; text = source version.

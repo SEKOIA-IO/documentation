@@ -7,11 +7,17 @@
 #   scripts/sync_from_branch.sh main                         # production docs (writers)
 #   scripts/sync_from_branch.sh gitbook-migration-tooling    # Integrations team
 #   PUSH=1 scripts/sync_from_branch.sh main                  # push at the end
-# Variables: GB_BRANCH (default gitbook), DOCS_ROOT (default docs), EXCLUDE (default integration)
+# Variables: GB_BRANCH (default gitbook), DOCS_ROOT (default docs), EXCLUDE (default integration),
+#   SKIP (paths never ported; default from main: the Integrations content, which reaches gitbook
+#   through the Integrations generators and branch only)
 set -euo pipefail
 SRC="${1:-main}"; GB="${GB_BRANCH:-gitbook}"; ROOT="${DOCS_ROOT:-docs}"
 TAG="gitbook-last-sync"; SYNC_TAG="sync/$SRC"
 EXARGS=(); for e in ${EXCLUDE-integration}; do EXARGS+=(--exclude "$e"); done
+if [ -z "${SKIP+x}" ]; then
+  if [ "$SRC" = main ]; then SKIP="$ROOT/integration _shared_content/integration $ROOT/assets/integration"; else SKIP=""; fi
+fi
+SKARGS=(); for s in $SKIP; do SKARGS+=(--skip "$s"); done
 
 finish() {
   echo "== Refreshing included content from _shared_content"
@@ -58,7 +64,7 @@ git pull -q --ff-only origin "$GB"     # commits made by GitBook (renames, edits
 
 echo "== Porting converted changes from origin/$SRC"
 set +e
-python3 scripts/port_changes.py --source "origin/$SRC" --docs "$ROOT" "${EXARGS[@]}" --write
+python3 scripts/port_changes.py --source "origin/$SRC" --docs "$ROOT" "${EXARGS[@]}" ${SKARGS[@]+"${SKARGS[@]}"} --write
 status=$?
 set -e
 [ $status -eq 0 ] || [ $status -eq 2 ] || exit $status

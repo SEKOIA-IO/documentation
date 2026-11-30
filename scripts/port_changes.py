@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--source", required=True, help="e.g. origin/main")
     ap.add_argument("--docs", default="docs")
     ap.add_argument("--exclude", action="append", default=[], help="docs subfolder not converted")
+    ap.add_argument("--skip", action="append", default=[],
+                    help="path never ported, e.g. docs/integration (repeatable)")
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
 
@@ -88,6 +90,8 @@ def main():
         for line in diff.splitlines():
             st, *paths = line.split("\t")
             old_src, new_src = (paths[0], paths[-1])
+            if any(p == s or p.startswith(s.rstrip("/") + "/") for p in (old_src, new_src) for s in args.skip):
+                continue   # owned by another team (e.g. Integrations): never ported from this source
             if new_src.startswith("_shared_content/"):
                 # Raw mirror (for includes), then port into the copy, if any
                 if args.write and st[0] != "D":
