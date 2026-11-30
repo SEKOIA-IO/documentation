@@ -74,6 +74,7 @@ A simple checklist to share with customers at onboarding:
 
 - [Log volume reduction strategies](https://docs.sekoia.com/usecases/log_volume_reduction_strategies): How to choose and apply the right filtering level for your situation.
 - [Investigate overusage](https://docs.sekoia.com/usecases/investigate_overusage): How to identify which sources or event types are driving unexpected volume.
-- [Filter logs with Rsyslog or Syslog-ng](https://docs.sekoia.com/sekoia-solutions/defend/collect/filter_logs_with_rsyslog_or_syslog_ng): How to drop unwanted events at the forwarder level before they reach Sekoia.
+- [Filter logs with Syslog-ng](https://docs.sekoia.com/integrations/action_library/overview): How to drop unwanted events at the forwarder level before they reach Sekoia with syslog-ng.
+- [Filter logs with Rsyslog](https://docs.sekoia.com/integrations/action_library/overview): How to drop unwanted events at the forwarder level before they reach Sekoia with Rsyslog.
 - [Reduce event volume with the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): How to configure agent-side optimization rules to filter events before transmission.
 - [Create an optimization rule](https://docs.sekoia.com/sekoia-solutions/defend/collect/create_optimization_rule): How to create a platform-level optimization rule on an intake.

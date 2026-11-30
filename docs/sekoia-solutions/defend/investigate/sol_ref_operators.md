@@ -775,34 +775,23 @@ For the `geomap` chart, use one of the following syntaxes:
 
 ```
 
-The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full English country names. Use either `country` or the `lat` and `lon` parameters; they cannot be combined. The `label` and `value` parameters are optional.
+The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full English country names. Use either `country` or the `lat` and `lon` parameters; they cannot be combined. For country maps, `value` controls the color intensity of each country. For coordinate maps, `value` controls the bubble size and `label` can identify the location. The `label` and `value` parameters are optional.
+ 
+ {% hint style="info" %}
+ **Count the number of events per asset in the events table and render it in a bar chart**
 
-{% hint style="info" %}
-**Count the number of events per asset in the events table and render it in a bar chart**
 
+ {% tabs %}
+ {% tab title="Results" %}
 
-{% tabs %}
-{% tab title="Query" %}
-
-``` shell
-events
-| where timestamp > ago(1h)
-| aggregate count() by sekoiaio.any_asset.name
-| render barchart with (y=sekoiaio.any_asset.name)
-| limit 100
-
-```
-{% endtab %}
-{% tab title="Results" %}
-
-| sekoiaio.any_asset.name | count |
-| ----------------------- | ----- |
-| laptop-6a1ec62f         | 16    |
-| laptop-chris            | 525   |
-| laptop-b3205bc2         | 517   |
-{% endtab %}
-{% endtabs %}
-{% endhint %}
+ | sekoiaio.any_asset.name | count |
+ | ----------------------- | ----- |
+ | laptop-6a1ec62f         | 16    |
+ | laptop-chris            | 525   |
+ | laptop-b3205bc2         | 517   |
+ {% endtab %}
+ {% endtabs %}
+ {% endhint %}
 
 {% hint style="info" %}
 **Visualize network flows between source and destination IPs as a Sankey chart**

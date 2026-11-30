@@ -84,6 +84,8 @@ If no previous similar alerts exist, the tab displays a message to that effect.
 
 The **Events** tab lists the events that triggered the alert, using the same display as the [Events page](events.md).
 
+You can also use the **All dialects** dropdown to filter the alert events by one or more technologies. For details, see [Filter by dialect](events.md#filter-by-dialect).
+
 ![events](../../.gitbook/assets/alert-events.png)
 
 When interacting with an individual field value, you can:

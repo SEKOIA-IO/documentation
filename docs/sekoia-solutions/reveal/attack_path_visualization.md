@@ -124,7 +124,8 @@ In many cases, breaking a single relationship can disrupt the full path.
 
 ## Related links
 
-* [Asset context panel](../defend/investigate/asset_context_panel.md) — Discover the other information accessible with the asset context panel, including hygiene, vulnerability, and security control data for the same asset.
-* [Points of interest](points_of_interest.md) — Behavioral signals surfaced on assets that can complement attack path analysis by adding context about unusual login patterns or anomalous activity.
-* [Asset connector health status and logs](asset_connector_health.md) — How to monitor and troubleshoot the asset connectors that provide the enrichment data powering the attack path graph.
-* [Collect — Assets](../defend/collect/assets.md) — How assets are configured and discovered, which determines the data available in the graph.
+* [Asset context panel](../defend/investigate/asset_context_panel.md): Discover the other information accessible with the asset context panel, including hygiene, vulnerability, and security control data for the same asset.
+* [Points of interest](points_of_interest.md): Behavioral signals surfaced on assets that can complement attack path analysis by adding context about unusual login patterns or anomalous activity.
+* [Asset connector health status and logs](asset_connector_health.md): How to monitor and troubleshoot the asset connectors that provide the enrichment data powering the attack path graph.
+* [Assets](../defend/collect/assets.md): Overview of the asset model shared by all Sekoia SOC platform users, including asset types, categories, criticality, and asset properties.
+* [Understand passive asset discovery](reveal_asset_discovery.md): Overview of how Reveal creates and enriches assets from telemetry, which determines the data available in the graph.

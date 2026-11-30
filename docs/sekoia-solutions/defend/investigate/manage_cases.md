@@ -8,16 +8,17 @@ The cases listing page centralizes all cases across your community. This article
 
 You can filter cases by the following criteria:
 
-| Filter        | Description                                                           |
-| ------------- | --------------------------------------------------------------------- |
-| Asset         | Shows cases linked to a specific asset.                               |
-| Assignee      | Shows cases assigned to a specific analyst.                           |
-| Creator       | Shows cases created by a specific user.                               |
-| Custom fields | Filters by any custom field defined in your community.                |
-| Priority      | Filters by priority level (for example, High, Medium, Low).           |
-| Status        | Filters by lifecycle stage (for example, Open, In progress, Closed).  |
-| Tag           | Filters by one or more tags.                                          |
-| Verdict       | Filters by case outcome (for example, True positive, False positive). |
+| Filter        | Description                                                                              |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| Asset         | Shows cases linked to a specific asset.                                                  |
+| Assignee      | Shows cases assigned to a specific analyst. Select **Me** to show cases assigned to you. |
+| Type          | Shows only **AI** cases or only **manual** cases.                                        |
+| Creator       | Shows cases created by a specific user.                                                  |
+| Custom fields | Filters by any custom field defined in your community.                                   |
+| Priority      | Filters by priority level (for example, High, Medium, Low).                              |
+| Status        | Filters by lifecycle stage (for example, Open, In progress, Closed).                     |
+| Tag           | Filters by one or more tags.                                                             |
+| Verdict       | Filters by case outcome (for example, True positive, False positive).                    |
 
 You can sort the listing by:
 

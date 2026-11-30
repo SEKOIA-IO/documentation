@@ -13,7 +13,9 @@
 
 AI Cases is an intelligent case management feature that automatically creates and manages security incidents by correlating related alerts. This feature streamlines the incident response process by providing SOC analysts with automated case creation, alert correlation, and contextual information.
 
-![ai\_case](../../.gitbook/assets/ai-case.gif)
+AI Cases is included in Defend Prime. See the [Defend plan comparison](https://docs.sekoia.com/getting-started/understand_your_subscription#defend-plan-comparison).
+
+![ai_case](../../.gitbook/assets/ai-case.gif)
 
 ## Feature Benefits
 

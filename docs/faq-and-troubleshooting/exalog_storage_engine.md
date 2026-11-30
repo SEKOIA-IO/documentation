@@ -51,8 +51,8 @@ To initiate or check the status of your workspace migration, contact your Custom
 
 ## Related articles
 
-- [Data storage and retention](data_storage_retention.md) — Overview of both storage models and region availability.
-- [Migrate your workspace to ExaLog](migrate_workspace_to_exalog.md) — Step-by-step guide to checking your current storage model and requesting a migration.
-- [Events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events) — How to search and filter events in the Sekoia.io investigation interface.
-- [Understand massive event export](https://docs.sekoia.com/sekoia-solutions/defend/investigate/event_export) — How to export large volumes of events to an external S3-compatible storage.
-- [Retrohunt](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog) — How to run retrohunt queries across historical event data to identify past threats.
+- [Data storage and retention](data_storage_retention.md): Overview of both storage models and region availability.
+- [Migrate your workspace to ExaLog](migrate_workspace_to_exalog.md): Step-by-step guide to checking your current storage model and requesting a migration.
+- [Events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events): How to search and filter events in the Sekoia.io investigation interface.
+- [Understand massive event export](https://docs.sekoia.com/sekoia-solutions/defend/investigate/event_export): How to export large volumes of events to an external S3-compatible storage.
+- [Retrohunt](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog): How to run retrohunt queries across historical event data to identify past threats.

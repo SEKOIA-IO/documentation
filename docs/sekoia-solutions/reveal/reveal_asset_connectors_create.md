@@ -95,6 +95,7 @@ The connector stops syncing within a few minutes. Assets it already discovered r
 ## Related articles
 
 * [Troubleshoot asset connectors](reveal_asset_connectors_troubleshoot.md): How to diagnose and resolve connector errors using error indicators and logs.
+* [Map asset connector data to asset categories](reveal_asset_connector_category_mapping.md): Reference for the categories and properties assigned by asset connectors.
 * [Reveal feature enablement matrix](reveal_feature_enablement.md): Which data sources are required or optional for each Reveal capability.
 * [Getting started with Reveal](reveal_getting_started.md): Recommended setup order for all Reveal data sources.
 * [Integration — Asset categories](https://docs.sekoia.com/integrations/assets_categories/overview): Reference for available connector categories and integration setup.

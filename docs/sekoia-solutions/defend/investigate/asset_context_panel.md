@@ -146,5 +146,6 @@ To learn more, see [Asset context panel — Reveal capabilities](../../reveal/re
 
 - [Asset context panel — Reveal capabilities](../../reveal/reveal_asset_context_panel.md): Vulnerability data, endpoint hygiene, security controls, points of interest, and attack path visualization.
 - [Getting started with Reveal](../../reveal/reveal_getting_started.md): How to enable Reveal and configure the required data sources.
-- [Collect — Assets](../collect/assets.md): How assets are configured, discovered, and managed in Sekoia.
+- [Assets](../collect/assets.md): Overview of the asset model shared by all Sekoia SOC platform users, including asset types, categories, criticality, and asset properties.
+- [Manage assets](../collect/manage_assets.md): How to review the asset inventory, apply bulk actions, and create assets manually.
 - [Points of Interest](../../reveal/points_of_interest.md): How Reveal surfaces behavioral anomalies on assets during triage and investigation.

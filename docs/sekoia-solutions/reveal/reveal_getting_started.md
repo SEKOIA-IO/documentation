@@ -84,11 +84,12 @@ To get the most out of Reveal, combine all four data sources: telemetry for pass
 
 ## Related links
 
-- [Reveal](reveal_index.md) — Reveal overview and full list of capabilities.
-- [Reveal feature enablement matrix](reveal_feature_enablement.md) — Which data sources are required or optional for each Reveal capability.
-- [Create an asset connector](reveal_asset_connectors_create.md) — How to configure a connector from the integration catalog.
-- [Asset context panel](../defend/investigate/asset_context_panel.md) — Core investigation surface for all clients.
-- [Points of Interest](points_of_interest.md) — How Reveal surfaces behavioral anomalies on assets.
-- [Endpoint Hygiene](reveal_hygiene.md) — How to read and interpret hygiene signals.
-- [Vulnerability enrichment](reveal_vulnerabilities.md) — How CVE exposure data is aggregated and scored.
-- [Attack Path Visualization](attack_path_visualization.md) — How to navigate the attack path graph.
+- [Reveal](reveal_index.md): Reveal overview and full list of capabilities.
+- [Reveal feature enablement matrix](reveal_feature_enablement.md): Which data sources are required or optional for each Reveal capability.
+- [Create an asset connector](reveal_asset_connectors_create.md): How to configure a connector from the integration catalog.
+- [Understand passive asset discovery](reveal_asset_discovery.md): Overview of how Reveal creates and enriches assets from telemetry.
+- [Asset context panel](../defend/investigate/asset_context_panel.md): Core investigation surface for all clients.
+- [Points of Interest](points_of_interest.md): How Reveal surfaces behavioral anomalies on assets.
+- [Endpoint Hygiene](reveal_hygiene.md): How to read and interpret hygiene signals.
+- [Vulnerability enrichment](reveal_vulnerabilities.md): How CVE exposure data is aggregated and scored.
+- [Attack Path Visualization](attack_path_visualization.md): How to navigate the attack path graph.

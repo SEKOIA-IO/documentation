@@ -1,4 +1,11 @@
-# IOCs Collections
+{% hint style="info" %}
+**Defend plan availability**
+
+IOC collections are available with Defend Advanced and Defend Prime. See the [Defend plan comparison](https://docs.sekoia.com/getting-started/understand_your_subscription#defend-plan-comparison) for the limits.
+{% endhint %}
+
+<!-- include:_shared_content/ioccollections.md -->
+# IOC Collections
 
 Indicators Of Compromise (IOCs) are commonly shared between CERT and SOC teams and by Cyber Threat Intelligence providers. They are an important part of detection.
 
@@ -153,6 +160,7 @@ Choose a template and observable types that your receiving tool accepts.
 * [Implement a blocklist](https://docs.sekoia.com/usecases/implement_blocklist): Connect an IOC Collection to a firewall or proxy and maintain its indicators.
 * [Manage feeds](../../cti/consume/manage_feeds.md): Consume CTI feeds and override their custom export templates for an API request.
 * [Manage API keys](https://docs.sekoia.com/getting-started/manage_api_keys): Create and manage the credentials used to access collections through the API.
+<!-- endinclude:_shared_content/ioccollections.md -->
 
 ## Telemetry Reports
 

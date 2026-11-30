@@ -4,13 +4,12 @@ Local runners are hosts in your environment where the Sekoia Endpoint Agent exec
 
 Local runners were previously called **Playbook runners**. The name changed in the interface, but existing runners keep their identifiers and configuration, appear on the **Local runners** page, and do not need to be reinstalled. The installation command still uses the `--playbook-runner` option.
 
-{% hint style="info" %}
-**Early Access**
-
-This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
-{% endhint %}
 
 ## Prerequisites
+
+### Playbook action requirements
+
+Running eligible playbook actions on-premises with a local runner requires a Defend Advanced or Defend Prime subscription. This feature is not included in Defend Core. See the [Defend plan comparison](https://docs.sekoia.com/getting-started/understand_your_subscription#defend-plan-comparison).
 
 ### Asset connector requirements
 
@@ -147,6 +146,12 @@ The action runs on the host where the selected local runner is installed.
 
 ## Execute asset connector jobs with a local runner
 
+{% hint style="info" %}
+**Early Access**
+
+This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
+{% endhint %}
+
 Local runners can execute jobs for eligible asset connectors from inside your environment. This allows the connector to reach internal systems without requiring inbound access from Sekoia Cloud.
 
 * The asset connector supports local execution. Only some integrations support it, and custom integrations do not.
@@ -274,7 +279,7 @@ The bundle is used by the Endpoint Agent and by every playbook action and asset 
 
 ## Related articles
 
-* [Assets](../collect/assets.md): Overview of asset inventory and asset discovery methods.
+* [Assets](../collect/assets.md): Overview of the asset model shared by all Sekoia SOC platform users, including asset types, categories, criticality, and asset properties.
 * [Create an asset connector](../../reveal/reveal_asset_connectors_create.md): How to configure an asset connector from the integration catalog.
 * [Check asset connector health](../../reveal/asset_connector_health.md): How to review asset connector status and logs.
 * [Troubleshoot the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): How to collect logs and diagnose Endpoint Agent issues.

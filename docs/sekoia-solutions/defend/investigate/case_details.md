@@ -46,6 +46,8 @@ The **Tasks** tab lets you create and manage tasks and subtasks associated with 
 
 The **Events** tab lists all events associated with the case, using the same display as the [Events page](events.md).
 
+You can also use the **All dialects** dropdown to filter the case events by one or more technologies. For details, see [Filter by dialect](events.md#filter-by-dialect).
+
 ![Events tab inside a case](../../.gitbook/assets/case-events-tab.png)
 
 Events appear in this tab when they:

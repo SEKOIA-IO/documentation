@@ -78,7 +78,7 @@ Deleting a feed is irreversible. Any external tools relying on this Feed ID or U
 
 ## Related articles
 
-- [Feeds](feeds.md) — Understand what feeds are, how they work, available formats, and the default feed.
-- [Create a feed](create_feed.md) — Configure and activate a new feed by selecting object types, sources, TLP levels, and output format.
-- [Create a detection rule from a feed](create_detection_rule_from_feed.md) — Link a feed to a CTI detection rule to automatically match IOCs against your telemetry. Requires a Defend subscription.
+- [Feeds](feeds.md): Understand what feeds are, how they work, available formats, and the default feed.
+- [Create a feed](create_feed.md): Configure and activate a new feed by selecting object types, sources, TLP levels, and output format.
+- [Create a detection rule from a feed](create_detection_rule_from_feed.md): Link a feed to a CTI detection rule to automatically match IOCs against your telemetry. Requires a Defend subscription.
  

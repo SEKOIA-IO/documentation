@@ -94,8 +94,8 @@ To learn more about ExaLog capabilities, see [ExaLog storage engine](exalog_stor
 
 ## Related articles
 
-- [ExaLog storage engine](exalog_storage_engine.md) — Learn about ExaLog's capabilities and how it differs from Hot/Cold storage.
-- [Migrate your workspace to ExaLog](migrate_workspace_to_exalog.md) — Step-by-step guide to checking your current storage model and requesting a migration to ExaLog.
-- [Restore data from cold storage](restore_data_cold_storage.md) — How to rehydrate archived events from cold storage.
-- [Events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events) — How to search and filter events in the Sekoia.io investigation interface.
-- [Understand massive event export](https://docs.sekoia.com/sekoia-solutions/defend/investigate/event_export) — How to export large volumes of events to an external S3-compatible storage.
+- [ExaLog storage engine](exalog_storage_engine.md): Learn about ExaLog's capabilities and how it differs from Hot/Cold storage.
+- [Migrate your workspace to ExaLog](migrate_workspace_to_exalog.md): Step-by-step guide to checking your current storage model and requesting a migration to ExaLog.
+- [Restore data from cold storage](restore_data_cold_storage.md): How to rehydrate archived events from cold storage.
+- [Events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events): How to search and filter events in the Sekoia.io investigation interface.
+- [Understand massive event export](https://docs.sekoia.com/sekoia-solutions/defend/investigate/event_export): How to export large volumes of events to an external S3-compatible storage.
