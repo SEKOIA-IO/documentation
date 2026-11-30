@@ -20,9 +20,15 @@ BASELINE = "gitbook-baseline"
 
 @lru_cache(maxsize=1)
 def mkdocs_text():
-    """mkdocs.yml de origin/main (nav à jour) ; à défaut, celui de la branche courante."""
-    r = subprocess.run(["git", "show", "origin/main:mkdocs.yml"], capture_output=True, text=True)
-    return r.stdout if r.returncode == 0 and r.stdout else Path("mkdocs.yml").read_text(encoding="utf-8")
+    """mkdocs.yml de origin/main (nav à jour) ; à défaut, celui du tag mkdocs-final (posé au gel),
+    puis de pre-migration, puis le fichier local s'il existe encore."""
+    for ref in ("origin/main", "mkdocs-final", "pre-migration"):
+        r = subprocess.run(["git", "show", f"{ref}:mkdocs.yml"], capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout:
+            return r.stdout
+    if Path("mkdocs.yml").exists():
+        return Path("mkdocs.yml").read_text(encoding="utf-8")
+    raise SystemExit("mkdocs.yml introuvable (origin/main, tag mkdocs-final, pre-migration) : faites git fetch --tags")
 
 
 @lru_cache(maxsize=1)

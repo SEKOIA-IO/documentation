@@ -32,6 +32,10 @@
 En cas de conflit lors d'une synchro : m'expliquer chaque conflit fichier par fichier et proposer
 une résolution. Règle par défaut : structure et emplacement = version `gitbook` ; texte = version source.
 
+## Étapes de la bascule
+
+- Au gel, poser le tag `mkdocs-final` sur `main` et le pousser.
+
 ## Contenus générés (ne jamais éditer dans GitBook ni à la main)
 
 - `docs/integration/` (intakes, depuis SEKOIA-IO/intake-formats)
