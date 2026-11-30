@@ -10,13 +10,24 @@ import sys
 from datetime import datetime, timezone
 
 LOG_LINE = re.compile(r"^\s*(!|conflict:|new:|deleted at source:)")
+CONFLICT = re.compile(r"^\s*conflict:")
 
 
 def main() -> None:
     log_path, status, run_url = sys.argv[1:4]
     lines = open(log_path, encoding="utf-8").read().splitlines() if os.path.exists(log_path) else []
-    conflict = any(re.match(r"^\s*conflict:", line) for line in lines)
-    if status == "0" and not any(line.lstrip().startswith("!") for line in lines):
+    # Only the port_changes.py report counts: conversion warnings ("  ! link target not found: ...")
+    # share the "!" marker but are not actions.
+    start = next((i for i, line in enumerate(lines) if line.startswith("Porting ")), None)
+    report = []
+    if start is not None:
+        for line in lines[start + 1 :]:
+            if not line.startswith(" "):
+                break
+            report.append(line)
+    conflict = any(CONFLICT.match(line) for line in report)
+    manual = any(line.lstrip().startswith("!") for line in report)
+    if status == "0" and not manual:
         print("Clean sync, nothing to report.")
         return
 
@@ -28,19 +39,9 @@ def main() -> None:
             "Locally: `scripts/sync_from_branch.sh main`, resolve the `<<<<<<<` markers, then `FINISH=1 scripts/sync_from_branch.sh main`.",
             "",
         ]
-    # The port_changes.py report ("Porting ..." then indented lines) comes first: conversion
-    # warnings printed before it can be numerous and must not push the conflicts out.
-    start = next((i for i, line in enumerate(lines) if line.startswith("Porting ")), len(lines))
-    end = start + 1
-    while end < len(lines) and lines[end].startswith(" "):
-        end += 1
-    report = [line for line in lines[start + 1:end] if LOG_LINE.match(line)]
-    others = [line for line in lines[:start] + lines[end:] if LOG_LINE.match(line)]
-    excerpt = (report + others)[:100]
-    omitted = len(report) + len(others) - len(excerpt)
+    # Failures before the report (no "Porting" block) fall back to the end of the log.
+    excerpt = [line for line in report if LOG_LINE.match(line)][:100] or lines[-100:]
     body += ["```", *excerpt, "```"]
-    if omitted:
-        body.append(f"{omitted} more line(s) in the full log.")
     text = "\n".join(body) + "\n"
 
     def gh(*args: str) -> str:
