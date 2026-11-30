@@ -26,15 +26,49 @@
   (pas de `git merge` : les modifications sont converties puis appliquées par `scripts/port_changes.py`).
   En cas de conflit (code 2) : résoudre les marqueurs `<<<<<<<`, puis `FINISH=1 scripts/sync_from_branch.sh <source>`.
   Ne JAMAIS relancer la synchro normale avant d'avoir fait le FINISH.
-- Vérification des URL avant bascule :
-  `python scripts/check_urls.py --sitemap https://docs.sekoia.com/sitemap.xml --new-base <URL GitBook> --extra migration/redirects_mkdocs.csv`
 
 En cas de conflit lors d'une synchro : m'expliquer chaque conflit fichier par fichier et proposer
 une résolution. Règle par défaut : structure et emplacement = version `gitbook` ; texte = version source.
 
 ## Étapes de la bascule
 
-- Au gel, poser le tag `mkdocs-final` sur `main` et le pousser.
+### Avant le gel
+
+- Toutes les PR ouvertes sur `main` sont fusionnées ou fermées.
+- Le contenu Intégrations est fusionné dans `gitbook` (pages converties, `action_library`, SUMMARY.md)
+  et leurs générateurs pointent vers `gitbook`.
+- L'équivalent GitBook des redirections par UUID (`plugins/integration_by_uuid.py`) est prêt.
+
+### Au gel (aucune fusion sur `main` à partir de là)
+
+1. `git fetch` puis poser le tag `mkdocs-final` sur `origin/main` et le pousser :
+   `git fetch origin && git tag mkdocs-final origin/main && git push origin mkdocs-final`.
+2. Dernière synchro : `scripts/sync_from_branch.sh main`, puis les générateurs Intégrations.
+3. `python3 scripts/check_links.py` : zéro partout.
+4. `python3 scripts/export_redirects.py`, puis import de `migration/redirects.csv` dans les redirections
+   de site GitBook (avec les redirections propres à Intégrations).
+5. `python3 scripts/check_urls.py --sitemap https://docs.sekoia.com/sitemap.xml --new-base <URL du site GitBook> --extra migration/redirects.csv` :
+   zéro échec.
+
+### Jour J
+
+6. Désactiver le workflow de déploiement MkDocs sur `main` (GitHub > Actions > Disable workflow),
+   puis le workflow de synchro `main` → `gitbook`.
+7. Faire pointer docs.sekoia.com vers le site GitBook (domaine personnalisé).
+8. `git checkout gitbook && git merge -s ours main`, puis amener `main` sur `gitbook`
+   (`git checkout main && git merge --ff-only gitbook`, ou PR `gitbook` → `main`) et pousser.
+9. Vérifier qu'aucune demande de modification n'est ouverte dans GitBook, puis reconnecter chaque
+   espace à la branche `main`.
+10. Relancer `check_urls.py` avec `--new-base https://docs.sekoia.com`.
+
+### Après la bascule
+
+- Reporter les PR retardataires avec `scripts/port_changes.py`, puis ouvrir une nouvelle PR.
+- Supprimer ce qui ne sert plus : `_shared_content/` (sauf ce qu'utilisent encore les générateurs
+  Intégrations), `docs/assets/`, `plugins/`, `lib/openapi-viewer/` et `mise.toml` (avec l'équipe API),
+  puis archiver `migration/` et les scripts de migration.
+- Réécrire `README.md` en guide de contribution GitBook.
+- Supprimer la branche `gitbook` une fois les espaces reconnectés à `main`.
 
 ## Contenus générés (ne jamais éditer dans GitBook ni à la main)
 
