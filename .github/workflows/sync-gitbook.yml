@@ -1,21 +1,21 @@
-# Synchronisation automatique main -> gitbook (contenu converti en syntaxe GitBook).
-# À placer sur la branche main : GitHub ne lance les tâches planifiées que depuis la branche
-# par défaut. Le workflow travaille ensuite sur la branche gitbook, avec les scripts de celle-ci.
+# Automatic sync main -> gitbook (content converted to GitBook syntax).
+# Must live on the main branch: GitHub only runs scheduled workflows from the default branch.
+# The workflow then works on the gitbook branch, using the scripts from that branch.
 name: Sync main -> GitBook
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 5 * * 1-5"      # chaque matin de semaine, au cas où un push aurait été manqué
+    - cron: "0 5 * * 1-5"      # every weekday morning, in case a push was missed
   workflow_dispatch:
 
 permissions:
-  contents: write              # pousser sur la branche gitbook et déplacer les tags de synchro
-  issues: write                # signaler conflits et actions manuelles
+  contents: write              # push to the gitbook branch and move the sync tags
+  issues: write                # report conflicts and manual actions
 
 concurrency:
-  group: gitbook-sync          # jamais deux synchros en parallèle
+  group: gitbook-sync          # never two syncs in parallel
   cancel-in-progress: false
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: gitbook
-          fetch-depth: 0       # historique complet et tags (pre-migration, sync/main, ...)
+          fetch-depth: 0       # full history and tags (pre-migration, sync/main, ...)
 
       - uses: actions/setup-python@v5
         with:
@@ -33,32 +33,34 @@ jobs:
 
       - run: pip install pyyaml
 
-      - name: Configuration Git
+      - name: Git configuration
         run: |
           git config user.name "gitbook-sync[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Synchro depuis main
+      - name: Sync from main
         id: main
         run: |
           set +e
           PUSH=1 bash scripts/sync_from_branch.sh main 2>&1 | tee -a sync.log
           echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 
-      - name: Signaler les conflits et actions manuelles
+      # The sync scripts print their log in French: the grep patterns below
+      # ("conflit", "nouveau", "supprimé") must match that output, do not translate them.
+      - name: Report conflicts and manual actions
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ steps.main.outputs.status }}" = "0" ] && ! grep -q '^ *!' sync.log; then
-            echo "Synchro propre, rien à signaler."; exit 0
+            echo "Clean sync, nothing to report."; exit 0
           fi
           {
-            echo "Synchro GitBook du $(date -u '+%Y-%m-%d %H:%M') UTC : [journal complet](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            echo "GitBook sync of $(date -u '+%Y-%m-%d %H:%M') UTC: [full log](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
             echo
             if grep -q 'conflit :' sync.log; then
-              echo "**Conflits : la synchro est bloquée tant qu'ils ne sont pas résolus.**"
-              echo "En local : \`scripts/sync_from_branch.sh main\`, résoudre les \`<<<<<<<\`, puis \`FINISH=1 scripts/sync_from_branch.sh main\`."
+              echo "**Conflicts: the sync is blocked until they are resolved.**"
+              echo "Locally: \`scripts/sync_from_branch.sh main\`, resolve the \`<<<<<<<\` markers, then \`FINISH=1 scripts/sync_from_branch.sh main\`."
               echo
             fi
             echo '```'
@@ -68,4 +70,4 @@ jobs:
           gh label create gitbook-sync --color FBCA04 --force >/dev/null
           num=$(gh issue list --label gitbook-sync --state open --json number -q '.[0].number')
           if [ -n "$num" ]; then gh issue comment "$num" -F body.md
-          else gh issue create --title "Synchro GitBook : actions à faire" --label gitbook-sync -F body.md; fi
+          else gh issue create --title "GitBook sync: action required" --label gitbook-sync -F body.md; fi
