@@ -136,21 +136,8 @@ def main():
             dest = map_path(docs_path, files_map, dirs_map)
             ours = Path(dest).read_text(encoding="utf-8") if Path(dest).exists() else None
 
-            if ours is None or base_txt is None:
-                result, conflicts = src_txt, 0
-                report["new"].append(dest)
-                new_pages.append((docs_path, dest))
-            else:
-                with tempfile.TemporaryDirectory() as td:
-                    o, b, s = (Path(td) / n for n in ("ours", "base", "src"))
-                    o.write_text(ours), b.write_text(base_txt), s.write_text(src_txt)
-                    r = subprocess.run(["git", "merge-file", "-p", "-L", "GitBook", "-L", "base",
-                                        "-L", args.source, str(o), str(b), str(s)],
-                                       capture_output=True, text=True)
-                    result, conflicts = r.stdout, r.returncode
-                report["conflict" if conflicts else "applied"].append(dest)
-
-            # Links written to old locations: follow GitBook renames
+            # The source versions have links written for the source location: rebase them
+            # BEFORE the merge, so that the lines coming from GitBook are left untouched
             def fix(m):
                 link = m.group(2)
                 if link.startswith(("/", "http")) or Path(os.path.normpath(
@@ -164,7 +151,24 @@ def main():
                     tgt_rel = map_path(tgt)[len(args.docs) + 1:]
                 new = SL.link_for(tgt_rel, dest[len(args.docs) + 1:], Path(args.docs), wt / args.docs)
                 return f"{m.group(1)}{new}{m.group(3) or ''}{m.group(4)}"
-            result = LINK_RE.sub(fix, result)
+            if base_txt is not None:
+                base_txt = LINK_RE.sub(fix, base_txt)
+            if src_txt is not None:
+                src_txt = LINK_RE.sub(fix, src_txt)
+
+            if ours is None or base_txt is None:
+                result, conflicts = src_txt, 0
+                report["new"].append(dest)
+                new_pages.append((docs_path, dest))
+            else:
+                with tempfile.TemporaryDirectory() as td:
+                    o, b, s = (Path(td) / n for n in ("ours", "base", "src"))
+                    o.write_text(ours), b.write_text(base_txt), s.write_text(src_txt)
+                    r = subprocess.run(["git", "merge-file", "-p", "-L", "GitBook", "-L", "base",
+                                        "-L", args.source, str(o), str(b), str(s)],
+                                       capture_output=True, text=True)
+                    result, conflicts = r.stdout, r.returncode
+                report["conflict" if conflicts else "applied"].append(dest)
 
             if args.write:
                 Path(dest).parent.mkdir(parents=True, exist_ok=True)

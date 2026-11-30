@@ -59,14 +59,29 @@ def is_stub(path):
 
 @lru_cache(maxsize=1)
 def rename_map():
+    """Original path -> current path, for every file moved since the baseline.
+
+    Renames are followed commit by commit: compared in one go from the baseline, a page that
+    was moved, then reformatted by GitBook, falls below Git's similarity threshold and is seen
+    as deleted + added (its changes on the source branch would then recreate it elsewhere)."""
     files = {}
-    # --cached: compares against the index, so also includes moves not yet committed
-    r = subprocess.run(["git", "diff", "-M", "-l0", "--cached", "--name-status", BASELINE],
-                       capture_output=True, text=True)
-    for line in r.stdout.splitlines():
-        p = line.split("\t")
-        if p[0].startswith("R") and not is_stub(p[2]):
-            files[p[1]] = p[2]
+
+    def follow(name_status):
+        for line in name_status.splitlines():
+            p = line.split("\t")
+            if not p[0].startswith("R") or is_stub(p[2]):
+                continue
+            old, new = p[1], p[2]
+            for k, v in files.items():
+                if v == old:
+                    files[k] = new
+            files.setdefault(old, new)
+
+    follow(subprocess.run(["git", "log", "--reverse", "-M", "-l0", "--name-status", "--format=",
+                           f"{BASELINE}..HEAD"], capture_output=True, text=True).stdout)
+    # --cached: moves staged but not committed yet (during the section split)
+    follow(subprocess.run(["git", "diff", "-M", "-l0", "--cached", "--name-status", "HEAD"],
+                          capture_output=True, text=True).stdout)
     return files, {}
 
 
