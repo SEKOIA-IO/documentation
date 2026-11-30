@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 5 * * 1-5"      # every weekday morning, in case a push was missed
+    - cron: "0 5 * * *"        # every day at 05:00 UTC, in case a push was missed
   workflow_dispatch:
 
 permissions:
@@ -57,6 +57,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          GITBOOK_SYNC_NOTIFY: alexane-bougeardbebin-sekoia   # assigned and mentioned: gets notified
         run: |
           python3 main-src/scripts/report_sync.py sync.log \
             "${{ steps.main.outputs.status }}" \
