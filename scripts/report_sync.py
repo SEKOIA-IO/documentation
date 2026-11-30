@@ -28,7 +28,19 @@ def main() -> None:
             "Locally: `scripts/sync_from_branch.sh main`, resolve the `<<<<<<<` markers, then `FINISH=1 scripts/sync_from_branch.sh main`.",
             "",
         ]
-    body += ["```", *[line for line in lines if LOG_LINE.match(line)][:100], "```"]
+    # The port_changes.py report ("Porting ..." then indented lines) comes first: conversion
+    # warnings printed before it can be numerous and must not push the conflicts out.
+    start = next((i for i, line in enumerate(lines) if line.startswith("Porting ")), len(lines))
+    end = start + 1
+    while end < len(lines) and lines[end].startswith(" "):
+        end += 1
+    report = [line for line in lines[start + 1:end] if LOG_LINE.match(line)]
+    others = [line for line in lines[:start] + lines[end:] if LOG_LINE.match(line)]
+    excerpt = (report + others)[:100]
+    omitted = len(report) + len(others) - len(excerpt)
+    body += ["```", *excerpt, "```"]
+    if omitted:
+        body.append(f"{omitted} more line(s) in the full log.")
     text = "\n".join(body) + "\n"
 
     def gh(*args: str) -> str:
