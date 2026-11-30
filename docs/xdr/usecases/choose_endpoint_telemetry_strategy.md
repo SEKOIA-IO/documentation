@@ -125,7 +125,7 @@ This bidirectional connection allows Sekoia to retrieve additional telemetry or 
 
 #### B.3 Query the EDR during the investigation
 
-When an alert requires more context, use Elevate and Playbooks to query the external EDR.
+When an alert requires more context, use Playbooks to query the external EDR.
 
 For example:
 
@@ -226,7 +226,7 @@ You now have a collection strategy adapted to each part of your infrastructure:
 - On-demand querying preserves investigation context without exporting all EDR telemetry.
 - The Sekoia Endpoint Agent and existing log forwarders cover servers, legacy systems, Linux and macOS hosts, and agentless Domain Controller deployments.
 - Source, agent, and platform filtering help control telemetry volume.
-- Playbooks and Elevate connect investigation and response across your EDR tools.
+- Playbooks connect investigation and response across your EDR tools.
 
 This gives your SOC one endpoint detection and response workflow, even when the underlying collection methods and EDR products differ.
 
