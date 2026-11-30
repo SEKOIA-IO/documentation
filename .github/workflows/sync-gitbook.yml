@@ -1,0 +1,71 @@
+# Synchronisation automatique main -> gitbook (contenu converti en syntaxe GitBook).
+# À placer sur la branche main : GitHub ne lance les tâches planifiées que depuis la branche
+# par défaut. Le workflow travaille ensuite sur la branche gitbook, avec les scripts de celle-ci.
+name: Sync main -> GitBook
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * 1-5"      # chaque matin de semaine, au cas où un push aurait été manqué
+  workflow_dispatch:
+
+permissions:
+  contents: write              # pousser sur la branche gitbook et déplacer les tags de synchro
+  issues: write                # signaler conflits et actions manuelles
+
+concurrency:
+  group: gitbook-sync          # jamais deux synchros en parallèle
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gitbook
+          fetch-depth: 0       # historique complet et tags (pre-migration, sync/main, ...)
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Configuration Git
+        run: |
+          git config user.name "gitbook-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Synchro depuis main
+        id: main
+        run: |
+          set +e
+          PUSH=1 bash scripts/sync_from_branch.sh main 2>&1 | tee -a sync.log
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Signaler les conflits et actions manuelles
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.main.outputs.status }}" = "0" ] && ! grep -q '^ *!' sync.log; then
+            echo "Synchro propre, rien à signaler."; exit 0
+          fi
+          {
+            echo "Synchro GitBook du $(date -u '+%Y-%m-%d %H:%M') UTC : [journal complet](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            echo
+            if grep -q 'conflit :' sync.log; then
+              echo "**Conflits : la synchro est bloquée tant qu'ils ne sont pas résolus.**"
+              echo "En local : \`scripts/sync_from_branch.sh main\`, résoudre les \`<<<<<<<\`, puis \`FINISH=1 scripts/sync_from_branch.sh main\`."
+              echo
+            fi
+            echo '```'
+            grep -E '^ *(!|\+)|conflit|nouveau|supprimé' sync.log | head -100
+            echo '```'
+          } > body.md
+          gh label create gitbook-sync --color FBCA04 --force >/dev/null
+          num=$(gh issue list --label gitbook-sync --state open --json number -q '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" -F body.md
+          else gh issue create --title "Synchro GitBook : actions à faire" --label gitbook-sync -F body.md; fi
