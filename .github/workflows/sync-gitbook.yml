@@ -45,29 +45,20 @@ jobs:
           PUSH=1 bash scripts/sync_from_branch.sh main 2>&1 | tee -a sync.log
           echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 
-      # The grep patterns below match the sync log printed by scripts/port_changes.py
-      # ("  conflict: N", "  new: N", "  deleted at source: N", "    ! <path>").
+      # The reporter lives on main (the gitbook branch does not have it yet) and reads
+      # the log printed by scripts/port_changes.py.
+      - uses: actions/checkout@v4
+        if: always()
+        with:
+          ref: main
+          path: main-src
+
       - name: Report conflicts and manual actions
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ steps.main.outputs.status }}" = "0" ] && ! grep -q '^ *!' sync.log; then
-            echo "Clean sync, nothing to report."; exit 0
-          fi
-          {
-            echo "GitBook sync of $(date -u '+%Y-%m-%d %H:%M') UTC: [full log](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
-            echo
-            if grep -q '^ *conflict:' sync.log; then
-              echo "**Conflicts: the sync is blocked until they are resolved.**"
-              echo "Locally: \`scripts/sync_from_branch.sh main\`, resolve the \`<<<<<<<\` markers, then \`FINISH=1 scripts/sync_from_branch.sh main\`."
-              echo
-            fi
-            echo '```'
-            grep -E '^ *(!|\+)|^ *(conflict|new|deleted at source):' sync.log | head -100
-            echo '```'
-          } > body.md
-          gh label create gitbook-sync --color FBCA04 --force >/dev/null
-          num=$(gh issue list --label gitbook-sync --state open --json number -q '.[0].number')
-          if [ -n "$num" ]; then gh issue comment "$num" -F body.md
-          else gh issue create --title "GitBook sync: action required" --label gitbook-sync -F body.md; fi
+          python3 main-src/scripts/report_sync.py \
+            --log sync.log \
+            --status "${{ steps.main.outputs.status }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
