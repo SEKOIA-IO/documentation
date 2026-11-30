@@ -45,8 +45,8 @@ jobs:
           PUSH=1 bash scripts/sync_from_branch.sh main 2>&1 | tee -a sync.log
           echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 
-      # The sync scripts print their log in French: the grep patterns below
-      # ("conflit", "nouveau", "supprimé") must match that output, do not translate them.
+      # The grep patterns below match the sync log printed by scripts/port_changes.py
+      # ("  conflict: N", "  new: N", "  deleted at source: N", "    ! <path>").
       - name: Report conflicts and manual actions
         if: always()
         env:
@@ -58,13 +58,13 @@ jobs:
           {
             echo "GitBook sync of $(date -u '+%Y-%m-%d %H:%M') UTC: [full log](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
             echo
-            if grep -q 'conflit :' sync.log; then
+            if grep -q '^ *conflict:' sync.log; then
               echo "**Conflicts: the sync is blocked until they are resolved.**"
               echo "Locally: \`scripts/sync_from_branch.sh main\`, resolve the \`<<<<<<<\` markers, then \`FINISH=1 scripts/sync_from_branch.sh main\`."
               echo
             fi
             echo '```'
-            grep -E '^ *(!|\+)|conflit|nouveau|supprimé' sync.log | head -100
+            grep -E '^ *(!|\+)|^ *(conflict|new|deleted at source):' sync.log | head -100
             echo '```'
           } > body.md
           gh label create gitbook-sync --color FBCA04 --force >/dev/null
