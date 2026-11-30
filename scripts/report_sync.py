@@ -1,85 +1,49 @@
-"""Report conflicts and manual actions of a GitBook sync run as a GitHub issue.
+"""Report conflicts and manual actions of a GitBook sync to the `gitbook-sync` issue.
 
-Reads the log printed by scripts/port_changes.py. If the sync failed or needs a
-manual action, comments on the open issue labelled `gitbook-sync`, or creates it.
+Usage: report_sync.py <sync.log> <sync exit status> <run url>
 """
 
-import argparse
+import os
 import re
 import subprocess
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
 
-LABEL = "gitbook-sync"
-MANUAL_ACTION = re.compile(r"^\s*!")
-CONFLICT = re.compile(r"^\s*conflict:")
-REPORTED_LINE = re.compile(r"^\s*(!|conflict:|new:|deleted at source:)")
-MAX_LOG_LINES = 100
+LOG_LINE = re.compile(r"^\s*(!|conflict:|new:|deleted at source:)")
 
 
-def build_body(log: str, run_url: str, now: datetime) -> str:
-    lines = log.splitlines()
-    out = [f"GitBook sync of {now:%Y-%m-%d %H:%M} UTC: [full log]({run_url})", ""]
-    if any(CONFLICT.match(line) for line in lines):
-        out += [
+def main() -> None:
+    log_path, status, run_url = sys.argv[1:4]
+    lines = open(log_path, encoding="utf-8").read().splitlines() if os.path.exists(log_path) else []
+    conflict = any(re.match(r"^\s*conflict:", line) for line in lines)
+    if status == "0" and not any(line.lstrip().startswith("!") for line in lines):
+        print("Clean sync, nothing to report.")
+        return
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    body = [f"GitBook sync of {now} UTC: [full log]({run_url})", ""]
+    if conflict:
+        body += [
             "**Conflicts: the sync is blocked until they are resolved.**",
-            "Locally: `scripts/sync_from_branch.sh main`, resolve the `<<<<<<<` markers, "
-            "then `FINISH=1 scripts/sync_from_branch.sh main`.",
+            "Locally: `scripts/sync_from_branch.sh main`, resolve the `<<<<<<<` markers, then `FINISH=1 scripts/sync_from_branch.sh main`.",
             "",
         ]
-    excerpt = [line for line in lines if REPORTED_LINE.match(line)][:MAX_LOG_LINES]
-    out += ["```", *excerpt, "```"]
-    return "\n".join(out) + "\n"
+    body += ["```", *[line for line in lines if LOG_LINE.match(line)][:100], "```"]
+    text = "\n".join(body) + "\n"
 
+    def gh(*args: str) -> str:
+        return subprocess.run(["gh", *args], input=text, text=True, capture_output=True, check=True).stdout.strip()
 
-def needs_report(status: int, log: str) -> bool:
-    return status != 0 or any(MANUAL_ACTION.match(line) for line in log.splitlines())
-
-
-def publish(body: str) -> None:
-    subprocess.run(
-        ["gh", "label", "create", LABEL, "--color", "FBCA04", "--force"],
-        check=True,
-        capture_output=True,
-    )
-    issues = subprocess.run(
-        ["gh", "issue", "list", "--label", LABEL, "--state", "open", "--json", "number", "-q", ".[0].number"],
-        check=True,
-        capture_output=True,
-        text=True,
+    gh("label", "create", "gitbook-sync", "--color", "FBCA04", "--force")
+    number = subprocess.run(
+        ["gh", "issue", "list", "--label", "gitbook-sync", "--state", "open", "--json", "number", "-q", ".[0].number"],
+        capture_output=True, text=True, check=True,
     ).stdout.strip()
-    if issues:
-        subprocess.run(["gh", "issue", "comment", issues, "-F", "-"], input=body, text=True, check=True)
+    if number:
+        gh("issue", "comment", number, "-F", "-")
     else:
-        subprocess.run(
-            ["gh", "issue", "create", "--title", "GitBook sync: action required", "--label", LABEL, "-F", "-"],
-            input=body,
-            text=True,
-            check=True,
-        )
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--log", type=Path, required=True, help="sync log to read")
-    parser.add_argument("--status", type=int, required=True, help="exit status of the sync")
-    parser.add_argument("--run-url", required=True, help="URL of the workflow run")
-    parser.add_argument("--dry-run", action="store_true", help="print the body instead of calling gh")
-    args = parser.parse_args()
-
-    log = args.log.read_text(encoding="utf-8") if args.log.exists() else ""
-    if not needs_report(args.status, log):
-        print("Clean sync, nothing to report.")
-        return 0
-
-    body = build_body(log, args.run_url, datetime.now(timezone.utc))
-    if args.dry_run:
-        print(body, end="")
-    else:
-        publish(body)
-    return 0
+        gh("issue", "create", "--title", "GitBook sync: action required", "--label", "gitbook-sync", "-F", "-")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

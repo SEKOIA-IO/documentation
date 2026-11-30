@@ -58,7 +58,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 main-src/scripts/report_sync.py \
-            --log sync.log \
-            --status "${{ steps.main.outputs.status }}" \
-            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          python3 main-src/scripts/report_sync.py sync.log \
+            "${{ steps.main.outputs.status }}" \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
