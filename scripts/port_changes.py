@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Reporte sur la branche GitBook les modifications faites sur une branche source (main, ou la
-branche de l'équipe Intégrations) depuis la dernière synchronisation, SANS fusion Git.
+Ports to the GitBook branch the changes made on a source branch (main, or the
+Integrations team's branch) since the last sync, WITHOUT a Git merge.
 
-Pour chaque fichier modifié côté source :
-  base   = version source lors de la dernière synchro, convertie en syntaxe GitBook
-  source = version source actuelle, convertie en syntaxe GitBook
-  ours   = version actuelle sur la branche GitBook, à son emplacement actuel
-           (renommages faits dans GitBook suivis automatiquement, ex. xdr -> defend)
-puis fusion à trois voies (git merge-file) : seule la modification du rédacteur est
-appliquée, déjà convertie. Les conflits restent marqués <<<<<<< dans le fichier.
+For each file changed at source:
+  base   = source version at the last sync, converted to GitBook syntax
+  source = current source version, converted to GitBook syntax
+  ours   = current version on the GitBook branch, at its current location
+           (renames made in GitBook followed automatically, e.g. xdr -> defend)
+then a three-way merge (git merge-file): only the writer's change is
+applied, already converted. Conflicts stay marked <<<<<<< in the file.
 
-Usage : python scripts/port_changes.py --source origin/main [--write]
+Usage: python scripts/port_changes.py --source origin/main [--write]
 """
 import argparse
 import os
@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import convert_mkdocs as cm  # noqa: E402
 import section_links as SL  # noqa: E402
 
-BASELINE = "gitbook-baseline"   # fin de la préparation : point de départ des renommages GitBook
+BASELINE = "gitbook-baseline"   # end of preparation: starting point of GitBook renames
 MANIFEST = Path("migration/materialized.tsv")
 LINK_RE = re.compile(r'(\]\(|src=")([^)"\s#:?]+)(#[^)"\s]*)?(\)|")')
 
@@ -53,15 +53,15 @@ def map_path(path, files=None, dirs=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", required=True, help="ex. origin/main")
+    ap.add_argument("--source", required=True, help="e.g. origin/main")
     ap.add_argument("--docs", default="docs")
-    ap.add_argument("--exclude", action="append", default=[], help="sous-dossier de docs non converti")
+    ap.add_argument("--exclude", action="append", default=[], help="docs subfolder not converted")
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
 
     tag = sync_tag(args.source)
-    # Branche jamais synchronisée (ex. une PR restée ouverte) : on part du dernier point de
-    # main déjà reporté, pour ne pas repasser des modifications de main déjà présentes.
+    # Branch never synced (e.g. a PR left open): start from the last point of main
+    # already ported, so as not to re-apply main changes already present.
     base_ref = git("rev-parse", "-q", "--verify", f"refs/tags/{tag}", check=False).strip()
     if not base_ref:
         anchor = "sync/main" if git("rev-parse", "-q", "--verify", "refs/tags/sync/main", check=False).strip() \
@@ -71,42 +71,42 @@ def main():
     Path(".git/port_source_ref").unlink(missing_ok=True)
     Path(".git/port_new_pages.tsv").unlink(missing_ok=True)
     if base_ref == src_ref:
-        print("Rien de nouveau.")
+        print("Nothing new.")
         return
     files_map, dirs_map = build_rename_map()
     dropped_file = Path("migration/dropped_copies.txt")
     dropped = dropped_file.read_text(encoding="utf-8").split() if dropped_file.exists() else []
     manifest = [l.split("\t") for l in MANIFEST.read_text().splitlines() if l.strip()] if MANIFEST.exists() else []
 
-    # Arbre de la source pour résoudre liens et inclusions comme MkDocs le ferait
+    # Source tree to resolve links and includes as MkDocs would
     wt = Path(tempfile.mkdtemp(prefix="port-src-"))
     git("worktree", "add", "--detach", "-f", str(wt), src_ref)
     new_pages = []
-    report = {"appliqué": [], "conflit": [], "nouveau": [], "supprimé côté source": [], "copié brut": []}
+    report = {"applied": [], "conflict": [], "new": [], "deleted at source": [], "copied raw": []}
     try:
         diff = git("diff", "-M", "-l0", "--name-status", base_ref, src_ref, "--", args.docs, "_shared_content")
         for line in diff.splitlines():
             st, *paths = line.split("\t")
             old_src, new_src = (paths[0], paths[-1])
             if new_src.startswith("_shared_content/"):
-                # Miroir brut (pour les inclusions), puis report dans la copie éventuelle
+                # Raw mirror (for includes), then port into the copy, if any
                 if args.write and st[0] != "D":
                     Path(new_src).parent.mkdir(parents=True, exist_ok=True)
                     Path(new_src).write_bytes(subprocess.run(["git", "show", f"{src_ref}:{new_src}"],
-                                                             capture_output=True).stdout)   # images : binaire
-                report["copié brut"].append(new_src)
+                                                             capture_output=True).stdout)   # images: binary
+                report["copied raw"].append(new_src)
                 docs_path = next((d + new_src[len(s):] for d, s in manifest
                                   if new_src == s or new_src.startswith(s + "/")), None)
                 if not docs_path:
                     continue
                 if any(docs_path == d or docs_path.startswith(d + "/") for d in dropped):
-                    continue   # copie supprimée au découpage (doublon) : ne pas la recréer
+                    continue   # copy deleted during the section split (duplicate): do not recreate it
             else:
                 docs_path = new_src
             if any(docs_path == d or docs_path.startswith(d + "/") for d in dropped):
-                continue   # page supprimée volontairement de la version GitBook
+                continue   # page deliberately deleted from the GitBook version
             if st[0] == "D":
-                report["supprimé côté source"].append(map_path(docs_path, files_map, dirs_map))
+                report["deleted at source"].append(map_path(docs_path, files_map, dirs_map))
                 continue
             if not new_src.endswith(".md"):
                 if docs_path.startswith(args.docs + "/assets/") and args.write:
@@ -114,13 +114,13 @@ def main():
                     for copy in Path(args.docs).glob(f"*/{rest}"):
                         copy.write_bytes(subprocess.run(["git", "show", f"{src_ref}:{new_src}"],
                                                         capture_output=True).stdout)
-                        report["appliqué"].append(str(copy))
+                        report["applied"].append(str(copy))
                 dest = map_path(docs_path, files_map, dirs_map)
                 if args.write:
                     Path(dest).parent.mkdir(parents=True, exist_ok=True)
                     Path(dest).write_bytes(subprocess.run(["git", "show", f"{src_ref}:{new_src}"],
                                                           capture_output=True).stdout)
-                report["appliqué"].append(dest)
+                report["applied"].append(dest)
                 continue
 
             rel = docs_path[len(args.docs) + 1:]
@@ -138,7 +138,7 @@ def main():
 
             if ours is None or base_txt is None:
                 result, conflicts = src_txt, 0
-                report["nouveau"].append(dest)
+                report["new"].append(dest)
                 new_pages.append((docs_path, dest))
             else:
                 with tempfile.TemporaryDirectory() as td:
@@ -148,9 +148,9 @@ def main():
                                         "-L", args.source, str(o), str(b), str(s)],
                                        capture_output=True, text=True)
                     result, conflicts = r.stdout, r.returncode
-                report["conflit" if conflicts else "appliqué"].append(dest)
+                report["conflict" if conflicts else "applied"].append(dest)
 
-            # Liens écrits vers d'anciens emplacements : on suit les renommages GitBook
+            # Links written to old locations: follow GitBook renames
             def fix(m):
                 link = m.group(2)
                 if link.startswith(("/", "http")) or Path(os.path.normpath(
@@ -172,16 +172,16 @@ def main():
     finally:
         git("worktree", "remove", "--force", str(wt), check=False)
 
-    print(f"Report de {args.source} ({base_ref[:8]}..{src_ref[:8]})")
+    print(f"Porting {args.source} ({base_ref[:8]}..{src_ref[:8]})")
     for k, v in report.items():
-        if v and k != "copié brut":
-            print(f"  {k} : {len(v)}")
+        if v and k != "copied raw":
+            print(f"  {k}: {len(v)}")
             for p in v:
-                print(f"    {'!' if k in ('conflit', 'supprimé côté source') else '-'} {p}")
+                print(f"    {'!' if k in ('conflict', 'deleted at source') else '-'} {p}")
     if args.write:
         Path(".git/port_source_ref").write_text(src_ref)
         Path(".git/port_new_pages.tsv").write_text("".join(f"{a}\t{b}\n" for a, b in new_pages))
-    sys.exit(2 if report["conflit"] else 0)
+    sys.exit(2 if report["conflict"] else 0)
 
 
 if __name__ == "__main__":

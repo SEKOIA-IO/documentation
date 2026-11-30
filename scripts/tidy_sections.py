@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Après le découpage en sections, rend chaque espace complet et sans doublon :
+After the section split, makes each space complete and free of duplicates:
 
-1. Doublons issus de _shared_content : un même fichier source peut avoir été copié à
-   plusieurs endroits (anciens liens symboliques). On garde la ou les copies présentes dans
-   un SUMMARY.md, on supprime les autres et on note la redirection de leur ancienne URL
-   publique vers la copie gardée (migration/redirects_dedup.csv).
-2. Pages hors SUMMARY.md (publiques dans MkDocs même sans figurer dans la nav, invisibles
-   dans GitBook) : rattachées comme sous-page de la page de la section qui renvoie vers elles.
+1. Duplicates from _shared_content: the same source file may have been copied to
+   several places (former symlinks). We keep the copy or copies listed in a SUMMARY.md,
+   remove the others and record a redirect from their old public URL to the kept copy
+   (migration/redirects_dedup.csv).
+2. Pages outside SUMMARY.md (public in MkDocs even when not in the nav, invisible
+   in GitBook): attached as a subpage of the section page that links to them.
 
-Usage : python scripts/tidy_sections.py            # simulation
+Usage: python scripts/tidy_sections.py            # dry run
         python scripts/tidy_sections.py --write
 """
 import argparse
@@ -35,7 +35,7 @@ def summary_entries(sec_dir):
 
 
 def sources_of_copies():
-    """Chemin actuel d'une copie -> (fichier source, chemin MkDocs d'origine)."""
+    """Current path of a copy -> (source file, original MkDocs path)."""
     out = {}
     manifest = Path("migration/materialized.tsv")
     if manifest.exists():
@@ -48,7 +48,7 @@ def sources_of_copies():
                 rest = f.as_posix()[len(src):]
                 original = dest_dir + rest
                 out[SL.map_path(original)] = (f.as_posix(), original)
-    # Liens symboliques encore présents (dossiers non matérialisés, ex. integration/)
+    # Symlinks still present (folders not materialized, e.g. integration/)
     for link in subprocess.run(["find", str(DOCS), "-type", "l"], capture_output=True, text=True).stdout.split():
         target = Path(os.path.relpath(os.path.realpath(link)))
         files = [target] if target.is_file() else list(target.rglob("*.md"))
@@ -72,7 +72,7 @@ def main():
     site = cfg["site_url"].rstrip("/")
     listed = {s["dir"]: summary_entries(s["dir"]) for s in cfg["sections"]}
     skipped = {s["dir"] for s in cfg["sections"] if s.get("skip")}
-    # Sections non touchées (sans SUMMARY.md ici) : on se fie à la nav de mkdocs.yml
+    # Untouched sections (no SUMMARY.md here): rely on the mkdocs.yml nav
     import yaml
     from build_summary import Loader
     nav_files = set()
@@ -94,18 +94,18 @@ def main():
             return path[len("docs/"):] in nav_files
         return path.split("/", 2)[2] in listed.get(sec, set())
 
-    # 1. Doublons
+    # 1. Duplicates
     replaced_by = {}
     copies = defaultdict(list)
     def under_symlink(path):
         return any(p.is_symlink() for p in [Path(path), *Path(path).parents])
 
     for cur, (src, original) in sources_of_copies().items():
-        # Une copie sous lien symbolique n'existe pas pour GitBook : jamais gardée à la place d'un vrai fichier
+        # A copy under a symlink does not exist for GitBook: never kept instead of a real file
         if Path(cur).exists() and not under_symlink(cur):
             copies[src].append((cur, original))
     removed, redirects, unlisted_home = [], [], []
-    # Section « d'accueil » de chaque dossier source : celle où ses fichiers sont dans la nav
+    # "Home" section of each source folder: the one where its files are in the nav
     home_votes = defaultdict(lambda: defaultdict(int))
     for src, cps in copies.items():
         for cur, _ in cps:
@@ -115,7 +115,7 @@ def main():
         if len(cps) < 2:
             continue
         keep = [c for c in cps if is_listed(c[0])]
-        if not keep:   # aucune copie dans la nav : on garde celle du dossier où vivent ses voisines
+        if not keep:   # no copy in the nav: keep the one in the folder where its siblings live
             votes = home_votes.get(os.path.dirname(src))
             if not votes:
                 continue
@@ -132,7 +132,7 @@ def main():
             replaced_by[cur] = kept
             redirects.append((mkdocs_url(original), SL.url_of(kept[len("docs/"):])))
 
-    # 2. Pages orphelines : rattachées sous la page qui les cite
+    # 2. Orphan pages: attached under the page that links to them
     attach, unplaced = defaultdict(list), []
     for s in cfg["sections"]:
         if s.get("skip"):
@@ -158,11 +158,11 @@ def main():
             else:
                 unplaced.append(str(f))
 
-    # Décisions explicites (migration/sections.yaml > orphans), chemins MkDocs d'origine
+    # Explicit decisions (migration/sections.yaml > orphans), original MkDocs paths
     decisions = cfg.get("orphans") or {}
     to_delete, to_keep, dropped_dirs = {}, {}, set()
     for orig, target in (decisions.get("delete") or {}).items():
-        if orig.endswith("/"):   # dossier entier -> page de même nom dans le dossier cible
+        if orig.endswith("/"):   # whole folder -> page with the same name in the target folder
             cur_dir = os.path.dirname(SL.map_path("docs/" + orig + "__probe__.md"))
             dropped_dirs.add("docs/" + orig.rstrip("/"))
             for f in sorted(Path(cur_dir).glob("*.md")) if Path(cur_dir).is_dir() else []:
@@ -174,7 +174,7 @@ def main():
         cur = SL.map_path("docs/" + orig)
         if Path(cur).exists():
             to_delete[cur] = (orig, target)
-    keep_under = {}   # dossier entier rattaché sous une page : {dossier actuel: page parente actuelle}
+    keep_under = {}   # whole folder attached under a page: {current folder: current parent page}
     for orig, opts in (decisions.get("keep") or {}).items():
         opts = opts or {}
         if orig.endswith("/"):
@@ -193,30 +193,30 @@ def main():
                         if not any(k.endswith("/" + pg) for k in list(to_delete) + list(to_keep))
                         and not in_kept_dir(f"docs/{sec_dir_}/{pg}")]
 
-    print(f"{len(removed)} doublon(s) à supprimer (copies hors navigation), avec redirection")
+    print(f"{len(removed)} duplicate(s) to remove (copies outside the navigation), with redirect")
     for r in removed[:5]:
         print(f"  - {r}")
     if len(removed) > 5:
-        print(f"  ... et {len(removed) - 5} autres")
+        print(f"  ... and {len(removed) - 5} more")
     if unlisted_home:
-        print(f"  ! {len(unlisted_home)} copie(s) gardée(s) mais absente(s) de toute nav (à signaler à la section concernée) :")
+        print(f"  ! {len(unlisted_home)} copy(ies) kept but missing from every nav (report to the section owners):")
         for u in unlisted_home[:5]:
             print(f"      {u}")
-    print(f"{sum(len(v) for v in attach.values())} page(s) hors SUMMARY rattachées sous la page qui les cite")
+    print(f"{sum(len(v) for v in attach.values())} page(s) outside SUMMARY attached under the page that links to them")
     for sec, items in attach.items():
         for parent, page in items:
-            print(f"  + {sec}/{page}  (sous {parent})")
+            print(f"  + {sec}/{page}  (under {parent})")
     for cur, (orig, target) in to_delete.items():
-        print(f"  x {cur} : supprimée (décision), redirection -> {target}")
+        print(f"  x {cur}: deleted (decision), redirect -> {target}")
     for cur, after in to_keep.items():
-        print(f"  + {cur} : gardée (décision), placée après {after}")
+        print(f"  + {cur}: kept (decision), placed after {after}")
     for d, parent in keep_under.items():
         n = len(list(Path(d).glob("*.md")))
-        print(f"  + {d}/ : {n} page(s) gardées (décision), rattachées sous {parent}")
+        print(f"  + {d}/: {n} page(s) kept (decision), attached under {parent}")
     for u in unplaced:
-        print(f"  ! {u} : citée par aucune page de la section, à placer à la main ou supprimer")
+        print(f"  ! {u}: not linked from any page of the section, place by hand or delete")
     if not args.write:
-        print("Simulation terminée. Relancez avec --write pour appliquer.")
+        print("Dry run complete. Run again with --write to apply.")
         return
 
     for cur, (orig, target) in to_delete.items():
@@ -234,7 +234,7 @@ def main():
             continue
         k = next((i for i, l in enumerate(lines) if after and f"]({after.split('/', 2)[2]})" in l), None)
         if k is None:
-            print(f"  ! {cur} : page « after » introuvable dans {sp}, à placer à la main")
+            print(f"  ! {cur}: \"after\" page not found in {sp}, place by hand")
             continue
         indent = len(lines[k]) - len(lines[k].lstrip())
         title = next((l[2:].strip() for l in Path(cur).read_text(encoding="utf-8").splitlines()
@@ -247,7 +247,7 @@ def main():
         lines = sp.read_text(encoding="utf-8").split("\n")
         k = next((i for i, l in enumerate(lines) if f"]({parent.split('/', 2)[2]})" in l), None)
         if k is None:
-            print(f"  ! {d}/ : page parente {parent} introuvable dans {sp}")
+            print(f"  ! {d}/: parent page {parent} not found in {sp}")
             continue
         indent = len(lines[k]) - len(lines[k].lstrip()) + 2
         pos = k + 1
@@ -265,14 +265,14 @@ def main():
         sp.write_text("\n".join(lines), encoding="utf-8")
     for r in removed:
         subprocess.run(["git", "rm", "-q", "-f", r], check=True)
-    # Dossiers d'origine dont la copie a été supprimée : la synchro ne doit pas les recréer
+    # Original folders whose copy was removed: the sync must not recreate them
     if removed:
         dropped = Path("migration/dropped_copies.txt")
         old = set(dropped.read_text(encoding="utf-8").split()) if dropped.exists() else set()
         originals = {os.path.dirname(o) for src, cps in copies.items() for cur, o in cps if cur in removed}
         originals |= {"docs/" + orig for orig, _ in to_delete.values()} | dropped_dirs
         dropped.write_text("\n".join(sorted(old | originals)) + "\n", encoding="utf-8")
-    # Liens qui visaient une copie supprimée -> copie gardée (URL absolue si autre section)
+    # Links that pointed to a removed copy -> kept copy (absolute URL if other section)
     fixed = 0
     rel_removed = {k[len("docs/"):]: v[len("docs/"):] for k, v in replaced_by.items() if v}
     for f in DOCS.glob("*/**/*.md"):
@@ -291,14 +291,14 @@ def main():
         new = re.sub(r'(\]\(<?)([^)\s#>:]+\.md)((?:#[^)\s>]*)?>?\))', fix, text)
         if new != text:
             f.write_text(new, encoding="utf-8")
-    print(f"{fixed} lien(s) redirigé(s) vers la copie gardée")
+    print(f"{fixed} link(s) redirected to the kept copy")
     if redirects:
         out = Path("migration/redirects_dedup.csv")
         with out.open("w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
             w.writerow(["source", "destination"])
             w.writerows(sorted(set(redirects)))
-        print(f"{out} : {len(set(redirects))} redirection(s)")
+        print(f"{out}: {len(set(redirects))} redirect(s)")
     for sec, items in attach.items():
         sp = DOCS / sec / "SUMMARY.md"
         lines = sp.read_text(encoding="utf-8").split("\n")
@@ -309,7 +309,7 @@ def main():
             indent = len(lines[k]) - len(lines[k].lstrip()) + 2
             title = next((l[2:].strip() for l in (DOCS / sec / page).read_text(encoding="utf-8").splitlines()
                           if l.startswith("# ")), Path(page).stem.replace("_", " ").capitalize())
-            pos = k + 1   # après les enfants déjà présents : l'ordre est conservé
+            pos = k + 1   # after the existing children: order is preserved
             while pos < len(lines) and lines[pos].strip() and len(lines[pos]) - len(lines[pos].lstrip()) >= indent:
                 pos += 1
             lines.insert(pos, " " * indent + f"* [{title}]({page})")

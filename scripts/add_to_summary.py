@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Ajoute dans SUMMARY.md les nouvelles pages reportées depuis la source, à la position
-qu'elles occupent dans la navigation MkDocs (mkdocs.yml de la source) : juste après la
-page qui les précède, ou comme premier enfant de leur section. Les renommages faits
-dans GitBook sont pris en compte. Appelé par sync_from_branch.sh.
+Adds to SUMMARY.md the new pages ported from the source, at the position
+they hold in the MkDocs navigation (the source's mkdocs.yml): right after the
+page that precedes them, or as the first child of their section. Renames made
+in GitBook are taken into account. Called by sync_from_branch.sh.
 
-Usage : python scripts/add_to_summary.py --source origin/main [--docs docs]
+Usage: python scripts/add_to_summary.py --source origin/main [--docs docs]
 """
 import argparse
 import subprocess
@@ -61,10 +61,10 @@ def main():
     files_map, dirs_map = build_rename_map()
     docs_prefix = args.docs.rstrip("/") + "/"
     for src_path, dest in (l.split("\t") for l in NEW.read_text().splitlines() if l.strip()):
-        # SUMMARY.md le plus proche : celui de la section (ou celui de docs/ avant découpage)
+        # Closest SUMMARY.md: the section's (or docs/'s before the section split)
         summary_path = next((p / "SUMMARY.md" for p in Path(dest).parents if (p / "SUMMARY.md").exists()), None)
         if summary_path is None:
-            print(f"  ! {dest} : aucun SUMMARY.md trouvé")
+            print(f"  ! {dest}: no SUMMARY.md found")
             continue
         lines = summary_path.read_text(encoding="utf-8").split("\n")
         prefix = summary_path.parent.as_posix() + "/"
@@ -81,7 +81,7 @@ def main():
             continue
         idx = next((i for i, (_, _, p) in enumerate(nav) if p == rel_src), None)
         if idx is None:
-            print(f"  ! {rel_dest} : absente de la nav de mkdocs.yml, à placer à la main dans GitBook")
+            print(f"  ! {rel_dest}: missing from the mkdocs.yml nav, to place manually in GitBook")
             continue
         depth, title = nav[idx][0], nav[idx][1] or h1(dest)
         pos = None
@@ -93,19 +93,19 @@ def main():
             if k is None:
                 continue
             indent = len(lines[k]) - len(lines[k].lstrip())
-            if d < depth:                 # page parente : on devient son premier enfant
+            if d < depth:                 # parent page: become its first child
                 pos, indent = k + 1, indent + 2
-            else:                         # page sœur : on se place après elle et ses enfants
+            else:                         # sibling page: go after it and its children
                 pos = k + 1
                 while pos < len(lines) and lines[pos].strip() and \
                         len(lines[pos]) - len(lines[pos].lstrip()) > indent:
                     pos += 1
             break
         if pos is None:
-            print(f"  ! {rel_dest} : aucune page voisine trouvée dans SUMMARY.md, à placer à la main")
+            print(f"  ! {rel_dest}: no neighboring page found in SUMMARY.md, to place manually")
             continue
         lines.insert(pos, " " * indent + f"* [{title}]({rel_dest})")
-        print(f"  + {rel_dest} ajoutée à {summary_path} (ligne {pos + 1})")
+        print(f"  + {rel_dest} added to {summary_path} (line {pos + 1})")
         summary_path.write_text("\n".join(lines), encoding="utf-8")
 
 

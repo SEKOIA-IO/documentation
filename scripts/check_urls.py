@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Vérifie que TOUTES les URL publiques actuelles répondent sur le nouveau site GitBook
-(directement ou via une redirection). C'est le filet de sécurité final avant la bascule.
+Checks that ALL current public URLs respond on the new GitBook site
+(directly or through a redirect). This is the final safety net before the cutover.
 
-Sources d'URL : le sitemap du site actuel (+ les sources des redirections MkDocs).
-Usage :
+URL sources: the current site's sitemap (+ the sources of the MkDocs redirects).
+Usage:
   python scripts/check_urls.py --sitemap https://docs.sekoia.com/sitemap.xml \\
       --new-base https://preview.example.gitbook.io/docs \\
       --extra migration/redirects_mkdocs.csv
-Sortie : migration/url_check.csv (toutes les URL) ; liste des échecs à l'écran.
+Output: migration/url_check.csv (all URLs); list of failures on screen.
 """
 import argparse
 import csv
@@ -40,8 +40,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sitemap", required=True)
     ap.add_argument("--new-base", required=True)
-    ap.add_argument("--extra", type=Path, help="CSV avec une colonne source (ex. redirects_mkdocs.csv)")
-    ap.add_argument("--header", action="append", default=[], help="en-tête HTTP 'Nom: valeur' (accès privé)")
+    ap.add_argument("--extra", type=Path, help="CSV with a source column (e.g. redirects_mkdocs.csv)")
+    ap.add_argument("--header", action="append", default=[], help="HTTP header 'Name: value' (private access)")
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
     headers = dict(h.split(": ", 1) for h in args.header)
@@ -51,7 +51,7 @@ def main():
         with args.extra.open(encoding="utf-8") as f:
             paths |= {r["source"] for r in csv.DictReader(f)}
     paths = sorted(paths)
-    print(f"{len(paths)} URL à vérifier sur {args.new_base}")
+    print(f"{len(paths)} URLs to check on {args.new_base}")
 
     with ThreadPoolExecutor(args.workers) as ex:
         results = list(ex.map(lambda p: check(p, args.new_base, headers), paths))
@@ -59,10 +59,10 @@ def main():
     Path("migration").mkdir(exist_ok=True)
     with open("migration/url_check.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["ancienne_url", "statut", "url_finale"])
+        w.writerow(["old_url", "status", "final_url"])
         w.writerows(results)
     ko = [r for r in results if r[1] != 200]
-    print(f"{len(results) - len(ko)} OK, {len(ko)} en échec (détail dans migration/url_check.csv)")
+    print(f"{len(results) - len(ko)} OK, {len(ko)} failed (details in migration/url_check.csv)")
     for p, s, final in ko[:50]:
         print(f"  {s}  {p}  {final}")
 

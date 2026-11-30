@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Table complète des redirections docs.sekoia.com (MkDocs) -> site GitBook, à importer dans
-les redirections de site GitBook :
+Full table of docs.sekoia.com (MkDocs) -> GitBook site redirects, to import into
+the GitBook site redirects:
 
-  1. chaque page publiée par MkDocs avant la migration (tag pre-migration), vers son
-     emplacement actuel sur la branche GitBook (découpage en sections, renommages GitBook) ;
-  2. les redirections déjà déclarées dans mkdocs.yml (plugin mkdocs-redirects), dont la
-     destination est elle aussi ramenée à son emplacement actuel ;
-  3. les pages supprimées ou dédoublonnées au découpage (migration/redirects_dedup.csv).
+  1. every page published by MkDocs before the migration (pre-migration tag), to its
+     current location on the GitBook branch (section split, GitBook renames);
+  2. the redirects already declared in mkdocs.yml (mkdocs-redirects plugin), whose
+     destination is also mapped to its current location;
+  3. the pages deleted or deduplicated during the section split (migration/redirects_dedup.csv).
 
-Sortie : migration/redirects.csv (source = chemin MkDocs, destination = URL GitBook).
-Usage  : python scripts/export_redirects.py
+Output: migration/redirects.csv (source = MkDocs path, destination = GitBook URL).
+Usage:  python scripts/export_redirects.py
 """
 import csv
 import re
@@ -33,7 +33,7 @@ def mkdocs_url(docs_rel):
 
 
 def gitbook_url(current, site):
-    """URL GitBook d'un fichier docs/<section>/... ; None si hors section."""
+    """GitBook URL of a docs/<section>/... file; None if outside any section."""
     return SL.url_of(current[len("docs/"):])
 
 
@@ -41,7 +41,7 @@ def main():
     site = SL.config()["site_url"].rstrip("/")
     rows, missing = {}, []
 
-    # 1. Toutes les pages d'avant la migration
+    # 1. All pages from before the migration
     before = subprocess.run(["git", "ls-tree", "-r", "--name-only", "pre-migration", "docs"],
                             capture_output=True, text=True, check=True).stdout.split()
     excluded = set()
@@ -49,11 +49,11 @@ def main():
     for line in str(cfg_mk.get("exclude_docs") or "").splitlines():
         if line.strip():
             excluded.add("docs/" + line.strip())
-    # Pages créées sur main depuis la préparation (reportées par la synchro)
+    # Pages created on main since the preparation (carried over by the sync)
     after = subprocess.run(["git", "ls-tree", "-r", "--name-only", "origin/main", "docs"],
                            capture_output=True, text=True).stdout.split()
     before += [f for f in after if f not in set(before)]
-    # Pages servies par MkDocs à travers un lien symbolique (dossiers matérialisés)
+    # Pages served by MkDocs through a symlink (materialized folders)
     manifest = Path("migration/materialized.tsv")
     if manifest.exists():
         for line in manifest.read_text(encoding="utf-8").splitlines():
@@ -71,7 +71,7 @@ def main():
                 or f.startswith("docs/developer/"):
             continue
         if any(f == d or f.startswith(d + "/") for d in dropped):
-            continue   # supprimée volontairement : redirection fournie par redirects_dedup.csv
+            continue   # deliberately deleted: redirect provided by redirects_dedup.csv
         cur = SL.map_path(f)
         url = gitbook_url(cur, site) if Path(cur).exists() else None
         if url:
@@ -79,7 +79,7 @@ def main():
         else:
             missing.append(f)
 
-    # 2. Redirections existantes de mkdocs.yml, destination ramenée à l'emplacement actuel
+    # 2. Existing redirects from mkdocs.yml, destination mapped to the current location
     maps = {}
     for p in cfg_mk.get("plugins", []):
         if isinstance(p, dict) and "redirects" in p:
@@ -89,28 +89,28 @@ def main():
             rows[mkdocs_url(old)] = new
             continue
         url = gitbook_url(SL.map_path("docs/" + new), site)
-        if url is None:  # destination hors de toute section connue
+        if url is None:  # destination outside any known section
             url = f"{site}{mkdocs_url(new)}"
         rows[mkdocs_url(old)] = url
 
-    # 3. Doublons et pages supprimées au découpage
+    # 3. Duplicates and pages deleted during the section split
     dedup = Path("migration/redirects_dedup.csv")
     if dedup.exists():
         with dedup.open(encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
                 rows[r["source"]] = r["destination"]
 
-    # On retire les lignes qui ne changent rien (même chemin)
+    # Drop the rows that change nothing (same path)
     rows = {s: d for s, d in rows.items() if d.rstrip("/") != f"{site}{s}".rstrip("/")}
     OUT.parent.mkdir(exist_ok=True)
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["source", "destination"])
         w.writerows(sorted(rows.items()))
-    print(f"{OUT} : {len(rows)} redirection(s)")
+    print(f"{OUT}: {len(rows)} redirect(s)")
     for m in missing:
         if mkdocs_url(m[len("docs/"):]) not in rows:
-            print(f"  ! sans destination : {m}")
+            print(f"  ! no destination: {m}")
 
 
 if __name__ == "__main__":

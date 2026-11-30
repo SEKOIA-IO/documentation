@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Vérifie que chaque espace (docs/<section>/) est autonome : tout lien relatif et toute image
-doivent pointer vers un fichier existant DANS la même section. Signale aussi les références
-restantes à _shared_content et les pages présentes dans le dossier mais absentes du SUMMARY.md.
+Checks that each space (docs/<section>/) is self-contained: every relative link and every image
+must point to an existing file IN the same section. Also reports remaining references
+to _shared_content and pages present in the folder but missing from SUMMARY.md.
 
-Usage : python scripts/check_links.py [--section getting-started]
+Usage: python scripts/check_links.py [--section getting-started]
 """
 import argparse
 import os
@@ -54,12 +54,12 @@ def main():
                     broken.append(f"{rel_f} -> {t}")
         n = len(broken) + len(outside) + len(shared)
         total += n
-        print(f"{s['dir']:26} liens cassés {len(broken):4} | hors section {len(outside):4} | "
-              f"mention _shared_content {len(shared):3} | pages hors SUMMARY {len(unlisted):3}")
+        print(f"{s['dir']:26} broken links {len(broken):4} | outside section {len(outside):4} | "
+              f"_shared_content mentions {len(shared):3} | pages not in SUMMARY {len(unlisted):3}")
         for x in (broken + outside)[:5]:
             print(f"    ! {x}")
         for x in shared[:3]:
-            print(f"    ! _shared_content : {x}")
+            print(f"    ! _shared_content: {x}")
     sys.exit(1 if total else 0)
 
 

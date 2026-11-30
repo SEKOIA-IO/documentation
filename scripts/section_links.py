@@ -1,9 +1,9 @@
 """
-Règles de liens communes après le découpage en sections (un dossier = un espace GitBook) :
-  - image de docs/assets/ -> copie dans <section>/assets/, lien relatif ;
-  - page de la même section -> lien relatif ;
-  - page d'une autre section -> URL absolue du site (un espace ne voit pas les autres) ;
-  - ancien chemin (avant découpage ou renommage GitBook) -> suivi via l'historique Git.
+Shared link rules after the section split (one folder = one GitBook space):
+  - image from docs/assets/ -> copied into <section>/assets/, relative link;
+  - page in the same section -> relative link;
+  - page in another section -> absolute site URL (a space cannot see the others);
+  - old path (before the section split or a GitBook rename) -> followed through the Git history.
 """
 import os
 import re
@@ -20,15 +20,15 @@ BASELINE = "gitbook-baseline"
 
 @lru_cache(maxsize=1)
 def mkdocs_text():
-    """mkdocs.yml de origin/main (nav à jour) ; à défaut, celui du tag mkdocs-final (posé au gel),
-    puis de pre-migration, puis le fichier local s'il existe encore."""
+    """mkdocs.yml from origin/main (up-to-date nav); otherwise the one from the mkdocs-final tag (set at the freeze),
+    then from pre-migration, then the local file if it still exists."""
     for ref in ("origin/main", "mkdocs-final", "pre-migration"):
         r = subprocess.run(["git", "show", f"{ref}:mkdocs.yml"], capture_output=True, text=True)
         if r.returncode == 0 and r.stdout:
             return r.stdout
     if Path("mkdocs.yml").exists():
         return Path("mkdocs.yml").read_text(encoding="utf-8")
-    raise SystemExit("mkdocs.yml introuvable (origin/main, tag mkdocs-final, pre-migration) : faites git fetch --tags")
+    raise SystemExit("mkdocs.yml not found (origin/main, tag mkdocs-final, pre-migration): run git fetch --tags")
 
 
 @lru_cache(maxsize=1)
@@ -47,7 +47,7 @@ def section_of(docs_rel):
 
 
 def is_stub(path):
-    """Page de groupe générée (« # Titre » seul) : Git les apparie au hasard, on les ignore."""
+    """Generated group page ("# Title" only): Git pairs them at random, so they are ignored."""
     if not str(path).endswith(".md"):
         return False
     try:
@@ -60,7 +60,7 @@ def is_stub(path):
 @lru_cache(maxsize=1)
 def rename_map():
     files = {}
-    # --cached : compare à l'index, donc inclut aussi les déplacements pas encore commités
+    # --cached: compares against the index, so also includes moves not yet committed
     r = subprocess.run(["git", "diff", "-M", "-l0", "--cached", "--name-status", BASELINE],
                        capture_output=True, text=True)
     for line in r.stdout.splitlines():
@@ -79,7 +79,7 @@ def _present():
 
 @lru_cache(maxsize=None)
 def _dir_destination(d):
-    """Où sont partis les fichiers du dossier d ? Vote des fichiers déplacés et restés en place."""
+    """Where did the files of folder d go? Vote of the moved files and of those left in place."""
     files, _ = rename_map()
     votes = {}
     for old, new in files.items():
@@ -108,8 +108,8 @@ def map_path(path):
 
 @lru_cache(maxsize=None)
 def _layout(sec_dir):
-    """Structure cible d'une section gérée par une autre équipe (option layout_ref) :
-    fichiers présents sur sa branche et redirections de son .gitbook.yaml."""
+    """Target structure of a section managed by another team (layout_ref option):
+    files present on its branch and redirects from its .gitbook.yaml."""
     sec = next(s for s in config()["sections"] if s["dir"] == sec_dir)
     ref = sec.get("layout_ref")
     if not ref:
@@ -117,7 +117,7 @@ def _layout(sec_dir):
     tree = subprocess.run(["git", "ls-tree", "-r", "--name-only", ref, f"docs/{sec_dir}"],
                           capture_output=True, text=True).stdout.split()
     if not tree:
-        print(f"  ! layout_ref {ref} introuvable : faites git fetch origin", flush=True)
+        print(f"  ! layout_ref {ref} not found: run git fetch origin", flush=True)
         return None
     files = {f[len(f"docs/{sec_dir}/"):] for f in tree}
     gb = subprocess.run(["git", "show", f"{ref}:docs/{sec_dir}/.gitbook.yaml"], capture_output=True, text=True)
@@ -126,7 +126,7 @@ def _layout(sec_dir):
 
 
 def url_of(target_rel):
-    """URL publique GitBook d'une page (chemin relatif à docs/), ou None hors section."""
+    """Public GitBook URL of a page (path relative to docs/), or None outside any section."""
     sec = section_of(target_rel)
     if not sec or "/" not in target_rel:
         return None
@@ -136,7 +136,7 @@ def url_of(target_rel):
         files, redirects, fallback = layout
         if inner not in files:
             key = inner[:-3] if inner.endswith(".md") else inner
-            # chemin à plat -> catégorie (redirections de l'équipe), sinon page de repli
+            # flat path -> category (the team's redirects), otherwise fallback page
             key_tail = key.split("/", 1)[1] if key.count("/") else key
             inner = redirects.get(key) or redirects.get(f"{key.split('/')[0]}/{key_tail}") or fallback or inner
     inner = re.sub(r"(^|/)(README|index)$", "", inner[:-3] if inner.endswith(".md") else inner)
@@ -144,7 +144,7 @@ def url_of(target_rel):
 
 
 def link_for(target_rel, from_rel, docs_root, copy_from=None):
-    """target_rel, from_rel : chemins relatifs à docs/ (emplacements actuels)."""
+    """target_rel, from_rel: paths relative to docs/ (current locations)."""
     here = section_of(from_rel)
     if here and target_rel.startswith("assets/"):
         dest = f"{here['dir']}/{target_rel}"

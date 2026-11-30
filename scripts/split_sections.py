@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-Réorganise la branche GitBook en un dossier autonome par onglet (= un espace GitBook =
-une section du site), d'après les sections de premier niveau de la nav de mkdocs.yml.
+Reorganizes the GitBook branch into one self-contained folder per GitBook tab (= one GitBook
+space = one section of the site), based on the top-level sections of the mkdocs.yml nav.
 
-Pour chaque section, dans docs/<dossier>/ :
-  - les pages de la section (git mv, donc renommages suivis par la synchro) ;
-  - SUMMARY.md : sous-sections de premier niveau en groupes (## ...), le reste imbriqué ;
-  - .gitbook.yaml (page d'accueil = première page de la section) ;
-  - assets/ : copie des seules images utilisées par la section ;
-  - liens réécrits : relatifs dans la section, absolus (URL du site) vers les autres sections.
+For each section, in docs/<folder>/:
+  - the section's pages (git mv, so the sync follows the renames);
+  - SUMMARY.md: top-level subsections as groups (## ...), the rest nested;
+  - .gitbook.yaml (home page = first page of the section);
+  - assets/: copy of only the images used by the section;
+  - rewritten links: relative within the section, absolute (site URL) to other sections.
 
-Étape 1 : python scripts/split_sections.py --init    -> écrit migration/sections.yaml (à relire)
-Étape 2 : python scripts/split_sections.py           -> simulation
-Étape 3 : python scripts/split_sections.py --write   -> applique (un commit à faire ensuite)
+Step 1: python scripts/split_sections.py --init    -> writes migration/sections.yaml (to review)
+Step 2: python scripts/split_sections.py           -> dry run
+Step 3: python scripts/split_sections.py --write   -> applies (commit afterwards)
 """
 import argparse
 import os
@@ -32,7 +32,7 @@ from build_summary import Loader, slug, title_of  # noqa: E402
 CONFIG = Path("migration/sections.yaml")
 DOCS = Path("docs")
 LINK_RE = re.compile(r'(\]\(|src=")([^<)"\s#?][^)"\s#?]*)((?:#[^)"\s]*)?)(\)|")')
-ANGLE_RE = re.compile(r'(\]\(<)([^>#]+)((?:#[^>]*)?)(>)')   # ](<chemin avec espaces>)
+ANGLE_RE = re.compile(r'(\]\(<)([^>#]+)((?:#[^>]*)?)(>)')   # ](<path with spaces>)
 
 
 def nav_pages(v, acc):
@@ -70,22 +70,22 @@ def init():
     for title, pages in all_pages.items():
         pre = common_prefix(pages)
         others = [p for t, ps in all_pages.items() if t != title for p in ps]
-        # Un dossier existant qui contient toute la section, et rien d'autre, n'est pas déplacé
+        # An existing folder that holds the whole section, and nothing else, is not moved
         exclusive = pre and "/" not in pre and not any(p.startswith(pre + "/") for p in others)
         folder = pre if exclusive else slug(title)
         sections.append({"title": title, "dir": folder, "url": slug(title)})
     CONFIG.parent.mkdir(exist_ok=True)
     CONFIG.write_text(
-        "# Une entrée par onglet GitBook. title = titre de premier niveau dans la nav de mkdocs.yml\n"
-        "# dir = dossier sous docs/ (= Project directory de l'espace : ./docs/<dir>)\n"
-        "# url = chemin de la section sur le site GitBook (sert aux liens entre sections)\n"
+        "# One entry per GitBook tab. title = top-level title in the mkdocs.yml nav\n"
+        "# dir = folder under docs/ (= the space's Project directory: ./docs/<dir>)\n"
+        "# url = path of the section on the GitBook site (used for links between sections)\n"
         + yaml.safe_dump({"site_url": "https://docs.sekoia.com", "sections": sections},
                          allow_unicode=True, sort_keys=False), encoding="utf-8")
-    print(f"{CONFIG} écrit : relisez dir et url, puis relancez sans --init")
+    print(f"{CONFIG} written: review dir and url, then run again without --init")
 
 
 def emit(items, depth, out, mp):
-    """Comme build_summary.emit, avec les chemins convertis par mp (ancien -> relatif section)."""
+    """Like build_summary.emit, with paths converted by mp (old -> relative to the section)."""
     from build_summary import is_page, used, stubs  # noqa: F401
     pad = "  " * depth
     for e in items:
@@ -130,7 +130,7 @@ def main():
     ap.add_argument("--init", action="store_true")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--no-rewrite", action="append", default=["integration"],
-                    help="dossier de section dont les pages ne sont pas modifiées (défaut : integration)")
+                    help="section folder whose pages are not modified (default: integration)")
     args = ap.parse_args()
     if args.init:
         return init()
@@ -140,7 +140,7 @@ def main():
     by_title = {s["title"]: s for s in cfg["sections"]}
     nav = load_nav()
 
-    # 1. Page -> section et sous-section de nav (première apparition dans la nav)
+    # 1. Page -> section and nav subsection (first occurrence in the nav)
     section_of, navpath = {}, {}
 
     def walk(items, stack, title):
@@ -169,11 +169,11 @@ def main():
     for rel in tracked_rel:
         if rel.endswith(".md") and rel not in nav_set and (DOCS / rel).exists():
             body = (DOCS / rel).read_text(encoding="utf-8").strip()
-            if body.startswith("# ") and "\n" not in body:   # page de section vide d'un ancien SUMMARY
+            if body.startswith("# ") and "\n" not in body:   # empty section page from an old SUMMARY
                 old_stubs.append(rel)
 
-    # 2. Chemin cible : dossier = sous-section de nav la plus précise déclarée dans `folders`,
-    #    tout ce qui est plus profond est mis à plat dans ce dossier.
+    # 2. Target path: folder = most specific nav subsection declared in `folders`,
+    #    anything deeper is flattened into that folder.
     taken, new_of = set(), {}
 
     def place(folder_path, old):
@@ -207,13 +207,13 @@ def main():
                 break
         target_dir = f"{s['dir']}/{folder}".rstrip("/")
         if os.path.basename(old) in ("index.md", "README.md") and len(stack) > depth:
-            # page d'accueil d'une sous-section mise à plat : nommée d'après son ancien dossier
+            # home page of a flattened subsection: named after its old folder
             new_of[old] = place(target_dir, os.path.dirname(old) + ".md")
         else:
             new_of[old] = place(target_dir, old)
         folder_votes[os.path.dirname(old)][(t, target_dir)] += 1
 
-    # Fichiers hors nav (images locales, pages orphelines) : dossier majoritaire de leurs voisins
+    # Files outside the nav (local images, orphan pages): majority folder of their neighbors
     for rel in tracked_rel:
         if rel in new_of or rel in old_stubs or rel.startswith("assets/") or "/" not in rel:
             continue
@@ -227,7 +227,7 @@ def main():
             d = os.path.dirname(d)
         if d:
             (t, target_dir), _ = folder_votes[d].most_common(1)[0]
-            sub = os.path.dirname(rel)[len(d):].strip("/")   # ex. library/ sous automate/
+            sub = os.path.dirname(rel)[len(d):].strip("/")   # e.g. library/ under automate/
             section_of[rel], new_of[rel] = t, place(f"{target_dir}/{sub}".rstrip("/"), rel)
         elif rel.endswith(".md"):
             orphans.append(rel)
@@ -235,27 +235,27 @@ def main():
     moves = {o: n for o, n in new_of.items() if o != n and (DOCS / o).exists()}
     old_of = {n: o for o, n in new_of.items()}
 
-    print(f"{len(old_stubs)} anciennes pages de section vides supprimées (régénérées par section)")
-    print(f"{len(section_of)} fichiers répartis en {len(by_title)} sections, {len(moves)} déplacements")
+    print(f"{len(old_stubs)} old empty section pages removed (regenerated per section)")
+    print(f"{len(section_of)} files split into {len(by_title)} sections, {len(moves)} moves")
     for t, sec in by_title.items():
         n = sum(1 for p in section_of.values() if p == t)
-        mode = " (ignorée : aucun fichier modifié)" if sec.get("skip") else ""
-        print(f"  {sec['dir']:26} {n:5} fichiers   <- « {t} »{mode}")
+        mode = " (skipped: no file modified)" if sec.get("skip") else ""
+        print(f"  {sec['dir']:26} {n:5} files   <- \"{t}\"{mode}")
     for o in orphans:
-        print(f"  ! page hors nav et hors dossier connu, laissée en place : docs/{o}")
+        print(f"  ! page outside the nav and outside any known folder, left in place: docs/{o}")
     if not args.write:
-        print("Simulation terminée. Relancez avec --write pour appliquer.")
+        print("Dry run complete. Run again with --write to apply.")
         return
 
     for rel in old_stubs:
         subprocess.run(["git", "rm", "-q", "-f", str(DOCS / rel)], check=True)
 
-    # 2. Déplacements (git mv : la synchro suit ces renommages)
+    # 2. Moves (git mv: the sync follows these renames)
     for o, n in sorted(moves.items()):
         (DOCS / n).parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["git", "mv", "-k", str(DOCS / o), str(DOCS / n)], check=True)
 
-    # 3. Liens et images
+    # 3. Links and images
     sec_dir = {t: s["dir"] for t, s in by_title.items()}
     dir_sec = {v: k for k, v in sec_dir.items()}
     copied, cross = 0, 0
@@ -283,7 +283,7 @@ def main():
                 new_t = dest
             elif tgt_old in new_of:
                 new_t = new_of[tgt_old]
-            elif (DOCS / tgt_old).exists():      # fichier resté en place (hors nav, autre section)
+            elif (DOCS / tgt_old).exists():      # file left in place (outside the nav, other section)
                 new_t = tgt_old
             else:
                 return m.group(0)
@@ -298,9 +298,9 @@ def main():
         if new_text != text:
             f.write_text(new_text, encoding="utf-8")
 
-    # 4. SUMMARY.md, .gitbook.yaml et pages de groupe par section
+    # 4. SUMMARY.md, .gitbook.yaml and group pages per section
     import build_summary as bs
-    for sec in cfg["sections"]:       # sections nouvelles, sans contenu dans la nav MkDocs
+    for sec in cfg["sections"]:       # new sections, with no content in the MkDocs nav
         if sec.get("new"):
             d = DOCS / sec["dir"]
             d.mkdir(parents=True, exist_ok=True)
@@ -309,7 +309,7 @@ def main():
             (d / "SUMMARY.md").write_text(f"# Table of contents\n\n* [{sec['title']}](README.md)\n", encoding="utf-8")
             (d / ".gitbook.yaml").write_text("root: ./\n\nstructure:\n  readme: README.md\n  summary: SUMMARY.md\n",
                                              encoding="utf-8")
-            print(f"  docs/{sec['dir']}/ : nouvelle section vide créée")
+            print(f"  docs/{sec['dir']}/: new empty section created")
     for e in nav:
         title, v = next(iter(e.items()))
         if title not in by_title or by_title[title].get("skip"):
@@ -337,26 +337,26 @@ def main():
         (DOCS / d / "SUMMARY.md").write_text("\n".join(out) + "\n", encoding="utf-8")
         (DOCS / d / ".gitbook.yaml").write_text(
             f"root: ./\n\nstructure:\n  readme: {first}\n  summary: SUMMARY.md\n", encoding="utf-8")
-        print(f"  docs/{d}/SUMMARY.md : {sum(1 for l in out if l.lstrip().startswith('*'))} entrées, accueil = {first}")
+        print(f"  docs/{d}/SUMMARY.md: {sum(1 for l in out if l.lstrip().startswith('*'))} entries, home = {first}")
 
     for stale in (DOCS / "SUMMARY.md", Path(".gitbook.yaml")):
         if stale.exists():
             subprocess.run(["git", "rm", "-q", str(stale)], check=False)
     subprocess.run(["find", str(DOCS), "-type", "d", "-empty", "-delete"], check=False)
-    print(f"{copied} images copiées dans les sections, {cross} liens entre sections passés en URL absolue")
+    print(f"{copied} images copied into sections, {cross} links between sections converted to absolute URLs")
     here = Path(__file__).parent
     subprocess.run(["git", "add", "-A", "docs", "migration"], check=True)
     subprocess.run(["find", str(DOCS), "-type", "d", "-empty", "-delete"], check=False)
-    print("\n== Doublons et pages hors SUMMARY")
+    print("\n== Duplicates and pages outside SUMMARY")
     subprocess.run([sys.executable, str(here / "tidy_sections.py"), "--write"], check=True)
-    print("\n== Repasse de conversion (règles de liens par section)")
+    print("\n== Conversion re-run (per-section link rules)")
     excl = sum((["--exclude", d] for d in args.no_rewrite), [])
     subprocess.run([sys.executable, str(here / "convert_mkdocs.py"), "docs", *excl, "--write"], check=True)
-    print("\n== Table des redirections MkDocs -> GitBook")
+    print("\n== MkDocs -> GitBook redirect table")
     subprocess.run([sys.executable, str(here / "export_redirects.py")], check=False)
-    print("\n== Contrôle d'autonomie des sections")
+    print("\n== Section self-containment check")
     subprocess.run([sys.executable, str(here / "check_links.py")], check=False)
-    print("\nRelisez puis : git add -A docs migration && git commit -m 'Découpage en sections GitBook'")
+    print("\nReview, then: git add -A docs migration && git commit -m 'GitBook section split'")
 
 
 if __name__ == "__main__":
