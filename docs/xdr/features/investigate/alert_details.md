@@ -17,6 +17,18 @@ Click any alert in the [alerts listing](/xdr/features/investigate/alerts_listing
 
 The page is organized into five tabs: **Details**, **Tasks**, **Similar alerts**, **Events**, and **Graph investigation**.
 
+### Navigate between alerts
+
+When you open an alert from the [alerts listing](/xdr/features/investigate/alerts_listing.md), previous and next buttons appear at the top right of the alert details page. Use them to move to the previous or next alert of that list without going back to the listing.
+
+The buttons follow the list you came from, with its active filters and its sort order:
+
+- The next button opens the alert that follows the current one in the list. It is greyed out on the last alert.
+- The previous button opens the alert that comes before the current one. It is greyed out on the first alert.
+
+!!! note
+    The previous and next buttons only appear when you open the alert from the alerts listing. They don't appear when you open the alert page directly from its URL, in a new browser tab or after you refresh the page.
+
 ## Details tab
 
 The **Details** tab contains the information needed to understand what triggered the alert. It is split into two columns.
