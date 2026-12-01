@@ -17,7 +17,7 @@ The server only lists the tools your API key is allowed to use. The permission n
 | [get_case](#get_case) | Retrieve a case with its alerts and events | `View cases` |
 | [get_events_from_alert](#get_events_from_alert) | Retrieve the events behind an alert | `View alerts`, `View events` |
 | [get_rule](#get_rule) | Retrieve a detection rule by its UUID | `View Rules Catalog` |
-| [run_sol_query](#run_sol_query) | Run a SOL query and return its results | `View query builder data sources`, `Execute query` |
+| [run_sol_query](#run_sol_query) | Run a SOL query and return its results | `View query builder data sources`, `Execute query`, `View notebook queries`|
 | [search_cti](#search_cti) | Search threat intelligence objects by keyword | `View intelligence` |
 | [get_cti_object_by_id](#get_cti_object_by_id) | Retrieve a threat intelligence object | `View intelligence` |
 | [get_cti_object_relationships_by_id](#get_cti_object_relationships_by_id) | Retrieve the relationships of an object | `View intelligence` |
