@@ -27,3 +27,6 @@ Icon?
 /docu
 .vscode/*
 .devcontainer/*
+
+# Temporary directories
+**/.tmp/

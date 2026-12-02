@@ -469,6 +469,7 @@ nav:
       - SentinelOne: integration/categories/endpoint/sentinelone.md
       - SentinelOne Cloud Funnel 2.0: integration/categories/endpoint/sentinelone_cloudfunnel2.0.md
       - Sophos EDR: integration/categories/endpoint/sophos_edr.md
+      - Sophos Fusion: integration/categories/endpoint/sophos_fusion.md
       - Stormshield SES: integration/categories/endpoint/stormshield_ses.md
       - Symantec Endpoint Protection: integration/categories/endpoint/symantec_epp.md
       - TEHTRIS Endpoint Detection & Reponse: integration/categories/endpoint/tehtris_edr.md
@@ -631,7 +632,7 @@ nav:
       - SonicWall SMA 100 Series (deprecated): integration/categories/network_security/sonicwall_sma_100_series.md
       - SonicWall SMA 1000 Series: integration/categories/network_security/sonicwall_sma_1000_series.md
       - Sophos Firewall: integration/categories/network_security/sophos_fw.md
-      - Sophos Threat Analysis Center: integration/categories/network_security/sophos_threat_analysis_center.md
+      - Sophos Threat Analysis Center (deprecated): integration/categories/network_security/sophos_threat_analysis_center.md
       - Stormshield Network Security: integration/categories/network_security/stormshield_network_security.md
       - Suricata: integration/categories/network_security/suricata.md
       - Thinkst Canary: integration/categories/network_security/thinkst_canary.md
