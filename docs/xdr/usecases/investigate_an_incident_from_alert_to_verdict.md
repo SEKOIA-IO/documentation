@@ -1,142 +1,216 @@
-# Investigate an incident from alert to verdict
+# Investigate related alerts with cases and playbooks
 
-Sekoia gives you a structured path from an alert to an analyst-owned verdict. In this tutorial, you review an alert with Elevate, verify the evidence, group the alert in a case, and record the conclusion for the rest of your team.
+Sekoia cases bring related alerts, events, tasks, and analyst decisions into one investigation workspace. You can also run playbooks from a case to automate enrichment, notifications, and response actions without leaving the investigation. Use manual or event-based case triggers depending on whether the action requires analyst approval or should run automatically.
 
-## One suspicious command, no time to waste
+## When separate alerts become one investigation
 
-A workstation has launched a PowerShell command that does not fit the user's usual activity. It could be a legitimate administrative task, or the first visible sign of an intrusion. The alert is already in the queue, and the next analyst needs to decide whether to dismiss it, escalate it, or connect it to a wider incident.
+A user reports that their account behaved unexpectedly. In the alert queue, you find several alerts involving the same account and host over a short period. Each alert contains useful information, but reviewing them separately makes it difficult to understand the sequence of events, assign follow-up actions, or explain the final decision.
 
-The detection rule and data sources depend on your environment. Use an alert that has completed an Elevate analysis, or follow the same workflow with a manually investigated alert.
+You need a shared investigation workspace that connects the alerts, gives the team a clear way to progress from the first signal to a documented conclusion, and lets analysts run repeatable actions when the investigation requires them.
 
 ## Do it in Sekoia
 
-Start with the alert, test the initial hypothesis against the evidence, then turn the investigation into a case that others can review. In this tutorial, you read the Elevate verdict, verify its findings, attach the alert to a case, and record the analyst-owned conclusion.
+Create a case for the investigation, attach the alerts that belong to the same incident, and use the case workspace to coordinate the analysis. When a manual action follows the same pattern for several investigations, make a playbook available from the case and run it in the case context.
+
+You can analyze each alert individually before adding it to a case. An analyst can review the alert manually, or Sekoia Elevate can provide a verdict, findings, and reasoning questions. The case workflow remains independent from the way each alert was analyzed. Your team decides which alerts belong together, which actions should be automated, and when the investigation is complete.
+
+Cases help your team:
+
+- Correlate alerts across assets, perimeters, and detection rules.
+- Keep related events and investigation evidence together.
+- Assign tasks and coordinate work between analysts.
+- Automate repeatable investigation or response actions from the case.
+- Record observations, decisions, and customer-facing information.
+- Track the investigation with a status, priority, and verdict.
+- Preserve a structured history that can be reviewed later.
 
 ## Before you start
 
-- You have access to the **Investigate** module.
-- The alert has been created in Sekoia.
-- Elevate is activated if you want to use the AI investigation. See [Activate Sekoia Elevate on a workspace](/xdr/features/modules/elevate_activate.md).
-- The alert has a completed Elevate analysis if you want to review an AI verdict.
-- You can create and update cases in your community.
+- You have at least one alert that requires a broader investigation.
+- You have identified one or more alerts that may be related to the same incident.
+- You have permission to create and manage cases.
+- You have the **Analyst** or **Admin** built-in role if you want to run a playbook from a case.
+- The case event triggers you need are available in your workspace if you want to automate actions when a case is created or when alerts are added.
+- Your team has defined the statuses, priorities, and verdicts it uses for investigations.
+- If you use Sekoia Elevate, the agent is configured and has completed an analysis for the alerts you want to review. Elevate is optional for this workflow.
 
-!!! note "Use the AI verdict as an investigation input"
+## Review the alerts individually
 
-    Elevate provides a verdict, confidence score, findings, and reasoning questions. Analysts remain responsible for reviewing the evidence and changing the verdict when the evidence does not support it.
+Start by understanding each alert before grouping it with others. This prevents unrelated signals from being added to the same investigation.
 
-## Open the alert
+1. Go to **Investigate &gt; Alerts**.
+2. Select an alert.
+3. Review the alert details, status, urgency, and involved assets.
+4. Open the **Events** or **Graph investigation** views when you need more context.
+5. If Elevate analyzed the alert, review its **Verdict**, **Findings**, and **Reasoning questions**.
+6. Record the alert identifiers and the relationships you want to investigate together.
 
-Start with the alert that triggered the investigation.
+Group alerts when they share a meaningful connection, such as an account, host, threat, campaign, or investigation timeframe. Keep unrelated alerts outside the case so the investigation remains clear.
 
-1. Go to **Investigate > Alerts**.
-2. Select the alert for the suspicious PowerShell activity.
-3. Confirm that the alert details page has loaded.
+For more information, see [Alerts](/xdr/features/investigate/alerts.md) and [Investigate an alert with Elevate](/xdr/features/modules/elevate_investigate_alert.md).
 
-Record the basic context before you start your review. Note the detection name, affected entity, time range, severity, and urgency when those fields are available in your alert.
+## Create a case for the investigation
 
-## Review the Elevate verdict
+Create the case before attaching the alerts so you can define its scope, owner, and priority.
 
-Use the investigation summary to form an initial hypothesis.
-
-1. Read the **Verdict** section in the alert header.
-2. Note the classification selected by Elevate.
-3. Note the confidence score.
-4. Read the plain-language explanation.
-5. Compare the explanation with the alert context.
-
-The verdict is not a replacement for evidence review. It tells you how the agent interpreted the available data and gives you a starting point for the investigation.
-
-For the complete alert review procedure, see [Investigate an alert with Elevate](/xdr/features/modules/elevate_investigate_alert.md).
-
-## Verify the findings
-
-Findings are the evidence items collected by the agent. Review them one by one and check whether they support or weaken the initial hypothesis.
-
-1. Switch to the **Findings** view in the alert details.
-2. Open each finding that relates to the affected workstation, user, process, or network connection.
-3. Review the observation recorded by the agent.
-4. Open the related query or action when you need to verify the underlying data.
-5. Compare the result with the original alert.
-
-Use the **Reasoning questions** section to understand the investigation path.
-
-1. Scroll to **Reasoning questions**.
-2. Read the questions that came from the detection rule's runbook.
-3. Review the agent's answer to each question.
-4. Identify unanswered questions or evidence that needs a manual check.
-
-Detection-specific runbooks define the investigation questions, legitimate scenarios, and detection rationale used by Elevate. For more detail, see [The Elevate investigation method](/xdr/features/modules/elevate_investigation_method.md).
-
-> 📸 [SCREENSHOT SUGGESTION: Alert details page with the Findings view and Reasoning questions section expanded. | ALT TEXT: Alert investigation showing evidence items and the questions used to reach the verdict.]
-
-## Create the incident case
-
-Create a case when the alert needs collaboration, additional evidence, or a record that can be shared with other analysts.
-
-1. Go to **Cases**.
+1. Navigate to **Cases**.
 2. Click **+ Case**.
-3. Enter a title that identifies the incident, such as `Suspicious PowerShell activity on workstation`.
-4. Enter a description that summarizes the initial hypothesis and the scope of the investigation.
+3. Enter a **Title** that identifies the incident or investigation.
+4. Enter a **Description** that explains why the alerts are being grouped.
 5. Select an **Assignee**.
 6. Set a **Priority**.
-7. Add tags that match your incident workflow.
-8. Select a **Case template** if your team uses one.
+7. Add **Tags** if they help your team classify or find the case.
+8. Select a **Case template** if your team uses a predefined workflow.
 9. Click **Create**.
 
-The case opens immediately. It provides a workspace for alerts, events, tasks, comments, custom fields, graph investigation, and a notebook.
+Choose a title that remains useful as the investigation develops. For example, use the affected account and activity type instead of naming the case after only the first alert.
 
-For details about case structure and templates, see [Cases](/xdr/features/investigate/cases.md) and [Create a case](/xdr/features/investigate/create_a_case.md).
+For the complete procedure, see [Create a case](/xdr/features/investigate/create_a_case.md).
 
-## Attach the alert to the case
+## Add the first alert to the case
 
-Add the alert that started your investigation to the new case.
+Attach the alert that started the investigation so the case retains its original context.
 
-1. Return to the alert details page.
+1. Open the alert details page.
 2. Click **Add to case**.
 3. Search for the case you created.
 4. Select the case.
-5. Confirm the association.
+5. Confirm the selection.
 
-The alert is now part of the incident record. You can add related alerts as the investigation develops.
+The alert is now available from the case while remaining accessible from the alert workflow.
 
-## Record the investigation
+## Add related alerts
 
-Use the case to make your reasoning available to the next analyst.
+Add the other alerts that belong to the same incident. You can do this from the case details page as your investigation progresses.
 
-1. Add a comment that states the evidence you reviewed.
-2. Record the affected entities and relevant time range.
-3. Add tasks for evidence that still requires collection or validation.
-4. Add related alerts and events when they belong to the same incident.
-5. Record the conclusion in the notebook or the fields provided by your case template.
+1. Open the case.
+2. Navigate to the **Alerts** tab.
+3. Click **Add alerts**.
+4. Select the related alerts.
+5. Confirm your selection.
 
-Keep the conclusion specific. State what happened, which evidence supports it, and what action the team must take next.
+Review the list after each addition. Remove alerts that do not belong to the same investigation so the case remains focused.
 
-!!! tip "Separate evidence from interpretation"
+For more information, see [Investigate case details](/xdr/features/investigate/case_details.md).
 
-    Write the observed event first, then explain what it means. This makes the investigation easier to review and helps other analysts challenge or confirm the conclusion.
+## Investigate the case as a team
 
-## Set the analyst verdict
+Use the case workspace to connect the alerts with the rest of your investigation.
 
-If the Elevate verdict matches your review, you can leave it unchanged. If your review reaches a different conclusion, replace it with your analyst verdict.
+### Review the events
 
-1. Open the alert details page.
-2. Select a different verdict from the **Select a verdict** dropdown in the alert header.
-3. Choose the verdict that matches the evidence.
+Open the **Events** tab to inspect the telemetry associated with the alerts. Use the available filters and event values to focus on the activity that matters to the investigation.
 
-The analyst verdict takes precedence over the AI verdict. The alert list no longer displays the AI attribution icon after you override the verdict.
+### Explore relationships
 
-For the complete procedure, see [Override an Elevate verdict](/xdr/features/modules/elevate_validate_verdict.md).
+Open the **Graph investigation** tab to examine relationships between observables, assets, and threat intelligence objects. Use this view when the investigation involves several entities or when the connection between alerts is not obvious from the alert list.
+
+### Assign tasks
+
+Use the **Tasks** tab to assign follow-up actions, such as checking an endpoint, contacting an asset owner, or validating a suspicious account activity. Track each task until it is complete.
+
+### Record the investigation
+
+Use comments to keep a timestamped record of analyst observations and decisions. Use custom fields to capture structured information such as the incident category, impacted mailbox, or campaign ID. Use the notebook to organize the analysis and document the conclusion.
+
+Cases provide a shared investigation record that can be reviewed by other analysts and shared with end-users when appropriate. For an overview of the available case elements, see [Cases](/xdr/features/investigate/cases.md).
+
+## Automate case enrichment and response with playbooks
+
+A manual case trigger is useful when an analyst must approve an action. It is not the only possible workflow. You can also design playbooks that react to case events, such as the creation of a case or the addition of new alerts, when those triggers are available in your workspace.
+
+Choose the trigger according to the level of automation you need:
+
+| Trigger | Use it when | Example |
+| --- | --- | --- |
+| **Case created** | Every new case needs the same initial preparation. | Retrieve the case, add a standard comment, set metadata, or notify an investigation team. |
+| **Case has new alerts** | The workflow must react each time alerts are added to an existing case. | Enrich the new alerts, update the case, notify an owner, or start a response workflow. |
+| **Manual Trigger for Case** | An analyst must review the situation before launching the action. | Contain an asset, notify an external team, or start a high-impact response. |
+
+The exact case event triggers available depend on your workspace and product rollout. Check the **Triggers** section of the **Actions Library** before building the workflow. The current public procedure for launching a playbook from a case documents the **Manual Trigger for Case** trigger.
+
+### Automatically enrich a new case
+
+Use a **Case created** trigger when every new case should receive the same preparation steps.
+
+1. Navigate to **Playbooks**.
+2. Open an existing playbook or create a new one.
+3. In the **Actions Library**, select **Triggers**.
+4. Add the **Case created** trigger as the entry node if it is available.
+5. Add **Get case** to retrieve the case content.
+6. Add the enrichment, comment, notification, or metadata actions required by your process.
+7. Set the playbook status to **On**.
+8. Click **Save**.
+
+For example, the playbook can add a standard case comment, populate a custom field, notify the assigned team, or retrieve context from another system. Keep these actions non-destructive so the initial case preparation does not interfere with analyst decisions.
+
+### React when alerts are added to a case
+
+Use a **Case has new alerts** trigger when the workflow must continue as the case grows.
+
+1. Open or create a playbook.
+2. In the **Actions Library**, select **Triggers**.
+3. Add the **Case has new alerts** trigger as the entry node if it is available.
+4. Add **Get case** to retrieve the current case context.
+5. Use the trigger output for the newly added alerts, or retrieve the alerts from the case when the workflow must reassess the full set.
+6. Add the enrichment, notification, comment, or response actions required by your process.
+7. Add conditions that limit the workflow to the relevant case priorities, assignees, statuses, or alert types.
+8. Set the playbook status to **On**.
+9. Click **Save**.
+
+Design this playbook to be safe to run more than once. Prefer processing the newly added alerts when the trigger provides them, and use a condition or a case marker to avoid repeating the same action on every alert already processed. Require an analyst decision before destructive or irreversible actions.
+
+This workflow lets the same playbook handle the alerts already in the case and the alerts added later, provided the playbook retrieves the case content or the current alert list before acting.
+
+### Run a playbook manually from the case
+
+Use the **Manual Trigger for Case** when an analyst must approve the action. The playbook must be active and use this trigger to appear in the case playbook panel.
+
+1. Navigate to **Playbooks**.
+2. Open an existing playbook or create a new one.
+3. In the **Actions Library**, select **Triggers**.
+4. Add the **Manual Trigger for Case** trigger as the entry node.
+5. Add **Get case** and the actions the workflow must perform, such as **Comment case**.
+6. Set the playbook status to **On**.
+7. Click **Save**.
+8. Open the case you want to act on.
+9. In the case header, click the playbook icon.
+10. Open the **Available playbooks for this case** panel.
+11. Locate the playbook and click its run button.
+
+The playbook runs against the case that triggered it, so you can continue working without copying case information into another tool. To check the result, open **View last runs performed** under the playbook name. Review the run status, duration, and full result on the **Runs** tab.
+
+For more information, see [Run a playbook from a case](/xdr/features/investigate/run_playbook_case.md), [Triggers](/xdr/features/automate/triggers.md), and [Build playbooks](/xdr/features/automate/build_playbooks.md).
+
+## Record the outcome
+
+When the team has reviewed the alerts, evidence, tasks, and playbook results, record the result in the case.
+
+1. Review the alerts, events, findings, tasks, analyst notes, and playbook runs.
+2. Confirm that the case contains the alerts and evidence needed to support the decision.
+3. Set the case verdict according to your investigation workflow.
+4. Update the case status.
+5. Close the case when the required tasks and documentation are complete.
+
+The verdict from an individual alert, including an Elevate verdict, does not replace the case decision. The case records the conclusion for the broader investigation.
+
+For more information, see [Custom statuses](/xdr/features/investigate/custom_statuses.md) and [Custom verdicts](/xdr/features/investigate/custom_verdicts.md).
 
 ## Result
 
-You have moved from an initial alert to a documented incident decision. The case contains the alert and the investigation record, while the alert shows the verdict selected by the analyst. Other analysts can review the evidence, continue the investigation, and follow the next actions without rebuilding the context.
+The investigation no longer depends on separate alert reviews or scattered analyst notes. Related alerts, events, tasks, evidence, playbook actions, and decisions are connected in one case with a clear owner and a traceable outcome.
+
+Your team can use manual analysis or Elevate to assess individual alerts, then use cases to coordinate the deeper investigation and launch repeatable actions when needed.
 
 ## Related articles
 
-- [Investigate an alert with Elevate](/xdr/features/modules/elevate_investigate_alert.md): How to read an AI verdict, findings, and reasoning questions.
-- [The Elevate investigation method](/xdr/features/modules/elevate_investigation_method.md): Overview of runbooks, reasoning questions, findings, and verdicts.
-- [Cases](/xdr/features/investigate/cases.md): Overview of the case workspace and its investigation content.
-- [Create a case](/xdr/features/investigate/create_a_case.md): How to create a case and attach alerts.
-- [Case details](/xdr/features/investigate/case_details.md): Reference for the tabs and fields available in a case.
-- [Custom verdicts](/xdr/features/investigate/custom_verdicts.md): How to standardize alert and case outcomes.
-- [Override an Elevate verdict](/xdr/features/modules/elevate_validate_verdict.md): How to replace an AI verdict with an analyst verdict.
+- [Cases](/xdr/features/investigate/cases.md): Overview of the case workspace and its investigation elements.
+- [Create a case](/xdr/features/investigate/create_a_case.md): How to create a case and attach alerts to it.
+- [Investigate case details](/xdr/features/investigate/case_details.md): Reference for the alerts, tasks, events, and graph views in a case.
+- [Run a playbook from a case](/xdr/features/investigate/run_playbook_case.md): How to make a playbook available from a case and run it during an investigation.
+- [Triggers](/xdr/features/automate/triggers.md): Reference for alert, case, manual, and scheduled playbook triggers.
+- [Manage cases](/xdr/features/investigate/manage_cases.md): How to filter, sort, and manage cases from the listing page.
+- [Alerts](/xdr/features/investigate/alerts.md): How alerts are created and managed before they are grouped into cases.
+- [Playbooks](/xdr/features/automate/index.md): Overview of playbooks and the automation engine.
+- [Sekoia Elevate](/xdr/features/modules/elevate_overview.md): Overview of the Elevate investigation agent.
+- [Investigate an alert with Elevate](/xdr/features/modules/elevate_investigate_alert.md): How to review an Elevate analysis for an individual alert.
