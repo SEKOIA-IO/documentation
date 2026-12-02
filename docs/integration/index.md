@@ -4,20 +4,6 @@ Use this section to connect external sources and services to the Sekoia SOC plat
 
 Start with the section that matches your use case.
 
-## MCP Server
-
-The [Sekoia MCP Server](/integration/mcp/overview.md) gives AI assistants such as Claude Code read-only access to your Sekoia data through the Model Context Protocol.
-
-The Sekoia MCP Server is currently in Early Access and is available only to Beta testers.
-
-Use the Sekoia plugins to:
-
-- query threat intelligence;
-- generate intelligence reports;
-- inspect telemetry;
-- work with alerts and cases;
-- run SOL queries using natural language.
-
 ## Ingestion methods
 
 [Ingestion methods](/integration/ingestion_methods/index.md) explain how to send or collect data for the Sekoia SOC platform.
@@ -54,6 +40,21 @@ Browse the categories to find asset connectors and their configuration requireme
 [Developing an integration](/integration/develop_integration/overview.md) explains how to extend the capabilities of the Sekoia SOC platform.
 
 The guide covers the integration framework, development workflow, and contribution requirements.
+
+## MCP Server
+
+The [Sekoia MCP Server](/integration/mcp/overview.md) gives AI assistants such as Claude Code read-only access to your Sekoia data through the Model Context Protocol.
+
+The Sekoia MCP Server is currently in Early Access and is available only to Beta testers.
+
+Use the Sekoia plugins to:
+
+- query threat intelligence;
+- generate intelligence reports;
+- inspect telemetry;
+- work with alerts and cases;
+- run SOL queries using natural language.
+
 
 ## FAQ
 
