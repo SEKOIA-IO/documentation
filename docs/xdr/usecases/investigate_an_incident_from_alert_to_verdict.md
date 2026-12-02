@@ -49,6 +49,29 @@ Group alerts when they share a meaningful connection, such as an account, host, 
 
 For more information, see [Alerts](/xdr/features/investigate/alerts.md) and [Investigate an alert with Elevate](/xdr/features/modules/elevate_investigate_alert.md).
 
+## Create a case and attach alerts in one bulk action
+
+When you have already identified the alerts that belong to the same incident, create the case directly from the alerts listing. This route is useful when several alerts share the same rule, asset, account, source, target, or investigation timeframe.
+
+1. Go to **Investigate &gt; Alerts**.
+2. Apply filters to narrow the list to the alerts relevant to the investigation.
+3. Select the alerts using the checkboxes.
+4. If the alerts span several pages, click **Select all XX alerts** to extend the selection to all alerts matching the filters.
+5. Confirm the selection.
+6. Select an existing case or choose the option to create a new case.
+7. If you create a new case, enter its **Title**, **Description**, **Assignee**, **Priority**, and optional **Tags** or **Case template**.
+8. Confirm the action.
+
+The selected alerts are attached to the case in one operation. Use this workflow when the alert list already provides the right scope. If you need to define the case and its ownership before selecting alerts, use the case-first workflow in the next section.
+
+!!! note "Check the scope before selecting all alerts"
+
+```
+The **Select all XX alerts** action applies to all alerts matching the active filters, not only to the alerts visible on the current page. Review the filters carefully before confirming the bulk action. In multi-tenant communities, alerts can only be added to cases in the same community.
+```
+
+For more information, see [Alerts listing](/xdr/features/investigate/alerts_listing.md).
+
 ## Create a case for the investigation
 
 Create the case before attaching the alerts so you can define its scope, owner, and priority.
@@ -211,6 +234,7 @@ Your team can use manual analysis or Elevate to assess individual alerts, then u
 - [Triggers](/xdr/features/automate/triggers.md): Reference for alert, case, manual, and scheduled playbook triggers.
 - [Manage cases](/xdr/features/investigate/manage_cases.md): How to filter, sort, and manage cases from the listing page.
 - [Alerts](/xdr/features/investigate/alerts.md): How alerts are created and managed before they are grouped into cases.
+- [Alerts listing](/xdr/features/investigate/alerts_listing.md): How to filter alerts and create or populate a case with a bulk action.
 - [Playbooks](/xdr/features/automate/index.md): Overview of playbooks and the automation engine.
 - [Sekoia Elevate](/xdr/features/modules/elevate_overview.md): Overview of the Elevate investigation agent.
 - [Investigate an alert with Elevate](/xdr/features/modules/elevate_investigate_alert.md): How to review an Elevate analysis for an individual alert.
