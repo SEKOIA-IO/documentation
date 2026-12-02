@@ -127,13 +127,13 @@ For custom workflows, use generic HTTP actions or the Sekoia Automation SDK when
 
 ## Related Documentation
 
-- [Microsoft Entra ID via Azure Event Hubs](https://docs.sekoia.com/integration/categories/iam/entra_id/)
-- [Microsoft Entra ID via Graph API](https://docs.sekoia.com/integration/categories/iam/entra_id_graph_api/)
-- [Microsoft Entra ID Asset Connector](https://docs.sekoia.com/integration/assets_categories/user/microsoft_entra_id/)
-- [Microsoft Active Directory user asset connector](https://docs.sekoia.com/integration/assets_categories/user/microsoft_ad_user/)
-- [Synchronize Assets with an Active Directory](https://docs.sekoia.com/xdr/usecases/playbook/synchronize_asset_with_ad/)
-- [Discover Points of Interest](https://docs.sekoia.com/xdr/features/detect/points_of_interest/)
-- [Asset risk scoring](https://docs.sekoia.com/xdr/features/modules/asset_risk_scoring/)
-- [Reference: `asset_poi` and `asset_risk_scores` data sources](https://docs.sekoia.com/xdr/features/investigate/sol_ref_datasources/)
-- [Elevate overview](https://docs.sekoia.com/xdr/features/modules/elevate_overview/)
-- [Microsoft Entra ID Action Library](https://docs.sekoia.com/integration/action_library/microsoft-entra-id/)
+- [Microsoft Entra ID via Azure Event Hubs](https://docs.sekoia.com/integration/categories/iam/entra_id/): Configure Event Hubs to collect Microsoft Entra ID telemetry.
+- [Microsoft Entra ID via Graph API](https://docs.sekoia.com/integration/categories/iam/entra_id_graph_api/): Configure polling-based collection for smaller environments.
+- [Microsoft Entra ID Asset Connector](https://docs.sekoia.com/integration/assets_categories/user/microsoft_entra_id/): Synchronize Entra ID users, groups and authentication context.
+- [Microsoft Active Directory user asset connector](https://docs.sekoia.com/integration/assets_categories/user/microsoft_ad_user/): Synchronize on-premises Active Directory user assets.
+- [Synchronize Assets with an Active Directory](https://docs.sekoia.com/xdr/usecases/playbook/synchronize_asset_with_ad/): Merge and enrich user assets using your Active Directory data.
+- [Discover Points of Interest](https://docs.sekoia.com/xdr/features/detect/points_of_interest/): Investigate behavioral signals surfaced by Reveal.
+- [Asset risk scoring](https://docs.sekoia.com/xdr/features/modules/asset_risk_scoring/): Understand how Reveal calculates and displays asset priority.
+- [Reference: `asset_poi` and `asset_risk_scores` data sources](https://docs.sekoia.com/xdr/features/investigate/sol_ref_datasources/): Query Points of Interest and current asset risk scores with SOL.
+- [Elevate overview](https://docs.sekoia.com/xdr/features/modules/elevate_overview/): Investigate alerts with AI-generated findings, verdicts and confidence scores.
+- [Microsoft Entra ID Action Library](https://docs.sekoia.com/integration/action_library/microsoft-entra-id/): Automate Entra ID enrichment, containment and remediation actions.
