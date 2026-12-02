@@ -68,10 +68,14 @@ The app registration must have the following **application** permissions. They b
 | API | Permission | Type | Used for |
 |-----|------------|------|----------|
 | WindowsDefenderATP | `Machine.Read.All` | Application | Read all machine information from Microsoft Defender for Endpoint |
+| WindowsDefenderATP | `Vulnerability.Read.All` | Application | Required for the **Test connector** button to succeed (see the note below) |
 | Microsoft Graph | `DeviceManagementManagedDevices.Read.All` | Application | Read Microsoft Intune managed device data |
 
 !!! warning
     `Machine.Read.All` is a **WindowsDefenderATP** permission, not a Microsoft Graph permission. Microsoft Graph permissions with similar names, such as `Device.Read.All`, do not give access to the Microsoft Defender for Endpoint API and cannot replace it.
+
+!!! note
+    The connection test currently also calls the vulnerability endpoints of the Microsoft Defender for Endpoint API. Until this is changed, grant `Vulnerability.Read.All` even if you only collect devices, otherwise the test fails with an HTTP 403 error.
 
 ### How to grant API permissions
 
@@ -85,7 +89,7 @@ To grant the required permissions to your app registration:
 
 3. Select **APIs my organization uses**, search for **WindowsDefenderATP**, and click on it.
 
-4. Select **Application permissions** and check **Machine.Read.All**, then click **Add permissions**.
+4. Select **Application permissions** and check **Machine.Read.All** and **Vulnerability.Read.All**, then click **Add permissions**.
 
 5. Click **Add a permission** again, select **Microsoft Graph**, then select **Application permissions** and check **DeviceManagementManagedDevices.Read.All**, then click **Add permissions**.
 
@@ -123,8 +127,8 @@ To start getting your Microsoft Defender for Endpoint devices into Sekoia.io, yo
 
 A `403` error returned by the Microsoft Defender for Endpoint API (for instance on `/api/machines`) means that the app registration authenticated successfully but is not allowed to read the requested data. Check the following points in **API permissions**:
 
-1. `Machine.Read.All` is listed under **WindowsDefenderATP**, not under Microsoft Graph.
-2. Its type is **Application**, not **Delegated**.
+1. `Machine.Read.All` and `Vulnerability.Read.All` are listed under **WindowsDefenderATP**, not under Microsoft Graph. `Vulnerability.Read.All` is required by the connection test, even if you only collect devices.
+2. Their type is **Application**, not **Delegated**.
 3. Admin consent has been granted: the **Status** column shows **Granted**.
 
 After changing permissions, wait a few minutes before testing the connector again: Microsoft may take some time to apply the new permissions.

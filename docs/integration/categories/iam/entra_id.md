@@ -59,7 +59,8 @@ Navigate to [Home > Microsoft Entra ID (Azure AD)  (e.g. `company-ad`) > Monitor
 ### Create your intake
 
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the `Microsoft Entra ID / Azure AD`.
-2. To fill the form, use the table completed during the creation of the **Event Hub**.
+2. Fill the intake configuration with the values collected while creating the **Event Hub**: `hub_name`, `hub_connection_string`, `hub_consumer_group`, `storage_container_name` and `storage_connection_string`. In `hub_consumer_group`, set the consumer group created in Azure: the default value of this field may not match it.
+3. Save the intake. The intake collects the events directly from the Event Hub: no playbook is required.
 
 
 ### Validate the collection end to end

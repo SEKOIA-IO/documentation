@@ -15,19 +15,36 @@ Sekoia.io does not read your logs directly from the Microsoft product. The produ
 
 **Checkpoints**
 
-After each batch of events is forwarded to Sekoia.io, the position reached in the Event Hub is saved as a checkpoint in the Blob Container. When the collection restarts (maintenance, network interruption, intake reconfiguration), it resumes from this position, so events are neither lost nor collected twice.
+After each batch of events is forwarded to Sekoia.io, the position reached in the Event Hub is saved as a checkpoint in the Blob Container. When the collection restarts (maintenance, network interruption, intake reconfiguration), it resumes from the last saved checkpoint, provided the events are still within the Event Hub retention period. Events forwarded after that checkpoint but before the interruption may be collected again.
 
 !!! warning
-    Do not delete the checkpoint blobs, and do not apply a lifecycle management rule that deletes them. Without checkpoints, the collection restarts from the newest events only: the events received by the Event Hub in the meantime are not collected. For the same reason, a new intake only collects the events that reach the Event Hub after its creation.
+    Do not delete the checkpoint blobs, and do not apply a lifecycle management rule that deletes them. When no checkpoint exists for a partition, the Sekoia.io connector starts from the latest events of that partition: the events received by the Event Hub in the meantime are not collected. For the same reason, a new intake that uses a new consumer group only collects the events that reach the Event Hub after its creation.
 
 **Retention**
 
-- **Event Hub**: the retention time is the maximum duration during which Sekoia.io can catch up after an interruption of the collection. Events older than the retention time are deleted by Azure, whether they were collected or not. We recommend 7 days (168 hours) when your pricing tier allows it.
-- **Storage Account**: no retention has to be configured. Checkpoints are overwritten in place and only use a few kilobytes.
+- **Event Hub**: the retention time is the recovery window of the collection, that is the maximum duration during which Sekoia.io can catch up after an interruption. Events older than the retention time are deleted by Azure, whether they were collected or not. A checkpoint only records a position: it cannot bring back events that have expired from the Event Hub.
+- **Storage Account**: no retention has to be configured. The Blob Container only holds the checkpoints, which are overwritten in place and only use a few kilobytes. It does not archive your events.
+
+We recommend a retention time of 7 days (168 hours). The maximum retention time depends on the [pricing tier](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-quotas#basic-vs-standard-vs-premium-vs-dedicated-tiers) of the Event Hub Namespace:
+
+| Pricing tier | Maximum retention time |
+| --- | --- |
+| Basic | 1 day |
+| Standard | 7 days |
+| Premium | 90 days |
+| Dedicated | 90 days |
 
 **Can I reuse an existing Storage Account?**
 
-Yes. A single Storage Account can be shared by several intakes, and can also host unrelated data. Create **one Blob Container per Event Hub** (named after the Event Hub) so that the checkpoints of each intake stay easy to identify. If the container does not exist yet, it is created when the intake starts.
+Yes, with the **Manual** setup only. The **Automatic** template always creates a new Storage Account, with a Blob Container named `sekoiaio`. To use an existing Storage Account, follow the **Manual** setup below.
+
+When you reuse a Storage Account:
+
+- Create **one dedicated Blob Container per intake**, each intake using its own consumer group. Do not share this container with another intake or with another Event Hub consumer.
+- Do not apply a lifecycle management rule that deletes the blobs of this container.
+- The other containers of the Storage Account can host unrelated data: the intake only reads and writes in its own container.
+
+If the container does not exist yet, it is created when the intake starts.
 
 **Create the Azure resources**
 
@@ -74,7 +91,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
 
 
 
-    ** Use the output variables to create a Sekoia playbook**
+    **Use the output values to configure your intake**
 
     When the message **Your deployment is complete** is displayed, click on **Outputs**.
 
@@ -82,7 +99,18 @@ These two ways will create an Azure Event Hub and a Storage Account.
         <img width="90%" alt="image" src="/assets/integration/cloud_and_saas/event_hub/eventhub_template.png">
     </div>
 
-    Keep these 5 pieces of information displayed carefully, it will used to configure the **Trigger Configuration** of the Sekoia playbook.
+    Keep these 5 values: you will use them to configure your intake in Sekoia.io. No playbook is required.
+
+    | Template output | Intake field |
+    | --- | --- |
+    | `eventHubName` | `hub_name` |
+    | `HubConnectionString` | `hub_connection_string` |
+    | `HubConsumerGroup` | `hub_consumer_group` |
+    | `storageContainerName` | `storage_container_name` |
+    | `StorageConnectionString` | `storage_connection_string` |
+
+    !!! warning
+        The template creates a consumer group named `<project_name>cp`. Set this value in the `hub_consumer_group` field of the intake: the default value of this field (`sekoiaio`) does not match it.
 
 
 === "Manual"
@@ -93,9 +121,9 @@ These two ways will create an Azure Event Hub and a Storage Account.
 
     Theses changes have to be made from the [Azure Web Portal](https://portal.azure.com).
 
-    Some resources created during this procedure are needed to connect Sekoia.io to the **Event Hub**, you can complete the following table to save all the useful informations for later use.
+    Some resources created during this procedure are needed to connect Sekoia.io to the **Event Hub**. Complete the following table as you go: you will use these values to configure your intake in Sekoia.io. No playbook is required.
 
-    | **Name** | **Value** | **Description** | **Example** |
+    | **Intake field** | **Value** | **Description** | **Example** |
     | --- | --- | --- | --- |
     | hub_name | **To be completed at step 3** | Name of the Event Hub | sekoia_event_hub |
     | hub_connection_string | **To be completed at step 4** | Connection string–primary key | Endpoint=sb://company-eventhub.servicebus.windows.net/;SharedAccessKeyName=sekoiaio;SharedAccessKey=XXXXXX;EntityPath=sekoia_event_hub |
@@ -144,7 +172,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
     </div>
 
     !!! info
-        Carefully store the **Event Hub** name that will be used for sekoia playbook configuration.
+        Carefully store the **Event Hub** name that will be used for the intake configuration.
 
     **Step 4: Create “Shared Access Policies” for the Event Hub**
 
@@ -160,7 +188,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
         </div>
 
     !!! info
-        Carefully store the connection string–primary key that will be used for sekoia playbook configuration.
+        Carefully store the connection string–primary key that will be used for the intake configuration.
 
 
     **Step 5: Create a Consumer group**
@@ -172,7 +200,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
     </div>
 
     !!! info
-        Carefully store the **Consumer group** name that will be used for sekoia playbook configuration.
+        Carefully store the **Consumer group** name that will be used for the intake configuration. Set this exact name in the `hub_consumer_group` field of the intake: the default value of this field (`sekoiaio`) may not match it.
 
     **Step 6: Create a Storage Account with a container**
 
@@ -207,7 +235,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
 
     !!! info
         The container name should be the same as the **Event Hub** name.
-        Carefully store that container name that will be used for sekoia playbook configuration.
+        Carefully store that container name that will be used for the intake configuration.
 
     **Step 7: Retrieve Connection String**
 
@@ -220,7 +248,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
     </div>
 
     !!! info
-        Carefully store the Connection String that will be used for sekoia playbook configuration.
+        Carefully store the Connection String that will be used for the intake configuration.
 
     **Further Readings**
 
