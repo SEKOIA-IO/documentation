@@ -25,14 +25,7 @@ After each batch of events is forwarded to Sekoia.io, the position reached in th
 - **Event Hub**: the retention time is the recovery window of the collection, that is the maximum duration during which Sekoia.io can catch up after an interruption. Events older than the retention time are deleted by Azure, whether they were collected or not. A checkpoint only records a position: it cannot bring back events that have expired from the Event Hub.
 - **Storage Account**: no retention has to be configured. The Blob Container only holds the checkpoints, which are overwritten in place and only use a few kilobytes. It does not archive your events.
 
-We recommend a retention time of 7 days (168 hours). The maximum retention time depends on the [pricing tier](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-quotas#basic-vs-standard-vs-premium-vs-dedicated-tiers) of the Event Hub Namespace:
-
-| Pricing tier | Maximum retention time |
-| --- | --- |
-| Basic | 1 day |
-| Standard | 7 days |
-| Premium | 90 days |
-| Dedicated | 90 days |
+We recommend a retention time of 7 days (168 hours). The maximum retention time depends on the [pricing tier](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-quotas#basic-vs-standard-vs-premium-vs-dedicated-tiers) of the Event Hub Namespace
 
 **Can I reuse an existing Storage Account?**
 
