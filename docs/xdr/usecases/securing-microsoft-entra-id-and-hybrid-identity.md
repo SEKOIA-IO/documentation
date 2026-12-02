@@ -1,9 +1,3 @@
-**Category:** Use Cases &amp; Architecture Blueprints
-
-**Target Audience:** SOC Architects, Detection Engineers, SOC Managers
-
-**Objective:** Design a unified Microsoft Entra ID collection, identity context enrichment, detection, false-positive triage, and automated response architecture on the Sekoia AI SOC platform, including hybrid correlation with on-premises Active Directory.
-
 # Securing Microsoft Entra ID and Hybrid Identity with Sekoia
 
 ## Overview
@@ -20,22 +14,7 @@ Use this guide to design and deploy a Microsoft Entra ID monitoring architecture
 
 Combine event and alert ingestion with identity context synchronization and on-premises Active Directory telemetry:
 
-```text
-Microsoft Entra ID
-  ├── Azure Event Hubs or Microsoft Graph API
-  └── Microsoft Entra ID Asset Connector
-          │
-          ▼
-Sekoia AI SOC platform
-  ├── Detection rules and Entra risk telemetry
-  ├── Reveal asset context, Points of Interest and asset risk scores
-  ├── Elevate alert investigations
-  └── Playbooks and Microsoft Entra ID actions
-
-On-premises Active Directory
-  ├── Domain Controller telemetry
-  └── User asset synchronization
-```
+![Microsoft Entra ID integration](/assets/entra_id_integration_architecture.png){: style="width: 100%; max-width: 100%"}
 
 ## Implementation Approaches
 
