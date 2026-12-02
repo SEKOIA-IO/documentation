@@ -85,8 +85,6 @@ To grant the required permissions to your app registration:
 
 2. Click **Add a permission** to add new permissions.
 
-    ![Add a permission button highlighted](/assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_8.png)
-
 3. Select **APIs my organization uses**, search for **WindowsDefenderATP**, and click on it.
 
 4. Select **Application permissions** and check **Machine.Read.All** and **Vulnerability.Read.All**, then click **Add permissions**.
