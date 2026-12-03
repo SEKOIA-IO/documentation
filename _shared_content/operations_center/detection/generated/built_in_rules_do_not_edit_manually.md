@@ -1,4 +1,4 @@
-Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-12-01_](rules_changelog.md)).
+Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-12-03_](rules_changelog.md)).
 ## Reconnaissance
 **Gather Victim Identity Information**
 
@@ -2457,6 +2457,7 @@ Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-
     
         - 04/04/2024 - major - Rule's pattern field changed
         - 25/11/2024 - minor - improve filter to avoid false positives.
+        - 30/11/2026 - minor - Adding similarity strategy.
             
 ??? abstract "Aspnet Compiler"
     
