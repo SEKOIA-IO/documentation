@@ -41,7 +41,7 @@ jobs:
 
     - name: Refresh GitBook intakes documentation
       run: |
-        uv run python update_gitbook.py "$GITHUB_WORKSPACE/intakes" "$GITHUB_WORKSPACE/main"
+        uv run python update_gitbook.py "$GITHUB_WORKSPACE/intakes" "$GITHUB_WORKSPACE/main" --section-root docs/integration
       working-directory: ./main/scripts/update_mkdocs
 
     - name: Run intake documentation tests
