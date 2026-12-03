@@ -213,6 +213,11 @@ A successful run displays the full list of available SHC commands.
 
 ## Deployment
 
+!!! warning "One SHC instance per environment"
+    Confirm that the previous SHC process and installer job have stopped before starting another installation or upgrade.
+
+Keep a copy of the configuration for each deployed version. To change versions, follow [Upgrade the platform](/self_hosted/1.0/deployment/upgrade_guide.md).
+
 Choose one of the two deployment options below.
 
 ### Option 1: Bundle deployment
@@ -241,6 +246,7 @@ Use this option when your environment requires manual validation or approval bet
 To validate the environment before any change to the nodes, run:
 
 ```bash
+exec CheckVersion
 exec CheckLocalConfig
 exec CheckLocalGit
 exec CheckLocalOCIRegistry
@@ -317,6 +323,8 @@ Run these two modules in this order. Until `InstanceBootstrap` completes, ExaLog
 !!! note "Repeated prerequisite modules"
     The SHC automatically retrieves a current kubeconfig before cluster and platform operations. `PlatformInstallation` and `PlatformAccess` also regenerate the platform configuration before running. Repeated `GetKubeconfig` and `PlatformConfigurationFile` entries in the log are expected and allow each module to run independently.
 
+For a failed or interrupted run, see [Installation history and recovery](/self_hosted/1.0/troubleshooting/debug_tool.md#installation-history).
+
 ## Post-deployment validation
 
 After the installation completes, run the following checks to confirm the platform is healthy before directing users to it.
@@ -375,6 +383,7 @@ To open the Sekoia interface, navigate to the URL set in `global.host` of your `
 
 ## Related links
 
+- [Upgrade the platform](/self_hosted/1.0/deployment/upgrade_guide.md) describes target-version configuration, upgrade steps, and failure recovery.
 - [Technical requirements](/self_hosted/1.0/deployment/deployment_prerequisites.md): Hardware and network prerequisites.
 - [Configure the deployment](/self_hosted/1.0/deployment/deployment_configuration.md): Starter configuration and required-field reference.
 - [Debug your deployment](/self_hosted/1.0/troubleshooting/debug_tool.md): Troubleshooting commands and remediation steps.
