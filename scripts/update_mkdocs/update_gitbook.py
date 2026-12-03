@@ -128,7 +128,7 @@ def update_doc(
     output_path = doc_path / ".gitbook" / "includes" / "intakes"
 
     # load intakes
-    intakes = load_intakes(intake_repository, SCRIPT_DIR, ensure_ascii=False)
+    intakes = load_intakes(intake_repository, SCRIPT_DIR)
     output_path.mkdir(parents=True, exist_ok=True)
     for stale_file in output_path.glob("*.md"):
         stale_file.unlink()

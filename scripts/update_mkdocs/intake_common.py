@@ -118,7 +118,7 @@ def _build_sample_name(base_name: str, existing_names: Dict[str, int]) -> str:
     return f"{base_name} ({existing_names[base_name]})"
 
 
-def _load_tests(intake_tests: Path, ensure_ascii: bool) -> Dict[str, List[Dict]]:
+def _load_tests(intake_tests: Path) -> Dict[str, List[Dict]]:
     tests: List[Dict] = []
     samples: List[Dict] = []
     sample_names: Dict[str, int] = {}
@@ -144,12 +144,12 @@ def _load_tests(intake_tests: Path, ensure_ascii: bool) -> Dict[str, List[Dict]]
             content = json.dumps(
                 json.loads(message),
                 indent=4,
-                ensure_ascii=ensure_ascii,
+                ensure_ascii=False,
             )
         elif isinstance(message, str):
             content = message
         else:
-            content = json.dumps(message, indent=4, ensure_ascii=ensure_ascii)
+            content = json.dumps(message, indent=4, ensure_ascii=False)
 
         sample_name = _build_sample_name(intake_test.stem, sample_names)
 
@@ -160,7 +160,7 @@ def _load_tests(intake_tests: Path, ensure_ascii: bool) -> Dict[str, List[Dict]]
                 "content": json.dumps(
                     test.get("expected"),
                     indent=4,
-                    ensure_ascii=ensure_ascii,
+                    ensure_ascii=False,
                 ),
             }
         )
@@ -168,9 +168,7 @@ def _load_tests(intake_tests: Path, ensure_ascii: bool) -> Dict[str, List[Dict]]
     return {"tests": tests, "samples": samples}
 
 
-def load_intakes(
-    intake_repository: str, script_dir: Path, ensure_ascii: bool = True
-) -> List[Dict]:
+def load_intakes(intake_repository: str, script_dir: Path) -> List[Dict]:
     intakes: List[Dict] = []
     ecs = _load_ecs(script_dir)
     errors: List[str] = []
@@ -221,7 +219,7 @@ def load_intakes(
                         "type": [],
                     }
 
-                intake_tests = _load_tests(intake_path / "tests", ensure_ascii)
+                intake_tests = _load_tests(intake_path / "tests")
                 intake["tests"] = intake_tests["tests"]
                 intake["samples"] = intake_tests["samples"]
 
