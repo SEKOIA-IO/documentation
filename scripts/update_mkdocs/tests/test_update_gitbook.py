@@ -1,0 +1,168 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from intake_common import IntakeLoadingError
+from update_gitbook import update_doc
+
+
+class GitBookGenerationTests(unittest.TestCase):
+    def test_generate_includes_with_mixed_samples(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "intakes"
+            intake = source / "Example" / "example"
+            metadata = intake / "_meta"
+            metadata.mkdir(parents=True)
+            (metadata / "manifest.yml").write_text(
+                yaml.safe_dump({"uuid": "example", "name": "Example"})
+            )
+            tests = intake / "tests"
+            tests.mkdir()
+            for name, message in (("json", '{"value": 1}'), ("text", "raw log")):
+                (tests / f"{name}.json").write_text(
+                    json.dumps({"expected": {"message": message}})
+                )
+
+            destination = root / "documentation"
+            update_doc(str(source), str(destination))
+            includes = destination / "docs" / ".gitbook" / "includes" / "intakes"
+            content = (includes / "example.md").read_text()
+            samples = (includes / "example_sample.md").read_text()
+            self.assertIn('{% tab title="json.json" %}', content)
+            self.assertIn('{% tab title="text.json" %}', content)
+            self.assertIn("```json", samples)
+            self.assertIn("```text\nraw log", samples)
+            self.assertNotIn('=== "', content + samples)
+            self.assertIn("intake-formats/tree/main/Example/example", content)
+
+    def test_custom_section_without_parser_or_tests(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            metadata = root / "intakes" / "Example" / "example" / "_meta"
+            metadata.mkdir(parents=True)
+            (metadata / "manifest.yml").write_text("uuid: example\n")
+            update_doc(str(root / "intakes"), str(root / "output"), "section")
+            includes = root / "output" / "section" / ".gitbook" / "includes" / "intakes"
+            self.assertTrue((includes / "example.md").is_file())
+            self.assertEqual((includes / "example_sample.md").read_text().strip(), "")
+
+    def test_escape_and_fence_for_raw_samples(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "intakes"
+            intake = source / "Example" / "example"
+            metadata = intake / "_meta"
+            metadata.mkdir(parents=True)
+            (metadata / "manifest.yml").write_text(
+                yaml.safe_dump(
+                    {
+                        "uuid": "example",
+                        "data_sources": {'source|name': "line 1 | line 2\nline 3"},
+                    }
+                )
+            )
+            tests = intake / "tests"
+            tests.mkdir()
+            (tests / 'dangerous"a.log.json').write_text(
+                json.dumps(
+                    {
+                        "expected": {
+                            "message": "before ``` inside {% dangerous %} and {{ value }}"
+                        }
+                    }
+                )
+            )
+
+            destination = root / "documentation"
+            update_doc(str(source), str(destination))
+            includes = destination / "docs" / ".gitbook" / "includes" / "intakes"
+            content = (includes / "example.md").read_text()
+            samples = (includes / "example_sample.md").read_text()
+
+            self.assertIn("`source\\|name`", content)
+            self.assertIn("line 1 \\| line 2<br/>line 3", content)
+            self.assertIn('{% tab title="dangerous\\"a.log.json" %}', content)
+            self.assertIn("````text", samples)
+            self.assertIn("{% dangerous %}", samples)
+            self.assertIn("{{ value }}", samples)
+
+    def test_remove_stale_includes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            metadata = root / "intakes" / "Example" / "example" / "_meta"
+            metadata.mkdir(parents=True)
+            (metadata / "manifest.yml").write_text("uuid: example\n")
+            includes = root / "documentation" / "docs" / ".gitbook" / "includes" / "intakes"
+            includes.mkdir(parents=True)
+            (includes / "stale.md").write_text("stale")
+
+            update_doc(str(root / "intakes"), str(root / "documentation"))
+            self.assertFalse((includes / "stale.md").exists())
+            self.assertTrue((includes / "example.md").exists())
+
+    def test_read_section_root_from_gitbook_config(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            metadata = root / "intakes" / "Example" / "example" / "_meta"
+            metadata.mkdir(parents=True)
+            (metadata / "manifest.yml").write_text("uuid: example\n")
+            (root / "documentation").mkdir()
+            (root / "documentation" / ".gitbook.yaml").write_text("root: handbook\n")
+
+            update_doc(str(root / "intakes"), str(root / "documentation"))
+            includes = (
+                root / "documentation" / "handbook" / ".gitbook" / "includes" / "intakes"
+            )
+            self.assertTrue((includes / "example.md").exists())
+
+    def test_report_all_invalid_intakes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            module = root / "intakes" / "Example"
+
+            invalid_yaml = module / "invalid_yaml" / "_meta"
+            invalid_yaml.mkdir(parents=True)
+            (invalid_yaml / "manifest.yml").write_text("uuid: [unclosed\n")
+
+            invalid_json = module / "invalid_json"
+            (invalid_json / "_meta").mkdir(parents=True)
+            (invalid_json / "_meta" / "manifest.yml").write_text("uuid: invalid_json\n")
+            (invalid_json / "tests").mkdir()
+            (invalid_json / "tests" / "broken.json").write_text("{bad")
+
+            missing_uuid = module / "missing_uuid" / "_meta"
+            missing_uuid.mkdir(parents=True)
+            (missing_uuid / "manifest.yml").write_text("name: Missing uuid\n")
+
+            untyped_field = module / "untyped_field"
+            (untyped_field / "_meta").mkdir(parents=True)
+            (untyped_field / "_meta" / "manifest.yml").write_text("uuid: untyped_field\n")
+            (untyped_field / "_meta" / "fields.yml").write_text(
+                "custom.field:\n  description: no type here\n"
+            )
+            (untyped_field / "ingest").mkdir()
+            (untyped_field / "ingest" / "parser.yml").write_text(
+                yaml.safe_dump(
+                    {"stages": {"s": {"actions": [{"set": {"custom.field": "v"}}]}}}
+                )
+            )
+
+            with self.assertRaises(IntakeLoadingError) as context:
+                update_doc(str(root / "intakes"), str(root / "documentation"))
+
+            message = str(context.exception)
+            self.assertIn(str(module / "invalid_yaml"), message)
+            self.assertIn(str(invalid_json / "tests" / "broken.json"), message)
+            self.assertIn(str(missing_uuid / "manifest.yml"), message)
+            self.assertIn(f"Field 'custom.field' has no 'type'", message)
+            self.assertIn(str(untyped_field), message)
+
+
+if __name__ == "__main__":
+    unittest.main()

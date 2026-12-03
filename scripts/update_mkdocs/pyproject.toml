@@ -13,3 +13,7 @@ dependencies = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.uv]
+# Scripts only: nothing to build or install as a package.
+package = false
