@@ -177,8 +177,6 @@ Use only fields that appear in the raw parsed event. To check which fields are a
 
 ## Allow the agent to fetch rules
 
-## Allow the agent to fetch rules
-
 API-created optimization rules are remote rules. The agent does not fetch these rules unless remote optimization rule fetching is enabled.
 
 Enable remote rule fetching at installation time by passing the `--remote-optimization-rules` flag:
