@@ -28,6 +28,8 @@ You can sort the listing by:
 
 To keep a filter, column and sort combination and share it with your team, save it as a [case custom view](/xdr/features/investigate/case_custom_views.md).
 
+When you click a case to open its details page, the previous and next buttons on that page follow this list, with its filters and its sort order. See [Navigate between cases](/xdr/features/investigate/case_details.md#navigate-between-cases).
+
 ## Perform bulk actions on cases
 
 You can act on multiple cases simultaneously from the listing page. This is useful for triaging large volumes of cases or reassigning incidents at scale.

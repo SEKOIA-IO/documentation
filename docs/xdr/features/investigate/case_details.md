@@ -15,6 +15,18 @@ The header is visible at the top of the case details page at all times. It displ
 | Priority | The current priority level (for example, High, Medium, Low). |
 | Status | The current lifecycle stage (for example, Open, In progress, Closed). |
 
+### Navigate between cases
+
+When you open a case from the [cases listing page](/xdr/features/investigate/manage_cases.md), previous and next buttons appear at the top right of the case details page. Use them to move to the previous or next case of that list without going back to the listing.
+
+The buttons follow the list you came from, with its active filters and its sort order:
+
+* The next button opens the case that follows the current one in the list. It is greyed out on the last case.
+* The previous button opens the case that comes before the current one. It is greyed out on the first case.
+
+!!! note
+    The previous and next buttons only appear when you open the case from the cases listing page. They don't appear when you open the case page directly from its URL, in a new browser tab or after you refresh the page.
+
 ## Tabs
 
 The case details page is organized into five tabs: **Details**, **Alerts**, **Tasks**, **Events**, and **Graph investigation**.
