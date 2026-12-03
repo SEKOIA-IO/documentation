@@ -7,6 +7,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from intake_common import IntakeLoadingError
 from update_gitbook import update_doc
 
 
@@ -119,6 +120,33 @@ class GitBookGenerationTests(unittest.TestCase):
                 root / "documentation" / "handbook" / ".gitbook" / "includes" / "intakes"
             )
             self.assertTrue((includes / "example.md").exists())
+
+    def test_report_all_invalid_intakes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            module = root / "intakes" / "Example"
+
+            invalid_yaml = module / "invalid_yaml" / "_meta"
+            invalid_yaml.mkdir(parents=True)
+            (invalid_yaml / "manifest.yml").write_text("uuid: [unclosed\n")
+
+            invalid_json = module / "invalid_json"
+            (invalid_json / "_meta").mkdir(parents=True)
+            (invalid_json / "_meta" / "manifest.yml").write_text("uuid: invalid_json\n")
+            (invalid_json / "tests").mkdir()
+            (invalid_json / "tests" / "broken.json").write_text("{bad")
+
+            missing_uuid = module / "missing_uuid" / "_meta"
+            missing_uuid.mkdir(parents=True)
+            (missing_uuid / "manifest.yml").write_text("name: Missing uuid\n")
+
+            with self.assertRaises(IntakeLoadingError) as context:
+                update_doc(str(root / "intakes"), str(root / "documentation"))
+
+            message = str(context.exception)
+            self.assertIn(str(module / "invalid_yaml"), message)
+            self.assertIn(str(invalid_json / "tests" / "broken.json"), message)
+            self.assertIn(str(missing_uuid / "manifest.yml"), message)
 
 
 if __name__ == "__main__":

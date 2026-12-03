@@ -130,7 +130,12 @@ def _load_tests(intake_tests: Path, ensure_ascii: bool) -> Dict[str, List[Dict]]
         if intake_test.suffix != ".json":
             continue
         with open(intake_test, "r", encoding="utf-8") as fd:
-            test = json.load(fd)
+            try:
+                test = json.load(fd)
+            except json.JSONDecodeError as exc:
+                raise IntakeLoadingError(
+                    f"Invalid JSON in test file {intake_test}: {exc}"
+                ) from exc
 
         message = _read_expected_message(test, intake_test)
         is_json = is_valid_json(message)
@@ -228,6 +233,8 @@ def load_intakes(
                 intakes.append(intake)
             except IntakeLoadingError as exc:
                 errors.append(str(exc))
+            except (yaml.YAMLError, OSError, UnicodeDecodeError) as exc:
+                errors.append(f"{intake_path}: {exc}")
 
     if errors:
         formatted_errors = "\n".join(f"- {error}" for error in errors)

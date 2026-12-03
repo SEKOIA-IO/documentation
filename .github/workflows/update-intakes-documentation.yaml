@@ -63,6 +63,8 @@ jobs:
 
   tests:
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read  # for actions/checkout
     runs-on: ubuntu-latest
     steps:
     - name: Checkout `documentation` repository under `main/`
