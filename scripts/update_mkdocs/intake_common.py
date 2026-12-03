@@ -39,6 +39,18 @@ def _extract_event_value(field: str, field_value: object, values: Dict[str, set]
         values["category"].add(field_value)
 
 
+def _describe_field(field: str, definition: object, intake_path: Path) -> Dict:
+    if not isinstance(definition, dict) or not isinstance(definition.get("type"), str):
+        raise IntakeLoadingError(
+            f"Field '{field}' has no 'type' in the fields of intake {intake_path}"
+        )
+    return {
+        "name": field,
+        "type": definition["type"],
+        "short": definition.get("short", definition.get("description", "-")),
+    }
+
+
 def analyze_parser(parser: Dict, custom_fields: Dict, intake_path: Path, ecs: Dict) -> Dict:
     if not isinstance(parser, dict):
         raise IntakeLoadingError(f"Invalid parser file format for intake {intake_path}")
@@ -74,13 +86,7 @@ def analyze_parser(parser: Dict, custom_fields: Dict, intake_path: Path, ecs: Di
 
     return {
         "fields": [
-            {
-                "name": field,
-                "type": taxonomy[field]["type"],
-                "short": taxonomy[field].get(
-                    "short", taxonomy[field].get("description", "-")
-                ),
-            }
+            _describe_field(field, taxonomy[field], intake_path)
             for field in sorted(fields.keys())
             if field in taxonomy
         ],

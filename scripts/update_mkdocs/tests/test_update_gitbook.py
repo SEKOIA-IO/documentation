@@ -140,6 +140,19 @@ class GitBookGenerationTests(unittest.TestCase):
             missing_uuid.mkdir(parents=True)
             (missing_uuid / "manifest.yml").write_text("name: Missing uuid\n")
 
+            untyped_field = module / "untyped_field"
+            (untyped_field / "_meta").mkdir(parents=True)
+            (untyped_field / "_meta" / "manifest.yml").write_text("uuid: untyped_field\n")
+            (untyped_field / "_meta" / "fields.yml").write_text(
+                "custom.field:\n  description: no type here\n"
+            )
+            (untyped_field / "ingest").mkdir()
+            (untyped_field / "ingest" / "parser.yml").write_text(
+                yaml.safe_dump(
+                    {"stages": {"s": {"actions": [{"set": {"custom.field": "v"}}]}}}
+                )
+            )
+
             with self.assertRaises(IntakeLoadingError) as context:
                 update_doc(str(root / "intakes"), str(root / "documentation"))
 
@@ -147,6 +160,8 @@ class GitBookGenerationTests(unittest.TestCase):
             self.assertIn(str(module / "invalid_yaml"), message)
             self.assertIn(str(invalid_json / "tests" / "broken.json"), message)
             self.assertIn(str(missing_uuid / "manifest.yml"), message)
+            self.assertIn(f"Field 'custom.field' has no 'type'", message)
+            self.assertIn(str(untyped_field), message)
 
 
 if __name__ == "__main__":
