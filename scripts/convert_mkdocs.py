@@ -6,20 +6,23 @@ Idempotent: safe to re-run (content already converted is no longer detected).
 
 Conversions:
   !!! type "Title"         -> {% hint style="..." %}   (title kept in bold)
-  ??? type "Title"         -> <details><summary>Title</summary> ... </details>
+  ??? type "Title"         -> <details><summary>Title</summary> ... </details>   (???+ -> <details open>)
   === "Tab"                -> {% tabs %}{% tab title="Tab" %} ... {% endtabs %}
   ![img](x){: style=...}   -> ![img](x)                (MkDocs attributes removed)
   ](/xdr/page.md)          -> ](../../xdr/page.md)     (absolute links -> relative)
   {!_shared_content/x.md!} -> content of the included file (--inline-includes option)
-  {!_shared_content/x.md!} -> {% include "../.gitbook/includes/x.md" %} (--gitbook-includes option:
+  {!_shared_content/a/x.md!} -> {% include "../.gitbook/includes/a-x.md" %} (--gitbook-includes option:
                               GitBook reusable content, generated includes are left as is)
   ++ctrl+c++               -> `Ctrl+C`
   code  # (1)              -> code                     (annotation markers removed, the list is kept)
+  ```py title="x" linenums -> {% code title="x" lineNumbers="true" %} ... {% endcode %}  (hl_lines dropped)
 
 The line endings (LF or CRLF) of each file are preserved.
 
+{!...!} inside code blocks and inline code is left as is.
+
 What has to be fixed by hand (HTML with style, <br>, <table>, <iframe>/<video>,
-attributes outside links) is listed in the report, file by file, without being changed.
+attributes outside links, admonitions the script cannot parse) is listed in the report, file by file, without being changed.
 
 Usage:
   python scripts/convert_mkdocs.py docs/ --exclude integration            # dry run
@@ -51,7 +54,9 @@ HINT_STYLE = {
     "warn": "warning", "disclaimer": "warning",
     "danger": "danger", "error": "danger", "failure": "danger", "bug": "danger",
 }
-ADMON_RE = re.compile(r'^(?P<ind>[ \t]*)(?P<mark>!!!|\?\?\?\+?)\s*(?P<type>[\w-]+)?\s*(?:"(?P<title>[^"]*)")?\s*$')
+# Modifiers "inline" / "inline end" (side placement) have no GitBook equivalent: ignored
+ADMON_RE = re.compile(r'^(?P<ind>[ \t]*)(?P<mark>!!!|\?\?\?\+?)\s*(?P<type>[\w-]+)?'
+                      r'(?:\s+inline(?:\s+end)?)?\s*(?:"(?P<title>[^"]*)")?\s*$')
 TAB_RE = re.compile(r'^(?P<ind>[ \t]*)===\+?\s+"(?P<title>[^"]*)"\s*$')
 FENCE_RE = re.compile(r'^\s*(`{3,}|~{3,})')
 ATTR_RE = re.compile(r'(\]\([^)]*\))\{[^}\n]*\}')
@@ -76,13 +81,19 @@ TO_REVIEW = {
     "HTML tables": re.compile(r'<table\b', re.I),
     "<iframe>/<video>": re.compile(r'<(?:iframe|video)\b', re.I),
     "{: ...} / {#...} attributes outside links": re.compile(r'\{:[^}\n]*\}|\{\s*[#.][\w-][^}\n%]*\}\s*$'),
+    "unconverted admonitions": re.compile(r'^\s*(?:!!!|\?\?\?)'),
 }
+# Fence attributes (pymdownx.highlight): ```py title="x" linenums="1" hl_lines="2 3"
+FENCE_TITLE_RE = re.compile(r'\s*\btitle="([^"]*)"')
+FENCE_LINENUMS_RE = re.compile(r'\s*\blinenums(?:="[^"]*")?')
+FENCE_HL_RE = re.compile(r'\s*\bhl_lines="[^"]*"')
 
 # Includes produced by the generators (intakes: SekoiaLab/integration#1839, asset connectors: #1840)
 GENERATED_INCLUDE_RE = re.compile(r'generated|do_not_edit')
 
 stats = Counter()
 REUSABLE = {}  # reusable content to write (path -> text), --gitbook-includes option
+SOURCES = {}  # reusable content path -> its source under _shared_content, to catch name collisions
 CURRENT = [""]  # current file, for messages
 ANNOTATED = set()  # files already reported for code annotations
 
@@ -122,8 +133,17 @@ def convert_blocks(lines):
                 fence = (mk[0], len(mk))
                 annotated = has_annotation_list(lines, i, fence)
                 line = re.sub(r'\s*\{\s*\.annotate\s*\}', '', line)
+                line, code_open = fence_attributes(line)
+                if code_open:
+                    out.append(line[:len(line) - len(line.lstrip())] + code_open)
+                    wrapped = True
+                else:
+                    wrapped = False
             elif mk[0] == fence[0] and len(mk) >= fence[1]:
                 fence = None
+                if wrapped:
+                    out.append(line)
+                    line = line[:len(line) - len(line.lstrip())] + "{% endcode %}"
             out.append(line)
             i += 1
             continue
@@ -144,7 +164,8 @@ def convert_blocks(lines):
             body = [ind + b if b else "" for b in convert_blocks(body)]
             if m.group("mark").startswith("???"):
                 summary = title or kind.capitalize()
-                out += [f"{ind}<details>", f"{ind}<summary>{summary}</summary>", ""] + body + ["", f"{ind}</details>"]
+                opening = "<details open>" if m.group("mark") == "???+" else "<details>"
+                out += [f"{ind}{opening}", f"{ind}<summary>{summary}</summary>", ""] + body + ["", f"{ind}</details>"]
                 stats["??? collapsibles"] += 1
             else:
                 style = HINT_STYLE.get(kind, "info")
@@ -177,6 +198,47 @@ def convert_blocks(lines):
         out.append(convert_keys(line))
         i += 1
     return out
+
+
+def fence_attributes(line):
+    """Opening fence: moves title= / linenums to a GitBook {% code %} block, drops hl_lines.
+    Returns the cleaned fence line and the {% code %} opening tag (or None)."""
+    title = FENCE_TITLE_RE.search(line)
+    linenums = FENCE_LINENUMS_RE.search(line)
+    if FENCE_HL_RE.search(line):
+        line = FENCE_HL_RE.sub("", line)
+        stats["hl_lines removed from code blocks (no GitBook equivalent)"] += 1
+    if not (title or linenums):
+        return line, None
+    line = FENCE_LINENUMS_RE.sub("", FENCE_TITLE_RE.sub("", line))
+    attrs = (f' title="{title.group(1)}"' if title else "") + (' lineNumbers="true"' if linenums else "")
+    stats["code block attributes -> {% code %}"] += 1
+    return line.rstrip(), f"{{% code{attrs} %}}"
+
+
+def sub_outside_code(rx, repl, text):
+    """rx.sub(repl, text), except inside fenced code blocks and inline code."""
+    out, fence = [], None
+    for line in text.split("\n"):
+        m_f = FENCE_RE.match(line)
+        if m_f:
+            mk = m_f.group(1)
+            if fence is None:
+                fence = (mk[0], len(mk))
+            elif mk[0] == fence[0] and len(mk) >= fence[1]:
+                fence = None
+            out.append(line)
+            continue
+        if fence:
+            out.append(line)
+            continue
+        parts, pos = [], 0
+        for m in CODE_SPAN_RE.finditer(line):
+            parts += [rx.sub(repl, line[pos:m.start()]), m.group(0)]
+            pos = m.end()
+        parts.append(rx.sub(repl, line[pos:]))
+        out.append("".join(parts))
+    return "\n".join(out)
 
 
 def has_annotation_list(lines, opening_fence_index, fence):
@@ -299,14 +361,17 @@ def rebase_included(content):
     return REL_RE.sub(fix, content)
 
 
-def inline_includes(text, repo_root, depth=0):
+def inline_includes(text, repo_root, depth=0, skip_generated=False):
     def raw(rel):
         content = (repo_root / rel).read_text(encoding="utf-8").rstrip("\n")
-        content = inline_includes(content, repo_root, depth + 1) if depth < 5 else content
+        content = inline_includes(content, repo_root, depth + 1, skip_generated) if depth < 5 else content
         return rebase_included(content) if depth == 0 else content
 
     def repl(m):
         rel = m.group(1)
+        if skip_generated and GENERATED_INCLUDE_RE.search(rel):
+            stats["generated includes left as is (generators to adapt)"] += 1
+            return m.group(0)
         if not (repo_root / rel).exists():
             stats["includes not found"] += 1
             print(f"  ! {CURRENT[0]}: include not found: {rel}", file=sys.stderr)
@@ -324,14 +389,16 @@ def inline_includes(text, repo_root, depth=0):
 
     if depth == 0:
         text = MARKED_RE.sub(refresh, text)
-    return INCLUDE_RE.sub(repl, text)
+    return sub_outside_code(INCLUDE_RE, repl, text)
 
 
 def gitbook_includes(text, path, docs_root, repo_root):
-    """{!_shared_content/x.md!} -> {% include "<relative>/.gitbook/includes/x.md" %}.
+    """{!_shared_content/a/x.md!} -> {% include "<relative>/.gitbook/includes/a-x.md" %}.
 
     The included file (hand-written) is converted and written to the .gitbook/includes/ folder of the
     GitBook section (first folder under docs_root), where GitBook reads it as reusable content.
+    Its name is built from its whole path under _shared_content/, so that files with the same name in
+    different folders (ioccollections.md, misp.md...) never share a reusable content.
     A nested include is copied into the reusable content. Generated includes are left as is.
     """
     rel = path.relative_to(docs_root)
@@ -347,18 +414,28 @@ def gitbook_includes(text, path, docs_root, repo_root):
             stats["includes not found"] += 1
             print(f"  ! {CURRENT[0]}: include not found: {src}", file=sys.stderr)
             return m.group(0)
-        target = includes_dir / Path(src).name
+        target = includes_dir / reusable_name(src)
+        if SOURCES.setdefault(target, src) != src:
+            raise SystemExit(f"{src} and {SOURCES[target]} would share {target}: rename one of them")
         if target not in REUSABLE:
             page, CURRENT[0] = CURRENT[0], target.relative_to(docs_root).as_posix()
             content = (repo_root / src).read_text(encoding="utf-8").rstrip("\n")
-            content = inline_includes(content, repo_root, depth=1)
+            content = inline_includes(content, repo_root, depth=1, skip_generated=True)
             content = "\n".join(convert_blocks(content.split("\n")))
             REUSABLE[target] = convert_inline(content, target, docs_root) + "\n"
             CURRENT[0] = page
         stats["includes -> GitBook reusable content {% include %}"] += 1
         link = os.path.relpath(target, path.parent).replace(os.sep, "/")
         return f'{{% include "{link}" %}}'
-    return INCLUDE_RE.sub(repl, text)
+    return sub_outside_code(INCLUDE_RE, repl, text)
+
+
+def reusable_name(src):
+    """_shared_content/cti/ioccollections.md -> cti-ioccollections.md (flat: one file per source)."""
+    parts = Path(src).parts
+    if parts and parts[0] == "_shared_content":
+        parts = parts[1:]
+    return "-".join(parts)
 
 
 def convert(text, path, docs_root, repo_root, do_includes, do_gitbook_includes=False):

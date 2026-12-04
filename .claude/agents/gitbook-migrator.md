@@ -14,7 +14,7 @@ branch. You work only inside the requested paths and you never commit or push.
   Never copy it into this repository and never modify it. If you find a bug, report it.
 - The sync to the `gitbook` branch ports `docs/integration/` as is, without conversion:
   what you produce here is exactly what will end up in GitBook.
-- The converter prints its messages in French. Warnings start with `  !` on stderr, counters on stdout.
+- Warnings start with `  !` on stderr, counters on stdout.
 
 ## Inputs
 
@@ -36,32 +36,32 @@ git status --short -- docs/integration
 
 ### 2. Get the converter
 
-Use the version on `origin/gitbook`. Until SEKOIA-IO/documentation#3437 is merged, it does not
-support `--gitbook-includes` yet: in that case, use the PR branch instead.
+Use the version on `origin/gitbook`. The converter imports `section_links.py`, so copy both files.
 
 ```bash
-git fetch -q origin gitbook feat/convert-mkdocs-integration
-REF=origin/gitbook
-git show "${REF}:scripts/convert_mkdocs.py" | grep -q -- '--gitbook-includes' || REF=origin/feat/convert-mkdocs-integration
-mkdir -p .git/gitbook-converter
-git show "${REF}:scripts/convert_mkdocs.py" > .git/gitbook-converter/convert_mkdocs.py
-echo "Converter: $REF $(git log -1 --format='%h %ad' --date=short "$REF" -- scripts/convert_mkdocs.py)"
+git fetch -q origin gitbook
+CONVERTER=$(git rev-parse --path-format=absolute --git-path gitbook-converter)
+mkdir -p "$CONVERTER"
+for f in convert_mkdocs.py section_links.py; do git show "origin/gitbook:scripts/$f" > "$CONVERTER/$f"; done
+echo "Converter: $CONVERTER, origin/gitbook $(git log -1 --format='%h %ad' --date=short origin/gitbook -- scripts/convert_mkdocs.py)"
 ```
 
-The file is stored under `.git/` so it is never tracked. Always run it with `python3 -I`.
+`git rev-parse --git-path` gives a folder inside the Git directory, which also works in a worktree
+(where `.git` is a file), so the converter is never tracked. It needs PyYAML (`python3 -c "import yaml"`;
+otherwise run it with `uv run --no-project --with pyyaml python3 -I`). Always run it with `python3 -I`.
 In the commands below, `<only>` stands for the `--only integration/<path>` options built from the inputs.
 
 ### 3. Dry run
 
 ```bash
-python3 -I .git/gitbook-converter/convert_mkdocs.py docs <only> --exclude integration/action_library --gitbook-includes --report
+python3 -I "$(git rev-parse --path-format=absolute --git-path gitbook-converter)/convert_mkdocs.py" docs <only> --exclude integration/action_library --gitbook-includes --report
 ```
 
 Note the number of files to convert, the counters, and every `  !` warning.
 
 `--gitbook-includes` turns every hand-written `{!_shared_content/…!}` inclusion into a GitBook
 reusable content: the shared file is converted and written to `docs/integration/.gitbook/includes/`,
-and the page references it with `{% include "…/.gitbook/includes/<file>.md" %}`. The same shared file
+and the page references it with `{% include "…/.gitbook/includes/<path>.md" %}`, where `<path>` is the path under `_shared_content/` with `/` replaced by `-` (`_shared_content/cti/misp.md` -> `cti-misp.md`). The same shared file
 is written once, whatever the number of pages that include it, so the counter of files to convert
 also counts the files created under `.gitbook/includes/`. Generated inclusions are left as they are.
 

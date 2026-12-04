@@ -14,6 +14,7 @@ def reset_state():
     cm.stats.clear()
     cm.ANNOTATED.clear()
     cm.REUSABLE.clear()
+    cm.SOURCES.clear()
     cm.CURRENT[0] = "test.md"
 
 
@@ -40,6 +41,27 @@ def test_collapsible():
     assert blocks('??? example "Log"\n    line') == (
         "<details>\n<summary>Log</summary>\n\nline\n\n</details>"
     )
+
+
+def test_open_collapsible():
+    assert blocks('???+ note "Open"\n    line').startswith("<details open>\n<summary>Open</summary>")
+
+
+@pytest.mark.parametrize("head", ['!!! note inline "Side"', '!!! note inline end "Side"'])
+def test_admonition_modifiers_are_ignored(head):
+    assert blocks(f"{head}\n    x") == '{% hint style="info" %}\n**Side**\n\nx\n{% endhint %}'
+
+
+def test_code_block_attributes():
+    text = '```python title="run.py" linenums="1" hl_lines="2"\nprint(1)\n```'
+    assert blocks(text) == '{% code title="run.py" lineNumbers="true" %}\n```python\nprint(1)\n```\n{% endcode %}'
+    assert cm.stats["hl_lines removed from code blocks (no GitBook equivalent)"] == 1
+    assert blocks(blocks(text)) == blocks(text)
+
+
+def test_code_block_attributes_in_admonition():
+    out = blocks('!!! note\n    ```bash title="x"\n    ls\n    ```')
+    assert '{% code title="x" %}\n```bash\nls\n```\n{% endcode %}' in out
 
 
 def test_tabs_are_grouped():
@@ -109,6 +131,11 @@ def test_annotation_markers_are_kept_without_annotation_list():
 def test_annotation_list_is_detected_after_blank_lines_and_in_admonition():
     text = "!!! note\n    ```\n    a  # (1)\n    ```\n\n\n    1. Note A"
     assert "a\n" in blocks(text) and "# (1)" not in blocks(text)
+
+
+def test_unconverted_admonition_is_reported(capsys):
+    cm.report_to_review('!!! note "a" "b"\n    x')
+    assert cm.stats["to fix by hand: unconverted admonitions"] == 1
 
 
 def test_report_to_review(capsys):
@@ -184,22 +211,56 @@ def shared(docs):
     return page
 
 
+def test_includes_in_code_are_kept(docs):
+    root = docs.parent / "_shared_content"
+    root.mkdir()
+    (root / "x.md").write_text("X\n")
+    text = "```\n{!_shared_content/x.md!}\n```\n`{!_shared_content/x.md!}` {!_shared_content/x.md!}"
+    out = cm.inline_includes(text, docs.parent)
+    assert out.startswith("```\n{!_shared_content/x.md!}\n```\n`{!_shared_content/x.md!}` <!-- include:")
+
+
 def test_gitbook_includes_write_reusable_content(shared, docs):
     run(docs, "--only", "integration", "--gitbook-includes", "--write")
     assert shared.read_text() == (
-        '{% include "../.gitbook/includes/detection.md" %}\n\n'
+        '{% include "../.gitbook/includes/integration-detection.md" %}\n\n'
         "{!_shared_content/integration/generated/x.md!}\n\n"
-        '{% include "../.gitbook/includes/outer.md" %}\n'
+        '{% include "../.gitbook/includes/integration-outer.md" %}\n'
     )
     includes = docs / "integration" / ".gitbook" / "includes"
-    assert (includes / "detection.md").read_text() == (
+    assert (includes / "integration-detection.md").read_text() == (
         '## Detection\n\n{% hint style="info" %}\nSee [events](../../../xdr/events.md).\n{% endhint %}\n'
     )
     # nested inclusion: copied into the reusable content, no reusable content inside another one
-    assert "{% include" not in (includes / "outer.md").read_text()
-    assert "{% hint" in (includes / "outer.md").read_text()
+    assert "{% include" not in (includes / "integration-outer.md").read_text()
+    assert "{% hint" in (includes / "integration-outer.md").read_text()
     assert cm.stats["includes -> GitBook reusable content {% include %}"] == 2
     assert cm.stats["generated includes left as is (generators to adapt)"] == 1
+
+
+def test_gitbook_includes_same_name_in_two_folders(docs):
+    root = docs.parent / "_shared_content"
+    for d in ("a", "b"):
+        (root / d).mkdir(parents=True)
+        (root / d / "x.md").write_text(f"from {d}\n")
+    page = docs / "integration" / "page.md"
+    page.write_text("{!_shared_content/a/x.md!}\n\n{!_shared_content/b/x.md!}\n")
+    run(docs, "--only", "integration", "--gitbook-includes", "--write")
+    includes = docs / "integration" / ".gitbook" / "includes"
+    assert (includes / "a-x.md").read_text() == "from a\n"
+    assert (includes / "b-x.md").read_text() == "from b\n"
+
+
+def test_gitbook_includes_keep_nested_generated_include(docs):
+    root = docs.parent / "_shared_content"
+    (root / "generated").mkdir(parents=True)
+    (root / "generated" / "g.md").write_text("generated\n")
+    (root / "outer.md").write_text("Outer\n\n{!_shared_content/generated/g.md!}\n")
+    (docs / "integration" / "page.md").write_text("{!_shared_content/outer.md!}\n")
+    run(docs, "--only", "integration", "--gitbook-includes", "--write")
+    assert (docs / "integration" / ".gitbook" / "includes" / "outer.md").read_text() == (
+        "Outer\n\n{!_shared_content/generated/g.md!}\n"
+    )
 
 
 def test_gitbook_includes_dry_run_writes_nothing(shared, docs, capsys):
