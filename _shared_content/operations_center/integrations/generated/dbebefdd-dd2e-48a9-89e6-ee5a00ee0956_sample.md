@@ -40,6 +40,15 @@ In this section, you will find examples of raw logs as generated natively by the
 
 
 
+=== "event_04_001"
+
+
+    ```json
+	<14>1 2026-12-02T15:04:45.297577+01:00 VEEAM-SRV01 Veeam_MP - - [origin enterpriseId="31023"] [INF] [categoryId=0 instanceId=32120 JobID="3f2a9c1e-7b4d-4e8a-9c21-5d6e7f8a9b0c" JobType="0" Platform="N\A" JobName="Backup Job 1" ChangesXML="<changes><object id="a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"><Property internal="Name" collection="False" type="String">VM-PROXY01</Property></object></changes>" UserName="example.com\admin" VbrHostName="VEEAM-SRV01" VbrVersion="13.1.1.18" Version="1" Description="'1' objects has been deleted for 'Backup Job 1'."]
+    ```
+
+
+
 === "event_05"
 
 

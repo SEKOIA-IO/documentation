@@ -53,9 +53,6 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "veeam": {
             "instance": {
                 "id": 31000
-            },
-            "job": {
-                "object": "\"<changes><object><property"
             }
         }
     }
@@ -94,9 +91,6 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "veeam": {
             "instance": {
                 "id": 31000
-            },
-            "job": {
-                "object": "<changes><object /></changes>"
             }
         }
     }
@@ -171,8 +165,61 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             "job": {
                 "id": "11111111-2222-4333-4444-555555555555",
                 "name": "Agent Backup Job 1",
-                "object": "\"<changes><object",
+                "object": "11111111-2222-4333-4444-555555555555",
                 "type": "12003"
+            }
+        }
+    }
+    	
+	```
+
+
+=== "event_04_001.json"
+
+    ```json
+	
+    {
+        "message": "<14>1 2026-12-02T15:04:45.297577+01:00 VEEAM-SRV01 Veeam_MP - - [origin enterpriseId=\"31023\"] [INF] [categoryId=0 instanceId=32120 JobID=\"3f2a9c1e-7b4d-4e8a-9c21-5d6e7f8a9b0c\" JobType=\"0\" Platform=\"N\\A\" JobName=\"Backup Job 1\" ChangesXML=\"<changes><object id=\"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d\"><Property internal=\"Name\" collection=\"False\" type=\"String\">VM-PROXY01</Property></object></changes>\" UserName=\"example.com\\admin\" VbrHostName=\"VEEAM-SRV01\" VbrVersion=\"13.1.1.18\" Version=\"1\" Description=\"'1' objects has been deleted for 'Backup Job 1'.\"]",
+        "event": {
+            "category": [
+                "configuration"
+            ],
+            "reason": "'1' objects has been deleted for 'Backup Job 1'.",
+            "type": [
+                "deletion"
+            ]
+        },
+        "log": {
+            "level": "INF"
+        },
+        "observer": {
+            "hostname": "VEEAM-SRV01",
+            "product": "Veeam Backup & Replication",
+            "vendor": "Veeam",
+            "version": "13.1.1.18"
+        },
+        "related": {
+            "hosts": [
+                "VEEAM-SRV01"
+            ],
+            "user": [
+                "admin"
+            ]
+        },
+        "user": {
+            "domain": "example.com",
+            "name": "admin"
+        },
+        "veeam": {
+            "instance": {
+                "id": 32120
+            },
+            "job": {
+                "id": "3f2a9c1e-7b4d-4e8a-9c21-5d6e7f8a9b0c",
+                "name": "Backup Job 1",
+                "object": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+                "object_name": "VM-PROXY01",
+                "type": "0"
             }
         }
     }
@@ -215,7 +262,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             "job": {
                 "id": "11111111-2222-4333-4444-555555555555",
                 "name": "Agent Backup Job 1",
-                "object": "\"<changes><object",
+                "object": "11111111-2222-4333-4444-555555555555",
                 "type": "12003"
             }
         }
@@ -358,7 +405,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             "job": {
                 "id": "11111111-2222-4333-4444-555555555555",
                 "name": "Agent Backup Job 1 - 127.0.0.1",
-                "object": "\"<changes><object",
+                "object": "11111111-2222-4333-4444-555555555555",
                 "type": "12000"
             }
         }
@@ -464,9 +511,6 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "veeam": {
             "instance": {
                 "id": 42290
-            },
-            "job": {
-                "object": "\"<changes><object><property"
             }
         }
     }
@@ -1032,6 +1076,7 @@ The following table lists the fields that are extracted, normalized under the EC
 |`event.type` | `keyword` | Event type. The third categorization field in the hierarchy. |
 |`host.ip` | `ip` | Host ip addresses. |
 |`host.name` | `keyword` | Name of the host. |
+|`log.level` | `keyword` | Log level of the log event. |
 |`observer.hostname` | `keyword` | Hostname of the observer. |
 |`observer.name` | `keyword` | Custom name of the observer. |
 |`observer.product` | `keyword` | The product name of the observer. |
@@ -1044,6 +1089,7 @@ The following table lists the fields that are extracted, normalized under the EC
 |`veeam.job.id` | `keyword` | Job identifier |
 |`veeam.job.name` | `keyword` | Job name |
 |`veeam.job.object` | `keyword` | Job object |
+|`veeam.job.object_name` | `keyword` | Display name of the object (VM, container, tag, computer, share, protection group...) affected by the job change |
 |`veeam.job.type` | `keyword` | Job type |
 |`veeam.protection.group.id` | `keyword` | ID of the protection group |
 |`veeam.protection.group.name` | `keyword` | Name of the protection group |
