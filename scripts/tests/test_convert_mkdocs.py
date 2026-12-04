@@ -1,4 +1,4 @@
-"""Tests for scripts/convert_mkdocs.py. Run with: uvx pytest scripts/tests"""
+"""Tests for scripts/convert_mkdocs.py. Run with: uvx --with pyyaml pytest scripts/tests"""
 import sys
 from pathlib import Path
 
@@ -57,6 +57,16 @@ def test_code_block_attributes():
     assert blocks(text) == '{% code title="run.py" lineNumbers="true" %}\n```python\nprint(1)\n```\n{% endcode %}'
     assert cm.stats["hl_lines removed from code blocks (no GitBook equivalent)"] == 1
     assert blocks(blocks(text)) == blocks(text)
+
+
+def test_code_block_without_closing_fence_is_left_alone(capsys):
+    text = '```python title="x"\nprint(1)\n'
+    assert blocks(text) == text
+    assert cm.stats["code blocks without a closing fence (attributes kept, fix by hand)"] == 1
+
+
+def test_linenums_inside_title_is_not_an_attribute():
+    assert blocks('```bash title="show linenums"\nls\n```').startswith('{% code title="show linenums" %}')
 
 
 def test_code_block_attributes_in_admonition():
@@ -136,6 +146,15 @@ def test_annotation_list_is_detected_after_blank_lines_and_in_admonition():
 def test_unconverted_admonition_is_reported(capsys):
     cm.report_to_review('!!! note "a" "b"\n    x')
     assert cm.stats["to fix by hand: unconverted admonitions"] == 1
+
+
+def test_report_line_numbers_follow_the_file_on_disk(docs, capsys):
+    page = docs / "integration" / "p.md"
+    page.write_text("!!! note\n    a\n\n!!! note\n    b\n\nx <br>\n")
+    run(docs, "--only", "integration", "--report")
+    assert "integration/p.md:7: to fix by hand (<br> tags)" in capsys.readouterr().err
+    run(docs, "--only", "integration", "--report", "--write")
+    assert "integration/p.md:9: to fix by hand (<br> tags)" in capsys.readouterr().err
 
 
 def test_report_to_review(capsys):
@@ -249,6 +268,21 @@ def test_gitbook_includes_same_name_in_two_folders(docs):
     includes = docs / "integration" / ".gitbook" / "includes"
     assert (includes / "a-x.md").read_text() == "from a\n"
     assert (includes / "b-x.md").read_text() == "from b\n"
+
+
+def test_gitbook_includes_collision_writes_nothing(docs):
+    root = docs.parent / "_shared_content"
+    (root / "a-b").mkdir(parents=True)
+    (root / "a" / "b-x.md").parent.mkdir(parents=True)
+    (root / "a-b" / "x.md").write_text("one\n")
+    (root / "a" / "b-x.md").write_text("two\n")
+    p1 = docs / "integration" / "p1.md"
+    p1.write_text("{!_shared_content/a-b/x.md!}\n")
+    (docs / "integration" / "p2.md").write_text("{!_shared_content/a/b-x.md!}\n")
+    with pytest.raises(SystemExit):
+        run(docs, "--only", "integration", "--gitbook-includes", "--write")
+    assert p1.read_text() == "{!_shared_content/a-b/x.md!}\n"
+    assert not (docs / "integration" / ".gitbook").exists()
 
 
 def test_gitbook_includes_keep_nested_generated_include(docs):

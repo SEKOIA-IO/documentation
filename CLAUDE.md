@@ -7,6 +7,9 @@
 - `main` keeps feeding the production MkDocs site until the cutover.
 - The Integrations team works on `gitbook-migration-tooling`, scope `docs/integration/`.
   NEVER modify `docs/integration/` or `_shared_content/integration/` without asking me.
+  Exception: the `gitbook-migrator` agent (`.claude/agents/`), when asked to migrate given paths,
+  runs the converter with `--write` on those paths and fixes the `_shared_content/integration/`
+  sources it reports, on a migration branch (never `main` nor `gitbook`), without committing.
 - `gitbook` branch: connected to GitBook through Git Sync. The structure (renames, page order,
   SUMMARY.md) is driven FROM GITBOOK. Planned example: `xdr` renamed to `defend`.
 

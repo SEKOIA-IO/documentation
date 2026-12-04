@@ -103,7 +103,13 @@ Work from the warnings of steps 3 and 4:
 | `symlink` | Do not change anything. Report it. |
 | `include not found` | The `{!…!}` points to a file that does not exist in `_shared_content/`. Keep the line and report it. |
 
-Warnings on a file under `.gitbook/includes/` are fixed in that file, once, not in the pages that include it.
+Warnings on a file under `.gitbook/includes/` are never fixed in that file: the converter regenerates it
+from its source on every run, so the fix would be lost at the next folder. Fix the source under
+`_shared_content/integration/` instead (the warning names it), then run the converter again (step 4).
+A fix in `_shared_content/` must stay valid MkDocs Markdown (bold, lists, Markdown tables...):
+never write GitBook syntax (`{% hint %}`, `{% tabs %}`, `{% embed %}`) there, because the file still
+feeds the MkDocs site on `main`. When a warning can only be fixed with GitBook syntax, keep the
+source as it is and report it.
 
 You change the syntax, never the wording, except for the annotation lists described above.
 
@@ -117,11 +123,12 @@ that remain must all be items you chose to keep and will list in your report.
 - The generated `{!_shared_content/…!}` inclusions left by the converter (paths containing `generated`
   or `do_not_edit`): generated intakes are handled in SekoiaLab/integration#1839, asset connectors
   in #1840. Never inline them and never turn them into reusable content by hand.
-- `_shared_content/` itself: the reusable contents are copies written under `docs/integration/.gitbook/includes/`,
-  the source files stay where they are until the MkDocs site is switched off.
+- `_shared_content/` outside `_shared_content/integration/`, and anything under `_shared_content/` other than
+  the hand-written files the converter reported: they belong to other teams or to the generators.
 - `docs/integration/action_library/` and any generated content: it is fixed in the generators.
 - The front matter (`uuid`, `type`, `name`…): used for the UUID-based redirects (#1838).
-- Any file outside the requested paths, including `_shared_content/`, `mkdocs.yml` and the scripts.
+- Any file outside the requested paths, except the `_shared_content/integration/` sources named by the
+  warnings; never `mkdocs.yml` nor the scripts.
 - Git: no commit, no push, no stash, no branch change, no `git checkout --` on files you did not change.
 
 ## Final report
@@ -130,8 +137,10 @@ End with a short report, in this order:
 1. Paths processed, converter ref used, number of files changed.
 2. The converter counters from the `--write` run.
 3. The fixes made by hand, file by file, one line each.
-4. The reusable contents created or updated under `docs/integration/.gitbook/includes/`, one line each.
-5. What is left and why: generated inclusions, symbolic links, local videos, complex HTML tables, broken links.
-6. Converter bugs, if any, with the source snippet and the wrong output.
-7. The output of the final dry run.
-8. The command to review your work: `git diff -- <paths> docs/integration/.gitbook/includes`.
+4. The `_shared_content/integration/` files you changed, one line each: they also have to go to `main`
+   in a separate PR, so the sync carries the same change to both branches.
+5. The reusable contents created or updated under `docs/integration/.gitbook/includes/`, one line each.
+6. What is left and why: generated inclusions, symbolic links, local videos, complex HTML tables, broken links.
+7. Converter bugs, if any, with the source snippet and the wrong output.
+8. The output of the final dry run.
+9. The command to review your work: `git diff -- <paths> docs/integration/.gitbook/includes _shared_content/integration`.

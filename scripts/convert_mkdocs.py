@@ -131,9 +131,14 @@ def convert_blocks(lines):
             mk = m_f.group(1)
             if fence is None:
                 fence = (mk[0], len(mk))
-                annotated = has_annotation_list(lines, i, fence)
+                closing = closing_fence_index(lines, i, fence)
+                annotated = has_annotation_list(lines, closing)
                 line = re.sub(r'\s*\{\s*\.annotate\s*\}', '', line)
                 line, code_open = fence_attributes(line)
+                if code_open and closing is None:
+                    stats["code blocks without a closing fence (attributes kept, fix by hand)"] += 1
+                    print(f"  ! {CURRENT[0]}: code block without a closing fence: {line.strip()[:80]}", file=sys.stderr)
+                    code_open, line = None, lines[i]
                 if code_open:
                     out.append(line[:len(line) - len(line.lstrip())] + code_open)
                     wrapped = True
@@ -204,7 +209,7 @@ def fence_attributes(line):
     """Opening fence: moves title= / linenums to a GitBook {% code %} block, drops hl_lines.
     Returns the cleaned fence line and the {% code %} opening tag (or None)."""
     title = FENCE_TITLE_RE.search(line)
-    linenums = FENCE_LINENUMS_RE.search(line)
+    linenums = FENCE_LINENUMS_RE.search(FENCE_TITLE_RE.sub("", line))
     if FENCE_HL_RE.search(line):
         line = FENCE_HL_RE.sub("", line)
         stats["hl_lines removed from code blocks (no GitBook equivalent)"] += 1
@@ -241,17 +246,19 @@ def sub_outside_code(rx, repl, text):
     return "\n".join(out)
 
 
-def has_annotation_list(lines, opening_fence_index, fence):
+def closing_fence_index(lines, opening_fence_index, fence):
+    """Index of the fence that closes the one opened at opening_fence_index, or None."""
     fence_char, fence_len = fence
+    for j in range(opening_fence_index + 1, len(lines)):
+        match = FENCE_RE.match(lines[j])
+        if match and match.group(1)[0] == fence_char and len(match.group(1)) >= fence_len:
+            return j
+    return None
 
-    def closes_fence(line):
-        match = FENCE_RE.match(line)
-        return bool(match) and match.group(1)[0] == fence_char and len(match.group(1)) >= fence_len
 
-    closing_fence_index = opening_fence_index + 1
-    while closing_fence_index < len(lines) and not closes_fence(lines[closing_fence_index]):
-        closing_fence_index += 1
-
+def has_annotation_list(lines, closing_fence_index):
+    if closing_fence_index is None:
+        return False
     next_text_index = closing_fence_index + 1
     while next_text_index < len(lines) and lines[next_text_index].strip() == "":
         next_text_index += 1
@@ -283,7 +290,8 @@ def convert_keys(line):
 
 
 def report_to_review(text):
-    """Reports (without changing it) the syntax the script cannot convert, outside code blocks."""
+    """Reports (without changing it) the syntax the script cannot convert, outside code blocks.
+    Run it on the text as it is on disk, so the line numbers can be followed."""
     fence = None
     for n, line in enumerate(text.split("\n"), 1):
         m_f = FENCE_RE.match(line)
@@ -297,7 +305,8 @@ def report_to_review(text):
         if fence:
             continue
         for label, rx in TO_REVIEW.items():
-            if rx.search(line):
+            # What the converter handles itself is not reported: parsable admonitions, link attributes
+            if rx.search(ATTR_RE.sub(r"\1", line)) and not ADMON_RE.match(line):
                 stats[f"to fix by hand: {label}"] += 1
                 print(f"  ! {CURRENT[0]}:{n}: to fix by hand ({label}): {line.strip()[:100]}", file=sys.stderr)
 
@@ -491,7 +500,7 @@ def main(argv=None):
                 if not p.is_symlink() and any(f"<!-- include:{r} -->" in p.read_text(encoding="utf-8") for r in shared):
                     files.append(p.absolute())
             files = sorted(set(files))
-    changed = []
+    changed, pages = [], []
     for path in files:
         path = path.absolute()
         rel = path.relative_to(docs_root).as_posix()
@@ -509,14 +518,20 @@ def main(argv=None):
         crlf = "\r\n" in original
         new = convert(original.replace("\r\n", "\n"), path, docs_root, args.repo_root.resolve(),
                       args.inline_includes, args.gitbook_includes)
-        if args.report:
-            report_to_review(new)
         if crlf:
             new = new.replace("\n", "\r\n")
+        pages.append((path, rel, original, new))
+
+    # Pages are written only now: a reusable content name collision above stops the run
+    # before any page points to a file that would never be written.
+    for path, rel, original, new in pages:
+        CURRENT[0] = rel
         if new != original:
             changed.append(rel)
             if args.write:
                 path.write_bytes(new.encode("utf-8"))
+        if args.report:
+            report_to_review(new if args.write else original)
 
     for target, content in sorted(REUSABLE.items()):
         rel = target.relative_to(docs_root).as_posix()
