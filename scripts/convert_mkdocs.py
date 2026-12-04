@@ -6,16 +6,31 @@ Idempotent: safe to re-run (content already converted is no longer detected).
 
 Conversions:
   !!! type "Title"         -> {% hint style="..." %}   (title kept in bold)
-  ??? type "Title"         -> <details><summary>Title</summary> ... </details>
+  ??? type "Title"         -> <details><summary>Title</summary> ... </details>   (???+ -> <details open>)
   === "Tab"                -> {% tabs %}{% tab title="Tab" %} ... {% endtabs %}
   ![img](x){: style=...}   -> ![img](x)                (MkDocs attributes removed)
   ](/xdr/page.md)          -> ](../../xdr/page.md)     (absolute links -> relative)
   {!_shared_content/x.md!} -> content of the included file (--inline-includes option)
+  {!_shared_content/a/x.md!} -> {% include "../.gitbook/includes/a-x.md" %} (--gitbook-includes option:
+                              GitBook reusable content, generated includes are left as is)
+  ++ctrl+c++               -> `Ctrl+C`
+  code  # (1)              -> code                     (annotation markers removed, the list is kept)
+  ```py title="x" linenums -> {% code title="x" lineNumbers="true" %} ... {% endcode %}  (hl_lines dropped)
+
+The line endings (LF or CRLF) of each file are preserved.
+
+{!...!} inside code blocks and inline code is left as is.
+
+What has to be fixed by hand (HTML with style, <br>, <table>, <iframe>/<video>,
+attributes outside links, admonitions the script cannot parse) is listed in the report, file by file, without being changed.
 
 Usage:
   python scripts/convert_mkdocs.py docs/ --exclude integration            # dry run
   python scripts/convert_mkdocs.py docs/ --exclude integration --write
   python scripts/convert_mkdocs.py docs/ --since gitbook-last-sync --write  # changed files only
+
+  # Integration team usage:
+  python scripts/convert_mkdocs.py docs/ --only integration --exclude integration/action_library
 """
 import argparse
 import os
@@ -34,10 +49,14 @@ HINT_STYLE = {
     "note": "info", "info": "info", "abstract": "info", "summary": "info", "example": "info",
     "quote": "info", "question": "info", "alternative": "info",
     "tip": "success", "tips": "success", "success": "success", "check": "success", "done": "success",
+    "information": "info", "prerequisites": "info",
     "warning": "warning", "important": "warning", "caution": "warning", "attention": "warning",
+    "warn": "warning", "disclaimer": "warning",
     "danger": "danger", "error": "danger", "failure": "danger", "bug": "danger",
 }
-ADMON_RE = re.compile(r'^(?P<ind>[ \t]*)(?P<mark>!!!|\?\?\?\+?)\s*(?P<type>[\w-]+)?\s*(?:"(?P<title>[^"]*)")?\s*$')
+# Modifiers "inline" / "inline end" (side placement) have no GitBook equivalent: ignored
+ADMON_RE = re.compile(r'^(?P<ind>[ \t]*)(?P<mark>!!!|\?\?\?\+?)\s*(?P<type>[\w-]+)?'
+                      r'(?:\s+inline(?:\s+end)?)?\s*(?:"(?P<title>[^"]*)")?\s*$')
 TAB_RE = re.compile(r'^(?P<ind>[ \t]*)===\+?\s+"(?P<title>[^"]*)"\s*$')
 FENCE_RE = re.compile(r'^\s*(`{3,}|~{3,})')
 ATTR_RE = re.compile(r'(\]\([^)]*\))\{[^}\n]*\}')
@@ -46,9 +65,37 @@ INCLUDE_RE = re.compile(r'\{!\s*([^!\s]+)\s*!\}')
 # Included content is wrapped in markers so it can be refreshed
 # when the source file in _shared_content changes (generated content in particular).
 MARKED_RE = re.compile(r'<!-- include:(?P<p>[^ ]+) -->\n.*?\n<!-- endinclude:(?P=p) -->', re.S)
+# pymdownx.keys keyboard shortcuts: ++ctrl+alt+del++
+KEYS_RE = re.compile(r'\+\+([A-Za-z0-9]+(?:\+[A-Za-z0-9]+)*)\+\+')
+# Code annotations (content.code.annotate): "# (1)" or "// (1)!" marker at the end of a line,
+# removed only if the block is followed by its annotation list ("1. ..."), so that
+# ordinary code such as "count // (2)" is left alone
+ANNOT_RE = re.compile(r'\s*(?:#|//)\s*\(\d+\)!?\s*$')
+ANNOT_LIST_RE = re.compile(r'\s*1\.\s+\S')
+# Inline code `...` (or ``...``), left as is by convert_keys
+CODE_SPAN_RE = re.compile(r'(`+).*?\1')
+# Syntax not converted automatically, reported to be fixed by hand (outside code blocks)
+TO_REVIEW = {
+    "HTML with style": re.compile(r'<[a-z][\w-]*\b[^>]*\bstyle=', re.I),
+    "<br> tags": re.compile(r'<br\s*/?>', re.I),
+    "HTML tables": re.compile(r'<table\b', re.I),
+    "<iframe>/<video>": re.compile(r'<(?:iframe|video)\b', re.I),
+    "{: ...} / {#...} attributes outside links": re.compile(r'\{:[^}\n]*\}|\{\s*[#.][\w-][^}\n%]*\}\s*$'),
+    "unconverted admonitions": re.compile(r'^\s*(?:!!!|\?\?\?)'),
+}
+# Fence attributes (pymdownx.highlight): ```py title="x" linenums="1" hl_lines="2 3"
+FENCE_TITLE_RE = re.compile(r'\s*\btitle="([^"]*)"')
+FENCE_LINENUMS_RE = re.compile(r'\s*\blinenums(?:="[^"]*")?')
+FENCE_HL_RE = re.compile(r'\s*\bhl_lines="[^"]*"')
+
+# Includes produced by the generators (intakes: SekoiaLab/integration#1839, asset connectors: #1840)
+GENERATED_INCLUDE_RE = re.compile(r'generated|do_not_edit')
 
 stats = Counter()
+REUSABLE = {}  # reusable content to write (path -> text), --gitbook-includes option
+SOURCES = {}  # reusable content path -> its source under _shared_content, to catch name collisions
 CURRENT = [""]  # current file, for messages
+ANNOTATED = set()  # files already reported for code annotations
 
 
 def indent_width(s):
@@ -84,13 +131,29 @@ def convert_blocks(lines):
             mk = m_f.group(1)
             if fence is None:
                 fence = (mk[0], len(mk))
+                closing = closing_fence_index(lines, i, fence)
+                annotated = has_annotation_list(lines, closing)
+                line = re.sub(r'\s*\{\s*\.annotate\s*\}', '', line)
+                line, code_open = fence_attributes(line)
+                if code_open and closing is None:
+                    stats["code blocks without a closing fence (attributes kept, fix by hand)"] += 1
+                    print(f"  ! {CURRENT[0]}: code block without a closing fence: {line.strip()[:80]}", file=sys.stderr)
+                    code_open, line = None, lines[i]
+                if code_open:
+                    out.append(line[:len(line) - len(line.lstrip())] + code_open)
+                    wrapped = True
+                else:
+                    wrapped = False
             elif mk[0] == fence[0] and len(mk) >= fence[1]:
                 fence = None
+                if wrapped:
+                    out.append(line)
+                    line = line[:len(line) - len(line.lstrip())] + "{% endcode %}"
             out.append(line)
             i += 1
             continue
         if fence:
-            out.append(line)
+            out.append(strip_annotation(line) if annotated else line)
             i += 1
             continue
 
@@ -106,7 +169,8 @@ def convert_blocks(lines):
             body = [ind + b if b else "" for b in convert_blocks(body)]
             if m.group("mark").startswith("???"):
                 summary = title or kind.capitalize()
-                out += [f"{ind}<details>", f"{ind}<summary>{summary}</summary>", ""] + body + ["", f"{ind}</details>"]
+                opening = "<details open>" if m.group("mark") == "???+" else "<details>"
+                out += [f"{ind}{opening}", f"{ind}<summary>{summary}</summary>", ""] + body + ["", f"{ind}</details>"]
                 stats["??? collapsibles"] += 1
             else:
                 style = HINT_STYLE.get(kind, "info")
@@ -136,9 +200,115 @@ def convert_blocks(lines):
             out.append(f"{ind}{{% endtabs %}}")
             continue
 
-        out.append(line)
+        out.append(convert_keys(line))
         i += 1
     return out
+
+
+def fence_attributes(line):
+    """Opening fence: moves title= / linenums to a GitBook {% code %} block, drops hl_lines.
+    Returns the cleaned fence line and the {% code %} opening tag (or None)."""
+    title = FENCE_TITLE_RE.search(line)
+    linenums = FENCE_LINENUMS_RE.search(FENCE_TITLE_RE.sub("", line))
+    if FENCE_HL_RE.search(line):
+        line = FENCE_HL_RE.sub("", line)
+        stats["hl_lines removed from code blocks (no GitBook equivalent)"] += 1
+    if not (title or linenums):
+        return line, None
+    line = FENCE_LINENUMS_RE.sub("", FENCE_TITLE_RE.sub("", line))
+    attrs = (f' title="{title.group(1)}"' if title else "") + (' lineNumbers="true"' if linenums else "")
+    stats["code block attributes -> {% code %}"] += 1
+    return line.rstrip(), f"{{% code{attrs} %}}"
+
+
+def sub_outside_code(rx, repl, text):
+    """rx.sub(repl, text), except inside fenced code blocks and inline code."""
+    out, fence = [], None
+    for line in text.split("\n"):
+        m_f = FENCE_RE.match(line)
+        if m_f:
+            mk = m_f.group(1)
+            if fence is None:
+                fence = (mk[0], len(mk))
+            elif mk[0] == fence[0] and len(mk) >= fence[1]:
+                fence = None
+            out.append(line)
+            continue
+        if fence:
+            out.append(line)
+            continue
+        parts, pos = [], 0
+        for m in CODE_SPAN_RE.finditer(line):
+            parts += [rx.sub(repl, line[pos:m.start()]), m.group(0)]
+            pos = m.end()
+        parts.append(rx.sub(repl, line[pos:]))
+        out.append("".join(parts))
+    return "\n".join(out)
+
+
+def closing_fence_index(lines, opening_fence_index, fence):
+    """Index of the fence that closes the one opened at opening_fence_index, or None."""
+    fence_char, fence_len = fence
+    for j in range(opening_fence_index + 1, len(lines)):
+        match = FENCE_RE.match(lines[j])
+        if match and match.group(1)[0] == fence_char and len(match.group(1)) >= fence_len:
+            return j
+    return None
+
+
+def has_annotation_list(lines, closing_fence_index):
+    if closing_fence_index is None:
+        return False
+    next_text_index = closing_fence_index + 1
+    while next_text_index < len(lines) and lines[next_text_index].strip() == "":
+        next_text_index += 1
+
+    return next_text_index < len(lines) and bool(ANNOT_LIST_RE.match(lines[next_text_index]))
+
+
+def strip_annotation(line):
+    """Removes a code annotation marker; the annotation list below the block is kept."""
+    new = ANNOT_RE.sub("", line)
+    if new != line:
+        stats["code annotations removed (review the list below the block)"] += 1
+        if CURRENT[0] not in ANNOTATED:
+            ANNOTATED.add(CURRENT[0])
+            print(f"  ! {CURRENT[0]}: code annotations removed, review the list below the block", file=sys.stderr)
+    return new
+
+
+def convert_keys(line):
+    def keys(m):
+        stats["++keys++ shortcuts"] += 1
+        return "`" + "+".join(k.capitalize() for k in m.group(1).split("+")) + "`"
+    parts, pos = [], 0
+    for m in CODE_SPAN_RE.finditer(line):
+        parts += [KEYS_RE.sub(keys, line[pos:m.start()]), m.group(0)]
+        pos = m.end()
+    parts.append(KEYS_RE.sub(keys, line[pos:]))
+    return "".join(parts)
+
+
+def report_to_review(text):
+    """Reports (without changing it) the syntax the script cannot convert, outside code blocks.
+    Run it on the text as it is on disk, so the line numbers can be followed."""
+    fence = None
+    for n, line in enumerate(text.split("\n"), 1):
+        m_f = FENCE_RE.match(line)
+        if m_f:
+            mk = m_f.group(1)
+            if fence is None:
+                fence = (mk[0], len(mk))
+            elif mk[0] == fence[0] and len(mk) >= fence[1]:
+                fence = None
+            continue
+        if fence:
+            continue
+        for label, rx in TO_REVIEW.items():
+            # What the converter handles itself is not reported: parsable admonitions, link attributes
+            if rx.search(ATTR_RE.sub(r"\1", line)) and not ADMON_RE.match(line):
+                stats[f"to fix by hand: {label}"] += 1
+                print(f"  ! {CURRENT[0]}:{n}: to fix by hand ({label}): {line.strip()[:100]}", file=sys.stderr)
 
 
 def convert_inline(text, path, docs_root):
@@ -200,14 +370,17 @@ def rebase_included(content):
     return REL_RE.sub(fix, content)
 
 
-def inline_includes(text, repo_root, depth=0):
+def inline_includes(text, repo_root, depth=0, skip_generated=False):
     def raw(rel):
         content = (repo_root / rel).read_text(encoding="utf-8").rstrip("\n")
-        content = inline_includes(content, repo_root, depth + 1) if depth < 5 else content
+        content = inline_includes(content, repo_root, depth + 1, skip_generated) if depth < 5 else content
         return rebase_included(content) if depth == 0 else content
 
     def repl(m):
         rel = m.group(1)
+        if skip_generated and GENERATED_INCLUDE_RE.search(rel):
+            stats["generated includes left as is (generators to adapt)"] += 1
+            return m.group(0)
         if not (repo_root / rel).exists():
             stats["includes not found"] += 1
             print(f"  ! {CURRENT[0]}: include not found: {rel}", file=sys.stderr)
@@ -225,12 +398,60 @@ def inline_includes(text, repo_root, depth=0):
 
     if depth == 0:
         text = MARKED_RE.sub(refresh, text)
-    return INCLUDE_RE.sub(repl, text)
+    return sub_outside_code(INCLUDE_RE, repl, text)
 
 
-def convert(text, path, docs_root, repo_root, do_includes):
+def gitbook_includes(text, path, docs_root, repo_root):
+    """{!_shared_content/a/x.md!} -> {% include "<relative>/.gitbook/includes/a-x.md" %}.
+
+    The included file (hand-written) is converted and written to the .gitbook/includes/ folder of the
+    GitBook section (first folder under docs_root), where GitBook reads it as reusable content.
+    Its name is built from its whole path under _shared_content/, so that files with the same name in
+    different folders (ioccollections.md, misp.md...) never share a reusable content.
+    A nested include is copied into the reusable content. Generated includes are left as is.
+    """
+    rel = path.relative_to(docs_root)
+    section = docs_root / rel.parts[0] if len(rel.parts) > 1 else docs_root
+    includes_dir = section / ".gitbook" / "includes"
+
+    def repl(m):
+        src = m.group(1)
+        if GENERATED_INCLUDE_RE.search(src):
+            stats["generated includes left as is (generators to adapt)"] += 1
+            return m.group(0)
+        if not (repo_root / src).exists():
+            stats["includes not found"] += 1
+            print(f"  ! {CURRENT[0]}: include not found: {src}", file=sys.stderr)
+            return m.group(0)
+        target = includes_dir / reusable_name(src)
+        if SOURCES.setdefault(target, src) != src:
+            raise SystemExit(f"{src} and {SOURCES[target]} would share {target}: rename one of them")
+        if target not in REUSABLE:
+            page, CURRENT[0] = CURRENT[0], target.relative_to(docs_root).as_posix()
+            content = (repo_root / src).read_text(encoding="utf-8").rstrip("\n")
+            content = inline_includes(content, repo_root, depth=1, skip_generated=True)
+            content = "\n".join(convert_blocks(content.split("\n")))
+            REUSABLE[target] = convert_inline(content, target, docs_root) + "\n"
+            CURRENT[0] = page
+        stats["includes -> GitBook reusable content {% include %}"] += 1
+        link = os.path.relpath(target, path.parent).replace(os.sep, "/")
+        return f'{{% include "{link}" %}}'
+    return sub_outside_code(INCLUDE_RE, repl, text)
+
+
+def reusable_name(src):
+    """_shared_content/cti/ioccollections.md -> cti-ioccollections.md (flat: one file per source)."""
+    parts = Path(src).parts
+    if parts and parts[0] == "_shared_content":
+        parts = parts[1:]
+    return "-".join(parts)
+
+
+def convert(text, path, docs_root, repo_root, do_includes, do_gitbook_includes=False):
     if do_includes:
         text = inline_includes(text, repo_root)
+    if do_gitbook_includes:
+        text = gitbook_includes(text, path, docs_root, repo_root)
     text = "\n".join(convert_blocks(text.split("\n")))
     return convert_inline(text, path, docs_root)
 
@@ -243,7 +464,13 @@ def changed_files(ref, root):
     return [(top / f).absolute() for f in out.splitlines() if f.endswith(".md") and (top / f).exists()]
 
 
-def main():
+def in_scope(rel, prefix):
+    """A folder (and all its content) or a specific file."""
+    prefix = prefix.strip("/")
+    return rel == prefix or rel.startswith(prefix + "/")
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("docs_root", type=Path)
     ap.add_argument("--write", action="store_true")
@@ -252,8 +479,15 @@ def main():
     ap.add_argument("--exclude", action="append", default=[], help="subfolder to skip (repeatable)")
     ap.add_argument("--only", action="append", default=[], help="only process this subfolder (repeatable)")
     ap.add_argument("--inline-includes", action="store_true", help="replace {!...!} with the included content")
+    ap.add_argument("--gitbook-includes", action="store_true",
+                    help="replace hand-written {!...!} with a GitBook {%% include %%} "
+                         "(converted file written to the section's .gitbook/includes/); generated includes are kept")
     ap.add_argument("--repo-root", type=Path, default=Path("."), help="base of the {!...!} paths (default: .)")
-    args = ap.parse_args()
+    ap.add_argument("--report", action="store_true",
+                    help="list, file by file, the syntax to fix by hand (HTML, embeds...)")
+    args = ap.parse_args(argv)
+    if args.inline_includes and args.gitbook_includes:
+        ap.error("--inline-includes and --gitbook-includes are mutually exclusive")
 
     docs_root = args.docs_root.absolute()
     files = changed_files(args.since, args.docs_root) if args.since else sorted(docs_root.rglob("*.md"))
@@ -266,25 +500,50 @@ def main():
                 if not p.is_symlink() and any(f"<!-- include:{r} -->" in p.read_text(encoding="utf-8") for r in shared):
                     files.append(p.absolute())
             files = sorted(set(files))
-    changed = []
+    changed, pages = [], []
     for path in files:
         path = path.absolute()
         rel = path.relative_to(docs_root).as_posix()
-        if any(rel.startswith(e.strip("/") + "/") for e in args.exclude):
+        if any(in_scope(rel, e) for e in args.exclude):
             continue
-        if args.only and not any(rel.startswith(o.strip("/") + "/") for o in args.only):
+        if args.only and not any(in_scope(rel, o) for o in args.only):
             continue
         if path.is_symlink():
             stats["symlinks (to replace with real files, not followed)"] += 1
             print(f"  ! symlink: {rel} -> {os.readlink(path)}", file=sys.stderr)
             continue
         CURRENT[0] = rel
-        original = path.read_text(encoding="utf-8")
-        new = convert(original, path, docs_root, args.repo_root.resolve(), args.inline_includes)
+        # Read without normalizing line endings, to keep the CRLF of files that use it
+        original = path.read_bytes().decode("utf-8")
+        crlf = "\r\n" in original
+        new = convert(original.replace("\r\n", "\n"), path, docs_root, args.repo_root.resolve(),
+                      args.inline_includes, args.gitbook_includes)
+        if crlf:
+            new = new.replace("\n", "\r\n")
+        pages.append((path, rel, original, new))
+
+    # Pages are written only now: a reusable content name collision above stops the run
+    # before any page points to a file that would never be written.
+    for path, rel, original, new in pages:
+        CURRENT[0] = rel
         if new != original:
             changed.append(rel)
             if args.write:
-                path.write_text(new, encoding="utf-8")
+                path.write_bytes(new.encode("utf-8"))
+        if args.report:
+            report_to_review(new if args.write else original)
+
+    for target, content in sorted(REUSABLE.items()):
+        rel = target.relative_to(docs_root).as_posix()
+        CURRENT[0] = rel
+        if args.report:
+            report_to_review(content)
+        if target.exists() and target.read_text(encoding="utf-8") == content:
+            continue
+        changed.append(rel)
+        if args.write:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
 
     print(f"{len(changed)} file(s) {'converted' if args.write else 'to convert'}")
     for k, v in sorted(stats.items()):

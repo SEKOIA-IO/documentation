@@ -7,6 +7,9 @@
 - `main` keeps feeding the production MkDocs site until the cutover.
 - The Integrations team works on `gitbook-migration-tooling`, scope `docs/integration/`.
   NEVER modify `docs/integration/` or `_shared_content/integration/` without asking me.
+  Exception: the `gitbook-migrator` agent (`.claude/agents/`), when asked to migrate given paths,
+  runs the converter with `--write` on those paths and fixes the `_shared_content/integration/`
+  sources it reports, on a migration branch (never `main` nor `gitbook`), without committing.
 - `gitbook` branch: connected to GitBook through Git Sync. The structure (renames, page order,
   SUMMARY.md) is driven FROM GITBOOK. Planned example: `xdr` renamed to `defend`.
 
@@ -88,5 +91,20 @@ Any change to these pages must go through the Integrations team's generators.
 
 - `!!!` -> `{% hint style="info|success|warning|danger" %}` ... `{% endhint %}`
 - `???` -> `<details><summary>...</summary>` ... `</details>`
+  (`???+` -> `<details open>`; the `inline` / `inline end` modifiers are ignored)
 - `===` -> `{% tabs %}{% tab title="..." %}` ... `{% endtab %}{% endtabs %}`
+- `++ctrl+c++` -> `` `Ctrl+C` ``
+- Code block `title="..."` / `linenums` -> `{% code title="..." lineNumbers="true" %}` ... `{% endcode %}`; `hl_lines` is dropped.
+- Code annotations (`# (1)` at the end of a line): marker removed, the list below the block is kept.
 - Internal links: relative, to the `.md` file.
+- Hand-written `{!_shared_content/a/x.md!}` -> `{% include "../.gitbook/includes/a-x.md" %}` (`--gitbook-includes`
+  option): the converted file is written to the section's `.gitbook/includes/`, which GitBook reads as
+  reusable content. Generated includes (`generated`, `do_not_edit`) are left as is, nested ones too.
+  `{!...!}` inside code blocks and inline code is never replaced.
+- Line endings (LF/CRLF) are preserved.
+- The rest (HTML with style, `<br>`, `<table>`, `<iframe>`/`<video>`) is not converted:
+  `--report` lists it file by file, to be fixed by hand.
+
+The Integrations team uses the same script on its scope:
+`python3 scripts/convert_mkdocs.py docs --only integration --exclude integration/action_library --gitbook-includes --report`
+(without `--inline-includes`: the generated includes of `docs/integration/` are handled in SekoiaLab/integration#1839 and #1840).
