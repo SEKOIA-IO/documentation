@@ -1,0 +1,5 @@
+root: ./
+
+structure:
+  readme: use_cases_index.md
+  summary: SUMMARY.md

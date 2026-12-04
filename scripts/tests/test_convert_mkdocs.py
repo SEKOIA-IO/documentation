@@ -77,7 +77,7 @@ def test_conversion_is_idempotent():
 ])
 def test_extra_admonition_types(kind, style):
     assert blocks(f"!!! {kind}\n    x").startswith(f'{{% hint style="{style}" %}}')
-    assert not any("inconnu" in k for k in cm.stats)
+    assert not any("unknown" in k for k in cm.stats)
 
 
 def test_keys():
@@ -97,7 +97,7 @@ def test_keys_are_kept_inside_inline_code():
 def test_code_annotations_are_removed():
     text = "```python { .annotate }\nprint(x) # (1)\ny = 2  // (2)!\nz = f(1)  # keep (1) here\n```\n\n1. Prints x"
     assert blocks(text) == "```python\nprint(x)\ny = 2\nz = f(1)  # keep (1) here\n```\n\n1. Prints x"
-    assert cm.stats["annotations de code retirées (liste sous le bloc à relire)"] == 2
+    assert cm.stats["code annotations removed (review the list below the block)"] == 2
 
 
 def test_annotation_markers_are_kept_without_annotation_list():
@@ -114,10 +114,10 @@ def test_annotation_list_is_detected_after_blank_lines_and_in_admonition():
 def test_report_to_review(capsys):
     cm.report_to_review('a <span style="color:red">b</span><br/>\n```\n<br/>\n```\n<iframe src="x">')
     err = capsys.readouterr().err
-    assert "HTML avec style" in err and "balises <br>" in err and "<iframe>/<video>" in err
+    assert "HTML with style" in err and "<br> tags" in err and "<iframe>/<video>" in err
     cm.report_to_review('<img src="x" style="width:50%">\n<a href="y" style="color:red">z</a>')
-    assert cm.stats["à reprendre à la main : HTML avec style"] == 3
-    assert cm.stats["à reprendre à la main : balises <br>"] == 1  # the one in the code block is ignored
+    assert cm.stats["to fix by hand: HTML with style"] == 3
+    assert cm.stats["to fix by hand: <br> tags"] == 1  # the one in the code block is ignored
 
 
 def run(docs, *args):
@@ -198,22 +198,22 @@ def test_gitbook_includes_write_reusable_content(shared, docs):
     # nested inclusion: copied into the reusable content, no reusable content inside another one
     assert "{% include" not in (includes / "outer.md").read_text()
     assert "{% hint" in (includes / "outer.md").read_text()
-    assert cm.stats["inclusions -> contenu réutilisable GitBook {% include %}"] == 2
-    assert cm.stats["inclusions générées laissées telles quelles (générateurs à adapter)"] == 1
+    assert cm.stats["includes -> GitBook reusable content {% include %}"] == 2
+    assert cm.stats["generated includes left as is (generators to adapt)"] == 1
 
 
 def test_gitbook_includes_dry_run_writes_nothing(shared, docs, capsys):
     run(docs, "--only", "integration", "--gitbook-includes")
     assert "{!" in shared.read_text()
     assert not (docs / "integration" / ".gitbook").exists()
-    assert "3 fichier(s) à convertir" in capsys.readouterr().out  # page + 2 reusable contents
+    assert "3 file(s) to convert" in capsys.readouterr().out  # page + 2 reusable contents
 
 
 def test_gitbook_includes_is_idempotent(shared, docs, capsys):
     run(docs, "--only", "integration", "--gitbook-includes", "--write")
     cm.REUSABLE.clear()
     run(docs, "--only", "integration", "--gitbook-includes", "--write")
-    assert "0 fichier(s) convertis" in capsys.readouterr().out
+    assert "0 file(s) converted" in capsys.readouterr().out
 
 
 def test_inline_and_gitbook_includes_are_exclusive(docs):

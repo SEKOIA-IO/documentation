@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Génère SUMMARY.md (la navigation GitBook) à partir de la section `nav` de mkdocs.yml,
-pour retrouver dans GitBook exactement l'arborescence et les titres du site actuel.
+Generates SUMMARY.md (the GitBook navigation) from the `nav` section of mkdocs.yml,
+so that GitBook gets exactly the tree and titles of the current site.
 
-Usage :
+Usage:
   python scripts/build_summary.py --mkdocs mkdocs.yml --docs docs --exclude-section Integrations
 """
 import argparse
@@ -19,7 +19,7 @@ class Loader(yaml.SafeLoader):
     pass
 
 
-Loader.add_multi_constructor("", lambda loader, suffix, node: None)  # ignore les !!python/...
+Loader.add_multi_constructor("", lambda loader, suffix, node: None)  # ignore the !!python/... tags
 
 stubs, missing, used = [], [], set()
 
@@ -71,7 +71,7 @@ def emit(items, docs, depth, out):
             out.append(f"{pad}* [{title}]({v})")
         elif isinstance(v, list):
             index = next((x for x in v if is_page(x) and x.endswith("index.md")), None)
-            if index is None:  # une page enfant qui porte le nom de la section devient la page parente
+            if index is None:  # a child page named after the section becomes the parent page
                 for x in v:
                     page = list(x.values())[0] if isinstance(x, dict) else x
                     if is_page(page) and slug(Path(page).stem) == slug(title):
@@ -80,7 +80,7 @@ def emit(items, docs, depth, out):
             children = [x for x in v if x is not index]
             if isinstance(index, dict):
                 index = list(index.values())[0]
-            if index is None:  # section sans page : GitBook exige une page parente, unique
+            if index is None:  # section without a page: GitBook requires a unique parent page
                 base = f"{common_dir(v)}/{slug(title)}".lstrip("/")
                 index, n = f"{base}.md", 2
                 while index in used or (docs / index).exists():
@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--mkdocs", type=Path, default=Path("mkdocs.yml"))
     ap.add_argument("--docs", type=Path, default=Path("docs"))
     ap.add_argument("--exclude-section", action="append", default=[])
-    ap.add_argument("--create-stubs", action="store_true", help="créer les pages parentes manquantes")
+    ap.add_argument("--create-stubs", action="store_true", help="create the missing parent pages")
     args = ap.parse_args()
 
     nav = yaml.load(args.mkdocs.read_text(encoding="utf-8"), Loader=Loader)["nav"]
@@ -114,20 +114,20 @@ def main():
         emit([entry], args.docs, 0, out)
 
     (args.docs / "SUMMARY.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"{args.docs / 'SUMMARY.md'} : {sum(1 for l in out if l.lstrip().startswith('*'))} entrées")
+    print(f"{args.docs / 'SUMMARY.md'}: {sum(1 for l in out if l.lstrip().startswith('*'))} entries")
     dup = [l for l in out if l.lstrip().startswith("*")]
     targets = [l.rsplit("(", 1)[1].rstrip(")") for l in dup]
     for t in sorted({t for t in targets if targets.count(t) > 1 and not t.startswith("http")}):
-        print(f"  ! fichier référencé plusieurs fois (interdit dans GitBook) : {t}")
+        print(f"  ! file referenced more than once (not allowed in GitBook): {t}")
     if stubs and not args.create_stubs:
-        print(f"  ! {len(stubs)} page(s) parente(s) à créer pour les sections sans page — relancer avec --create-stubs")
+        print(f"  ! {len(stubs)} parent page(s) to create for sections without a page; re-run with --create-stubs")
     for p in missing:
-        print(f"  ! fichier de la nav introuvable : {p}")
+        print(f"  ! nav file not found: {p}")
     for p, t in stubs:
         if args.create_stubs:
             (args.docs / p).parent.mkdir(parents=True, exist_ok=True)
             (args.docs / p).write_text(f"# {t}\n", encoding="utf-8")
-            print(f"  + page parente créée : {p}")
+            print(f"  + parent page created: {p}")
 
 
 

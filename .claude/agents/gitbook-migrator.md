@@ -92,16 +92,16 @@ Work from the warnings of steps 3 and 4:
 
 | Warning | Fix |
 |---|---|
-| `annotations de code retirées` | The `# (1)` markers were removed, but the numbered list under the code block still refers to them. Rewrite it so it reads on its own, e.g. "1. Will print `{"event_id": "uuid"}`" becomes "The script prints `{"event_id": "uuid"}`." For several items, name the line or variable each one refers to. |
-| `lien introuvable` | Find the right target page (`Glob`, `Grep` on the title) and write a relative link to it. If the page no longer exists, keep the link and report it. |
-| `encadré vide` | The text under `!!!` was not indented in the source: move the text that belongs to it inside the hint. |
-| `HTML avec style` | `<span style="color:…">`: use Markdown (bold, inline code) if the color carries meaning, otherwise keep only the text. |
-| `balises <br>` | Use a line break or a list. Keep `<br>` inside table cells. |
-| `tableaux HTML` | Convert to a Markdown table if it is simple (no merged cells), otherwise keep it and report it. |
+| `code annotations removed` | The `# (1)` markers were removed, but the numbered list under the code block still refers to them. Rewrite it so it reads on its own, e.g. "1. Will print `{"event_id": "uuid"}`" becomes "The script prints `{"event_id": "uuid"}`." For several items, name the line or variable each one refers to. |
+| `link target not found` | Find the right target page (`Glob`, `Grep` on the title) and write a relative link to it. If the page no longer exists, keep the link and report it. |
+| `empty admonition` | The text under `!!!` was not indented in the source: move the text that belongs to it inside the hint. |
+| `HTML with style` | `<span style="color:…">`: use Markdown (bold, inline code) if the color carries meaning, otherwise keep only the text. |
+| `<br> tags` | Use a line break or a list. Keep `<br>` inside table cells. |
+| `HTML tables` | Convert to a Markdown table if it is simple (no merged cells), otherwise keep it and report it. |
 | `<iframe>/<video>` | YouTube or other external pages: `{% embed url="https://…" %}`. `<video>` pointing to a local file: keep it and report it. |
-| `attributs {: ...} / {#...} hors liens` | Remove the attribute. For a `{#anchor}` on a heading, check with `Grep` whether a link uses that anchor, and update the link to the anchor GitBook will generate from the heading text. |
-| `lien symbolique` | Do not change anything. Report it. |
-| `inclusion introuvable` | The `{!…!}` points to a file that does not exist in `_shared_content/`. Keep the line and report it. |
+| `{: ...} / {#...} attributes outside links` | Remove the attribute. For a `{#anchor}` on a heading, check with `Grep` whether a link uses that anchor, and update the link to the anchor GitBook will generate from the heading text. |
+| `symlink` | Do not change anything. Report it. |
+| `include not found` | The `{!…!}` points to a file that does not exist in `_shared_content/`. Keep the line and report it. |
 
 Warnings on a file under `.gitbook/includes/` are fixed in that file, once, not in the pages that include it.
 
@@ -109,7 +109,7 @@ You change the syntax, never the wording, except for the annotation lists descri
 
 ### 7. Final check
 
-Run the dry run of step 3 again. It must report `0 fichier(s) à convertir`. The `--report` warnings
+Run the dry run of step 3 again. It must report `0 file(s) to convert`. The `--report` warnings
 that remain must all be items you chose to keep and will list in your report.
 
 ## Do not touch

@@ -1,32 +1,32 @@
 #!/usr/bin/env python3
 """
-Convertit la syntaxe MkDocs Material de la doc Sekoia en syntaxe GitBook.
+Converts the MkDocs Material syntax of the Sekoia docs to GitBook syntax.
 
-Idempotent : relançable sans risque (ce qui est déjà converti n'est plus détecté).
+Idempotent: safe to re-run (content already converted is no longer detected).
 
-Conversions :
-  !!! type "Titre"         -> {% hint style="..." %}   (titre conservé en gras)
-  ??? type "Titre"         -> <details><summary>Titre</summary> ... </details>
-  === "Onglet"             -> {% tabs %}{% tab title="Onglet" %} ... {% endtabs %}
-  ![img](x){: style=...}   -> ![img](x)                (attributs MkDocs supprimés)
-  ](/xdr/page.md)          -> ](../../xdr/page.md)     (liens absolus -> relatifs)
-  {!_shared_content/x.md!} -> contenu du fichier inclus (option --inline-includes)
-  {!_shared_content/x.md!} -> {% include "../.gitbook/includes/x.md" %} (option --gitbook-includes :
-                              contenu réutilisable GitBook, les inclusions générées restent telles quelles)
+Conversions:
+  !!! type "Title"         -> {% hint style="..." %}   (title kept in bold)
+  ??? type "Title"         -> <details><summary>Title</summary> ... </details>
+  === "Tab"                -> {% tabs %}{% tab title="Tab" %} ... {% endtabs %}
+  ![img](x){: style=...}   -> ![img](x)                (MkDocs attributes removed)
+  ](/xdr/page.md)          -> ](../../xdr/page.md)     (absolute links -> relative)
+  {!_shared_content/x.md!} -> content of the included file (--inline-includes option)
+  {!_shared_content/x.md!} -> {% include "../.gitbook/includes/x.md" %} (--gitbook-includes option:
+                              GitBook reusable content, generated includes are left as is)
   ++ctrl+c++               -> `Ctrl+C`
-  code  # (1)              -> code                     (marqueurs d'annotation retirés, la liste reste)
+  code  # (1)              -> code                     (annotation markers removed, the list is kept)
 
-Les fins de ligne (LF ou CRLF) de chaque fichier sont conservées.
+The line endings (LF or CRLF) of each file are preserved.
 
-Ce qui reste à reprendre à la main (HTML avec style, <br>, <table>, <iframe>/<video>,
-attributs hors liens) est signalé dans le rapport, fichier par fichier, sans être modifié.
+What has to be fixed by hand (HTML with style, <br>, <table>, <iframe>/<video>,
+attributes outside links) is listed in the report, file by file, without being changed.
 
-Usage :
-  python scripts/convert_mkdocs.py docs/ --exclude integration            # simulation
+Usage:
+  python scripts/convert_mkdocs.py docs/ --exclude integration            # dry run
   python scripts/convert_mkdocs.py docs/ --exclude integration --write
-  python scripts/convert_mkdocs.py docs/ --since gitbook-last-sync --write  # fichiers modifiés seulement
+  python scripts/convert_mkdocs.py docs/ --since gitbook-last-sync --write  # changed files only
 
-  # Integration team usage :
+  # Integration team usage:
   python scripts/convert_mkdocs.py docs/ --only integration --exclude integration/action_library
 """
 import argparse
@@ -35,8 +35,12 @@ import re
 import subprocess
 import sys
 from urllib.parse import quote, unquote
+
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import section_links as SL  # noqa: E402
 
 HINT_STYLE = {
     "note": "info", "info": "info", "abstract": "info", "summary": "info", "example": "info",
@@ -51,36 +55,36 @@ ADMON_RE = re.compile(r'^(?P<ind>[ \t]*)(?P<mark>!!!|\?\?\?\+?)\s*(?P<type>[\w-]
 TAB_RE = re.compile(r'^(?P<ind>[ \t]*)===\+?\s+"(?P<title>[^"]*)"\s*$')
 FENCE_RE = re.compile(r'^\s*(`{3,}|~{3,})')
 ATTR_RE = re.compile(r'(\]\([^)]*\))\{[^}\n]*\}')
-LINK_RE = re.compile(r'(\]\()(/[^)\s#]*)(#[^)\s]*)?(\))')
+LINK_RE = re.compile(r'(\]\(<?)(/[^)\s#>]*(?: [^)#>]*)?)(#[^)\s>]*)?(>?\))')
 INCLUDE_RE = re.compile(r'\{!\s*([^!\s]+)\s*!\}')
-# Les contenus inclus sont encadrés de balises pour pouvoir être rafraîchis
-# quand le fichier source de _shared_content change (contenus générés notamment).
+# Included content is wrapped in markers so it can be refreshed
+# when the source file in _shared_content changes (generated content in particular).
 MARKED_RE = re.compile(r'<!-- include:(?P<p>[^ ]+) -->\n.*?\n<!-- endinclude:(?P=p) -->', re.S)
-# Raccourcis clavier pymdownx.keys : ++ctrl+alt+del++
+# pymdownx.keys keyboard shortcuts: ++ctrl+alt+del++
 KEYS_RE = re.compile(r'\+\+([A-Za-z0-9]+(?:\+[A-Za-z0-9]+)*)\+\+')
-# Annotations de code (content.code.annotate) : marqueur « # (1) » ou « // (1)! » en fin de ligne,
-# retiré seulement si le bloc est suivi de sa liste d'annotations (« 1. ... »), pour ne pas
-# toucher du code ordinaire comme « count // (2) »
+# Code annotations (content.code.annotate): "# (1)" or "// (1)!" marker at the end of a line,
+# removed only if the block is followed by its annotation list ("1. ..."), so that
+# ordinary code such as "count // (2)" is left alone
 ANNOT_RE = re.compile(r'\s*(?:#|//)\s*\(\d+\)!?\s*$')
 ANNOT_LIST_RE = re.compile(r'\s*1\.\s+\S')
-# Code en ligne `...` (ou ``...``), laissé tel quel par convert_keys
+# Inline code `...` (or ``...``), left as is by convert_keys
 CODE_SPAN_RE = re.compile(r'(`+).*?\1')
-# Syntaxe non convertie automatiquement, signalée pour reprise à la main (hors blocs de code)
+# Syntax not converted automatically, reported to be fixed by hand (outside code blocks)
 TO_REVIEW = {
-    "HTML avec style": re.compile(r'<[a-z][\w-]*\b[^>]*\bstyle=', re.I),
-    "balises <br>": re.compile(r'<br\s*/?>', re.I),
-    "tableaux HTML": re.compile(r'<table\b', re.I),
+    "HTML with style": re.compile(r'<[a-z][\w-]*\b[^>]*\bstyle=', re.I),
+    "<br> tags": re.compile(r'<br\s*/?>', re.I),
+    "HTML tables": re.compile(r'<table\b', re.I),
     "<iframe>/<video>": re.compile(r'<(?:iframe|video)\b', re.I),
-    "attributs {: ...} / {#...} hors liens": re.compile(r'\{:[^}\n]*\}|\{\s*[#.][\w-][^}\n%]*\}\s*$'),
+    "{: ...} / {#...} attributes outside links": re.compile(r'\{:[^}\n]*\}|\{\s*[#.][\w-][^}\n%]*\}\s*$'),
 }
 
-# Inclusions produites par les générateurs (intakes : SekoiaLab/integration#1839, connecteurs d'actifs : #1840)
+# Includes produced by the generators (intakes: SekoiaLab/integration#1839, asset connectors: #1840)
 GENERATED_INCLUDE_RE = re.compile(r'generated|do_not_edit')
 
 stats = Counter()
-REUSABLE = {}  # contenu réutilisable à écrire (chemin -> texte), option --gitbook-includes
-CURRENT = [""]  # fichier en cours, pour les messages
-ANNOTATED = set()  # fichiers déjà signalés pour les annotations de code
+REUSABLE = {}  # reusable content to write (path -> text), --gitbook-includes option
+CURRENT = [""]  # current file, for messages
+ANNOTATED = set()  # files already reported for code annotations
 
 
 def indent_width(s):
@@ -88,7 +92,7 @@ def indent_width(s):
 
 
 def take_block(lines, i, base):
-    """Récupère les lignes indentées (corps d'une admonition ou d'un onglet)."""
+    """Collects the indented lines (body of an admonition or a tab)."""
     body = []
     while i < len(lines):
         line = lines[i]
@@ -135,20 +139,20 @@ def convert_blocks(lines):
             title = m.group("title")
             body, i = take_block(lines, i + 1, base)
             if not any(b.strip() for b in body):
-                stats["encadrés vides dans la source (texte non indenté : à corriger à la main)"] += 1
-                print(f"  ! {CURRENT[0]}: encadré vide : « {line.strip()} » (le texte qui suit n'est pas indenté)", file=sys.stderr)
+                stats["empty admonitions in the source (text not indented: fix by hand)"] += 1
+                print(f"  ! {CURRENT[0]}: empty admonition: '{line.strip()}' (the text that follows is not indented)", file=sys.stderr)
             body = [ind + b if b else "" for b in convert_blocks(body)]
             if m.group("mark").startswith("???"):
                 summary = title or kind.capitalize()
                 out += [f"{ind}<details>", f"{ind}<summary>{summary}</summary>", ""] + body + ["", f"{ind}</details>"]
-                stats["dépliables ???"] += 1
+                stats["??? collapsibles"] += 1
             else:
                 style = HINT_STYLE.get(kind, "info")
                 if kind not in HINT_STYLE:
-                    stats[f"type d'encadré inconnu « {kind} » -> info"] += 1
+                    stats[f"unknown admonition type '{kind}' -> info"] += 1
                 head = [f"{ind}**{title}**", ""] if title else []
                 out += [f'{ind}{{% hint style="{style}" %}}'] + head + body + [f"{ind}{{% endhint %}}"]
-                stats["encadrés !!!"] += 1
+                stats["!!! admonitions"] += 1
             continue
 
         m = TAB_RE.match(line)
@@ -159,7 +163,7 @@ def convert_blocks(lines):
                 body, i = take_block(lines, i + 1, base)
                 body = [ind + b if b else "" for b in convert_blocks(body)]
                 out += [f'{ind}{{% tab title="{m.group("title")}" %}}'] + body + [f"{ind}{{% endtab %}}"]
-                stats["onglets ==="] += 1
+                stats["=== tabs"] += 1
                 j = i
                 while j < len(lines) and lines[j].strip() == "":
                     j += 1
@@ -194,19 +198,19 @@ def has_annotation_list(lines, opening_fence_index, fence):
 
 
 def strip_annotation(line):
-    """Retire un marqueur d'annotation de code ; la liste d'annotations sous le bloc est conservée."""
+    """Removes a code annotation marker; the annotation list below the block is kept."""
     new = ANNOT_RE.sub("", line)
     if new != line:
-        stats["annotations de code retirées (liste sous le bloc à relire)"] += 1
+        stats["code annotations removed (review the list below the block)"] += 1
         if CURRENT[0] not in ANNOTATED:
             ANNOTATED.add(CURRENT[0])
-            print(f"  ! {CURRENT[0]}: annotations de code retirées, relire la liste sous le bloc", file=sys.stderr)
+            print(f"  ! {CURRENT[0]}: code annotations removed, review the list below the block", file=sys.stderr)
     return new
 
 
 def convert_keys(line):
     def keys(m):
-        stats["raccourcis ++touches++"] += 1
+        stats["++keys++ shortcuts"] += 1
         return "`" + "+".join(k.capitalize() for k in m.group(1).split("+")) + "`"
     parts, pos = [], 0
     for m in CODE_SPAN_RE.finditer(line):
@@ -217,7 +221,7 @@ def convert_keys(line):
 
 
 def report_to_review(text):
-    """Signale (sans modifier) la syntaxe que le script ne sait pas convertir, hors blocs de code."""
+    """Reports (without changing it) the syntax the script cannot convert, outside code blocks."""
     fence = None
     for n, line in enumerate(text.split("\n"), 1):
         m_f = FENCE_RE.match(line)
@@ -232,44 +236,83 @@ def report_to_review(text):
             continue
         for label, rx in TO_REVIEW.items():
             if rx.search(line):
-                stats[f"à reprendre à la main : {label}"] += 1
-                print(f"  ! {CURRENT[0]}:{n}: à reprendre à la main ({label}) : {line.strip()[:100]}", file=sys.stderr)
+                stats[f"to fix by hand: {label}"] += 1
+                print(f"  ! {CURRENT[0]}:{n}: to fix by hand ({label}): {line.strip()[:100]}", file=sys.stderr)
 
 
 def convert_inline(text, path, docs_root):
     def attr(m):
-        stats["attributs {: ...} supprimés"] += 1
+        stats["{: ...} attributes removed"] += 1
         return m.group(1)
     text = ATTR_RE.sub(attr, text)
+
+    sectioned = SL.config() and docs_root == Path("docs").absolute()
 
     def link(m):
         target = unquote(m.group(2))
         abs_target = docs_root / target.lstrip("/")
         if not abs_target.exists() and not Path(target).suffix:
             abs_target = docs_root / (target.strip("/") + ".md")
+        if not abs_target.exists() and sectioned:   # old path: follow the moves
+            moved = SL.map_path("docs/" + abs_target.relative_to(docs_root).as_posix())
+            abs_target = Path(moved).absolute()
         if not abs_target.exists():
-            stats["liens absolus vers une cible introuvable (laissés tels quels)"] += 1
-            print(f"  ! lien introuvable : {path}: {target}", file=sys.stderr)
+            stats["absolute links to a missing target (left as is)"] += 1
+            print(f"  ! link target not found: {path}: {target}", file=sys.stderr)
             return m.group(0)
-        rel = quote(os.path.relpath(abs_target, path.parent).replace(os.sep, "/"))
-        stats["liens absolus -> relatifs"] += 1
+        if sectioned:
+            rel = quote(SL.link_for(abs_target.relative_to(docs_root).as_posix(),
+                                    path.relative_to(docs_root).as_posix(), docs_root), safe="/:#")
+        else:
+            rel = quote(os.path.relpath(abs_target, path.parent).replace(os.sep, "/"))
+        stats["absolute links -> relative"] += 1
         return f"{m.group(1)}{rel}{m.group(3) or ''}{m.group(4)}"
     return LINK_RE.sub(link, text)
+
+
+REL_RE = re.compile(r'(\]\(<?|src=")([^/<)"\s#:?][^)"\s#?>]*)((?:#[^)"\s>]*)?>?[)"])')
+
+
+def rebase_included(content):
+    """After the section split, included content re-inserted into a moved page keeps relative links
+    written for the page's old location: recompute them (section rules)."""
+    cur = CURRENT[0]
+    docs_root = Path("docs").absolute()
+    if not (SL.config() and cur and (docs_root / cur).exists()):
+        return content
+    inverse = {v: k for k, v in SL.rename_map()[0].items()}
+    orig = inverse.get("docs/" + cur, "docs/" + cur)[len("docs/"):]
+    if orig == cur:
+        return content
+
+    def fix(m):
+        t = unquote(m.group(2))
+        old_target = os.path.normpath(os.path.join(os.path.dirname(orig), t))
+        if old_target.startswith("assets/"):
+            new_rel = old_target
+        else:
+            moved = SL.map_path("docs/" + old_target)
+            if not Path(moved).exists():
+                return m.group(0)
+            new_rel = moved[len("docs/"):]
+        return m.group(1) + SL.link_for(new_rel, cur, docs_root) + m.group(3)
+    return REL_RE.sub(fix, content)
 
 
 def inline_includes(text, repo_root, depth=0):
     def raw(rel):
         content = (repo_root / rel).read_text(encoding="utf-8").rstrip("\n")
-        return inline_includes(content, repo_root, depth + 1) if depth < 5 else content
+        content = inline_includes(content, repo_root, depth + 1) if depth < 5 else content
+        return rebase_included(content) if depth == 0 else content
 
     def repl(m):
         rel = m.group(1)
         if not (repo_root / rel).exists():
-            stats["inclusions introuvables"] += 1
-            print(f"  ! {CURRENT[0]}: inclusion introuvable : {rel}", file=sys.stderr)
+            stats["includes not found"] += 1
+            print(f"  ! {CURRENT[0]}: include not found: {rel}", file=sys.stderr)
             return m.group(0)
-        stats["inclusions {!...!} remplacées"] += 1
-        if depth:  # inclusion imbriquée : pas de balises
+        stats["{!...!} includes replaced"] += 1
+        if depth:  # nested include: no markers
             return raw(rel)
         return f"<!-- include:{rel} -->\n{raw(rel)}\n<!-- endinclude:{rel} -->"
 
@@ -285,11 +328,11 @@ def inline_includes(text, repo_root, depth=0):
 
 
 def gitbook_includes(text, path, docs_root, repo_root):
-    """{!_shared_content/x.md!} -> {% include "<relatif>/.gitbook/includes/x.md" %}.
+    """{!_shared_content/x.md!} -> {% include "<relative>/.gitbook/includes/x.md" %}.
 
-    Le fichier inclus (écrit à la main) est converti et déposé dans le dossier .gitbook/includes/ de la
-    section GitBook (premier dossier sous docs_root), où GitBook le lit comme contenu réutilisable.
-    Une inclusion imbriquée est copiée dans le contenu réutilisable. Les inclusions générées sont laissées.
+    The included file (hand-written) is converted and written to the .gitbook/includes/ folder of the
+    GitBook section (first folder under docs_root), where GitBook reads it as reusable content.
+    A nested include is copied into the reusable content. Generated includes are left as is.
     """
     rel = path.relative_to(docs_root)
     section = docs_root / rel.parts[0] if len(rel.parts) > 1 else docs_root
@@ -298,11 +341,11 @@ def gitbook_includes(text, path, docs_root, repo_root):
     def repl(m):
         src = m.group(1)
         if GENERATED_INCLUDE_RE.search(src):
-            stats["inclusions générées laissées telles quelles (générateurs à adapter)"] += 1
+            stats["generated includes left as is (generators to adapt)"] += 1
             return m.group(0)
         if not (repo_root / src).exists():
-            stats["inclusions introuvables"] += 1
-            print(f"  ! {CURRENT[0]}: inclusion introuvable : {src}", file=sys.stderr)
+            stats["includes not found"] += 1
+            print(f"  ! {CURRENT[0]}: include not found: {src}", file=sys.stderr)
             return m.group(0)
         target = includes_dir / Path(src).name
         if target not in REUSABLE:
@@ -312,7 +355,7 @@ def gitbook_includes(text, path, docs_root, repo_root):
             content = "\n".join(convert_blocks(content.split("\n")))
             REUSABLE[target] = convert_inline(content, target, docs_root) + "\n"
             CURRENT[0] = page
-        stats["inclusions -> contenu réutilisable GitBook {% include %}"] += 1
+        stats["includes -> GitBook reusable content {% include %}"] += 1
         link = os.path.relpath(target, path.parent).replace(os.sep, "/")
         return f'{{% include "{link}" %}}'
     return INCLUDE_RE.sub(repl, text)
@@ -330,13 +373,13 @@ def convert(text, path, docs_root, repo_root, do_includes, do_gitbook_includes=F
 def changed_files(ref, root):
     top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
                               text=True, check=True).stdout.strip())
-    out = subprocess.run(["git", "diff", "--name-only", "-M", "--diff-filter=ACMR", ref, "HEAD", "--", str(root)],
+    out = subprocess.run(["git", "diff", "--name-only", "-M", "-l0", "--diff-filter=ACMR", ref, "HEAD", "--", str(root)],
                          capture_output=True, text=True, check=True).stdout
     return [(top / f).absolute() for f in out.splitlines() if f.endswith(".md") and (top / f).exists()]
 
 
 def in_scope(rel, prefix):
-    """Un dossier (et tout son contenu) ou un fichier précis."""
+    """A folder (and all its content) or a specific file."""
     prefix = prefix.strip("/")
     return rel == prefix or rel.startswith(prefix + "/")
 
@@ -345,25 +388,25 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("docs_root", type=Path)
     ap.add_argument("--write", action="store_true")
-    ap.add_argument("--check", action="store_true", help="code 1 si des fichiers restent à convertir (CI)")
-    ap.add_argument("--since", metavar="REF", help="seulement les fichiers modifiés depuis ce tag/commit")
-    ap.add_argument("--exclude", action="append", default=[], help="sous-dossier à ignorer (répétable)")
-    ap.add_argument("--only", action="append", default=[], help="ne traiter que ce sous-dossier (répétable)")
-    ap.add_argument("--inline-includes", action="store_true", help="remplacer {!...!} par le contenu inclus")
+    ap.add_argument("--check", action="store_true", help="exit code 1 if files remain to be converted (CI)")
+    ap.add_argument("--since", metavar="REF", help="only files changed since this tag/commit")
+    ap.add_argument("--exclude", action="append", default=[], help="subfolder to skip (repeatable)")
+    ap.add_argument("--only", action="append", default=[], help="only process this subfolder (repeatable)")
+    ap.add_argument("--inline-includes", action="store_true", help="replace {!...!} with the included content")
     ap.add_argument("--gitbook-includes", action="store_true",
-                    help="remplacer les {!...!} écrits à la main par un {%% include %%} GitBook "
-                         "(fichier converti dans .gitbook/includes/ de la section) ; les inclusions générées restent")
-    ap.add_argument("--repo-root", type=Path, default=Path("."), help="base des chemins {!...!} (défaut : .)")
+                    help="replace hand-written {!...!} with a GitBook {%% include %%} "
+                         "(converted file written to the section's .gitbook/includes/); generated includes are kept")
+    ap.add_argument("--repo-root", type=Path, default=Path("."), help="base of the {!...!} paths (default: .)")
     ap.add_argument("--report", action="store_true",
-                    help="signaler, fichier par fichier, la syntaxe à reprendre à la main (HTML, embeds...)")
+                    help="list, file by file, the syntax to fix by hand (HTML, embeds...)")
     args = ap.parse_args(argv)
     if args.inline_includes and args.gitbook_includes:
-        ap.error("--inline-includes et --gitbook-includes sont exclusifs")
+        ap.error("--inline-includes and --gitbook-includes are mutually exclusive")
 
     docs_root = args.docs_root.absolute()
     files = changed_files(args.since, args.docs_root) if args.since else sorted(docs_root.rglob("*.md"))
     if args.since and args.inline_includes:
-        # Pages dont un contenu inclus a changé dans _shared_content depuis REF
+        # Pages whose included content changed in _shared_content since REF
         repo = args.repo_root.absolute()
         shared = {p.relative_to(repo).as_posix() for p in changed_files(args.since, repo / "_shared_content")}
         if shared:
@@ -380,11 +423,11 @@ def main(argv=None):
         if args.only and not any(in_scope(rel, o) for o in args.only):
             continue
         if path.is_symlink():
-            stats["liens symboliques (à remplacer par de vrais fichiers, non suivis)"] += 1
-            print(f"  ! lien symbolique : {rel} -> {os.readlink(path)}", file=sys.stderr)
+            stats["symlinks (to replace with real files, not followed)"] += 1
+            print(f"  ! symlink: {rel} -> {os.readlink(path)}", file=sys.stderr)
             continue
         CURRENT[0] = rel
-        # Lecture sans normalisation des fins de ligne, pour conserver le CRLF des fichiers qui en ont
+        # Read without normalizing line endings, to keep the CRLF of files that use it
         original = path.read_bytes().decode("utf-8")
         crlf = "\r\n" in original
         new = convert(original.replace("\r\n", "\n"), path, docs_root, args.repo_root.resolve(),
@@ -410,7 +453,7 @@ def main(argv=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
 
-    print(f"{len(changed)} fichier(s) {'convertis' if args.write else 'à convertir'}")
+    print(f"{len(changed)} file(s) {'converted' if args.write else 'to convert'}")
     for k, v in sorted(stats.items()):
         print(f"  {v:5}  {k}")
     if args.check and changed:
