@@ -88,6 +88,12 @@ Keep the existing keys of the file, such as `IntakeKey` and `Roles`, and restart
     sudo systemctl restart SEKOIAEndpointAgent.service
     ```
 
+=== "macOS"
+
+    ```
+    sudo /Applications/SekoiaEndpointAgent.app/Contents/MacOs/SekoiaEndpointAgent service restart
+    ```
+
 Rules in the configuration file apply to this agent only. To manage rules for many agents from one place, use the Sekoia API.
 
 !!! note "Supported actions and comparisons"
