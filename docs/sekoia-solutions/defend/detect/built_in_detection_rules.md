@@ -7,7 +7,7 @@ Please check the [dedicated FAQ page](https://docs.sekoia.com/faq-and-troublesho
 For Windows-related rules, Sekoia.io automatically produces [this regularly updated list](built_in_detection_rules_eventids.md) of the needed EventIDs by rule but also globally as some statistics are provided.
 
 <!-- include:_shared_content/operations_center/detection/generated/built_in_rules_do_not_edit_manually.md -->
-Rules catalog includes **1124 built-in detection rules** ([_last update on 2026-11-10_](rules_changelog.md)).
+Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-12-01_](rules_changelog.md)).
 ## Reconnaissance
 **Gather Victim Identity Information**
 
@@ -112,7 +112,7 @@ Detects use of the tool adidnsdump for enumeration and discovering DNS records.
 <summary>Gatewatcher AionIQ V103 Network Behavior Analytics High</summary>
 
 
-Detects when network behavior analytics were requested with a high severity.
+Detects when network behavior analytics were requested with a high severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -120,6 +120,7 @@ Detects when network behavior analytics were requested with a high severity.
 
     - 05/03/2026 - minor - Update rule type to integration
     - 08/10/2026 - major - Update rule to add severity.
+    - 23/11/2026 - minor - Adding filter on Suricata events.
 
 </details>
             
@@ -127,22 +128,30 @@ Detects when network behavior analytics were requested with a high severity.
 <summary>Gatewatcher AionIQ V103 Network Behavior Analytics Low</summary>
 
 
-Detects when network behavior analytics were requested with a low severity.
+Detects when network behavior analytics were requested with a low severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Network Behavior Analytics Medium</summary>
 
 
-Detects when network behavior analytics were requested with a medium severity.
+Detects when network behavior analytics were requested with a medium severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Internet Scanner</summary>
 
@@ -542,7 +551,7 @@ Detects a Flare chat message event flagged with a sensitive content classificati
 <summary>Gatewatcher AionIQ V103 Active CTI High</summary>
 
 
-Detects whan an event related to CTI is raised by Gatewatcher V103 with a high severity. An attacker may be gathering information with this event.
+Detects whan an event related to CTI is raised by Gatewatcher V103 with a high severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -550,6 +559,7 @@ Detects whan an event related to CTI is raised by Gatewatcher V103 with a high s
 
     - 05/03/2026 - minor - Update rule type to integration
     - 06/10/2026 - major - Update rule to add severity.
+    - 23/11/2026 - minor - Adding filter on suricata events.
 
 </details>
             
@@ -557,27 +567,35 @@ Detects whan an event related to CTI is raised by Gatewatcher V103 with a high s
 <summary>Gatewatcher AionIQ V103 Active CTI Low</summary>
 
 
-Detects when an event related to CTI is raised by Gatewatcher V103 with a low severity. An attacker may be gathering information with this event.
+Detects when an event related to CTI is raised by Gatewatcher V103 with a low severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Active CTI Medium</summary>
 
 
-Detects when an event related to CTI is raised by Gatewatcher V103 with a medium severity. An attacker may be gathering information with this event.
+Detects when an event related to CTI is raised by Gatewatcher V103 with a medium severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Retrohunt High</summary>
 
 
-Detects when a retrohunt event is raised by GatewatcherV103 with a high severity.
+Detects when a retrohunt event is raised by GatewatcherV103 with a high severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -586,6 +604,7 @@ Detects when a retrohunt event is raised by GatewatcherV103 with a high severity
     - 30/06/2025 - minor - Changing similarity on threat name.
     - 05/03/2026 - minor - Update rule type to integration
     - 08/10/2026 - major - Update rule to add severity.
+    - 23/11/2026 - minor - Adding filter on Suricata events.
 
 </details>
             
@@ -593,22 +612,30 @@ Detects when a retrohunt event is raised by GatewatcherV103 with a high severity
 <summary>Gatewatcher AionIQ V103 Retrohunt Low</summary>
 
 
-Detects when a retrohunt event with a low severity is raised by GatewatcherV103.
+Detects when a retrohunt event with a low severity is raised by GatewatcherV103 and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Retrohunt Medium</summary>
 
 
-Detects when a retrohunt event with a medium severity is raised by GatewatcherV103.
+Detects when a retrohunt event with a medium severity is raised by GatewatcherV103 and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 ## Resource Development
 **Acquire Infrastructure**
 
@@ -2880,6 +2907,16 @@ Vade Secure product Vade for M365 has detected a phishing attempt from an email 
 </details>
             
 <details>
+<summary>Phishing Quarantined By Vade Cloud</summary>
+
+
+Detects when an email is quarantined and tagged as phishing by Vade Cloud.
+
+- **Effort:** master
+
+</details>
+    
+<details>
 <summary>Possible Malicious File Double Extension</summary>
 
 
@@ -2982,6 +3019,16 @@ Detect threats based on indicators of compromise (IOCs) collected by SEKOIA's Th
 </details>
     
 <details>
+<summary>Scam Detected By Vade Cloud</summary>
+
+
+Detects when an email is tagged as scam by Vade Cloud.
+
+- **Effort:** master
+
+</details>
+    
+<details>
 <summary>Scam Detected By Vade For M365</summary>
 
 
@@ -3019,6 +3066,16 @@ Hornetsecurity 365 Total Protection has detected a spam e-mail.
 
 </details>
             
+<details>
+<summary>Spam Detected By Vade Cloud</summary>
+
+
+Detects when an email is tagged as spam by Vade Cloud.
+
+- **Effort:** master
+
+</details>
+    
 <details>
 <summary>Spam Detected By Vade For M365</summary>
 
@@ -3169,6 +3226,16 @@ Hornetsecurity 365 Total Protection has detected a threat from an e-mail.
 
 </details>
             
+<details>
+<summary>Virus Detected By Vade Cloud</summary>
+
+
+Detects when an email is tagged as virus by Vade Cloud.
+
+- **Effort:** master
+
+</details>
+    
 ## Execution
 **Windows Management Instrumentation**
 
@@ -4067,7 +4134,7 @@ Detects suspicious FromBase64String expressions in command line arguments.
 <summary>Gatewatcher AionIQ V103 Shellcode Detect High</summary>
 
 
-Detects when a suspicious shellcode is used with a high severity.
+Detects when a suspicious shellcode is used with a high severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -4075,6 +4142,7 @@ Detects when a suspicious shellcode is used with a high severity.
 
     - 05/03/2026 - minor - Update rule type to integration
     - 08/10/2026 - major - Update rule to add severity.
+    - 23/11/2026 - minor - Adding filter on Suricata events.
 
 </details>
             
@@ -4082,22 +4150,30 @@ Detects when a suspicious shellcode is used with a high severity.
 <summary>Gatewatcher AionIQ V103 Shellcode Detect Low</summary>
 
 
-Detects when a suspicious shellcode is used with a low severity.
+Detects when a suspicious shellcode is used with a low severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Shellcode Detect Medium</summary>
 
 
-Detects when a suspicious shellcode is used with a medium severity.
+Detects when a suspicious shellcode is used with a medium severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Generic-reverse-shell-oneliner</summary>
 
@@ -6227,7 +6303,7 @@ Detects a suspicious execution of an HTA file by the explorer.exe process. This 
 <summary>Gatewatcher AionIQ V103 Malcore High</summary>
 
 
-Detects a malcore alert by Gatewatcher AionIQ V103 with a high severity related to documents with passwords.
+Detects a malcore alert by Gatewatcher AionIQ V103 with a high severity related to documents with passwords and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -6237,6 +6313,7 @@ Detects a malcore alert by Gatewatcher AionIQ V103 with a high severity related 
     - 27/01/2025 - minor - Changing field and adding filter to reduce false positives.
     - 05/03/2026 - minor - Update rule type to integration
     - 07/10/2026 - major - Update rule to add severity.
+    - 23/11/2026 - minor - Adding filter on Suricata events.
 
 </details>
             
@@ -6244,22 +6321,30 @@ Detects a malcore alert by Gatewatcher AionIQ V103 with a high severity related 
 <summary>Gatewatcher AionIQ V103 Malcore Low</summary>
 
 
-Detects a malcore alert by Gatewatcher AionIQ V103 with a low severity related to documents with passwords.
+Detects a malcore alert by Gatewatcher AionIQ V103 with a low severity related to documents with passwords and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Malcore Medium</summary>
 
 
-Detects a malcore alert by Gatewatcher AionIQ V103 with a medium severity related to documents with passwords.
+Detects a malcore alert by Gatewatcher AionIQ V103 with a medium severity related to documents with passwords and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Google Workspace Anomaly File Downloads</summary>
 
@@ -16835,8 +16920,12 @@ Detects use of RDP session discovery via qwinsta or quser. Used by some threat a
 
 - **Effort:** advanced
 
+- **Changelog:**
+
+    - 27/11/2026 - minor - Adding similarity strategy.
+
 </details>
-    
+            
 **Network Sniffing**
 
 <details>
@@ -17179,6 +17268,16 @@ Detects default process names and default command line parameters used by Bloodh
 
 </details>
             
+<details>
+<summary>Correlation Remote Local Group Enumeration</summary>
+
+
+Detects multiple remote listing of local privileged group.
+
+- **Effort:** master
+
+</details>
+    
 <details>
 <summary>Discovery Commands Correlation</summary>
 
@@ -19405,7 +19504,7 @@ Detects when a chat is created (abusing Quick Assist feature) with a user extern
 <summary>Gatewatcher AionIQ V103 Dga Detect High</summary>
 
 
-Detects when an event related to dga is raised by gatewatcher with a high severity. An attacker can use this to generate a new domain for C2.
+Detects when an event related to dga is raised by gatewatcher with a high severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -19413,6 +19512,7 @@ Detects when an event related to dga is raised by gatewatcher with a high severi
 
     - 05/03/2026 - minor - Update rule type to integration
     - 08/10/2026 - major - Update rule to add severity.
+    - 23/11/2026 - minor - Adding filter on Suricata events.
 
 </details>
             
@@ -19420,22 +19520,30 @@ Detects when an event related to dga is raised by gatewatcher with a high severi
 <summary>Gatewatcher AionIQ V103 Dga Detect Low</summary>
 
 
-Detects when an event related to dga is raised by gatewatcher with a low severity. An attacker can use this to generate a new domain for C2.
+Detects when an event related to dga is raised by gatewatcher with a low severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Dga Detect Medium</summary>
 
 
-Detects when an event related to dga is raised by gatewatcher with a medium severity. An attacker can use this to generate a new domain for C2.
+Detects when an event related to dga is raised by gatewatcher with a medium severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 **Non-Standard Port**
 
 <details>
@@ -19676,7 +19784,7 @@ Python has some built-in modules or library that could be installed and later be
 <summary>Gatewatcher AionIQ V103 Malicious Powershell Detect High</summary>
 
 
-Detects malicious powershell by Gatewatcher V103 with a high severity.
+Detects malicious powershell by Gatewatcher V103 with a high severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -19684,6 +19792,7 @@ Detects malicious powershell by Gatewatcher V103 with a high severity.
 
     - 05/03/2026 - minor - Update rule type to integration
     - 08/10/2026 - major - Update rule to add severity.
+    - 23/11/2026 - minor - Adding filter on Suricata events.
 
 </details>
             
@@ -19691,22 +19800,30 @@ Detects malicious powershell by Gatewatcher V103 with a high severity.
 <summary>Gatewatcher AionIQ V103 Malicious Powershell Detect Low</summary>
 
 
-Detects malicious powershell by Gatewatcher V103 with a low severity.
+Detects malicious powershell by Gatewatcher V103 with a low severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Malicious Powershell Detect Medium</summary>
 
 
-Detects malicious powershell by Gatewatcher V103 with a medium severity.
+Detects malicious powershell by Gatewatcher V103 with a medium severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 **Exfiltration Over C2 Channel**
 
 <details>
@@ -19771,7 +19888,7 @@ Forward malware information reported by Gatewatcher AionIQ
 <summary>Gatewatcher AionIQ Network Alert High</summary>
 
 
-Forward network alerts reported by Gatewatcher AionIQ with a high severity.
+Forward network alerts reported by Gatewatcher AionIQ with a high severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -19779,6 +19896,7 @@ Forward network alerts reported by Gatewatcher AionIQ with a high severity.
 
     - 05/03/2026 - minor - Update rule type to integration
     - 06/10/2026 - major - Update rule to add severity.
+    - 12/11/2026 - minor - Adding filter on suricata events.
 
 </details>
             
@@ -19786,27 +19904,35 @@ Forward network alerts reported by Gatewatcher AionIQ with a high severity.
 <summary>Gatewatcher AionIQ Network Alert Low</summary>
 
 
-Forward network alerts reported by Gatewatcher AionIQ with a low severity.
+Forward network alerts reported by Gatewatcher AionIQ with a low severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 12/11/2026 - minor - Adding filter on suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ Network Alert Medium</summary>
 
 
-Forward network alerts reported by Gatewatcher AionIQ with a medium severity.
+Forward network alerts reported by Gatewatcher AionIQ with a medium severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 12/11/2026 - minor - Adding filter on suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Beacon Detect High</summary>
 
 
-Detects a suspicious beacon with a high severity.
+Detects a suspicious beacon with a high severity and with a filter on suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -19814,6 +19940,7 @@ Detects a suspicious beacon with a high severity.
 
     - 05/03/2026 - minor - Update rule type to integration
     - 07/10/2026 - major - Update rule to add severity.
+    - 23/11/2026 - minor - Adding filter on suricata events.
 
 </details>
             
@@ -19821,22 +19948,30 @@ Detects a suspicious beacon with a high severity.
 <summary>Gatewatcher AionIQ V103 Beacon Detect Low</summary>
 
 
-Detects a suspicious beacon with a low severity.
+Detects a suspicious beacon with a low severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Beacon Detect Medium</summary>
 
 
-Detects a suspicious beacon with a medium severity.
+Detects a suspicious beacon with a medium severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Sigflow Alert</summary>
 
@@ -20168,7 +20303,7 @@ Detects a Flare document event from a ransomware and/or extortion leak site, ind
 <summary>Gatewatcher AionIQ V103 Ransomware Detect High</summary>
 
 
-Detects when a ransomware is detected by gatewatcherV103 with a high severity.
+Detects when a ransomware is detected by gatewatcherV103 with a high severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
@@ -20176,6 +20311,7 @@ Detects when a ransomware is detected by gatewatcherV103 with a high severity.
 
     - 05/03/2026 - minor - Update rule type to integration
     - 08/10/2026 - major - Update rule to add severity.
+    - 23/11/2026 - minor - Adding filter on Suricata events.
 
 </details>
             
@@ -20183,22 +20319,30 @@ Detects when a ransomware is detected by gatewatcherV103 with a high severity.
 <summary>Gatewatcher AionIQ V103 Ransomware Detect Low</summary>
 
 
-Detects when a ransomware is detected by gatewatcherV103 with a low severity.
+Detects when a ransomware is detected by gatewatcherV103 with a low severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Gatewatcher AionIQ V103 Ransomware Detect Medium</summary>
 
 
-Detects when a ransomware is detected by gatewatcherV103 with a medium severity.
+Detects when a ransomware is detected by gatewatcherV103 with a medium severity and with a filter on Suricata events which have the opposite severity.
 
 - **Effort:** master
 
+- **Changelog:**
+
+    - 23/11/2026 - minor - Adding filter on Suricata events.
+
 </details>
-    
+            
 <details>
 <summary>Suncrypt Parameters</summary>
 
