@@ -195,5 +195,6 @@ To refine your search, open the filter panel on the left side of the results tab
 ## Related links
 
 * [Step 2: Investigate and disseminate threat intelligence](intelligence_step2_read_threat_reports.md): Find and interpret FLINT reports and disseminate intelligence to your tools.
+* [Step 3: Monitor external exposure](intelligence_step3_monitor_external_exposure.md): Configure Flare, collect exposure events, activate detections, and investigate alerts.
 * [Data model](https://docs.sekoia.com/sekoia-solutions/cti/data_model): Full reference on STIX objects, observables, confidence, and reliability.
 * [Glossary](glossary.md): Definitions of key CTI terms.

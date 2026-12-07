@@ -15,6 +15,8 @@ The following controls are available at the top of the page:
 * **Show/hide columns**: lets you select which columns to display and reorder them by dragging.
 * **Sort order**: sort alerts by **Most Frequent**, **Recently Updated**, **Recently Created**, or **Most Urgent**.
 
+When you click an alert to open its details page, the previous and next buttons on that page follow this list, with its filters and its sort order. See [Navigate between alerts](alert_details.md#navigate-between-alerts).
+
 ## Filters
 
 The filter panel lets you build complex queries, combine multiple criteria, and exclude specific values.

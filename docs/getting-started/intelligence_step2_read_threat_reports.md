@@ -140,6 +140,7 @@ See: [Create a notification](create_a_notification.md) for the full procedure.
 ## Related links
 
 * [Quick start: Intelligence](quick_start_intelligence.md): Return to the overview of the Intelligence quick start.
+* [Step 3: Monitor external exposure](intelligence_step3_monitor_external_exposure.md): Configure Flare, collect exposure events, activate detections, and investigate alerts.
 * [Data model](https://docs.sekoia.com/sekoia-solutions/cti/data_model): Full reference on STIX objects, observables, confidence, and reliability.
 * [Create a notification](create_a_notification.md): Full procedure for setting up notification rules.
 * [Glossary](glossary.md): Definitions of FLINT, IOC, TLP, indicator, and feed.
