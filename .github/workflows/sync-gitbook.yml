@@ -57,7 +57,10 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          GITBOOK_SYNC_NOTIFY: alexane-bougeardbebin-sekoia   # assigned and mentioned: gets notified
+          # GitHub logins (comma-separated) assigned and mentioned in the reports. Set the
+          # GITBOOK_SYNC_NOTIFY repository variable (Settings > Secrets and variables > Actions)
+          # to change them without editing this file.
+          GITBOOK_SYNC_NOTIFY: ${{ vars.GITBOOK_SYNC_NOTIFY || 'alexane-bougeardbebin-sekoia' }}
         run: |
           python3 main-src/scripts/report_sync.py sync.log \
             "${{ steps.main.outputs.status }}" \
