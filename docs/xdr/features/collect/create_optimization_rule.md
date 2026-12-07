@@ -80,7 +80,7 @@ Once created, the rule is applied to matching incoming events immediately. You c
 
 ## Manage existing rules
 
-Use the base path `https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules` with the requests below. Replace `RULE_UUID` with the UUID of the rule.
+Use the base path `/v1/sic/conf/intakes/optimization_rules` with the following requests. See the [API documentation](https://docs.sekoia.com/developer/api/#/configuration/intakes) for details.
 
 | Action | Request |
 |---|---|
@@ -90,35 +90,12 @@ Use the base path `https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules`
 | Re-enable a rule | `POST /{uuid}/enable` |
 | Permanently delete a rule | `DELETE /{uuid}` |
 
-For example, to list your rules and then disable one:
+Reads require **View intakes**; writes require **Manage intakes**. See [Prerequisites](#prerequisites) for global administrator permissions.
 
-```bash
-curl --request GET \
---url https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules \
---header 'Authorization: Bearer YOUR_TOKEN'
+Existing rules cannot be edited with `PATCH` or `PUT`. To change criteria or action, save the current configuration, create a replacement with `POST` on the base path, verify it, then disable the old rule and delete it only after verification.
 
-curl --request POST \
---url https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules/RULE_UUID/disable \
---header 'Authorization: Bearer YOUR_TOKEN'
-```
-
-Reads require the **View intakes** permission. Disable, enable, and delete operations require the **Manage intakes** permission. Global administrators also need **Manage all communities**, as described in [Prerequisites](#prerequisites).
-
-!!! warning "Existing rules cannot be edited in place"
-
-    The API has no `PATCH` or `PUT` method for an existing optimization rule. To change a rule's criteria or action:
-
-    1. Save the current configuration with `GET /{uuid}`.
-    2. Create a replacement rule with `POST` on the base path, using the saved scope and the updated **filters** or **action**.
-    3. Verify the replacement is applied as expected.
-    4. Disable the old rule with `POST /{uuid}/disable`, then delete it with `DELETE /{uuid}` once you no longer need it.
-
-    New rules are enabled by default, so the order of the cutover matters:
-
-    * If you create the replacement first, both rules can be active at the same time, so the old and new criteria both apply until you disable the old rule.
-    * If you disable the old rule first, there can be a gap in filtering before the replacement is created.
-
-    Disabling or deleting a rule does not restore events it already dropped.
+!!! warning "Plan the cutover"
+    New rules are enabled by default. Creating the replacement first can leave both rules active; disabling the old rule first can leave a gap in filtering. Disabling or deleting a rule does not restore events it already dropped.
 
 ## See also
 * [Optimization rules overview](/xdr/features/collect/optimization_rules_overview.md)
