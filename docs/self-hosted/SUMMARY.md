@@ -13,6 +13,7 @@
   * [The deployment process](1.0/deployment/deployment_process.md)
   * [Configure the deployment](1.0/deployment/deployment_configuration.md)
   * [Deploy the platform](1.0/deployment/deployment_guide.md)
+  * [Upgrade the platform](1.0/deployment/upgrade_guide.md)
 * [Operations](1.0/operations.md)
   * [Set up the first administrator account](1.0/operations/first_login.md)
   * [Use the SHC interface](1.0/operations/controller_interface.md)
