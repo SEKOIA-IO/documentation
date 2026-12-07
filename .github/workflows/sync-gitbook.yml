@@ -65,3 +65,7 @@ jobs:
           python3 main-src/scripts/report_sync.py sync.log \
             "${{ steps.main.outputs.status }}" \
             "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Fail the job on conflict or sync error
+        if: always() && steps.main.outputs.status != '' && steps.main.outputs.status != '0'
+        run: exit ${{ steps.main.outputs.status }}

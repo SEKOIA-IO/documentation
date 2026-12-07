@@ -7,7 +7,8 @@ every report, so that they get a notification. If a login cannot be assigned, th
 created without assignee (the mention still notifies).
 
 The same actions are not reported again for REMIND_DAYS days: each report carries a fingerprint
-of its actions, compared with the last report in the issue.
+of its actions, compared with the last report in the issue. A clean sync closes the open issue,
+so that a later conflict opens a new one.
 """
 
 import hashlib
@@ -27,11 +28,8 @@ FINGERPRINT = re.compile(r"<!-- gitbook-sync:([0-9a-f]+) -->")
 CONFLICT = re.compile(r"^\s*conflict:")
 
 
-def main() -> None:
-    log_path, status, run_url = sys.argv[1:4]
-    lines = open(log_path, encoding="utf-8").read().splitlines() if os.path.exists(log_path) else []
-    # Only the action blocks count: conversion warnings ("  ! link target not found: ...")
-    # share the "!" marker but are not actions.
+def parse_report(lines: list[str]) -> tuple[list[str], bool, bool]:
+    """Return the action blocks of the log, whether one is a conflict, and whether one needs a manual action."""
     report = []
     for i, line in enumerate(lines):
         if line.startswith(ACTION_BLOCKS):
@@ -44,14 +42,55 @@ def main() -> None:
                 report.append(following)
     conflict = any(CONFLICT.match(line) for line in report)
     manual = any(line.lstrip().startswith("!") for line in report)
+    return report, conflict, manual
+
+
+def fingerprint_of(report: list[str], conflict: bool, lines: list[str]) -> str:
+    # Fingerprint of the actions only: the commit range and the counts change on every run
+    actions = sorted({line.strip() for line in report if line.lstrip().startswith("!")}) or lines[-20:]
+    return hashlib.sha1("\n".join([str(conflict), *actions]).encode()).hexdigest()[:16]
+
+
+def previous_fingerprints(issue: dict) -> list[tuple[str, str]]:
+    bodies = [(c["createdAt"], c["body"]) for c in issue["comments"]] + [(issue["createdAt"], issue["body"])]
+    return [(date, m.group(1)) for date, body in bodies if (m := FINGERPRINT.search(body or ""))]
+
+
+def is_already_reported(previous: list[tuple[str, str]], fingerprint: str, now: datetime) -> bool:
+    if not previous:
+        return False
+    date, last = max(previous)
+    age = now - datetime.fromisoformat(date.replace("Z", "+00:00"))
+    return last == fingerprint and age < timedelta(days=REMIND_DAYS)
+
+
+def gh(*args: str, text: "str | None" = None) -> str:
+    return subprocess.run(["gh", *args], input=text, text=True, capture_output=True, check=True).stdout.strip()
+
+
+def open_issue_number() -> str:
+    return gh("issue", "list", "--label", "gitbook-sync", "--state", "open", "--json", "number", "-q", ".[0].number")
+
+
+def main() -> None:
+    log_path, status, run_url = sys.argv[1:4]
+    lines = open(log_path, encoding="utf-8").read().splitlines() if os.path.exists(log_path) else []
+    # Only the action blocks count: conversion warnings ("  ! link target not found: ...")
+    # share the "!" marker but are not actions.
+    report, conflict, manual = parse_report(lines)
+    number = open_issue_number()
     if status == "0" and not manual:
-        print("Clean sync, nothing to report.")
+        if number:
+            gh("issue", "close", number, "--comment", f"Clean sync again ({run_url}): closing.")
+            print(f"Clean sync: issue #{number} closed.")
+        else:
+            print("Clean sync, nothing to report.")
         return
 
     notify = [login.strip() for login in os.environ.get("GITBOOK_SYNC_NOTIFY", "").split(",") if login.strip()]
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    now = datetime.now(timezone.utc)
     mentions = " ".join(f"@{login}" for login in notify)
-    body = [f"{mentions} GitBook sync of {now} UTC: [full log]({run_url})".strip(), ""]
+    body = [f"{mentions} GitBook sync of {now:%Y-%m-%d %H:%M} UTC: [full log]({run_url})".strip(), ""]
     if conflict:
         body += [
             "**Conflicts: the sync is blocked until they are resolved.**",
@@ -62,40 +101,26 @@ def main() -> None:
     excerpt = [line for line in report if not line or line.startswith(ACTION_BLOCKS) or LOG_LINE.match(line)]
     excerpt = excerpt[:100] if any(LOG_LINE.match(line) for line in excerpt) else lines[-100:]
     body += ["```", *excerpt, "```"]
-    # Fingerprint of the actions only: the commit range and the counts change on every run
-    actions = sorted({line.strip() for line in report if line.lstrip().startswith("!")}) or lines[-20:]
-    fingerprint = hashlib.sha1("\n".join([str(conflict), *actions]).encode()).hexdigest()[:16]
+    fingerprint = fingerprint_of(report, conflict, lines)
     body += ["", f"<!-- gitbook-sync:{fingerprint} -->"]
     text = "\n".join(body) + "\n"
 
-    def gh(*args: str) -> str:
-        return subprocess.run(["gh", *args], input=text, text=True, capture_output=True, check=True).stdout.strip()
-
     gh("label", "create", "gitbook-sync", "--color", "FBCA04", "--force")
-    number = subprocess.run(
-        ["gh", "issue", "list", "--label", "gitbook-sync", "--state", "open", "--json", "number", "-q", ".[0].number"],
-        capture_output=True, text=True, check=True,
-    ).stdout.strip()
     if number:
         issue = json.loads(gh("issue", "view", number, "--json", "body,createdAt,comments"))
-        reports = [(c["createdAt"], c["body"]) for c in issue["comments"]] + [(issue["createdAt"], issue["body"])]
-        reports = [(date, m.group(1)) for date, body in reports if (m := FINGERPRINT.search(body or ""))]
-        if reports:
-            date, last = max(reports)
-            age = datetime.now(timezone.utc) - datetime.fromisoformat(date.replace("Z", "+00:00"))
-            if last == fingerprint and age < timedelta(days=REMIND_DAYS):
-                print(f"Same actions as the report of {date} in issue #{number}: not reported again.")
-                return
-        gh("issue", "comment", number, "-F", "-")
+        if is_already_reported(previous_fingerprints(issue), fingerprint, now):
+            print(f"Same actions as in issue #{number} within {REMIND_DAYS} days: not reported again.")
+            return
+        gh("issue", "comment", number, "-F", "-", text=text)
         return
     create = ["issue", "create", "--title", "GitBook sync: action required", "--label", "gitbook-sync", "-F", "-"]
     try:
-        gh(*create, *[arg for login in notify for arg in ("--assignee", login)])
+        gh(*create, *[arg for login in notify for arg in ("--assignee", login)], text=text)
     except subprocess.CalledProcessError as error:
         if not notify:
             raise
         print(f"Could not assign {', '.join(notify)} ({error.stderr.strip()}): issue created without assignee.")
-        gh(*create)
+        gh(*create, text=text)
 
 
 if __name__ == "__main__":
