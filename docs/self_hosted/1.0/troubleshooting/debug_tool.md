@@ -423,6 +423,51 @@ The output shows:
 - A **waste report** for all pods with a memory request, sorted by wasted RAM. Red rows indicate 80% or more waste.
 - A **list of pods without memory requests**, alongside their live usage. These pods present a scheduling risk.
 
+## Installation history
+
+The SHC saves installation and upgrade history in Git under `installation-history`. If several sites share a Git branch, give each site a separate `utils.git.history_dir`, such as `installation-history-lab-a`.
+
+| Command | Result |
+| :--- | :--- |
+| `exec VersionsHistory` | Latest status per version. |
+| `exec VersionsHistory --verbose` or `-v` | Latest status per run, failed step, error details, and configuration used. |
+| `exec CheckVersion` | Check whether the target version is allowed. |
+
+The history includes the validated configuration used for each run. Fields declared as secrets are masked. Read the local SHC logs for full errors and step output.
+
+| Status | Meaning | Version rule |
+| :--- | :--- | :--- |
+| `pending` | Checks and preparation are running. | Minimum unchanged. |
+| `check_failed` | A check or preparation step failed before deployment. | Minimum unchanged. |
+| `in_progress` | Deployment has started. | Blocks other installations. |
+| `failed` | Deployment started but the workflow failed. | Target becomes a minimum allowed version. |
+| `success` | The workflow and any post-install hooks completed. | Target becomes a minimum allowed version. |
+
+You can replay the highest version marked `failed` or `success`, or install a newer one. With no history, the SHC warns and starts tracking from the first run.
+
+### Purge installation history
+
+After destroying the lab, load its configuration and run:
+
+!!! warning "Stop existing operations first"
+    Confirm that the previous SHC process and installer job have stopped. Purging clears the minimum version and allows an older version to be installed.
+
+```bash
+exec VersionsHistory --purge
+```
+
+This changes only Git history and also works if `CheckVersion` fails or the history is corrupt. Earlier Git commits keep the old history. Destroying a lab does not purge it automatically.
+
+### Recover an interrupted installation
+
+!!! warning "Confirm the installation has stopped"
+    Stop the original SHC process and installer job before resetting. The reset changes only the Git record.
+
+1. Run `exec VersionsHistory --verbose` and identify the interrupted attempt.
+2. Set `global.version.platform.version` to that attempt's version and reload the SHC.
+3. Run `exec CheckVersion --reset`: `pending` becomes `check_failed`; `in_progress` becomes `failed`.
+4. Fix the cause and retry the original `Install` or `PlatformInstallation` command. The version rules above still apply.
+
 ## Helm releases
 
 ### CleanupHelmReleases
