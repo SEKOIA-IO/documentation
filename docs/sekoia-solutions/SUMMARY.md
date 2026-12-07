@@ -24,6 +24,7 @@
 * [Monitor](cti/monitor/monitor.md)
   * [Dashboards](cti/monitor/dashboard.md)
   * [Threat Landscape](cti/monitor/threat_landscape.md)
+  * [Sekoia Digital Risk](cti/digital_risk.md)
 * [External Integrations](cti/external-integrations/external-integrations.md)
   * [Overview](cti/external-integrations/index.md)
   * [API](cti/external-integrations/api.md)

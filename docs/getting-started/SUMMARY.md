@@ -49,6 +49,7 @@
   * [Quick start: Intelligence](quick_start_intelligence.md)
   * [Step 1: Explore the threat intelligence database](intelligence_step1_explore_threat_database.md)
   * [Step 2: Investigate and disseminate threat intelligence](intelligence_step2_read_threat_reports.md)
+  * [Step 3: Monitor external exposure](intelligence_step3_monitor_external_exposure.md)
 * [Reveal](reveal.md)
   * [Quick start: Reveal](quick_start_reveal.md)
 * [Elevate](elevate.md)
