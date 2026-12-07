@@ -13,7 +13,7 @@ The Sekoia Intelligence database contains hundreds of thousands of threat object
 
 ## Before you begin
 
-- You have an active Sekoia Intelligence subscription.
+- You have access to the Intelligence database through a Sekoia Intelligence subscription or an eligible Defend Prime subscription. See the [Defend plan comparison](/getting_started/understand_your_subscription.md#defend-plan-comparison) for the Defend eligibility threshold.
 - Familiarize yourself with the key terms: see [Glossary](/getting_started/glossary.md) for definitions of indicator, observable, IOC, STIX, and TLP.
 
 ## Understand the data model
@@ -168,5 +168,6 @@ To refine your search, open the filter panel on the left side of the results tab
 ## Related links
 
 - [Step 2: Investigate and disseminate threat intelligence](/getting_started/intelligence_step2_read_threat_reports.md): Find and interpret FLINT reports and disseminate intelligence to your tools.
+- [Step 3: Monitor external exposure](/getting_started/intelligence_step3_monitor_external_exposure.md): Configure Flare, collect exposure events, activate detections, and investigate alerts.
 - [Data model](/cti/features/data_model.md): Full reference on STIX objects, observables, confidence, and reliability.
 - [Glossary](/getting_started/glossary.md): Definitions of key CTI terms.

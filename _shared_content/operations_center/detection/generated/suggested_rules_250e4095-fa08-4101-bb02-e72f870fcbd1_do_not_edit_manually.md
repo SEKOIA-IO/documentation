@@ -471,6 +471,12 @@ The following Sekoia.io built-in rules match the intake **Sekoia.io Endpoint Age
     
     - **Effort:** intermediate
 
+??? abstract "Correlation Remote Local Group Enumeration"
+    
+    Detects multiple remote listing of local privileged group.
+    
+    - **Effort:** master
+
 ??? abstract "Correlation Supicious Powershell Drop and Exec"
     
     Detects a PowerShell process that download and exec a payload
@@ -1316,6 +1322,12 @@ The following Sekoia.io built-in rules match the intake **Sekoia.io Endpoint Age
     Threat Actors might use all the binaries to download the payload to make sure at least one is present on the target. The prerequisites are to enable monitoring of the connect syscall using Auditbeat.
     
     - **Effort:** advanced
+
+??? abstract "Mass User And Computer Account Deleted"
+    
+    Detects when mutiple user and computer accounts are deleted in a short time.
+    
+    - **Effort:** master
 
 ??? abstract "MavInject Process Injection"
     

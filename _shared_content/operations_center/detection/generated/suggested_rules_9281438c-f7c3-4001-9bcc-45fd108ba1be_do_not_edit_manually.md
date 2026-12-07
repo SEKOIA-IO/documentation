@@ -561,6 +561,12 @@ The following Sekoia.io built-in rules match the intake **Windows**. This docume
     
     - **Effort:** intermediate
 
+??? abstract "Correlation Remote Local Group Enumeration"
+    
+    Detects multiple remote listing of local privileged group.
+    
+    - **Effort:** master
+
 ??? abstract "Correlation Supicious Powershell Drop and Exec"
     
     Detects a PowerShell process that download and exec a payload
@@ -1550,6 +1556,12 @@ The following Sekoia.io built-in rules match the intake **Windows**. This docume
     Detects command line being used by attackers to uninstall Malwarebytes.
     
     - **Effort:** intermediate
+
+??? abstract "Mass User And Computer Account Deleted"
+    
+    Detects when mutiple user and computer accounts are deleted in a short time.
+    
+    - **Effort:** master
 
 ??? abstract "MavInject Process Injection"
     

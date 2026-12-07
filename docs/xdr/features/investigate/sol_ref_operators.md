@@ -709,6 +709,9 @@ The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full Englis
     | limit 100
 
     ```
+The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full English country names. Use either `country` or the `lat` and `lon` parameters; they cannot be combined. For country maps, `value` controls the color intensity of each country. For coordinate maps, `value` controls the bubble size and `label` can identify the location. The `label` and `value` parameters are optional.
+ 
+ !!! example "Count the number of events per asset in the events table and render it in a bar chart"
 
 === "Results"
 
@@ -1438,11 +1441,11 @@ Use `//` to add comments in the query.
 ```shell
 // Comment the filtering condition
 
-<table name>
-//| where <column name> = <variable name>
-| limit 100
+    <table name>
+    //| where <column name> = <variable name>
+    | limit 100
 
-```
+    ```
 
 ## Related articles
 

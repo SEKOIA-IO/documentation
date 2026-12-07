@@ -20,7 +20,7 @@ Both the Sekoia Endpoint Agent and the Sekoia platform support optimization rule
 ## Prerequisites
 
 - At least one Sekoia Endpoint Agent deployed and sending events.
-- - API access to your Sekoia community if you use the API configuration method. The API key must have the `SIC_WRITE_CONF_INTAKES` permission.
+- API access to your Sekoia community if you use the API configuration method. The API key must have the **Manage intakes** permission (`SIC_WRITE_INTAKES`).
 - The `format_uuid` for the Sekoia Endpoint Agent format: `250e4095-fa08-4101-bb02-e72f870fcbd1`.
 
 ## Understand what to filter
@@ -36,7 +36,72 @@ To find the highest-volume event types, use **Events > Search** in Sekoia, filte
 
 ## Create an agent-level optimization rule
 
-Agent-level optimization rules can be configured through the Sekoia API or an agent configuration file. The following examples use the Sekoia API. The endpoint is:
+Agent-level optimization rules can be configured in the agent configuration file or through the Sekoia API.
+
+### In the agent configuration file
+
+Add an `OptimizationRules` list to the agent configuration file:
+
+=== "Windows"
+
+    ```
+    C:\Windows\System32\config\systemprofile\AppData\Local\Sekoia.io\EndpointAgent\config.yaml
+    ```
+
+=== "Linux"
+
+    ```
+    /etc/endpoint-agent/config.yaml
+    ```
+
+=== "macOS"
+
+    ```
+    /etc/endpoint-agent/config.yaml
+    ```
+
+Each rule takes the same `filters` and `action` as an API rule, and a `uuid` of your choice that names the rule in the agent logs:
+
+```yaml
+OptimizationRules:
+  - uuid: "drop-monitoring-agent"
+    action: 1
+    filters:
+      - field: process.name
+        operator: "=="
+        value: monitoring-agent.exe
+```
+
+Keep the existing keys of the file, such as `IntakeKey` and `Roles`, and restart the agent: it reads the configuration file only when it starts.
+
+=== "Windows"
+
+    Execute the following command **as an administrator**:
+
+    ```
+    Restart-Service SEKOIAEndpointAgent
+    ```
+
+=== "Linux"
+
+    ```
+    sudo systemctl restart SEKOIAEndpointAgent.service
+    ```
+
+=== "macOS"
+
+    ```
+    sudo /Applications/SekoiaEndpointAgent.app/Contents/MacOs/SekoiaEndpointAgent service restart
+    ```
+
+Rules in the configuration file apply to this agent only. To manage rules for many agents from one place, use the Sekoia API.
+
+!!! note "Supported actions and comparisons"
+    The agent applies only the **Ignore event** action (`action: 1`); it ignores a rule with any other action. The `==`, `!=` and `contains` operators compare strings case-sensitively: a rule on `w3wp.exe` does not match `W3WP.EXE`.
+
+### Through the Sekoia API
+
+API rules are fetched by the agent only when remote rule fetching is enabled: see [Allow the agent to fetch rules](#allow-the-agent-to-fetch-rules). The endpoint is:
 
 ```
 POST https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules/
@@ -143,6 +208,9 @@ All filters in the `filters` array are combined with AND logic. An event is drop
 
 Use the `in` operator to match against a list of values in a single filter condition.
 
+!!! warning "Agent version"
+    Sekoia Endpoint Agent 1.12.0 and earlier do not support the `in`, `not in`, `exists` and `not exists` operators: they ignore the whole rule and log a compilation error. On these versions, create one rule per value with the `==` operator.
+
 ```json
 {
   "format_uuid": "250e4095-fa08-4101-bb02-e72f870fcbd1",
@@ -177,8 +245,6 @@ Use only fields that appear in the raw parsed event. To check which fields are a
 
 ## Allow the agent to fetch rules
 
-## Allow the agent to fetch rules
-
 API-created optimization rules are remote rules. The agent does not fetch these rules unless remote optimization rule fetching is enabled.
 
 Enable remote rule fetching at installation time by passing the `--remote-optimization-rules` flag:
@@ -193,12 +259,12 @@ For an existing installation, set `RemoteOptimizationRules` to `true` in the age
 RemoteOptimizationRules: true
 ```
 
-Restart the agent after changing the configuration file. A restart is not required for a routine rule update, but it forces an immediate configuration fetch.
+Restart the agent after changing the configuration file. The agent then fetches its rules again every hour, so a routine rule update does not require a restart; a restart forces an immediate fetch.
 
 !!! note "Network access"
     The agent must be able to connect to the Sekoia API server over HTTPS on port 443. For the default server, allow outbound access to `api.sekoia.io`.
 
-When remote rule fetching is enabled, the agent periodically requests its configuration from the Sekoia API:
+When remote rule fetching is enabled, the agent requests its configuration from the Sekoia API when it starts, then every hour:
 
 ```http
 GET {server_url}/v1/xdr-agent/agents/config
@@ -217,11 +283,11 @@ To verify that a remote rule loaded successfully, check the agent logs for `Opti
 
 After creating the rule:
 
-1. Wait 5 to 10 minutes for the agent to fetch the updated configuration.
+1. Restart the agent, or wait up to one hour for it to fetch the updated configuration.
 2. In Sekoia, go to **Events > Search**, filter by the affected intake, and verify that events matching your filter conditions no longer appear.
 3. Go to **Home > Settings > Usage** and monitor the volume trend for the intake over the next 24 hours.
 
-If matching events are still arriving after 15 minutes, check the agent logs for rule compilation errors. A misconfigured field path generates an error like `error getting field accessor for <field>: field <X> is not in a struct`, which means the field path is invalid for the parsed event structure.
+If matching events are still arriving after the agent has loaded the rule, check the agent logs for rule compilation errors. A misconfigured field path generates an error like `error getting field accessor for <field>: field <X> is not in a struct`, which means the field path is invalid for the parsed event structure.
 
 ## Related articles
 

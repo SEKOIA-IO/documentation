@@ -70,21 +70,22 @@ nav:
       - Notification examples: getting_started/notification_examples.md
   - Quick starts:
     - Defend:
-      - "Quick start: Defend": getting_started/quick_start_defend.md
-      - "Step 1: Connect a data source": getting_started/defend_step1_connect_data_source.md
-      - "Step 2: Verify event reception": getting_started/defend_step2_verify_event_reception.md
-      - "Step 3: Activate detection rules": getting_started/defend_step3_activate_detection_rules.md
-      - "Step 4: Triage your first alert": getting_started/defend_step4_triage_first_alert.md
-      - "Step 5: Automate with playbooks": getting_started/defend_step5_automate_with_playbooks.md
-      - "Defend best practices": getting_started/best_practices.md
+      - 'Quick start: Defend': getting_started/quick_start_defend.md
+      - 'Step 1: Connect a data source': getting_started/defend_step1_connect_data_source.md
+      - 'Step 2: Verify event reception': getting_started/defend_step2_verify_event_reception.md
+      - 'Step 3: Activate detection rules': getting_started/defend_step3_activate_detection_rules.md
+      - 'Step 4: Triage your first alert': getting_started/defend_step4_triage_first_alert.md
+      - 'Step 5: Automate with playbooks': getting_started/defend_step5_automate_with_playbooks.md
+      - Defend best practices: getting_started/best_practices.md
     - Intelligence:
-      - "Quick start: Intelligence": getting_started/quick_start_intelligence.md
-      - "Step 1: Explore the threat intelligence database": getting_started/intelligence_step1_explore_threat_database.md
-      - "Step 2: Investigate and disseminate threat intelligence": getting_started/intelligence_step2_read_threat_reports.md
+      - 'Quick start: Intelligence': getting_started/quick_start_intelligence.md
+      - 'Step 1: Explore the threat intelligence database': getting_started/intelligence_step1_explore_threat_database.md
+      - 'Step 2: Investigate and disseminate threat intelligence': getting_started/intelligence_step2_read_threat_reports.md
+      - 'Step 3: Monitor external exposure': getting_started/intelligence_step3_monitor_external_exposure.md
     - Reveal:
-      - "Quick start: Reveal": getting_started/quick_start_reveal.md
+      - 'Quick start: Reveal': getting_started/quick_start_reveal.md
     - Elevate:
-      - "Quick start: Elevate": getting_started/quick_start_elevate.md
+      - 'Quick start: Elevate': getting_started/quick_start_elevate.md
   - Training:
     - Training offer overview: getting_started/training_overview.md
     - Register for a training course: getting_started/register_training.md
@@ -116,6 +117,7 @@ nav:
     - Monitor:
       - Dashboards: cti/features/monitor/dashboard.md
       - Threat Landscape: cti/features/monitor/threat_landscape.md
+    - Sekoia Digital Risk: cti/features/digital_risk.md
     - External Integrations:
       - Overview: cti/features/integrations/index.md
       - API: cti/features/integrations/api.md
@@ -142,7 +144,9 @@ nav:
       - Update a custom integration: xdr/features/collect/update_a_custom_integration.md
       - Intakes: xdr/features/collect/intakes.md
       - Entities: xdr/features/collect/entities.md
-      - Assets: xdr/features/collect/assets.md
+      - Assets:
+        - Assets overview: xdr/features/collect/assets.md
+        - Manage assets: xdr/features/collect/manage_assets.md
       - Optimization rules:
         - Optimization rules overview: xdr/features/collect/optimization_rules_overview.md
         - Create an optimization rule: xdr/features/collect/create_optimization_rule.md
@@ -202,6 +206,7 @@ nav:
         - Custom verdicts: xdr/features/investigate/custom_verdicts.md
         - Custom priorities: xdr/features/investigate/custom_priorities.md
       - Asset Context Panel: xdr/features/investigate/asset_context_panel.md
+      - Investigate assets: xdr/features/investigate/investigate_assets.md
       - Interpret asset risk scores: xdr/features/modules/interpret_asset_risk_scores.md
       - Events Query Language: xdr/features/investigate/events_query_language.md
       - Querying Events: xdr/features/investigate/querying_events.md
@@ -233,11 +238,12 @@ nav:
       - Threat Landscape: xdr/features/report/threat_landscape.md
     - Automate:
       - Playbooks: xdr/features/automate/index.md
-      - Playbooks On-premises: xdr/features/automate/playbooks-on-premises.md
-      - Manage accounts: xdr/features/automate/manage-accounts.md
       - Navigate playbooks: xdr/features/automate/navigate_playbooks.md
+      - Keyboard shortcuts in playbooks: xdr/features/investigate/keyboard_shortcuts_playbook.md
       - Build playbooks: xdr/features/automate/build_playbooks.md
       - Organize playbooks with custom fields: xdr/features/automate/organize_playbooks_with_custom_fields.md
+      - Local runners: xdr/features/automate/playbooks-on-premises.md
+      - Manage accounts in playbooks: xdr/features/automate/manage-accounts.md
       - Restore a playbook version: xdr/features/automate/restore_a_playbook_version.md
       - Triggers: xdr/features/automate/triggers.md
       - Operators: xdr/features/automate/operators.md
@@ -275,10 +281,13 @@ nav:
     - Get started with Reveal:
       - Reveal quick start guide: xdr/features/modules/reveal_getting_started.md
       - Reveal enablement matrix: xdr/features/modules/reveal_feature_enablement.md
+      - Understand passive asset discovery: xdr/features/modules/reveal_asset_discovery.md
     - Asset connectors:
       - Create asset connectors: xdr/features/modules/reveal_asset_connectors_create.md
       - Check asset connector health: xdr/features/collect/asset_connector_health.md
       - Troubleshoot asset connectors: xdr/features/modules/reveal_asset_connectors_troubleshoot.md
+      - Asset connector limits: xdr/features/modules/reveal_asset_connectors_limits.md
+      - Map asset connector data to asset categories: xdr/features/modules/reveal_asset_connector_category_mapping.md
     - Investigate assets:
       - Explore assets context: xdr/features/modules/reveal_asset_context_panel.md
       - Asset risk scoring: xdr/features/modules/asset_risk_scoring.md
@@ -309,7 +318,7 @@ nav:
         - Sekoia regions: getting_started/regions.md
 - Usecases:
   - Export large volumes of events: xdr/usecases/massive_export.md
-  - Implement a blocklist in Sekoia.io: xdr/usecases/playbook/implement_blocklist.md
+  - Implement a blocklist in Sekoia: xdr/usecases/playbook/implement_blocklist.md
   - Synchronize Alerts with an external tool: xdr/usecases/playbook/synchronize_alerts.md
   - Synchronize Assets with an Active Directory: xdr/usecases/playbook/synchronize_asset_with_ad.md
   - Send notifications to a Webhook using a playbook: xdr/usecases/playbook/notifications_using_playbooks.md
@@ -337,11 +346,30 @@ nav:
     - Delay with event ingestion or alert creation: xdr/FAQ/ingestion/ingestion_delay.md
   - Sekoia.io Endpoint agent: xdr/FAQ/SEKOIA_Endpoint_Agent.md
   - Datetime representation: xdr/FAQ/datetime.md
-  - Reveal troubleshooting: 
+  - Reveal troubleshooting:
     - Troubleshoot Reveal module first steps: xdr/features/modules/reveal_troubleshoot.md
     - Troubleshoot application inventory: xdr/FAQ/troubleshoot_application_inventory.md
 - Integrations:
   - Introduction: integration/index.md
+  - Core collection tools:
+    - Sekoia Forwarder:
+      - Configure the Sekoia.io Forwarder: integration/ingestion_methods/syslog/sekoiaio_forwarder.md
+      - Route multiple technologies through one port: integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md
+      - Secure forwarder inputs with TLS: integration/ingestion_methods/syslog/secure_forwarder_inputs_with_tls.md
+      - Monitor the Sekoia.io Forwarder: integration/ingestion_methods/syslog/monitor_the_sekoiaio_forwarder.md
+      - Reduce volume in the Sekoia Forwarder: integration/ingestion_methods/syslog/filter_logs_with_sekoia_forwarder.md
+      - Troubleshoot the Sekoia.io Forwarder: integration/ingestion_methods/syslog/troubleshoot_the_sekoiaio_forwarder.md
+    - Sekoia Endpoint Agent:
+      - Overview: integration/categories/endpoint/sekoiaio.md
+      - Install: integration/categories/endpoint/install_sekoia_endpoint_agent.md
+      - Deploy at scale: integration/categories/endpoint/deploy_sekoia_endpoint_agent_enterprise.md
+      - Configure: integration/categories/endpoint/configure_sekoia_endpoint_agent.md
+      - Update and uninstall: integration/categories/endpoint/update_uninstall_sekoia_endpoint_agent.md
+      - Troubleshoot: integration/categories/endpoint/troubleshoot_sekoia_endpoint_agent.md
+      - Run alongside other software: integration/categories/endpoint/run_sekoia_endpoint_agent_alongside_other_software.md
+      - Events and fields reference: integration/categories/endpoint/sekoia_endpoint_agent_events_reference.md
+      - Built-in detection rules: integration/categories/endpoint/sekoia_endpoint_agent_rules_reference.md
+      - Reduce event volume with the Endpoint Agent: integration/categories/endpoint/reduce_event_volume_endpoint_agent.md
   - Ingestion methods:
     - Overview: integration/ingestion_methods/index.md
     - Cloud & SaaS:
@@ -358,12 +386,6 @@ nav:
       - Logstash: integration/ingestion_methods/https/logstash.md
     - Syslog:
       - Overview: integration/ingestion_methods/syslog/overview.md
-      - Configure the Sekoia.io Forwarder: integration/ingestion_methods/syslog/sekoiaio_forwarder.md
-      - Route multiple technologies through one port: integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md
-      - Secure forwarder inputs with TLS: integration/ingestion_methods/syslog/secure_forwarder_inputs_with_tls.md
-      - Monitor the Sekoia.io Forwarder: integration/ingestion_methods/syslog/monitor_the_sekoiaio_forwarder.md
-      - Reduce volume in the Sekoia Forwarder: integration/ingestion_methods/syslog/filter_logs_with_sekoia_forwarder.md
-      - Troubleshoot the Sekoia.io Forwarder: integration/ingestion_methods/syslog/troubleshoot_the_sekoiaio_forwarder.md
       - Third-party syslog services: integration/ingestion_methods/syslog/syslog_service.md
       - Rsyslog: integration/ingestion_methods/syslog/rsyslog.md
       - Filter logs with Rsyslog: integration/ingestion_methods/syslog/filter_logs_with_rsyslog.md
@@ -375,6 +397,7 @@ nav:
   - List of Intakes:
     - Overview: integration/categories/overview.md
     - AI Agents:
+      - Blue41 Detections and Audit: integration/categories/ai_agents/blue41_detections.md
       - Hodor Activity: integration/categories/ai_agents/hodor_activity.md
     - Applicative:
       - 1Password EPM: integration/categories/applicative/1password_epm.md
@@ -445,18 +468,8 @@ nav:
       - Proxmox VE: integration/categories/endpoint/proxmox_ve.md
       - SentinelOne: integration/categories/endpoint/sentinelone.md
       - SentinelOne Cloud Funnel 2.0: integration/categories/endpoint/sentinelone_cloudfunnel2.0.md
-      - Sekoia Endpoint Agent:
-        - Overview: integration/categories/endpoint/sekoiaio.md
-        - Install: integration/categories/endpoint/install_sekoia_endpoint_agent.md
-        - Deploy at scale: integration/categories/endpoint/deploy_sekoia_endpoint_agent_enterprise.md
-        - Configure: integration/categories/endpoint/configure_sekoia_endpoint_agent.md
-        - Update and uninstall: integration/categories/endpoint/update_uninstall_sekoia_endpoint_agent.md
-        - Troubleshoot: integration/categories/endpoint/troubleshoot_sekoia_endpoint_agent.md
-        - Run alongside other software: integration/categories/endpoint/run_sekoia_endpoint_agent_alongside_other_software.md
-        - Events and fields reference: integration/categories/endpoint/sekoia_endpoint_agent_events_reference.md
-        - Built-in detection rules: integration/categories/endpoint/sekoia_endpoint_agent_rules_reference.md
-        - Reduce event volume with the Endpoint Agent: integration/categories/endpoint/reduce_event_volume_endpoint_agent.md
       - Sophos EDR: integration/categories/endpoint/sophos_edr.md
+      - Sophos Fusion: integration/categories/endpoint/sophos_fusion.md
       - Stormshield SES: integration/categories/endpoint/stormshield_ses.md
       - Symantec Endpoint Protection: integration/categories/endpoint/symantec_epp.md
       - TEHTRIS Endpoint Detection & Reponse: integration/categories/endpoint/tehtris_edr.md
@@ -619,7 +632,7 @@ nav:
       - SonicWall SMA 100 Series (deprecated): integration/categories/network_security/sonicwall_sma_100_series.md
       - SonicWall SMA 1000 Series: integration/categories/network_security/sonicwall_sma_1000_series.md
       - Sophos Firewall: integration/categories/network_security/sophos_fw.md
-      - Sophos Threat Analysis Center: integration/categories/network_security/sophos_threat_analysis_center.md
+      - Sophos Threat Analysis Center (deprecated): integration/categories/network_security/sophos_threat_analysis_center.md
       - Stormshield Network Security: integration/categories/network_security/stormshield_network_security.md
       - Suricata: integration/categories/network_security/suricata.md
       - Thinkst Canary: integration/categories/network_security/thinkst_canary.md
@@ -635,7 +648,6 @@ nav:
       - Umbrella Proxy Logs: integration/categories/network_security/umbrella_proxy.md
       - Upwind: integration/categories/network_security/upwind.md
       - Varonis Data Security: integration/categories/network_security/varonis_data_security.md
-      - Varonis Data Security - SaaS: integration/categories/network_security/varonis_data_security_saas.md
       - Vectra Cognito Detect: integration/categories/network_security/vectra.md
       - Vectra Respond UX - Entity Scoring: integration/categories/network_security/vectra_respond_ux_entity_scoring.md
       - WatchGuard Firebox: integration/categories/network_security/watchguard_firebox.md
@@ -646,6 +658,7 @@ nav:
       - Zscaler Internet Access: integration/categories/network_security/zscaler_zia.md
       - Zscaler Private Access: integration/categories/network_security/zscaler_zpa.md
     - Threat Intelligence:
+      - AUBE: integration/categories/threat_intelligence/aube.md
       - Flare Events: integration/categories/threat_intelligence/flare_events.md
       - MokN - Baits: integration/categories/threat_intelligence/mokn_baits.md
       - Prodaft USTA: integration/categories/threat_intelligence/prodaft_usta.md
@@ -663,6 +676,7 @@ nav:
       - Google Cloud: integration/action_library/google-cloud.md
     - Collaboration Tools:
       - Atlassian JIRA: integration/action_library/atlassian-jira.md
+      - EasyVista Service Manager: integration/action_library/easyvista-service-manager.md
       - Git: integration/action_library/git.md
       - ServiceNow: integration/action_library/servicenow.md
       - The Hive: integration/action_library/the-hive.md
@@ -696,6 +710,7 @@ nav:
     - Network:
       - DNS: integration/action_library/dns.md
       - Fortigate Firewalls: integration/action_library/fortigate-firewalls.md
+      - Netskope: integration/action_library/netskope.md
       - Sophos: integration/action_library/sophos.md
       - Stormshield: integration/action_library/stormshield.md
       - Zscaler: integration/action_library/zscaler.md
@@ -711,20 +726,25 @@ nav:
       - IPtoASN: integration/action_library/iptoasn.md
       - MISP: integration/action_library/misp.md
       - MWDB: integration/action_library/mwdb.md
+      - MokN - Baits: integration/action_library/mokn-baits.md
+      - Nextron Valhalla: integration/action_library/nextron-valhalla.md
       - OSINT: integration/action_library/osint.md
       - Onyphe: integration/action_library/onyphe.md
+      - PolySwarm: integration/action_library/polyswarm.md
       - Public Suffix: integration/action_library/public-suffix.md
       - Shodan: integration/action_library/shodan.md
       - Tranco: integration/action_library/tranco.md
       - Triage: integration/action_library/triage.md
       - VirusTotal: integration/action_library/virustotal.md
       - Whois: integration/action_library/whois.md
+      - urlscan.io: integration/action_library/urlscan-io.md
   - List of Asset Connectors:
     - Overview: integration/assets_categories/overview.md
     - Vulnerability:
       - ESET EDR: integration/assets_categories/vulnerability/eset_vulnerability.md
       - Holm Security: integration/assets_categories/vulnerability/holm_security.md
       - Microsoft Defender XDR (Microsoft 365 Defender): integration/assets_categories/vulnerability/microsoft_defender.md
+      - Rapid7 InsightVM: integration/assets_categories/vulnerability/rapid7_insightvm.md
       - Tenable.io: integration/assets_categories/vulnerability/tenable_io.md
     - Device:
       - AWS EC2: integration/assets_categories/device/aws_ec2_device.md
@@ -742,6 +762,7 @@ nav:
       - Sekoia Endpoint Agent: integration/assets_categories/software/sekoia_endpoint_agent.md
     - User:
       - AWS IAM: integration/assets_categories/user/aws_iam_user.md
+      - Google Workspace: integration/assets_categories/user/google_workspace_user.md
       - Microsoft Active Directory: integration/assets_categories/user/microsoft_ad_user.md
       - Microsoft Entra ID: integration/assets_categories/user/microsoft_entra_id.md
       - Okta: integration/assets_categories/user/okta_user.md
@@ -751,6 +772,7 @@ nav:
     - Automation:
       - Overview: integration/develop_integration/automation/overview.md
       - Action: integration/develop_integration/automation/action.md
+      - Asset Connector: integration/develop_integration/automation/asset_connector.md
       - Create a Module: integration/develop_integration/automation/create_a_module.md
       - Development Guidelines: integration/develop_integration/automation/development_guideline.md
       - Module: integration/develop_integration/automation/module.md
@@ -769,6 +791,14 @@ nav:
         - Authentications: integration/develop_integration/formats/best_practices/authentications.md
         - Networks: integration/develop_integration/formats/best_practices/networks.md
         - Endpoints: integration/develop_integration/formats/best_practices/endpoints.md
+  - MCP Server:
+    - Overview: integration/mcp/overview.md
+    - Getting started: integration/mcp/getting_started.md
+    - Install in Claude Code: integration/mcp/install_claude_code.md
+    - SOC how-to guides: integration/mcp/how_to_soc.md
+    - Threat intelligence how-to guides: integration/mcp/how_to_cti.md
+    - Plugins and skills: integration/mcp/plugins_skills.md
+    - 'Reference: Tools': integration/mcp/tools_reference.md
   - FAQ:
     - Overview: integration/faq/overview.md
     - General Questions:
@@ -776,32 +806,35 @@ nav:
 - Self-hosted deployment:
   - Introduction: self_hosted/index.md
   - Documentation versions: self_hosted/versions.md
-  - v1.0.1:
-    - Overview: self_hosted/1.0.1/index.md
+  - v1.0:
+    - Overview: self_hosted/1.0/index.md
     - Architecture:
-      - Reference architecture: self_hosted/1.0.1/architecture/architecture.md
+      - Reference architecture: self_hosted/1.0/architecture/architecture.md
     - Deployment:
-      - Technical requirements: self_hosted/1.0.1/deployment/deployment_prerequisites.md
-      - Network requirements: self_hosted/1.0.1/deployment/network_requirements.md
-      - The deployment process: self_hosted/1.0.1/deployment/deployment_process.md
-      - Configure the deployment: self_hosted/1.0.1/deployment/deployment_configuration.md
-      - Deploy the platform: self_hosted/1.0.1/deployment/deployment_guide.md
+      - Technical requirements: self_hosted/1.0/deployment/deployment_prerequisites.md
+      - Network requirements: self_hosted/1.0/deployment/network_requirements.md
+      - The deployment process: self_hosted/1.0/deployment/deployment_process.md
+      - Configure the deployment: self_hosted/1.0/deployment/deployment_configuration.md
+      - Deploy the platform: self_hosted/1.0/deployment/deployment_guide.md
+      - Upgrade the platform: self_hosted/1.0/deployment/upgrade_guide.md
     - Operations:
-      - Set up the first administrator account: self_hosted/1.0.1/operations/first_login.md
-      - Use the SHC interface: self_hosted/1.0.1/operations/controller_interface.md
-      - Import the CTI database: self_hosted/1.0.1/operations/import_cti_database.md
-      - Back up the platform: self_hosted/1.0.1/operations/backups.md
-      - Update the security content: self_hosted/1.0.1/operations/update_security_content.md
-      - Apply a configuration change: self_hosted/1.0.1/operations/apply_configuration_change.md
-      - Rotate the certificate and credentials: self_hosted/1.0.1/operations/rotate_certificate_and_credentials.md
-      - Patch and restart the nodes: self_hosted/1.0.1/operations/node_maintenance.md
-      - Reset or destroy the platform: self_hosted/1.0.1/operations/reset_platform.md
+      - Set up the first administrator account: self_hosted/1.0/operations/first_login.md
+      - Use the SHC interface: self_hosted/1.0/operations/controller_interface.md
+      - Import the CTI database: self_hosted/1.0/operations/import_cti_database.md
+      - Back up the platform: self_hosted/1.0/operations/backups.md
+      - Update the security content: self_hosted/1.0/operations/update_security_content.md
+      - Apply a configuration change: self_hosted/1.0/operations/apply_configuration_change.md
+      - Apply a patch release: self_hosted/1.0/operations/apply_patch_release.md
+      - Rotate the certificate and credentials: self_hosted/1.0/operations/rotate_certificate_and_credentials.md
+      - Patch and restart the nodes: self_hosted/1.0/operations/node_maintenance.md
+      - Reset or destroy the platform: self_hosted/1.0/operations/reset_platform.md
     - Monitoring and troubleshooting:
-      - Monitor your platform: self_hosted/1.0.1/monitoring/monitoring_guide.md
-      - Run platform diagnostics: self_hosted/1.0.1/monitoring/run_diagnostics.md
-      - Platform alerts reference: self_hosted/1.0.1/monitoring/platform_alerts.md
-      - Debug your deployment: self_hosted/1.0.1/troubleshooting/debug_tool.md
-    - Release notes: self_hosted/1.0.1/release_notes.md
+      - Monitor your platform: self_hosted/1.0/monitoring/monitoring_guide.md
+      - Run platform diagnostics: self_hosted/1.0/monitoring/run_diagnostics.md
+      - Platform alerts reference: self_hosted/1.0/monitoring/platform_alerts.md
+      - Debug your deployment: self_hosted/1.0/troubleshooting/debug_tool.md
+      - Common issues: self_hosted/1.0/troubleshooting/common_issues.md
+    - Release notes: self_hosted/1.0/release_notes.md
 - API Documentation:
   - API Reference: developer/api.md
   - Quickstart: developer/quickstart.md
@@ -815,37 +848,31 @@ plugins:
 - search: null
 - redirects:
     redirect_maps:
-      xdr/sekoia_solutions.md: index.md
+      cti/develop/rest_api/edl-gateway.md: cti/features/integrations/api.md
+      getting_started/2fa.md: getting_started/secure_your_account.md
       getting_started/account_security.md: getting_started/secure_your_account.md
       getting_started/account_settings.md: getting_started/customize_your_interface.md
+      getting_started/apikey_creation.md: getting_started/manage_api_keys.md
       getting_started/authentication.md: getting_started/log_in_for_the_first_time.md
       getting_started/concepts.md: getting_started/what_is_sekoia.md
       getting_started/create_account.md: getting_started/log_in_for_the_first_time.md
       getting_started/create_community.md: getting_started/workspace_and_communities.md
       getting_started/custom_roles.md: getting_started/roles_and_permissions.md
+      getting_started/first_steps.md: getting_started/index.md
       getting_started/get_troubleshooting_tips.md: getting_started/troubleshooting_common_issues.md
       getting_started/intake_restricted_roles.md: getting_started/roles_and_permissions.md
+      getting_started/inviting_users_to_join_your_community.md: getting_started/invite_users.md
       getting_started/join_community.md: getting_started/workspace_and_communities.md
       getting_started/navigation.md: getting_started/navigate_the_platform.md
       getting_started/notification_concept.md: getting_started/notification_system_overview.md
       getting_started/notifications-Examples.md: getting_started/notification_examples.md
       getting_started/notifications-Listing_Creation.md: getting_started/create_a_notification.md
       getting_started/restricted_roles.md: getting_started/roles_and_permissions.md
-      getting_started/usage.md: getting_started/monitor_your_usage.md
       getting_started/roles.md: getting_started/roles_and_permissions.md
-      xdr/features/investigate/configure_custom_statuses.md: xdr/features/investigate/custom_statuses.md
-      xdr/features/investigate/configure_custom_verdicts.md: xdr/features/investigate/custom_verdicts.md
-      xdr/features/automate/build-playbooks.md: xdr/features/automate/build_playbooks.md
-      xdr/features/automate/navigate-playbooks.md: xdr/features/automate/navigate_playbooks.md
-      getting_started/2fa.md: getting_started/secure_your_account.md
-      getting_started/apikey_creation.md: getting_started/manage_api_keys.md
-      getting_started/first_steps.md: getting_started/index.md
-      getting_started/inviting_users_to_join_your_community.md: getting_started/invite_users.md
-      xdr/FAQ/subscriptions/allocate_trial_subscription.md: getting_started/assign_a_subscription.md
+      getting_started/usage.md: getting_started/monitor_your_usage.md
       integration/categories/network/beyondtrust_pra_sessions.md: integration/categories/iam/beyondtrust_pra_sessions.md
       integration/categories/network_security/ubika_cloud_protector_next_gen.md: integration/categories/network_security/ubika_cloud_protector_next_gen_alerts.md
       intelligence_center.md: cti/index.md
-      cti/develop/rest_api/edl-gateway.md: cti/features/integrations/api.md
       intelligence_center/dashboard.md: cti/features/monitor/dashboard.md
       intelligence_center/data_export.md: cti/features/consume/export.md
       intelligence_center/data_model.md: cti/features/data_model.md
@@ -883,9 +910,33 @@ plugins:
       playbooks/overview.md: xdr/features/automate/index.md
       playbooks/triggers.md: xdr/features/automate/triggers.md
       searching/search_events.md: xdr/features/investigate/events.md
+      self_hosted/1.0.1/architecture/architecture.md: self_hosted/1.0/architecture/architecture.md
+      self_hosted/1.0.1/deployment/deployment_configuration.md: self_hosted/1.0/deployment/deployment_configuration.md
+      self_hosted/1.0.1/deployment/deployment_guide.md: self_hosted/1.0/deployment/deployment_guide.md
+      self_hosted/1.0.1/deployment/deployment_prerequisites.md: self_hosted/1.0/deployment/deployment_prerequisites.md
+      self_hosted/1.0.1/deployment/deployment_process.md: self_hosted/1.0/deployment/deployment_process.md
+      self_hosted/1.0.1/deployment/network_requirements.md: self_hosted/1.0/deployment/network_requirements.md
+      self_hosted/1.0.1/index.md: self_hosted/1.0/index.md
+      self_hosted/1.0.1/monitoring/monitoring_guide.md: self_hosted/1.0/monitoring/monitoring_guide.md
+      self_hosted/1.0.1/monitoring/platform_alerts.md: self_hosted/1.0/monitoring/platform_alerts.md
+      self_hosted/1.0.1/monitoring/run_diagnostics.md: self_hosted/1.0/monitoring/run_diagnostics.md
+      self_hosted/1.0.1/operations/apply_configuration_change.md: self_hosted/1.0/operations/apply_configuration_change.md
+      self_hosted/1.0.1/operations/backups.md: self_hosted/1.0/operations/backups.md
+      self_hosted/1.0.1/operations/controller_interface.md: self_hosted/1.0/operations/controller_interface.md
+      self_hosted/1.0.1/operations/first_login.md: self_hosted/1.0/operations/first_login.md
+      self_hosted/1.0.1/operations/import_cti_database.md: self_hosted/1.0/operations/import_cti_database.md
+      self_hosted/1.0.1/operations/node_maintenance.md: self_hosted/1.0/operations/node_maintenance.md
+      self_hosted/1.0.1/operations/reset_platform.md: self_hosted/1.0/operations/reset_platform.md
+      self_hosted/1.0.1/operations/rotate_certificate_and_credentials.md: self_hosted/1.0/operations/rotate_certificate_and_credentials.md
+      self_hosted/1.0.1/operations/update_security_content.md: self_hosted/1.0/operations/update_security_content.md
+      self_hosted/1.0.1/release_notes.md: self_hosted/1.0/release_notes.md
+      self_hosted/1.0.1/troubleshooting/debug_tool.md: self_hosted/1.0/troubleshooting/debug_tool.md
       user_center.md: getting_started/index.md
       user_center/apikeys.md: getting_started/manage_api_keys.md
       user_center/multi_factor_authentication.md: getting_started/secure_your_account.md
+      xdr/FAQ/subscriptions/allocate_trial_subscription.md: getting_started/assign_a_subscription.md
+      xdr/features/automate/build-playbooks.md: xdr/features/automate/build_playbooks.md
+      xdr/features/automate/navigate-playbooks.md: xdr/features/automate/navigate_playbooks.md
       xdr/features/collect/ingestion_methods/https/format.md: integration/ingestion_methods/https/format.md
       xdr/features/collect/ingestion_methods/index.md: integration/ingestion_methods/index.md
       xdr/features/collect/ingestion_methods/sekoiaio_forwarder.md: integration/ingestion_methods/syslog/sekoiaio_forwarder.md
@@ -1065,6 +1116,8 @@ plugins:
       xdr/features/investigate/dork_language.md: xdr/features/investigate/events_query_language.md
       xdr/features/investigate/sekoia_operating_language.md: xdr/features/investigate/sol_overview.md
       xdr/features/investigate/use_custom_fields_in_cases.md: xdr/features/investigate/use_custom_fields.md
+      xdr/features/modules/build_a_custom_asset_connector.md: integration/develop_integration/automation/asset_connector.md
+      xdr/sekoia_solutions.md: index.md
 - integration_by_uuid
 - sass
 repo_url: https://github.com/SEKOIA-IO/documentation

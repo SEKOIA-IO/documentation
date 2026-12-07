@@ -11,7 +11,8 @@ You can filter cases by the following criteria:
 | Filter | Description |
 |---|---|
 | Asset | Shows cases linked to a specific asset. |
-| Assignee | Shows cases assigned to a specific analyst. |
+| Assignee | Shows cases assigned to a specific analyst. Select **Me** to show cases assigned to you.|
+| Type | Shows only **AI** cases or only **manual** cases. |
 | Creator | Shows cases created by a specific user. |
 | Custom fields | Filters by any custom field defined in your community. |
 | Priority | Filters by priority level (for example, High, Medium, Low). |
@@ -26,6 +27,8 @@ You can sort the listing by:
 * **Highest priority**
 
 To keep a filter, column and sort combination and share it with your team, save it as a [case custom view](/xdr/features/investigate/case_custom_views.md).
+
+When you click a case to open its details page, the previous and next buttons on that page follow this list, with its filters and its sort order. See [Navigate between cases](/xdr/features/investigate/case_details.md#navigate-between-cases).
 
 ## Perform bulk actions on cases
 
