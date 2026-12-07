@@ -13,6 +13,8 @@
 set -euo pipefail
 SRC="${1:-main}"; GB="${GB_BRANCH:-gitbook}"; ROOT="${DOCS_ROOT:-docs}"
 TAG="gitbook-last-sync"; SYNC_TAG="sync/$SRC"
+# Pages added by the sync are recorded there by port_changes.py: commit it with them
+PORTED=(); [ -e migration/ported_pages.tsv ] && PORTED=(migration/ported_pages.tsv)
 EXARGS=(); for e in ${EXCLUDE-integration}; do EXARGS+=(--exclude "$e"); done
 if [ -z "${SKIP+x}" ]; then
   if [ "$SRC" = main ]; then SKIP="$ROOT/integration _shared_content/integration $ROOT/assets/integration"; else SKIP=""; fi
@@ -53,7 +55,7 @@ for f in map(str.strip, sys.stdin):
 
 # After resolving conflicts manually: FINISH=1 scripts/sync_from_branch.sh <source>
 if [ "${FINISH:-0}" = "1" ]; then
-  git add -A "$ROOT" _shared_content && git commit -qm "Sync from $SRC (conflicts resolved)" || true
+  git add -A "$ROOT" _shared_content ${PORTED[@]+"${PORTED[@]}"} && git commit -qm "Sync from $SRC (conflicts resolved)" || true
   finish; exit 0
 fi
 
@@ -76,5 +78,5 @@ if [ $status -eq 2 ]; then
   echo "  FINISH=1 scripts/sync_from_branch.sh $SRC"
   exit 2
 fi
-git add -A "$ROOT" _shared_content && git commit -qm "Sync from $SRC (converted)" || true
+git add -A "$ROOT" _shared_content ${PORTED[@]+"${PORTED[@]}"} && git commit -qm "Sync from $SRC (converted)" || true
 finish

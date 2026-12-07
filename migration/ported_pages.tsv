@@ -27,3 +27,5 @@ docs/xdr/features/modules/reveal_asset_connector_category_mapping.md	docs/sekoia
 docs/xdr/features/modules/reveal_asset_connectors_limits.md	docs/sekoia-solutions/reveal/reveal_asset_connectors_limits.md
 docs/xdr/features/modules/reveal_asset_discovery.md	docs/sekoia-solutions/reveal/reveal_asset_discovery.md
 docs/xdr/usecases/reduce_alert_fatigue_with_elevate.md	docs/usecases/reduce_alert_fatigue_with_elevate.md
+docs/cti/features/digital_risk.md	docs/sekoia-solutions/cti/digital_risk.md
+docs/getting_started/intelligence_step3_monitor_external_exposure.md	docs/getting-started/intelligence_step3_monitor_external_exposure.md
