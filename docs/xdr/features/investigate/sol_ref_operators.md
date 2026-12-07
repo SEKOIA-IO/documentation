@@ -684,43 +684,35 @@ For the `geomap` chart, use one of the following syntaxes:
 <table name>
 | aggregate <function> by <country column>
 | render geomap with (country=<country column>, value=<value column>)
-
 ```
 
 ```shell
 <table name>
 | aggregate <function> by <latitude column>, <longitude column>
 | render geomap with (lat=<latitude column>, lon=<longitude column>, label=<label column>, value=<value column>)
-
 ```
 
-The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full English country names. Use either `country` or the `lat` and `lon` parameters; they cannot be combined. The `label` and `value` parameters are optional.
+The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full English country names. Use either `country` or the `lat` and `lon` parameters; they cannot be combined. For country maps, `value` controls the color intensity of each country. For coordinate maps, `value` controls the bubble size and `label` can identify the location. The `label` and `value` parameters are optional.
 
 !!! example "Count the number of events per asset in the events table and render it in a bar chart"
 
-````
-=== "Query"
+    === "Query"
 
-    ``` shell
-    events
-    | where timestamp > ago(1h)
-    | aggregate count() by sekoiaio.any_asset.name
-    | render barchart with (y=sekoiaio.any_asset.name)
-    | limit 100
+        ```shell
+        events
+        | where timestamp > ago(1h)
+        | aggregate count() by sekoiaio.any_asset.name
+        | render barchart with (y=sekoiaio.any_asset.name)
+        | limit 100
+        ```
 
-    ```
-The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full English country names. Use either `country` or the `lat` and `lon` parameters; they cannot be combined. For country maps, `value` controls the color intensity of each country. For coordinate maps, `value` controls the bubble size and `label` can identify the location. The `label` and `value` parameters are optional.
- 
- !!! example "Count the number of events per asset in the events table and render it in a bar chart"
+    === "Results"
 
-=== "Results"
-
-    | sekoiaio.any_asset.name | count |
-    | ----------------------- | ----- |
-    | laptop-6a1ec62f         | 16    |
-    | laptop-chris            | 525   |
-    | laptop-b3205bc2         | 517   |
-````
+        | sekoiaio.any_asset.name | count |
+        | ----------------------- | ----- |
+        | laptop-6a1ec62f         | 16    |
+        | laptop-chris            | 525   |
+        | laptop-b3205bc2         | 517   |
 
 !!! example "Visualize network flows between source and destination IPs as a Sankey chart"
 
