@@ -80,7 +80,7 @@ Once created, the rule is applied to matching incoming events immediately. You c
 
 ## Manage existing rules
 
-Use the base path `/v1/sic/conf/intakes/optimization_rules` with the following requests. See the [API documentation](https://docs.sekoia.com/developer/api/#/configuration/intakes) for details.
+Use the base path `/v1/sic/conf/intakes/optimization_rules` with the following requests. See the [API documentation](/developer/api.md#/configuration/intakes) for details.
 
 | Action | Request |
 |---|---|
