@@ -1,0 +1,48 @@
+## Upgrade the platform
+
+Keep separate configurations for the current and target versions. Run `Install` to apply the target release through all installation steps.
+
+## Prepare the upgrade
+
+1. Follow the [archive preparation steps](deployment_guide.md#preparation) using your target version for `SH_VERSION` (`v1.1.0` here). Download and extract that release, then load its SHC image.
+2. Copy the current configuration and select the new file:
+
+    ```bash
+    cp "$HOME/config-v1.0.2.yaml" "$HOME/config-v1.1.0.yaml"
+    export SEKOIA_CONFIG_FILE="$HOME/config-v1.1.0.yaml"
+    ```
+
+3. In the new file, set `global.version.platform.version` to the target release (`v1.1.0` here) and apply any configuration changes required by its release notes.
+
+    Keep the same site, node addresses, storage, Git repository, branch, and history directory. Preserve inherited files and their container mounts.
+
+## Run the upgrade
+
+{% hint style="warning" %}
+**One SHC instance per environment**
+
+Confirm that the previous SHC process and installer job have stopped before starting another run.
+{% endhint %}
+
+Load your credentials as for installation, then check the target and run the upgrade:
+
+```bash
+./run-shc.sh exec CheckVersion
+./run-shc.sh exec Install
+./run-shc.sh exec VersionsHistory
+```
+
+Confirm that the target reports `success`, then complete [Post-deployment validation](deployment_guide.md#post-deployment-validation).
+
+## Diagnose and retry
+
+Run `./run-shc.sh exec VersionsHistory --verbose` to identify the failed step. Read the local SHC log or `upgrade-v1.1.0.log` for the full error and step output; these logs are not stored in Git.
+
+Fix the cause and retry `Install` with the target configuration. A `check_failed` attempt leaves the minimum version unchanged. A `failed` attempt keeps the target as a minimum, so retry that version or a newer one.
+
+If the run remains `pending` or `in_progress` after an interruption, follow [Recover an interrupted installation](../troubleshooting/debug_tool.md#recover-an-interrupted-installation) before retrying.
+
+## Related links
+
+- [Deploy the platform](deployment_guide.md): First installation and validation.
+- [Installation history](../troubleshooting/debug_tool.md#installation-history): Statuses, version checks, reset, and purge.

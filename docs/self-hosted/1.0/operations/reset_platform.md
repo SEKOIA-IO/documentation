@@ -43,13 +43,14 @@ The ArgoCD namespace is deleted with the platform. Before deleting anything, the
 3. `K3SUninstall`: uninstalls K3s from the worker nodes, then from the manager nodes, and removes the Cilium networking from every node.
 4. `WipeStorageDisks`: wipes the disks used by Ceph and removes the Rook host state. In the manual storage mode, this phase wipes nothing.
 
-The following table shows what each command keeps and what it removes. The SHC never deletes objects or buckets from your S3-compatible storage, content from your Git repository, or images and charts from your OCI registry. If you do not reinstall the platform, delete them yourself.
+The following table shows what each command keeps and what it removes. These two commands do not delete objects or buckets from your S3-compatible storage, content from your Git repository, or images and charts from your OCI registry. If you do not reinstall the platform, delete them yourself.
 
 | Data | Location | After `PlatformScaleDown` | After `PlatformDestroy` |
 | :--- | :--- | :--- | :--- |
 | Events stored by ExaLog | S3-compatible platform storage | Kept, not searchable again | Kept, not searchable again |
 | Backups | Backup bucket | Kept | Kept |
 | ArgoCD stacks | Git repository | Kept | Kept |
+| Installation history and minimum version | Git repository | Kept | Kept |
 | Images and charts | OCI registry | Kept | Kept |
 | `config.yml`, release files, and CTI exports | Orchestration node | Kept | Kept |
 | Platform databases: PostgreSQL, including the ExaLog metastore, ArangoDB, ClickHouse, Kafka, Vault, and the in-cluster MinIO | Ceph volumes | Lost: the volumes stay in the `Released` state, and a reinstallation creates new ones | Lost: the disks are erased |
@@ -102,6 +103,8 @@ The command runs its four phases. In the last one, `WipeStorageDisks` selects th
 ### Result
 
 The nodes no longer run K3s, their Cilium networking is removed, their storage disks are blank, and their Rook host state is removed. To reinstall the platform, run `Install` again. The new platform starts empty: create your communities and import your license again. See [Deploy the platform](../deployment/deployment_guide.md). If the new platform uses the same backup bucket, see [Ignore the backups of a previous installation](backups.md#ignore-the-backups-of-a-previous-installation).
+
+Installation history stays in Git. To reinstall at an older version, [purge the history](../troubleshooting/debug_tool.md#purge-installation-history) after stopping the previous SHC process and installer job.
 
 ## Recover from a failure
 
