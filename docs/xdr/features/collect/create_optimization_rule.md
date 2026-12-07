@@ -23,7 +23,7 @@ To create a new optimization rule, send a POST request to the configuration endp
 2. Prepare your JSON payload including a **description** and an **action**.
 3. Define the scope using **community_uuid** and optionally **dialect_uuid** or **intake_uuid**.
 4. Add your criteria in the **filters** array using a **field**, **operator**, and **value**.
-5. Send the request to `https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules.
+5. Send the request to `https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules`.
 
 !!! warning "Respect field types"
 
@@ -77,6 +77,48 @@ To create a new optimization rule, send a POST request to the configuration endp
 ## Result
 
 Once created, the rule is applied to matching incoming events immediately. You can verify the reduction of ingestion volume on the platform's usage page if you used the **Ignore Event** action. There is no limit to the number of rules you can create.
+
+## Manage existing rules
+
+Use the base path `https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules` with the requests below. Replace `RULE_UUID` with the UUID of the rule.
+
+| Action | Request |
+|---|---|
+| List rules and find the rule UUID | `GET` on the base path |
+| Read a rule's current configuration | `GET /{uuid}` |
+| Disable a rule without deleting it | `POST /{uuid}/disable` |
+| Re-enable a rule | `POST /{uuid}/enable` |
+| Permanently delete a rule | `DELETE /{uuid}` |
+
+For example, to list your rules and then disable one:
+
+```bash
+curl --request GET \
+--url https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules \
+--header 'Authorization: Bearer YOUR_TOKEN'
+
+curl --request POST \
+--url https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules/RULE_UUID/disable \
+--header 'Authorization: Bearer YOUR_TOKEN'
+```
+
+Reads require the **View intakes** permission. Disable, enable, and delete operations require the **Manage intakes** permission. Global administrators also need **Manage all communities**, as described in [Prerequisites](#prerequisites).
+
+!!! warning "Existing rules cannot be edited in place"
+
+    The API has no `PATCH` or `PUT` method for an existing optimization rule. To change a rule's criteria or action:
+
+    1. Save the current configuration with `GET /{uuid}`.
+    2. Create a replacement rule with `POST` on the base path, using the saved scope and the updated **filters** or **action**.
+    3. Verify the replacement is applied as expected.
+    4. Disable the old rule with `POST /{uuid}/disable`, then delete it with `DELETE /{uuid}` once you no longer need it.
+
+    New rules are enabled by default, so the order of the cutover matters:
+
+    * If you create the replacement first, both rules can be active at the same time, so the old and new criteria both apply until you disable the old rule.
+    * If you disable the old rule first, there can be a gap in filtering before the replacement is created.
+
+    Disabling or deleting a rule does not restore events it already dropped.
 
 ## See also
 * [Optimization rules overview](/xdr/features/collect/optimization_rules_overview.md)
