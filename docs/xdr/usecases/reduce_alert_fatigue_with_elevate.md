@@ -89,7 +89,7 @@ The investigation follows a runbook associated with the detection rule. The runb
 
 For the alert review procedure, see [Investigate an alert with Elevate](/xdr/features/modules/elevate_investigate_alert.md).
 
-![Alert details page showing the Elevate verdict, confidence score, findings, and reasoning questions](assets/elevate/alert-timeline.png){: style="max-width:100%"}
+![Findings section showing expandable evidence cards](/assets/elevate/alert-timeline.png){: style="max-width:100%"}
 
 ## Keep or override the verdict
 
