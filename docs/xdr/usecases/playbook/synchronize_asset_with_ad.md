@@ -2,6 +2,10 @@
 
 Sekoia's asset discovery functionality automatically creates assets based on information visible in events. Depending on your configuration or intake sources, you might have multiple assets in Sekoia corresponding to the same real user, host or account. 
 
+## When one person appears as several assets
+
+Different data sources identify the same user in different ways. One event contains an ID, another contains a username, and a third contains an email address. Without a shared reference, Sekoia may create several assets for one real user, making investigations harder to follow.
+
 For example, consider the following scenarios:
 
 - **Source Log 1:** Users are identified by an ID.
@@ -9,12 +13,6 @@ For example, consider the following scenarios:
 - **Source Log 3:** Users are identified by an email address.
 
 If an event does not simultaneously contain the ID and the name, Sekoia cannot create a single asset with all the correct information. As a result, you will end up with multiple assets, each reflecting one detection property of the user.
-
-This article demonstrates how to use the content of your Active Directory (AD) to enhance the quality of your asset database in Sekoia by consolidating asset information based on your AD data.
-
-## When one person appears as several assets
-
-Different data sources identify the same user in different ways. One event contains an ID, another contains a username, and a third contains an email address. Without a shared reference, Sekoia may create several assets for one real user, making investigations harder to follow.
 
 ## Do it in Sekoia
 
@@ -79,7 +77,7 @@ This action requires three configuration parameters:
     
     - **contextual_properties:** These are additional contextual details you want to add to your assets. You can define any relevant properties here, associating them with corresponding AD fields [Contextual properties documentation](/xdr/features/collect/assets.md#contextual-properties).
 
-#### Example Configuration
+#### Example configuration
 
 Suppose you have a user in Active Directory with the following data:
 
@@ -119,3 +117,16 @@ By executing these actions, the synchronization process ensures that your Sekoia
 ## Monitor synchronization actions
 
 You can monitor the actions performed by the synchronization playbook through the Run Tab. The output of the action run will provide detailed information about the changes made to assets, including creations, updates and merges of assets.
+
+## Result
+
+Your Sekoia asset database now keeps a single asset per real user, created, updated, or merged from your Active Directory records. Each asset carries the detection and contextual properties mapped from Active Directory, whatever identifier each data source uses.
+
+## Related articles
+
+- [Sekoia actions](/integration/action_library/sekoia-io.md#synchronize-assets-with-ad): Reference for the **Synchronize Assets with AD** action.
+- [Microsoft Active Directory actions](/integration/action_library/microsoft-active-directory.md#search-in-ad): Reference for the **Search in AD** action.
+- [Operators](/xdr/features/automate/operators.md#foreach): Reference for the **Foreach** operator.
+- [Triggers](/xdr/features/automate/triggers.md): Reference for the manual and scheduled playbook triggers.
+- [Assets](/xdr/features/collect/assets.md): Overview of assets, detection properties, and contextual properties.
+- [Microsoft Active Directory user asset connector](/integration/assets_categories/user/microsoft_ad_user.md): How to synchronize on-premises Active Directory user assets with an asset connector.

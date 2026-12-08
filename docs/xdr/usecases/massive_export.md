@@ -22,12 +22,10 @@ Use the Event Exporter to turn a completed search into a compressed JSON Lines f
 
 This guide uses the **Sekoia Event Exporter CLI tool** to make exports simple and automated. 
 
-Prerequisites
-
 1. **A completed search in Sekoia** - Go to Events > Search, run your query, and wait for it to finish
 2. **The search job UUID** - Copy it from your browser's URL when viewing the search results
 3. **An API key** - Create one with the `Massive export of events` permission
-4. * **Python** installed on your system to run the `uvx` command.
+4. **Python** installed on your system to run the `uvx` command.
 
 ## Run the export
 
@@ -66,7 +64,7 @@ Prerequisites
 
 ## Common use cases
 
-### Investigating User Activity
+### Investigating user activity
 
 **Situation:** You need to export all activities associated with a specific user (e.g., john.doe) for the last 7 days to investigate their actions.
 
@@ -104,7 +102,7 @@ Prerequisites
 **Result:** You get a complete timeline of all activities for the user over 7 days, ready for investigation, audit, or sharing with your security team.
 
 
-### Compliance Reporting
+### Compliance reporting
 
 **Situation:** Your compliance officer needs quarterly audit logs for regulatory review.
 
@@ -129,7 +127,7 @@ Prerequisites
        * The file is encrypted in S3 storage (you'll download a decrypted, gzip-compressed version)
 
 
-### Long-Term Archival
+### Long-term archival
 
 **Situation:** You're decommissioning a system and need to archive all its logs for regulatory retention.
 
@@ -156,7 +154,7 @@ Prerequisites
     The downloaded file is gzip-compressed but not encrypted (encryption is only for S3 storage)
 
 
-### Sharing with External Partners
+### Sharing with external partners
 
 **Situation:** An external security consultant needs access to specific event data.
 
@@ -193,7 +191,7 @@ Prerequisites
        * No need to download and re-upload the file yourself
 
 
-### Export to Your Own S3 Bucket
+### Export to your own S3 bucket
 
 **Situation:** You want to automatically feed Sekoia events into your own data lake or SIEM platform by exporting directly to your S3 bucket.
 
@@ -317,7 +315,7 @@ grep "malware" export_*.json
 cat export_*.json | jq 'select(.["source.ip"] == "192.168.1.100")'
 ```
 
-??? "Python Analysis Example"
+??? note "Python analysis example"
 
     ```python
     import json
@@ -329,5 +327,12 @@ cat export_*.json | jq 'select(.["source.ip"] == "192.168.1.100")'
                 print(f"{event['@timestamp']}: {event['message']}")
     ```
 
-## Related articles 
-To understand the technical boundaries and monthly data quotas of the system, consult the [Export technical reference](/xdr/features/investigate/export_reference.md).
+## Result
+
+The events from your completed search are exported as a compressed JSON Lines file, either to your local machine or directly to your S3 bucket. You can analyze them with command-line tools, archive them, or share them for investigation and compliance work.
+
+## Related articles
+
+- [Massive event export](/xdr/features/investigate/event_export.md): Overview of massive event export.
+- [Export events with the CLI](/xdr/features/investigate/export_event_cli.md): How to export events with the Sekoia Event Exporter CLI.
+- [Export technical reference](/xdr/features/investigate/export_reference.md): Reference for the technical boundaries and monthly data quotas of the export.

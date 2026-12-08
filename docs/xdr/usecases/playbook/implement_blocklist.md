@@ -18,9 +18,15 @@ Use an IOC Collection as the source of truth. Sekoia publishes the observable va
 
 Sekoia provides the list; the receiving equipment enforces the blocking policy.
 
-## Create your blocklist
+## Before you start
 
-You need a Sekoia Defend or Sekoia Intelligence subscription with access to IOC Collections, and permissions to **View IOC collections** and **Manage IOC collections** in the community where you create the blocklist.
+- You have a Sekoia Defend or Sekoia Intelligence subscription with access to IOC Collections.
+- You have the **View IOC collections** and **Manage IOC collections** permissions in the community where you create the blocklist.
+- The equipment must be able to reach the Sekoia API over HTTPS, authenticate, and periodically refresh an external list.
+- [Create an API key](/getting_started/manage_api_keys.md) for the equipment with the **View IOC collections** permission in the collection's community. The **Guest** role or a custom role containing that permission can be used.
+- Check which observable types and text formats the equipment supports.
+
+## Create your blocklist
 
 1. [Create an IOC Collection](/cti/features/consume/ioccollections.md#create-an-ioc-collection).
 2. Return to the **IOC Collections** page.
@@ -40,12 +46,6 @@ For each indicator, set a **Description** to explain the blocking reason and rev
 Follow [Import IOCs inside a collection](/cti/features/consume/ioccollections.md#import-iocs-inside-a-collection) for detailed instructions.
 
 ## Connect your firewall or proxy
-
-### Before you start
-
-- The equipment must be able to reach the Sekoia API over HTTPS, authenticate, and periodically refresh an external list.
-- [Create an API key](/getting_started/manage_api_keys.md) for the equipment with the **View IOC collections** permission in the collection's community. The **Guest** role or a custom role containing that permission can be used.
-- Check which observable types and text formats the equipment supports.
 
 Basic authentication is supported: use `username` as the username and the **API key as the password**. Configure these credentials in the equipment's authentication settings.
 
@@ -148,6 +148,10 @@ These permissions are for the playbook's account. The equipment only needs the c
 5. Verify that a playbook execution adds the expected indicator to the collection and that the equipment retrieves it on refresh.
 
 The custom export reads descriptions already stored on indicators. Do not assume that the selected action or template fills the description with alert context; check its available inputs and the resulting indicator. You can add or edit the description through the interface.
+
+## Result
+
+Your firewall or proxy retrieves the IOC Collection as a blocklist and enforces its own blocking policy on the indicators it contains. Expired and revoked indicators leave the list at the next refresh, and a playbook can add indicators found in alerts automatically.
 
 ## Related articles
 

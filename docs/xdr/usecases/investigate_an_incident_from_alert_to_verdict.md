@@ -1,6 +1,6 @@
 # Investigate related alerts with cases and playbooks
 
-Sekoia cases bring related alerts, events, tasks, and analyst decisions into one investigation workspace. You can also run playbooks from a case to automate enrichment, notifications, and response actions without leaving the investigation. Use manual or event-based case triggers depending on whether the action requires analyst approval or should run automatically.
+Sekoia cases bring related alerts, events, tasks, and analyst decisions into one investigation workspace. You can also run playbooks from a case, with manual or event-based case triggers, to automate enrichment, notifications, and response actions without leaving the investigation.
 
 ## When separate alerts become one investigation
 
@@ -30,22 +30,15 @@ Cases help your team:
 - You have identified one or more alerts that may be related to the same incident.
 - You have permission to create and manage cases.
 - You have the **Analyst** or **Admin** built-in role if you want to run a playbook from a case.
-- The case event triggers you need are available in your workspace if you want to automate actions when a case is created or when alerts are added.
+- The case event triggers you need are available in your workspace if you want to automate actions when a case is created (**Case Created**) or when its alerts change (**Case Alerts Updated**).
 - Your team has defined the statuses, priorities, and verdicts it uses for investigations.
 - If you use Sekoia Elevate, the agent is configured and has completed an analysis for the alerts you want to review. Elevate is optional for this workflow.
 
-## Review the alerts individually
-
-Start by understanding each alert before grouping it with others. This prevents unrelated signals from being added to the same investigation.
-
-1. Go to **Investigate > Alerts**.
-2. Select an alert.
-3. Review the alert details, status, urgency, and involved assets.
-4. Open the **Events** or **Graph investigation** views when you need more context.
-5. If Elevate analyzed the alert, review its **Verdict**, **Findings**, and **Reasoning questions**.
-6. Record the alert identifiers and the relationships you want to investigate together.
+## Identify the alerts to group
 
 Group alerts when they share a meaningful connection, such as an account, host, threat, campaign, or investigation timeframe. Keep unrelated alerts outside the case so the investigation remains clear.
+
+Each alert can be analyzed before you group it: an analyst can review it manually, or Sekoia Elevate can provide a verdict, findings, and reasoning questions.
 
 For more information, see [Alerts](/xdr/features/investigate/alerts.md) and [Investigate an alert with Elevate](/xdr/features/modules/elevate_investigate_alert.md).
 
@@ -62,57 +55,22 @@ When you have already identified the alerts that belong to the same incident, cr
 7. If you create a new case, enter its **Title**, **Description**, **Assignee**, **Priority**, and optional **Tags** or **Case template**.
 8. Confirm the action.
 
-The selected alerts are attached to the case in one operation. Use this workflow when the alert list already provides the right scope. If you need to define the case and its ownership before selecting alerts, use the case-first workflow in the next section.
+The selected alerts are attached to the case in one operation. Use this workflow when the alert list already provides the right scope. If you need to define the case and its ownership before selecting alerts, use the case-first workflow described in [Alternative: create the case first](#alternative-create-the-case-first).
 
 !!! note "Check the scope before selecting all alerts"
-
     The **Select all XX alerts** action applies to all alerts matching the active filters, not only to the alerts visible on the current page. Review the filters carefully before confirming the bulk action. In multi-tenant communities, alerts can only be added to cases in the same community.
 
 For more information, see [Alerts listing](/xdr/features/investigate/alerts_listing.md).
 
-## Create a case for the investigation
+## Alternative: create the case first
 
-Create the case before attaching the alerts so you can define its scope, owner, and priority.
+If you need to define the case and its ownership before selecting alerts, create the case first and attach the alerts afterward.
 
-1. Go to **Cases**.
-2. Click **+ Case**.
-3. Enter a **Title** that identifies the incident or investigation.
-4. Enter a **Description** that explains why the alerts are being grouped.
-5. Select an **Assignee**.
-6. Set a **Priority**.
-7. Add **Tags** if they help your team classify or find the case.
-8. Select a **Case template** if your team uses a predefined workflow.
-9. Click **Create**.
+1. Go to **Cases** and click **+ Case**. Enter a **Title**, **Description**, **Assignee**, and **Priority**, and optionally add **Tags** or a **Case template**. Then click **Create**.
+2. Open the alert that started the investigation, click **Add to case**, and select the case you created.
+3. In the case, go to the **Alerts** tab, click **Add alerts**, and select the related alerts.
 
-Choose a title that remains useful as the investigation develops. For example, use the affected account and activity type instead of naming the case after only the first alert.
-
-For the complete procedure, see [Create a case](/xdr/features/investigate/create_a_case.md).
-
-## Add the first alert to the case
-
-Attach the alert that started the investigation so the case retains its original context.
-
-1. Open the alert details page.
-2. Click **Add to case**.
-3. Search for the case you created.
-4. Select the case.
-5. Confirm the selection.
-
-The alert is now available from the case while remaining accessible from the alert workflow.
-
-## Add related alerts
-
-Add the other alerts that belong to the same incident. You can do this from the case details page as your investigation progresses.
-
-1. Open the case.
-2. Go to the **Alerts** tab.
-3. Click **Add alerts**.
-4. Select the related alerts.
-5. Confirm your selection.
-
-Review the list after each addition. Remove alerts that do not belong to the same investigation so the case remains focused.
-
-For more information, see [Investigate case details](/xdr/features/investigate/case_details.md).
+For more information, see [Create a case](/xdr/features/investigate/create_a_case.md) and [Investigate case details](/xdr/features/investigate/case_details.md).
 
 ## Investigate the case as a team
 
@@ -138,26 +96,26 @@ Cases provide a shared investigation record that can be reviewed by other analys
 
 ## Automate case enrichment and response with playbooks
 
-A manual case trigger is useful when an analyst must approve an action. It is not the only possible workflow. You can also design playbooks that react to case events, such as the creation of a case or the addition of new alerts, when those triggers are available in your workspace.
+A manual case trigger is useful when an analyst must approve an action. It is not the only possible workflow. You can also design playbooks that react to case events, such as the creation of a case or a change in its alerts, when those triggers are available in your workspace.
 
 Choose the trigger according to the level of automation you need:
 
 | Trigger | Use it when | Example |
 | --- | --- | --- |
-| **Case created** | Every new case needs the same initial preparation. | Retrieve the case, add a standard comment, set metadata, or notify an investigation team. |
-| **Case has new alerts** | The workflow must react each time alerts are added to an existing case. | Enrich the new alerts, update the case, notify an owner, or start a response workflow. |
+| **Case Created** | Every new case needs the same initial preparation. | Retrieve the case, add a standard comment, set metadata, or notify an investigation team. |
+| **Case Alerts Updated** | The workflow must react when alerts are added to or removed from an existing case. | Enrich the added alerts, update the case, notify an owner, or start a response workflow. |
 | **Manual Trigger for Case** | An analyst must review the situation before launching the action. | Contain an asset, notify an external team, or start a high-impact response. |
 
 The exact case event triggers available depend on your workspace and product rollout. Check the **Triggers** section of the **Actions Library** before building the workflow. The current public procedure for launching a playbook from a case documents the **Manual Trigger for Case** trigger.
 
 ### Automatically enrich a new case
 
-Use a **Case created** trigger when every new case should receive the same preparation steps.
+Use a **Case Created** trigger when every new case should receive the same preparation steps.
 
 1. Go to **Playbooks**.
 2. Open an existing playbook or create a new one.
 3. In the **Actions Library**, select **Triggers**.
-4. Add the **Case created** trigger as the entry node if it is available.
+4. Add the **Case Created** trigger as the entry node if it is available.
 5. Add **Get case** to retrieve the case content.
 6. Add the enrichment, comment, notification, or metadata actions required by your process.
 7. Set the playbook status to **On**.
@@ -167,21 +125,21 @@ For example, the playbook can add a standard case comment, populate a custom fie
 
 ### React when alerts are added to a case
 
-Use a **Case has new alerts** trigger when the workflow must continue as the case grows.
+Use the **Case Alerts Updated** trigger when the workflow must continue as the case grows. This trigger fires when alerts are added to or removed from a case, so the playbook must check which alerts were added before acting.
 
-1. Open or create a playbook.
-2. In the **Actions Library**, select **Triggers**.
-3. Add the **Case has new alerts** trigger as the entry node if it is available.
-4. Add **Get case** to retrieve the current case context.
-5. Use the trigger output for the newly added alerts, or retrieve the alerts from the case when the workflow must reassess the full set.
-6. Add the enrichment, notification, comment, or response actions required by your process.
-7. Add conditions that limit the workflow to the relevant case priorities, assignees, statuses, or alert types.
-8. Set the playbook status to **On**.
-9. Click **Save**.
+1. Go to **Playbooks**.
+2. Open an existing playbook or create a new one.
+3. In the **Actions Library**, select **Triggers**.
+4. Add the **Case Alerts Updated** trigger as the entry node if it is available.
+5. Add **Get case** to retrieve the current case context.
+6. Read the `added_alerts` output of the trigger.
+7. Add a condition that stops the workflow when `added_alerts` is empty. This prevents alert removals from starting the enrichment.
+8. Add the enrichment, notification, comment, or response actions required by your process, and apply them only to the alerts listed in `added_alerts`.
+9. Add conditions that limit the workflow to the relevant case priorities, assignees, statuses, or alert types.
+10. Set the playbook status to **On**.
+11. Click **Save**.
 
-Design this playbook to be safe to run more than once. Prefer processing the newly added alerts when the trigger provides them, and use a condition or a case marker to avoid repeating the same action on every alert already processed. Require an analyst decision before destructive or irreversible actions.
-
-This workflow lets the same playbook handle the alerts already in the case and the alerts added later, provided the playbook retrieves the case content or the current alert list before acting.
+Because the playbook acts only on the alerts in `added_alerts`, alerts that were already in the case are not processed again. Require an analyst decision before destructive or irreversible actions.
 
 ### Run a playbook manually from the case
 

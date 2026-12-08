@@ -15,13 +15,13 @@ Use an IOC Collection as the bridge between your intelligence and your detection
 ## Before you start
 
 - A Sekoia XDR license
-- An API Key with that contains at least the following permissions:
+- An API Key that contains at least the following permissions:
     * View IOC collections
     * Manage IOC collections
 
 ## Detect threats using your CTI
 
-By creating custom CTI rules for your IOC collections it is possible to detect threats based on your own indicators. To setup this kind of rules follow [the dedicated section in the IOC Collections documentation](/cti/features/consume/ioccollections.md#detect-threats-using-ioc-collections).
+By creating custom CTI rules for your IOC collections it is possible to detect threats based on your own indicators. To setup this kind of rules follow [the dedicated section in the IOC Collections documentation](/xdr/features/detect/ioccollections.md#detect-threats-using-ioc-collections).
 
 ## Push CTI
 
@@ -423,3 +423,14 @@ Several values can be specified separated by commas. i.e. `Phishing,APT-29`
 To get information about them check [the documentation about this endpoint](https://docs.sekoia.com/cti/develop/rest_api/intelligence/#tag/IOC-Collections/operation/post_collection_indicators_text_resource)
 11.   Connect to `LiveAPI` using a websocket to be notified in real time of events happening in the community
 12.    Keep only messages that are about our task
+
+## Result
+
+Your indicators are stored in an IOC Collection that you can create and populate through the API, from a payload, from text, or from a file. With a CTI detection rule on the collection, Sekoia raises an alert when one of these indicators appears in your events.
+
+## Related articles
+
+- [IOC Collections](/cti/features/consume/ioccollections.md): How to create IOC collections and import indicators.
+- [Detect threats using IOC Collections](/xdr/features/detect/ioccollections.md#detect-threats-using-ioc-collections): How to create a CTI detection rule for an IOC collection.
+- [Manage API keys](/getting_started/manage_api_keys.md): How to create the API key used by the code samples.
+- [Intelligence API](https://docs.sekoia.com/cti/develop/rest_api/intelligence/): Reference for the IOC Collections endpoints.

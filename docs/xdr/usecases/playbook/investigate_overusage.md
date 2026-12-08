@@ -86,7 +86,7 @@ events
 4. Click **Run**.
 5. Aggregate the data based on your specific needs to find the most frequent values.
 
-??? example "Common aggregation queries"
+??? note "Common aggregation queries"
     **By priority level:**
     ```kusto
     events 
@@ -116,5 +116,6 @@ events
 You have identified the specific logs, event codes, or hosts responsible for the volume increase. You can now apply filtering strategies to reduce the ingestion volume.
 
 ## Related articles
-* [Optimization rules overview](/xdr/features/collect/optimization_rules_overview.md)to learn more about optimization rules.
-* [Create an optimization rule](/xdr/features/collect/create_optimization_rule.md) to start creating your rule thanks to our step by step guide. 
+
+- [Optimization rules overview](/xdr/features/collect/optimization_rules_overview.md): Overview of optimization rules.
+- [Create an optimization rule](/xdr/features/collect/create_optimization_rule.md): How to create an optimization rule step by step.

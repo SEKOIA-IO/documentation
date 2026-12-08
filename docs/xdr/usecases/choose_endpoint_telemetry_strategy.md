@@ -1,10 +1,10 @@
 # Choose the right endpoint telemetry strategy for your SOC
 
-Your SOC needs endpoint visibility, but your infrastructure does not use one endpoint security product everywhere. Some workstations run Microsoft Defender, critical servers use another EDR, legacy systems cannot support kernel-level agents, and exporting all raw telemetry may require additional licensing.
-
 Sekoia lets you combine full telemetry ingestion, alert-based investigation, Endpoint Agent collection, and existing log forwarders in one detection and response workflow. This approach gives your analysts consistent visibility while allowing you to adapt collection to your infrastructure and control ingestion volume.
 
 ## When endpoint coverage varies across your infrastructure
+
+Your SOC needs endpoint visibility, but your infrastructure does not use one endpoint security product everywhere. Some workstations run Microsoft Defender, critical servers use another EDR, legacy systems cannot support kernel-level agents, and exporting all raw telemetry may require additional licensing.
 
 Your organization operates a mixed infrastructure:
 

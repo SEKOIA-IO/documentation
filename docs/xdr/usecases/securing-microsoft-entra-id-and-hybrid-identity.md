@@ -10,6 +10,14 @@ Your organization relies on Microsoft Entra ID for authentication while some use
 
 Combine Entra ID telemetry, identity asset synchronization, Active Directory coverage, detection rules, investigation context, and response playbooks. Choose Event Hubs for broad, near-real-time coverage or Microsoft Graph API for smaller environments where polling is acceptable.
 
+## Before you start
+
+- You can create intakes, asset connectors, and playbooks in your Sekoia workspace.
+- For Event Hubs collection, you can create a Resource Group, an Event Hubs Namespace, an Event Hub, and a Storage Account in Azure, and configure diagnostic settings in the Microsoft Entra admin center.
+- For Graph API collection and the Microsoft Entra ID Asset Connector, you can register an application in the Microsoft Entra admin center and grant admin consent for the required API permissions.
+- For on-premises coverage, you have a supported method to forward Windows Security Event Logs from your Domain Controllers, such as the Sekoia Endpoint Agent or Windows log collection.
+- Optionally, you have the Reveal module for Points of Interest and asset risk scores, and Elevate for automated alert investigations.
+
 ## How the workflow works
 
 Use Sekoia to secure your **Microsoft Entra ID** environment by combining three capabilities:
@@ -134,6 +142,10 @@ Use the verified actions in the [Microsoft Entra ID Action Library](/integration
 Use separate Entra ID applications for read-only collection and write-capable response actions where possible. Grant only the permissions required by each intake, connector or action. Add an approval step before destructive actions such as disabling a user, resetting a password or deleting an application.
 
 For custom workflows, use generic HTTP actions or the Sekoia Automation SDK when you need to call an Entra ID API endpoint that is not available in the action library. Validate the required permissions and governance controls before enabling the workflow.
+
+## Result
+
+Sekoia now collects Microsoft Entra ID and on-premises Active Directory telemetry, enriches it with identity context, and connects detections to investigation and containment playbooks. Analysts can review a suspicious sign-in with the related user, group, and authentication context before they decide whether to contain the account.
 
 ## Related articles
 

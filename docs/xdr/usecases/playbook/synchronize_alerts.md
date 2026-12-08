@@ -1,6 +1,6 @@
 # Synchronize alerts with an external tool
 
-This use case describes how to automatically push new Alerts in an external security tool such as SIRP, SOAR or EDR etc.
+This use case describes how to automatically push new Alerts in an external security tool such as SIRP, SOAR or EDR etc. The playbook starts when an alert is created, retrieves the alert information, and sends selected fields to the external tool with an HTTP request.
 
 ## When an alert must reach the team that acts on it
 
@@ -49,7 +49,7 @@ First create a new playbook by following those steps:
 - **Drag and drop** it underneath the `Alert Created` block
 - On the right panel, select the **ReadAlertContent** configuration previously created
 - Select the `Alert Created` block and click on `alert_uuid` **copy** icon
-- Select the `Get Alert` block and **past** the content in the Configuration section, on the `uuid` cell
+- Select the `Get Alert` block and **paste** the content in the Configuration section, on the `uuid` cell
 - Link the trigger `Alert Created` to the action module `Get Alert`
 
 3. Make HTTP Requests
@@ -101,3 +101,15 @@ With the same playbook logic, we only changed the `Request URL` block configurat
 The result is an event received on Sekoia in a dedicated Intake, with the content of the POST request that was mapped in the relevant ECS fields (thanks to the Custom Format) mandatory to display a SMART Description.
 
 ![Display the Request](/assets/operation_center/playbooks/request_display.PNG)
+
+## Result
+
+Each new alert in Sekoia now starts the playbook, which sends the selected alert metadata to your external tool. You can check each execution and the result of each block in the playbook runs.
+
+## Related articles
+
+- [Triggers](/xdr/features/automate/triggers.md): Reference for playbook triggers, including **Alert Created**.
+- [HTTP](/xdr/features/automate/library/http.md#request-url): Reference for the **Request URL** action.
+- [Build playbooks](/xdr/features/automate/build_playbooks.md): How to create, configure, and activate a playbook.
+- [Manage API keys](/getting_started/manage_api_keys.md): How to create the API key used by the playbook.
+- [Create a format](/integration/develop_integration/formats/create_a_format.md): How to create the custom format intake used to test the workflow.

@@ -10,6 +10,11 @@ Your environment sends more logs than the SOC needs for detection and investigat
 
 Start filtering as close to the source as possible. The article keeps the source, forwarder, and platform hierarchy, then connects each level to the detailed configuration pages and the operational scenarios where it is useful.
 
+## Before you start
+
+- You know which sources generate the volume you want to reduce. To identify them, see [Investigate fair use overusage](/xdr/usecases/playbook/investigate_overusage.md).
+- You can change the configuration of the source, of your forwarder or Sekoia Endpoint Agent, or of the intake optimization rules, depending on the filtering level you choose.
+
 ## Context
 
 To optimize your consumption, Sekoia recommends a hierarchy of filtering. By applying filters early in the data pipeline, you reduce unnecessary noise before it impacts platform performance or costs.
@@ -18,7 +23,7 @@ To optimize your consumption, Sekoia recommends a hierarchy of filtering. By app
 
 Sekoia recommends following this hierarchy, ordered from most efficient to least efficient:
 
-| Level | Description | Recommended Actions | Related Documentation |
+| Level | Description | Recommended actions | Related documentation |
 | :--- | :--- | :--- | :--- |
 | **Source level** | The most effective method as it reduces network bandwidth and processing overhead. | <ul><li>**Firewalls/Cloud Services**: Configure the device to only send **Warning** or **Critical** logs. Disable **Info** or **Debug** logging.</li><li>**EDR/Endpoint Protection**: Adjust the agent policy to exclude noisy, non-security-relevant events.</li></ul> | Consult the official vendor documentation for your specific device. |
 | **Forwarder level** | If you cannot modify the source configuration, use your collection infrastructure to drop logs. | <ul><li>**Rsyslog/Syslog-ng**: Implement filters to discard specific message types before they are forwarded to Sekoia.</li><li>**Sekoia Endpoint Agent**: Use **Optimization Rules** within the agent configuration to filter events directly on the host.</li></ul> | [Filter logs with Rsyslog](/integration/ingestion_methods/syslog/filter_logs_with_rsyslog.md)<br>[Filter logs with Syslog-ng](/integration/ingestion_methods/syslog/filter_logs_with_syslog_ng.md)<br>[Reduce volume in the Sekoia Forwarder](/integration/ingestion_methods/syslog/filter_logs_with_sekoia_forwarder.md)<br><br>[Reduce event volume with the Endpoint Agent](/integration/categories/endpoint/reduce_event_volume_endpoint_agent.md) |
@@ -36,6 +41,13 @@ Sekoia recommends following this hierarchy, ordered from most efficient to least
 * **Compliance**: Ensuring only logs required for specific regulatory frameworks are ingested.
 * **Troubleshooting**: Temporarily increasing verbosity for a specific asset while keeping other sources filtered.
 
-## Related articles 
-[Understand log volume and fair use](/getting_started/log_volume_and_fair_use.md)
-[Learn how to investigate your usage](/xdr/usecases/playbook/investigate_overusage.md)
+## Result
+
+You know at which level to filter each noisy source: at the source, on the forwarder or Sekoia Endpoint Agent, or with optimization rules on the platform. Filtering as close to the source as possible reduces ingestion volume while keeping the events your analysts need.
+
+## Related articles
+
+- [Log volume and fair use](/getting_started/log_volume_and_fair_use.md): Overview of log volume and the fair use policy.
+- [Investigate fair use overusage](/xdr/usecases/playbook/investigate_overusage.md): How to identify the sources responsible for a usage increase.
+- [Reduce event volume with the Sekoia Endpoint Agent](/integration/categories/endpoint/reduce_event_volume_endpoint_agent.md): How to filter events on the host before transmission.
+- [Create an optimization rule](/xdr/features/collect/create_optimization_rule.md): How to filter events at the intake level.

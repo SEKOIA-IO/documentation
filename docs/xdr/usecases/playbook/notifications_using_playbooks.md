@@ -1,6 +1,6 @@
 # Send notifications to a webhook using a playbook
 
-This use case describes how to send a notification to a third party system like Slack or Microsoft Teams using webhooks and a playbook.
+This use case describes how to send a notification to a third party system like Slack or Microsoft Teams using webhooks and a playbook. You create the playbook from a template, select the account used to call Sekoia APIs, and set the URL of your webhook.
 
 ## When the right people need the alert now
 
@@ -48,7 +48,13 @@ The Slack and Teams playbook templates are provided as examples of notifications
 
 Keep in mind that the payload must match the format expected by the third parties.
 
+## Result
+
+Your playbook now sends alert information to your Slack or Microsoft Teams channel through the webhook you configured. You can extend the payload with more alert and event data, provided it keeps the format expected by the receiving tool.
+
 ## Related articles
 
+- [Playbooks](/xdr/features/automate/index.md): Overview of playbooks and playbook templates.
+- [Manage API keys](/getting_started/manage_api_keys.md): How to create the API key used by the playbook.
 - [Slack Incoming Webhooks](https://api.slack.com/messaging/webhooks)
 - [Teams Incoming Webhooks](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook)
