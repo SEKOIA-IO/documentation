@@ -1,6 +1,6 @@
 # Investigate related alerts with cases and playbooks
 
-Sekoia cases bring related alerts, events, tasks, and analyst decisions into one investigation workspace. You can also run playbooks from a case, with manual or event-based case triggers, to automate enrichment, notifications, and response actions without leaving the investigation.
+Sekoia cases bring related alerts, events, tasks, and analyst decisions into one investigation workspace. You can also run playbooks from a case to automate enrichment, notifications, and response actions without leaving the investigation. Use manual or event-based case triggers depending on whether the action requires analyst approval or should run automatically.
 
 ## When separate alerts become one investigation
 
