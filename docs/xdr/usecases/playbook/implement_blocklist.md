@@ -2,6 +2,14 @@
 
 Use an IOC Collection as a blocklist to share IP addresses, domains, URLs, or other observable values with a firewall or proxy. You can populate the collection through the interface, import a file, or automate updates with a playbook.
 
+## When a detected indicator must be blocked
+
+An analyst confirms that an IP address, domain, or URL should no longer reach the organization's users or systems. The decision is clear, but manually copying indicators into every firewall or proxy is slow and creates gaps between the investigation and the control that must enforce it.
+
+## Do it in Sekoia
+
+Use an IOC Collection as the source of truth. Sekoia publishes the observable values, while the firewall or proxy retrieves the feed, applies its own blocking policy, and refreshes the list according to its capabilities.
+
 ## How blocklists work
 
 1. Add the indicators you want to block to an IOC Collection.
@@ -33,7 +41,7 @@ Follow [Import IOCs inside a collection](/cti/features/consume/ioccollections.md
 
 ## Connect your firewall or proxy
 
-### Prerequisites
+### Before you start
 
 - The equipment must be able to reach the Sekoia API over HTTPS, authenticate, and periodically refresh an external list.
 - [Create an API key](/getting_started/manage_api_keys.md) for the equipment with the **View IOC collections** permission in the collection's community. The **Guest** role or a custom role containing that permission can be used.
@@ -93,9 +101,9 @@ Configure the refresh interval and blocking policy according to your equipment's
 
 Use your vendor's instructions to configure retrieval, authentication, and policy enforcement:
 
-- [Palo Alto — External Dynamic List](https://docs.paloaltonetworks.com/pan-os/9-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/external-dynamic-list)
-- [Check Point — Custom Intelligence Feed](https://support.checkpoint.com/results/sk/sk132193)
-- [Fortinet — External Block List](https://docs.fortinet.com/document/fortigate/6.2.0/new-features/625349/external-block-list-threat-feed-policy)
+- [Palo Alto: External Dynamic List](https://docs.paloaltonetworks.com/pan-os/9-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/external-dynamic-list)
+- [Check Point: Custom Intelligence Feed](https://support.checkpoint.com/results/sk/sk132193)
+- [Fortinet: External Block List](https://docs.fortinet.com/document/fortigate/6.2.0/new-features/625349/external-block-list-threat-feed-policy)
 
 ## Verify the integration
 

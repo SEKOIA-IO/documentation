@@ -23,10 +23,11 @@ Prepare the release, select the deployment mode, run the SHC preflight checks, i
 - You have an orchestration node with Docker installed.
 - You have provisioned the nodes and external services listed in [Technical requirements](/self_hosted/1.0/deployment/deployment_prerequisites.md).
 - Your firewall rules allow the required node-to-node and platform flows described in [Network requirements](/self_hosted/1.0/deployment/network_requirements.md).
-- You have prepared local OCI and code registries for the restricted environment.
+- For an air-gapped deployment, you have prepared local OCI and code registries.
 - You have a platform certificate and private key in PEM format.
 - You have prepared a `config.yml` manifest using [Configure the deployment](/self_hosted/1.0/deployment/deployment_configuration.md).
-- You have a secure method to transfer the release archive and checksum into the restricted environment.
+- For an air-gapped deployment, you have a secure method to transfer the release archive and checksum into the environment.
+- For a connected deployment, you have the delivery credentials provided by Sekoia.
 
 !!! warning "Check the functional scope"
 
@@ -75,7 +76,9 @@ Keep the directory layout expected by the SHC unless you also change the corresp
 
 ## Configure offline delivery
 
-Tell the SHC to use the files already present on the orchestration node instead of requesting them from the Sekoia delivery bucket.
+This section applies to restricted and air-gapped deployments. For a connected private or cloud deployment, keep `global.version.fetch.offline` set to `false` and follow the connected-mode procedure in [Configure the deployment](/self_hosted/1.0/deployment/deployment_configuration.md#release-download-and-security-content).
+
+For an air-gapped deployment, tell the SHC to use the files already present on the orchestration node instead of requesting them from the Sekoia delivery bucket.
 
 1. Open `config.yml`.
 2. Set `global.version.fetch.offline` to `true`.

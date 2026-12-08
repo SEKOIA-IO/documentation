@@ -4,7 +4,7 @@ Your SOC needs endpoint visibility, but your infrastructure does not use one end
 
 Sekoia lets you combine full telemetry ingestion, alert-based investigation, Endpoint Agent collection, and existing log forwarders in one detection and response workflow. This approach gives your analysts consistent visibility while allowing you to adapt collection to your infrastructure and control ingestion volume.
 
-## Scenario
+## When endpoint coverage varies across your infrastructure
 
 Your organization operates a mixed infrastructure:
 
@@ -28,7 +28,7 @@ The expected result is a unified workflow where Sekoia can:
 
 Use the following steps to select the right endpoint telemetry method for each part of your infrastructure, configure the corresponding collection path, and connect it to Sekoia detection and response workflows.
 
-## Prerequisites
+## Before you start
 
 Before you start, make sure that you have:
 
@@ -40,7 +40,7 @@ Before you start, make sure that you have:
 - An active **Elevate** licence if you want Sekoia to investigate alerts automatically.
 - An active **Reveal** licence if you want to collect endpoint hygiene or application inventory data.
 
-## Step 1: Choose the collection method for each part of your infrastructure
+## Choose the collection method for each part of your infrastructure
 
 Your infrastructure may require several collection methods. Use the following table to select the most appropriate option for each asset group.
 
@@ -52,9 +52,9 @@ Your infrastructure may require several collection methods. Use the following ta
 
 You can combine these methods in the same environment. For example, you can ingest full telemetry from Microsoft Defender, query SentinelOne only when an alert requires more context, and use WEF/WEC with NXLog to collect Domain Controller events without installing an agent.
 
-## Step 2: Integrate endpoint telemetry 
+## Integrate endpoint telemetry
 
-### Option A: Configure full telemetry ingestion when raw export is available
+### Configure full telemetry ingestion when raw export is available
 
 Use full telemetry ingestion when your EDR can export raw endpoint events without prohibitive licensing or infrastructure costs.
 
@@ -99,7 +99,7 @@ Once the telemetry is available in Sekoia:
 
 See [The Elevate investigation method](/xdr/features/modules/elevate_investigation_method.md) for more information about how Elevate collects evidence and reaches a verdict.
 
-### Option B: Configure on-demand querying when full export is not practical
+### Configure on-demand querying when full export is not practical
 
 Use on-demand querying when your EDR stores detailed telemetry in its own data lake, but exporting all of that telemetry to Sekoia would require an expensive add-on or create unnecessary ingestion volume.
 
@@ -135,7 +135,7 @@ For example:
 
 See the [SentinelOne automation library](/xdr/features/automate/library/sentinelone.md) and the [HarfangLab automation library](/xdr/features/automate/library/harfanglab.md) for the available actions.
 
-### Option C: Cover systems outside the EDR perimeter
+### Cover systems outside the EDR perimeter
 
 Use the Sekoia Endpoint Agent or existing log forwarders to cover systems that do not have an EDR, cannot run your standard EDR agent, or must remain agentless.
 
@@ -180,7 +180,7 @@ For Elastic environments, forward existing collector streams to Sekoia:
 - Use [Winlogbeat](/integration/categories/endpoint/winlogbeat.md) for Windows Event Logs.
 - Use [Linux Auditbeat](/integration/categories/endpoint/auditbeat_linux.md) for Linux audit and system activity.
 
-## Step 3: Control telemetry volume and ingestion costs
+## Control telemetry volume and ingestion costs
 
 Once your collection methods are in place, apply filtering at the earliest possible point in the pipeline.
 
@@ -194,7 +194,7 @@ See [Log volume reduction strategies](/xdr/usecases/playbook/log_volume_reductio
 
 Filtering at the source or on the agent reduces network traffic and ingestion volume. Platform-level filtering takes place after the event has reached Sekoia, so it mainly reduces processing and storage.
 
-## Step 4: Automate response across your EDR tools
+## Automate response across your EDR tools
 
 The collection method does not determine how you respond to an incident. Once your EDR accounts are connected to Sekoia, Playbooks can trigger investigation, enrichment, and containment actions across different endpoint products.
 
@@ -218,7 +218,7 @@ See the relevant automation libraries for [CrowdStrike Falcon](/xdr/features/aut
 
 If your endpoint product is not available in the library, use the [Automation SDK](/integration/develop_integration/automation/create_a_module.md) to build a custom connector or action.
 
-## Outcome
+## Result
 
 You now have a collection strategy adapted to each part of your infrastructure:
 

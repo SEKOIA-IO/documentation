@@ -1,18 +1,26 @@
-# Synchronize Alerts with an external tool
+# Synchronize alerts with an external tool
 
 This use case describes how to automatically push new Alerts in an external security tool such as SIRP, SOAR or EDR etc.
 
-## Prerequisites
+## When an alert must reach the team that acts on it
 
-- A Sekoia.io XDR licence
+Your SOC investigates in Sekoia, but another team works in an EDR, SOAR, ITSM, or case management platform. If analysts copy every alert manually, important context arrives late and the two systems can drift apart.
+
+## Do it in Sekoia
+
+Use the **Alert Created** trigger to start a playbook, **Get Alert** to retrieve the alert metadata, and **Request URL** to send selected fields to the external endpoint. The detailed example below also shows how to validate the run and test the same pattern with a Sekoia custom format intake.
+
+## Before you start
+
+- A Sekoia XDR licence
 - The user that configures the Playbook should have a Role that contains:
 	* The SYMPHONY permissions
 - An API Key with a Role that contains at least the following permission:
 	* View alerts
 
-> To create your API Key, follow this [documentation](../../../getting_started/manage_api_keys.md).
+> To create your API Key, follow this [documentation](/getting_started/manage_api_keys.md).
 
-## Playbook creation
+## Create the playbook
 
 First create a new playbook by following those steps:
 
@@ -22,16 +30,16 @@ First create a new playbook by following those steps:
 - **Select** the option `Create a playbook from scratch`
 - **Select** the block `Alert Created`
 
-> The Playbook will automatically be executed when a new alert is created in Sekoia.io.
+> The Playbook will automatically be executed when a new alert is created in Sekoia.
 
-## Playbook configuration
+## Configure the playbook
 
 1. Configure the `Alert Created` block
 
 - On the right panel, under the Module Configuration section, click on `+ Create new configuration`
 - Complete the form with the following information:
 	* **Name**: ReadAlertContent
-	* **Api_key**: TO BE REPLACED BY YOUR Sekoia.io API KEY
+	* **Api_key**: TO BE REPLACED BY YOUR Sekoia API KEY
 	* **Base_url**: `https://api.sekoia.io`
 - Click on the `Save` button
 
@@ -55,19 +63,19 @@ First create a new playbook by following those steps:
 	* **URL**: `YOUR_PRODUCT_EXTERNAL_URL`
 	* **Headers**: `{"Authorization": "Bearer YOUR_EXTERNAL_PRODUCT_API_KEY_NOT_THE_SEKOIAIO_ONE"}`
 
-!!! info
+!!! note "Additional information"
 	Please replace the headers by following your third party product documentation.
 
 Your playbook should look like the following:
 
 ![Playbook Use Case](/assets/operation_center/playbooks/playbook_usecase_request_url.PNG)
 
-## Your Playbook is ready
+## Activate the playbook
 
 - **Save** your Playbook by clicking on the `SAVE` button on the center of the page
 - **Activate** your Playbook by toggling the value from `Off` to `On`, on the top right of the page
 
-## See your Playbook runs
+## Review playbook runs
 
 - On the top right of the page, **click** on `Runs`
 - **Confirm** the displayed `Status` is `Succeeded`
@@ -75,21 +83,21 @@ Your playbook should look like the following:
 
 ![Playbook History](/assets/operation_center/playbooks/playbook_history.PNG)
 
-## Bonus
+## Test the workflow with a Sekoia intake
 
-To highlight this specific example, we tested to send a message with alert metadata to a simple [Custom format Intake](/integration/develop_integration/formats/create_a_format.md) of Sekoia.io made for this occasion on a personal Community.
+To highlight this specific example, we tested to send a message with alert metadata to a simple [Custom format Intake](/integration/develop_integration/formats/create_a_format.md) of Sekoia made for this occasion on a personal Community.
 With the same playbook logic, we only changed the `Request URL` block configuration parameters as following:
 * **JSON**:
 ```json
-{"json":"'{\"alert_short_id\":\"{{ node.0['alert_uuid'] }}\", \"rule_name\":\"{{ node.1['rule']['name'] }}\",\"rule_severity\":\"{{ node.1['rule']['severity'] }}\",\"description\":\"An HTTP request was made from Sekoia.io Playbook\"}'",
+{"json":"'{\"alert_short_id\":\"{{ node.0['alert_uuid'] }}\", \"rule_name\":\"{{ node.1['rule']['name'] }}\",\"rule_severity\":\"{{ node.1['rule']['severity'] }}\",\"description\":\"An HTTP request was made from a Sekoia playbook\"}'",
 "intake_key":"MYINTAKEKEY"}
 ```
 * **Method**: `post`
 * **URL**: `https://intake.sekoia.io`
 
-!!! info
-	Those configuration parameters were filled-in by following this [documentation](../../features/automate/library/http.md#request-url).
+!!! note "Additional information"
+	Those configuration parameters were filled-in by following this [documentation](/xdr/features/automate/library/http.md#request-url).
 
-The result is an event received on Sekoia.io in a dedicated Intake, with the content of the POST request that was mapped in the relevant ECS fields (thanks to the Custom Format) mandatory to display a SMART Description.
+The result is an event received on Sekoia in a dedicated Intake, with the content of the POST request that was mapped in the relevant ECS fields (thanks to the Custom Format) mandatory to display a SMART Description.
 
 ![Display the Request](/assets/operation_center/playbooks/request_display.PNG)

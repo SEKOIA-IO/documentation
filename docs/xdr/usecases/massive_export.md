@@ -1,6 +1,6 @@
-# Export Large Volumes of Events
+# Export large volumes of events for investigation or compliance
 
-This tutorial guides you through exporting up to 100 million security events from Sekoia.io for offline analysis, incident response, compliance reporting, and archival.
+This tutorial guides you through exporting up to 100 million security events from Sekoia for offline analysis, incident response, compliance reporting, and archival.
 
 By using the official CLI tool, you can automate the extraction of massive datasets and stream them directly to your infrastructure or local machine.
 
@@ -10,18 +10,26 @@ By using the official CLI tool, you can automate the extraction of massive datas
     
 
 
-## Prerequisites
+## When millions of events need to leave the platform
 
-This guide uses the **Sekoia.io Event Exporter CLI tool** to make exports simple and automated. 
+An incident responder needs to review several weeks of activity outside the SOC platform. A compliance team may need an archive of authentication events, while a data team may need to feed selected events into its own lake. In each case, downloading individual search results is too slow and too difficult to repeat.
+
+## Do it in Sekoia
+
+Use the Event Exporter to turn a completed search into a compressed JSON Lines file. This article keeps the complete export workflow, including local downloads, direct S3 exports, sharing a temporary download URL, common export scenarios, and command-line analysis.
+
+## Before you start
+
+This guide uses the **Sekoia Event Exporter CLI tool** to make exports simple and automated. 
 
 Prerequisites
 
-1. **A completed search in Sekoia.io** - Go to Events > Search, run your query, and wait for it to finish
+1. **A completed search in Sekoia** - Go to Events > Search, run your query, and wait for it to finish
 2. **The search job UUID** - Copy it from your browser's URL when viewing the search results
 3. **An API key** - Create one with the `Massive export of events` permission
 4. * **Python** installed on your system to run the `uvx` command.
 
-## Export Events with CLI
+## Run the export
 
 1. Set your API Key:
     ```bash
@@ -33,7 +41,7 @@ Prerequisites
     ```
 3. Replace `<search_job_uuid>` with the UUID you copied from your search.
 
-!!! success 
+!!! note "Export status"
 
     The tool:
 
@@ -56,15 +64,15 @@ Prerequisites
     ```
 
 
-## Common Use Cases
+## Common use cases
 
-### Use Case 1: Investigating User Activity
+### Investigating User Activity
 
 **Situation:** You need to export all activities associated with a specific user (e.g., john.doe) for the last 7 days to investigate their actions.
 
 **Step-by-Step:**
 
-1. **Search for user activities in Sekoia.io**: 
+1. **Search for user activities in Sekoia**: 
 
      * Go to **Events** > **Search**
      * Query: `user.name:"john.doe"`
@@ -95,9 +103,8 @@ Prerequisites
 
 **Result:** You get a complete timeline of all activities for the user over 7 days, ready for investigation, audit, or sharing with your security team.
 
----
 
-### Use Case 2: Compliance Reporting
+### Compliance Reporting
 
 **Situation:** Your compliance officer needs quarterly audit logs for regulatory review.
 
@@ -121,9 +128,8 @@ Prerequisites
        * Store the export in your compliance archive
        * The file is encrypted in S3 storage (you'll download a decrypted, gzip-compressed version)
 
----
 
-### Use Case 3: Long-Term Archival
+### Long-Term Archival
 
 **Situation:** You're decommissioning a system and need to archive all its logs for regulatory retention.
 
@@ -149,9 +155,8 @@ Prerequisites
 !!! note
     The downloaded file is gzip-compressed but not encrypted (encryption is only for S3 storage)
 
----
 
-### Use Case 4: Sharing with External Partners
+### Sharing with External Partners
 
 **Situation:** An external security consultant needs access to specific event data.
 
@@ -169,7 +174,7 @@ Prerequisites
      --no-download
    ```
 
-!!! success
+!!! note "Export status"
 
     The tool will display:
     ```
@@ -187,11 +192,10 @@ Prerequisites
        * Your partner needs the key to download from S3 (the file they download will be gzip-compressed, not encrypted)
        * No need to download and re-upload the file yourself
 
----
 
-### Use Case 5: Export to Your Own S3 Bucket
+### Export to Your Own S3 Bucket
 
-**Situation:** You want to automatically feed Sekoia.io events into your own data lake or SIEM platform by exporting directly to your S3 bucket.
+**Situation:** You want to automatically feed Sekoia events into your own data lake or SIEM platform by exporting directly to your S3 bucket.
 
 **Step-by-Step:**
 
@@ -240,8 +244,7 @@ Prerequisites
 
 **Result:** Events are exported directly to your infrastructure, ready for automated ingestion into your data lake, SIEM, or analytics platform. No manual download and upload needed!
 
----
-### Use case 6: Export 30M events to AWS S3
+### Export 30M events to AWS S3
 **Situation:** You need to export 30 million events directly to your company's data lake to avoid local storage limits.
 
 **Step-by-Step:**
@@ -267,36 +270,35 @@ Prerequisites
 
 **Result:** In your AWS Management Console, a new object appears in the bucket and prefix you defined (e.g., s3://company-security-datalake/sekoia/events/). 0 bytes used on your local machine; standard S3 storage consumption in AWS.
 
----
 
-## Tips for SOC Analysts
+## Tips for SOC analysts
 
-### Choose the right fields:
+### Choose the right fields
 
 - For investigations: Include source.ip, destination.ip, user.name, process.name, event.action
 - For compliance: Include user.name, event.action, event.outcome, source.ip
 - For archival or data lakes: List all fields you need explicitly (wildcards are not supported)
 
-### Managing large exports:
+### Manage large exports
 
 - Exports can take 10-30 minutes for millions of events
 - You can close your terminal:  the export continues server-side
 - Use `sekoia-event-exporter status <task_uuid>` to check progress later
 
-### Working with export files:
+### Work with export files
 
 - Files are JSON format, one event per line
 - Use `jq`, `grep`, or Python to analyze them
 - Compressed files are typically 60-80% smaller than original
 
-### Automating exports to your infrastructure:
+### Automate exports to your infrastructure
 
 - Export directly to your S3 bucket to skip manual downloads
 - Use `--no-download` flag when exporting to custom S3 buckets
 - Store S3 credentials as environment variables for security
 
 
-## Quick Analysis Commands
+## Quick analysis commands
 
 ```bash
 # Extract the file
@@ -327,5 +329,5 @@ cat export_*.json | jq 'select(.["source.ip"] == "192.168.1.100")'
                 print(f"{event['@timestamp']}: {event['message']}")
     ```
 
-## Next steps: 
+## Related articles 
 To understand the technical boundaries and monthly data quotas of the system, consult the [Export technical reference](/xdr/features/investigate/export_reference.md).
