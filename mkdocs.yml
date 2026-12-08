@@ -308,6 +308,7 @@ nav:
       - Reference:
         - Sekoia regions: getting_started/regions.md
 - Usecases:
+  - Investigate related alerts with cases and playbooks: xdr/usecases/investigate_an_incident_from_alert_to_verdict.md
   - Export large volumes of events: xdr/usecases/massive_export.md
   - Implement a blocklist in Sekoia: xdr/usecases/playbook/implement_blocklist.md
   - Synchronize Alerts with an external tool: xdr/usecases/playbook/synchronize_alerts.md
