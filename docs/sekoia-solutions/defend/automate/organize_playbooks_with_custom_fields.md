@@ -4,7 +4,7 @@ Custom fields let you attach your own metadata to playbooks, such as an owner te
 
 ## Prerequisites
 
-* Custom field definitions exist in **Settings > Custom fields**. Playbooks use the same definitions as alerts and cases. See [Manage custom field definitions](../investigate/manage_custom_field_definitions.md).
+* Custom field definitions exist in **Settings > Custom fields**. Playbooks use the same definitions as alerts and cases. See [Manage custom field definitions](../investigate/custom_fields/manage_custom_field_definitions.md).
 * To see the custom fields of a playbook, you need the permission to read custom fields.
 * To add or edit custom fields on a playbook, you need the permission to edit playbooks.
 
@@ -73,5 +73,5 @@ Search, filters and sort apply inside each group. Sekoia.io remembers your group
 ## Related articles
 
 * [Navigate playbooks](navigate_playbooks.md): Reference for the playbooks list and every tab of a playbook.
-* [Custom fields](../investigate/custom_fields.md): Overview of custom field types, shared definitions, multi-tenancy behavior and workspace limits.
-* [Manage custom field definitions](../investigate/manage_custom_field_definitions.md): How to create, edit and delete custom field definitions in workspace settings.
+* [Custom fields](../investigate/custom_fields/): Overview of custom field types, shared definitions, multi-tenancy behavior and workspace limits.
+* [Manage custom field definitions](../investigate/custom_fields/manage_custom_field_definitions.md): How to create, edit and delete custom field definitions in workspace settings.

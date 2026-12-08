@@ -131,7 +131,7 @@ The graph area is where you add and connect blocks to build a playbook.
 Each block displays:
 
 * The logo of the application or service.
-* The name of the block. A new block takes the name of its module. To change it, see [Rename a block](#block-menu).
+* The name of the block. A new block takes the name of its module. To change it, see [Rename a block](navigate_playbooks.md#block-menu).
 * The block status, such as **Valid** or **In error**.
 * Connectors.
 
@@ -158,14 +158,14 @@ During a playbook run, colors indicate the status of blocks and nodes:
 
 Each block has a menu with the actions you can run on it. To open it, hover over the block, then click **...** on the block.
 
-| Action        | Description                                                                                                          | Shortcut                          |
-| ------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| **Duplicate** | Add a copy of the block to the graph.                                                                                | `Ctrl` + `D` (`⌘` + `D` on macOS) |
-| **Rename**    | Edit the block name directly on the block. See [Rename a block](#block-menu).                                        | None                              |
-| **Replace**   | Swap the block for another module, at the same position and with its links. See [Replace a block](#block-menu).      | None                              |
-| **Delete**    | Remove the block. When the block has one input link and one output link, its predecessor is linked to its successor. | `Delete` (`⌫` on macOS)           |
+| Action        | Description                                                                                                                          | Shortcut                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| **Duplicate** | Add a copy of the block to the graph.                                                                                                | `Ctrl` + `D` (`⌘` + `D` on macOS) |
+| **Rename**    | Edit the block name directly on the block. See [Rename a block](navigate_playbooks.md#block-menu).                                   | None                              |
+| **Replace**   | Swap the block for another module, at the same position and with its links. See [Replace a block](navigate_playbooks.md#block-menu). | None                              |
+| **Delete**    | Remove the block. When the block has one input link and one output link, its predecessor is linked to its successor.                 | `Delete` (`⌫` on macOS)           |
 
-![Block menu with the Duplicate, Rename, Replace, and Delete actions](../../assets/operation_center/playbooks/playbook-block-menu.png)
+![Block menu with the Duplicate, Rename, Replace, and Delete actions](../../.gitbook/assets/playbook-block-menu.png)
 
 **Replace a block**
 
@@ -211,7 +211,7 @@ An empty name is ignored. The configuration panel displays the name of the modul
 
 Click a block in the graph area to open its configuration panel. The panel content depends on the block type.
 
-The panel header displays the block name and, under it, the name of its module. To change the block name, see [Rename a block](#block-menu).
+The panel header displays the block name and, under it, the name of its module. To change the block name, see [Rename a block](navigate_playbooks.md#block-menu).
 
 **Triggers**
 
@@ -237,24 +237,24 @@ To remove a community, click **...** in the community section header, then selec
 
 **Condition**
 
-| Section   | Content                                                                                                 |
-| --------- | ------------------------------------------------------------------------------------------------------- |
-| **Name**  | Name of the operator, with the operator type under it. To change it, see [Rename a block](#block-menu). |
-| **Cases** | Comparisons made with a variable or with values entered in a form.                                      |
+| Section   | Content                                                                                                                      |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Name**  | Name of the operator, with the operator type under it. To change it, see [Rename a block](navigate_playbooks.md#block-menu). |
+| **Cases** | Comparisons made with a variable or with values entered in a form.                                                           |
 
 **Foreach**
 
-| Section       | Content                                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------------------------- |
-| **Name**      | Name of the operator, with the operator type under it. To change it, see [Rename a block](#block-menu). |
-| **Items**     | Data processed by the operator.                                                                         |
-| **Variables** | Variables related to the action, including their names, descriptions, and a copy button.                |
+| Section       | Content                                                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Name**      | Name of the operator, with the operator type under it. To change it, see [Rename a block](navigate_playbooks.md#block-menu). |
+| **Items**     | Data processed by the operator.                                                                                              |
+| **Variables** | Variables related to the action, including their names, descriptions, and a copy button.                                     |
 
 **Store**
 
 | Section            | Content                                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Name**           | Name of the operator, with the operator type under it. To change it, see [Rename a block](#block-menu).                        |
+| **Name**           | Name of the operator, with the operator type under it. To change it, see [Rename a block](navigate_playbooks.md#block-menu).   |
 | **Modifications**  | Modifications to apply. To add a modification, hover over the title and select **Use variable** or **Add one entry to array**. |
 | **Use a variable** | Field where you enter the value of a variable.                                                                                 |
 | **Add form**       | Form with the **Key**, **Type**, and **Value** fields. See the [Store operator reference](operators.md#store).                 |

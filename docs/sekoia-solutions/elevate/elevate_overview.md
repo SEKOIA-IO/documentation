@@ -1,4 +1,4 @@
-# Sekoia Elevate
+# Elevate overview
 
 **Empower your analysts. Accelerate every investigation.**
 
@@ -10,10 +10,10 @@ When a new alert arrives in Sekoia, the Elevate investigation agent runs a full 
 
 For each alert, the agent:
 
-- Assesses the relevance of the alert and the likelihood of a false positive
-- Collects and correlates evidence across all available data sources
-- Enriches findings with threat intelligence and contextual signals
-- Produces a complete, audit-ready investigation report with a verdict and a confidence score
+* Assesses the relevance of the alert and the likelihood of a false positive
+* Collects and correlates evidence across all available data sources
+* Enriches findings with threat intelligence and contextual signals
+* Produces a complete, audit-ready investigation report with a verdict and a confidence score
 
 ## What makes Elevate different
 
@@ -25,7 +25,7 @@ For each alert, the agent:
 
 ## Use cases
 
-Elevate supports a range of SOC scenarios: enabling noisy detection rules instead of muting them, maintaining investigation coverage outside business hours, focusing analysts on real incidents, and helping MSSPs grow without adding headcount, among others. 
+Elevate supports a range of SOC scenarios: enabling noisy detection rules instead of muting them, maintaining investigation coverage outside business hours, focusing analysts on real incidents, and helping MSSPs grow without adding headcount, among others.
 
 ## Key concepts
 
@@ -35,7 +35,7 @@ The verdict is the outcome of the AI investigation, accompanied by a confidence 
 
 ### Findings
 
-Findings are the individual evidence items the agent collected during its investigation. Each finding is a discrete, verifiable observation drawn from your telemetry, and for each one the analyst can see the exact query or action the agent executed to reach it. 
+Findings are the individual evidence items the agent collected during its investigation. Each finding is a discrete, verifiable observation drawn from your telemetry, and for each one the analyst can see the exact query or action the agent executed to reach it.
 
 ### Runbooks and reasoning questions
 
@@ -47,9 +47,9 @@ Elevate operates on a monthly run pack. Each investigation the agent runs, wheth
 
 ## Related articles
 
-- [The Elevate investigation method](elevate_investigation_method.md): How runbooks, reasoning questions, findings and verdicts work together.
-- [Elevate analysis states](elevate_analysis_states.md): Reference table of all possible AI analysis states and their meaning.
-- [Activate Elevate on a workspace](elevate_activate.md): How to enable the Elevate agent and configure auto-analysis.
-- [Investigate an alert with Elevate](elevate_investigate_alert.md): How to read an AI investigation report and interpret findings.
-- [Audit an Elevate investigation with Traces](elevate_traces.md): How to review the full timeline of actions the agent performed.
-- [Elevate analytics](elevate_analytics.md): Reference for the Analytics page that measures Elevate speed, volume and verdict accuracy.
+* [The Elevate investigation method](elevate_investigation_method.md): How runbooks, reasoning questions, findings and verdicts work together.
+* [Elevate analysis states](elevate-kick-start-guide/elevate_analysis_states.md): Reference table of all possible AI analysis states and their meaning.
+* [Activate Elevate on a workspace](elevate-kick-start-guide/elevate_activate.md): How to enable the Elevate agent and configure auto-analysis.
+* [Investigate an alert with Elevate](investigate-with-elevate/elevate_investigate_alert.md): How to read an AI investigation report and interpret findings.
+* [Audit an Elevate investigation with Traces](investigate-with-elevate/elevate_traces.md): How to review the full timeline of actions the agent performed.
+* [Elevate analytics](manage-elevate/elevate_analytics.md): Reference for the Analytics page that measures Elevate speed, volume and verdict accuracy.

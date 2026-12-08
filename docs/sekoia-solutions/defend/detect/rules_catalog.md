@@ -11,7 +11,7 @@ See the [dedicated FAQ page](https://docs.sekoia.com/faq-and-troubleshooting/det
 Sekoia supports the following detection types:
 
 * **Sigma**: signature rules using the [Sigma detection language](sigma.md)
-* **SOL**: detection rules that execute a Sekoia Operating Language (SOL) query on a defined schedule and generate alerts when the query returns results. You can reuse existing SOL investigation queries as detections without converting them to another rule language. See the [SOL detection rules overview](sol_detection_rule.md).
+* **SOL**: detection rules that execute a Sekoia Operating Language (SOL) query on a defined schedule and generate alerts when the query returns results. You can reuse existing SOL investigation queries as detections without converting them to another rule language. See the [SOL detection rules overview](sol-detection-rules/sol_detection_rule.md).
 * **CTI**: rules based on Indicators Of Compromise (IOCs) coming from a Threat Intelligence feed. These rules automatically detect thousands of known malicious indicators (such as domain names, URLs, IP addresses, etc.). A CTI rule "SEKOIA Intelligence Feed" is already built-in to detect malicious activity based on a list of indicators from Sekoia's own Intelligence feed, continuously updated by our Threat & Detection Research team
 * **Anomaly**: [univariate anomaly detection rules](anomaly.md).
 
@@ -154,7 +154,7 @@ You can scroll through the MITRE details both horizontally and vertically.
 
 You can click on the name of a rule to display additional details, such as, but not limited to:
 
-* The severity which should be used to later determine the [Alert's Urgency](../investigate/alerts.md#alert-urgency)
+* The severity which should be used to later determine the [Alert's Urgency](../investigate/alerts/#alert-urgency)
 * The validity date of the rule
 * The category of created alerts
 * Associated Threats
@@ -162,7 +162,7 @@ You can click on the name of a rule to display additional details, such as, but 
 * Known False Positives
 * The detection logic (the rule pattern)
 * Alert filters
-* [Similarity strategy](../investigate/alerts.md#similarity-strategies) for the produced alerts
+* [Similarity strategy](../investigate/alerts/#similarity-strategies) for the produced alerts
 
 ![rule details](../../.gitbook/assets/rule_details2.png)
 
@@ -473,7 +473,7 @@ Custom similarity strategies are not supported with Sigma correlation rules. Fie
 {% hint style="info" %}
 **Similarity strategies**
 
-Learn more about similarity strategies in the [alerts documentation](../investigate/alerts.md#similarity-strategies).
+Learn more about similarity strategies in the [alerts documentation](../investigate/alerts/#similarity-strategies).
 {% endhint %}
 
 ### Edit your custom rules
@@ -493,7 +493,7 @@ You can limit a rule's scope with the filters described below. For an MSSP commu
 
 The **Community** filter in the Rules Catalog only filters the detections displayed in the list. It does not define the community scope of **Test pattern** when you test an existing detection.
 
-* **Alert Filters**: are additional patterns that you can add to any rule to exclude matching events. This is useful to exclude known false positives so that your detections are always spot on. It is often easier to create Alert Filters [directly from an Alert](../investigate/alerts.md#create-an-alert-filter).
+* **Alert Filters**: are additional patterns that you can add to any rule to exclude matching events. This is useful to exclude known false positives so that your detections are always spot on. It is often easier to create Alert Filters [directly from an Alert](../investigate/alerts/#create-an-alert-filter).
 * **Entities**: select the entities this rule should apply to. By default, rules apply to all entities. To ease the selection of entities, users can include or exclude specific entities. Use the filter on top of the table to include or exclude. Have a quick look at your selection by clicking on `selected entities`.
 * **Assets**: select the assets this rule should apply to. By default, rules apply to all assets. To ease the selection of assets, users can include or exclude specific entities. To ease the selection of entities, users can include or exclude specific entities. Use the filter on top of the table to include or exclude. Have a quick look at your selection by clicking on `selected assets`.
 

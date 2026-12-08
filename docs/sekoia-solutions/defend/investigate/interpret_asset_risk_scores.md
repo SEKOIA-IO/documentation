@@ -7,7 +7,7 @@ Use the Asset Risk Score to prioritize host assets during triage and investigati
 {% hint style="info" %}
 **Read the scoring model first**
 
-For the score formula, score bands, exposure rules, recent activity decay, and criticality factors, see [Asset risk scoring](../../reveal/asset_risk_scoring.md). This article focuses on using the score in the Sekoia interface.
+For the score formula, score bands, exposure rules, recent activity decay, and criticality factors, see [Asset risk scoring](../../reveal/investigate-assets/asset_risk_scoring.md). This article focuses on using the score in the Sekoia interface.
 {% endhint %}
 
 ## Before you start
@@ -39,7 +39,7 @@ You can open the asset context panel from an investigation or from the asset inv
 
 The header displays the current Asset Risk Score and its severity band. Note the **Criticality**, **First seen**, **Last seen**, and **Last updated** values before you interpret the score.
 
-The score band provides the first prioritization signal. For the exact score ranges and labels, see [Understand the score bands](../../reveal/asset_risk_scoring.md#understand-the-score-bands).
+The score band provides the first prioritization signal. For the exact score ranges and labels, see [Understand the score bands](../../reveal/investigate-assets/asset_risk_scoring.md#understand-the-score-bands).
 
 ## Review the score breakdown
 
@@ -56,9 +56,9 @@ Use the largest displayed contribution as the starting point for your investigat
 
 For the calculation details, see:
 
-* [Understand the Exposure Score](../../reveal/asset_risk_scoring.md#understand-the-exposure-score)
-* [Understand the Recent Activity Score](../../reveal/asset_risk_scoring.md#understand-the-recent-activity-score)
-* [Understand the Criticality Factor](../../reveal/asset_risk_scoring.md#understand-the-criticality-factor)
+* [Understand the Exposure Score](../../reveal/investigate-assets/asset_risk_scoring.md#understand-the-exposure-score)
+* [Understand the Recent Activity Score](../../reveal/investigate-assets/asset_risk_scoring.md#understand-the-recent-activity-score)
+* [Understand the Criticality Factor](../../reveal/investigate-assets/asset_risk_scoring.md#understand-the-criticality-factor)
 
 ## Inspect persistent exposure
 
@@ -72,7 +72,7 @@ Persistent exposure comes from vulnerabilities and hygiene findings.
 
 The **Unified risk score** belongs to the individual vulnerability. It is distinct from the host's **Asset Risk Score** and does not replace the asset-level breakdown.
 
-For the rules that determine how vulnerabilities and hygiene findings affect Exposure, see [Understand the Exposure Score](../../reveal/asset_risk_scoring.md#understand-the-exposure-score).
+For the rules that determine how vulnerabilities and hygiene findings affect Exposure, see [Understand the Exposure Score](../../reveal/investigate-assets/asset_risk_scoring.md#understand-the-exposure-score).
 
 ![Asset vulnerabilities table with open CVE findings and severity details](../../.gitbook/assets/asset_risk_vuln_tab.png)
 
@@ -89,7 +89,7 @@ Recent activity includes cases, alerts, and Points of Interest (POIs). Their con
 
 When a case is linked to an alert, the case takes precedence and the linked alert does not contribute separately. A repeated correlated signal refreshes its timer but does not add another full-strength contribution.
 
-For the decay and correlation rules, see [Understand the Recent Activity Score](../../reveal/asset_risk_scoring.md#understand-the-recent-activity-score).
+For the decay and correlation rules, see [Understand the Recent Activity Score](../../reveal/investigate-assets/asset_risk_scoring.md#understand-the-recent-activity-score).
 
 ### Review related events
 
@@ -110,7 +110,7 @@ Criticality represents the business importance of the asset. It is applied after
 2. Identify the criticality label.
 3. Review whether the multiplier reduced, preserved, or increased the final score.
 
-For the criticality ranges and factor behavior, see [Understand the Criticality Factor](../../reveal/asset_risk_scoring.md#understand-the-criticality-factor).
+For the criticality ranges and factor behavior, see [Understand the Criticality Factor](../../reveal/investigate-assets/asset_risk_scoring.md#understand-the-criticality-factor).
 
 {% hint style="info" %}
 **Default criticality**
@@ -160,7 +160,7 @@ The score supports prioritization. It does not determine whether an incident has
 
 ## Related articles
 
-* [Asset risk scoring](../../reveal/asset_risk_scoring.md): Overview of the score model, inputs, decay rules, and criticality factor.
+* [Asset risk scoring](../../reveal/investigate-assets/asset_risk_scoring.md): Overview of the score model, inputs, decay rules, and criticality factor.
 * [Asset context panel](asset_context_panel.md): How to open and use the core asset investigation surface.
-* [Asset context panel, Reveal capabilities](../../reveal/reveal_asset_context_panel.md): Overview of Reveal-specific asset context, including hygiene, vulnerabilities, Points of Interest, and security controls.
+* [Asset context panel, Reveal capabilities](../../reveal/investigate-assets/reveal_asset_context_panel.md): Overview of Reveal-specific asset context, including hygiene, vulnerabilities, Points of Interest, and security controls.
 * [Assets](../collect/assets.md): Reference for asset categories, criticality, and asset management.

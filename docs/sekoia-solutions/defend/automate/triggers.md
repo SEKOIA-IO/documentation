@@ -18,21 +18,21 @@ Alert triggers are provided by Sekoia and collect information about security ale
 
 The following alert triggers are available:
 
-- **Alert comment created**
-- **Alert created**
-- **Alert status changed**
-- **Alert updated**
+* **Alert comment created**
+* **Alert created**
+* **Alert status changed**
+* **Alert updated**
 
 The **Any alert update** trigger combines all four triggers listed above.
 
 Each alert trigger passes the following fields to subsequent actions:
 
-| Field | Description |
-|---|---|
-| `alert_uuid` | Unique identifier of the alert |
-| `created_at` | Date the alert was created |
-| `alert_type` | Category of the alert |
-| `urgency` | Urgency level of the alert |
+| Field        | Description                                  |
+| ------------ | -------------------------------------------- |
+| `alert_uuid` | Unique identifier of the alert               |
+| `created_at` | Date the alert was created                   |
+| `alert_type` | Category of the alert                        |
+| `urgency`    | Urgency level of the alert                   |
 | `event_type` | Action that triggered the alert notification |
 
 {% hint style="info" %}
@@ -49,11 +49,11 @@ The **Manual trigger** is provided by Sekoia. It starts a playbook automatically
 
 The **Manual trigger for case** lets analysts start a playbook directly from a case without leaving their investigation.
 
-Once a playbook uses this trigger as its entry node and is set to **On**, it appears in the **Available playbooks for this case** panel of every case in the community. The playbook receives the case as its triggering event, and the run is identified as **Sekoia Case: \<case ID\>** in the **Runs** tab.
+Once a playbook uses this trigger as its entry node and is set to **On**, it appears in the **Available playbooks for this case** panel of every case in the community. The playbook receives the case as its triggering event, and the run is identified as **Sekoia Case: \<case ID>** in the **Runs** tab.
 
 Chain this trigger with the **Get case** action to retrieve the case content.
 
-To start a playbook from a case and read its results, see [Run a playbook from a case](../investigate/run_playbook_case.md).
+To start a playbook from a case and read its results, see [Run a playbook from a case](../investigate/cases/investigate-cases/run_playbook_case.md).
 
 ### Cron trigger
 
@@ -77,30 +77,30 @@ Click a log line to expand its details.
 
 Each log message has one of five severity levels:
 
-| Level | Description |
-|---|---|
-| `Debug` | Detailed diagnostic information for troubleshooting unexpected behavior or exceptions |
-| `Info` | Confirmation that the playbook is running as expected |
-| `Warning` | An unexpected condition occurred that is not critical and does not stop the process |
-| `Error` | A configuration or runtime error that stopped the current process |
-| `Critical` | A serious error that forced the program to stop entirely |
+| Level      | Description                                                                           |
+| ---------- | ------------------------------------------------------------------------------------- |
+| `Debug`    | Detailed diagnostic information for troubleshooting unexpected behavior or exceptions |
+| `Info`     | Confirmation that the playbook is running as expected                                 |
+| `Warning`  | An unexpected condition occurred that is not critical and does not stop the process   |
+| `Error`    | A configuration or runtime error that stopped the current process                     |
+| `Critical` | A serious error that forced the program to stop entirely                              |
 
 ### Log retention
 
 Logs are retained for different durations depending on their severity:
 
 | Severity | Retention period |
-|---|---|
-| Debug | 1 hour |
-| Info | 1 day |
-| Warning | 7 days |
-| Error | 7 days |
-| Critical | 1 month |
+| -------- | ---------------- |
+| Debug    | 1 hour           |
+| Info     | 1 day            |
+| Warning  | 7 days           |
+| Error    | 7 days           |
+| Critical | 1 month          |
 
 ## Related articles
 
-[Run a playbook from a case](../investigate/run_playbook_case.md): How to start a playbook directly from a case and read the run results.
+[Run a playbook from a case](../investigate/cases/investigate-cases/run_playbook_case.md): How to start a playbook directly from a case and read the run results.
 
 [Playbooks](build_playbooks.md): Overview of the playbook builder, including operators and actions.
 
-[Cases](../investigate/cases.md): Overview of the case management workflow in Sekoia.
+[Cases](../investigate/cases/): Overview of the case management workflow in Sekoia.

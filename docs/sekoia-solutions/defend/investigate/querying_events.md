@@ -1,14 +1,11 @@
-# Querying events
+# Querying Events
 
 ## Search
 
 The [Events page](https://app.sekoia.io/operations/events) exposes a search capability to investigate and hunt on your events. The search queries must follow the [events query language](events_query_language.md). Type your search query in the box above the list of events to find expected events.
 
 {% hint style="success" %}
-You do not need to write a query to filter events by technology. Use the
-**All dialects** dropdown on the [Events page](https://docs.sekoia.com/xdr/features/investigate/events.md)
-to select one or more dialects and add them as filter badges. For details,
-see [Filter by dialect](https://docs.sekoia.com/xdr/features/investigate/events.md#filter-by-dialect).
+You do not need to write a query to filter events by technology. Use the **All dialects** dropdown on the [Events page](https://docs.sekoia.com/xdr/features/investigate/events.md) to select one or more dialects and add them as filter badges. For details, see [Filter by dialect](https://docs.sekoia.com/xdr/features/investigate/events.md#filter-by-dialect).
 {% endhint %}
 
 ### Fields
@@ -25,14 +22,14 @@ The Tables below detail the main fields that can be used to narrow down your sea
 
 #### Sekoia.io
 
-| name                           | type   | description                                 |
-| ------------------------------ | ------ | ------------------------------------------- |
-| sekoiaio.entity.uuid           | string | Unique identifier of the entity             |
-| sekoiaio.intake.uuid           | string | Unique identifier of the intake             |
-| sekoiaio.intake.dialect        | string | Name of the intake format                   |
-| sekoiaio.intake.dialect_uuid   | string | UUID of the intake format                   |
-| sekoiaio.intake.parsing_status | string | The parsing status (`success` or `failure`) |
-| sekoiaio.intake.parsing_error  | string | The parsing error (if any)                  |
+| name                            | type   | description                                 |
+| ------------------------------- | ------ | ------------------------------------------- |
+| sekoiaio.entity.uuid            | string | Unique identifier of the entity             |
+| sekoiaio.intake.uuid            | string | Unique identifier of the intake             |
+| sekoiaio.intake.dialect         | string | Name of the intake format                   |
+| sekoiaio.intake.dialect\_uuid   | string | UUID of the intake format                   |
+| sekoiaio.intake.parsing\_status | string | The parsing status (`success` or `failure`) |
+| sekoiaio.intake.parsing\_error  | string | The parsing error (if any)                  |
 
 #### Network
 
@@ -40,7 +37,6 @@ The Tables below detail the main fields that can be used to narrow down your sea
 | ----------------- | ------ | ------------------------------------------------------------------- |
 | network.protocol  | string | L7 Network protocol name. ex. http, lumberjack, transport protocol. |
 | network.transport | string | Protocol Name corresponding to the field `iana_number`.             |
-
 
 #### Destination
 
@@ -62,10 +58,10 @@ The Tables below detail the main fields that can be used to narrow down your sea
 
 #### HTTP
 
-| name                      | type   | description               |
-| ------------------------- | ------ | ------------------------- |
-| http.request.method       | string | HTTP request method       |
-| http.response.status_code | string | HTTP response status code |
+| name                       | type   | description               |
+| -------------------------- | ------ | ------------------------- |
+| http.request.method        | string | HTTP request method       |
+| http.response.status\_code | string | HTTP response status code |
 
 #### URL
 
@@ -76,11 +72,11 @@ The Tables below detail the main fields that can be used to narrow down your sea
 
 #### DNS
 
-| name              | type   | description                       |
-| ----------------- | ------ | --------------------------------- |
-| dns.question.name | string | The name being queried.           |
-| dns.question.type | string | The type of record being queried. |
-| dns.response_code | string | The DNS response code.            |
+| name               | type   | description                       |
+| ------------------ | ------ | --------------------------------- |
+| dns.question.name  | string | The name being queried.           |
+| dns.question.type  | string | The type of record being queried. |
+| dns.response\_code | string | The DNS response code.            |
 
 #### User
 
@@ -92,23 +88,22 @@ The Tables below detail the main fields that can be used to narrow down your sea
 
 #### User Agent
 
-| name                | type   | description                 |
-| ------------------- | ------ | --------------------------- |
-| user_agent.original | string | Unparsed user_agent string. |
+| name                 | type   | description                  |
+| -------------------- | ------ | ---------------------------- |
+| user\_agent.original | string | Unparsed user\_agent string. |
 
 #### Process
 
-| name                      | type   | description                                 |
-| ------------------------- | ------ | ------------------------------------------- |
-| process.pid               | number | Process Id                                  |
-| process.name              | string | Process name                                |
-| process.executable        | string | Absolute path to the process executable.    |
-| process.cmdline           | string | Full command line that started the process. |
-| process.working_directory | string | he working directory of the process.        |
-| process.ppid              | number | Parent process' pid.                        |
-| process.parent.name       | string | Parent process' name                        |
-| process.parent.executable | string | Parent process' executable                  |
-
+| name                       | type   | description                                 |
+| -------------------------- | ------ | ------------------------------------------- |
+| process.pid                | number | Process Id                                  |
+| process.name               | string | Process name                                |
+| process.executable         | string | Absolute path to the process executable.    |
+| process.cmdline            | string | Full command line that started the process. |
+| process.working\_directory | string | he working directory of the process.        |
+| process.ppid               | number | Parent process' pid.                        |
+| process.parent.name        | string | Parent process' name                        |
+| process.parent.executable  | string | Parent process' executable                  |
 
 ### Example
 
@@ -118,6 +113,6 @@ Get valid events, that are neither apache nor nginx logs:
 
 ## Related articles
 
-- [Events](events.md): Explore events, apply filters, and investigate search results.
-- [Events query language](events_query_language.md): Learn the syntax and operators used to write event queries.
-- [Query examples](sol_query_examples.md): Review examples of event queries and aggregations.
+* [Events](events.md): Explore events, apply filters, and investigate search results.
+* [Events query language](events_query_language.md): Learn the syntax and operators used to write event queries.
+* [Query examples](sekoia-operating-language/sol_query_examples.md): Review examples of event queries and aggregations.
