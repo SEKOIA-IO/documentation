@@ -1,9 +1,12 @@
 ---
 title: Sekoia documentation
 description: >-
-  Guides, integrations and API reference for the Sekoia autonomous SOC platform.
-  Ask the assistant and get a sourced answer, or browse by what you need to do.
-cover: .gitbook/assets/GitBook cover — pattern only (1990×480)@1x.png
+  Guides, integrations and API reference for the Sekoia autonomous cyber defense
+  platform. Ask the assistant and get a sourced answer, or browse by what you
+  need to do.
+cover:
+  light: .gitbook/assets/GitBook cover — pattern only (1990×480)@1x.png
+  dark: .gitbook/assets/Dark — GitBook cover pattern only (1990×480)@1x.png
 coverY: 0
 layout:
   width: wide
@@ -33,8 +36,6 @@ layout:
 
 # Sekoia documentation
 
-#### Turn questions into Clarity.
-
 <button type="button" class="button primary" data-action="ask" data-icon="gitbook-assistant">Ask a question…</button>
 
 <a href="https://app.gitbook.com/o/FRgG5MCPyFJTTnijtbfj/s/xVYUvCypkCliFh3vy4dV/" class="button primary" data-icon="rocket-launch">Quick start</a><a href="https://www.youtube.com/watch?v=F8hrBpErA7E" class="button primary" data-icon="youtube">Product tour - 1 min</a>
@@ -47,7 +48,7 @@ layout:
 
 ## Recipes from the field
 
-<table data-view="cards"><thead><tr><th></th><th data-hidden data-card-cover data-type="image">Cover image</th></tr></thead><tbody><tr><td>Choosing the Right Endpoint Telemetry Strategy</td><td><a href=".gitbook/assets/Card 1 — Endpoint telemetry (1600×900)@1x.png">Card 1 — Endpoint telemetry (1600×900)@1x.png</a></td></tr><tr><td>Securing Microsoft Entra ID and Hybrid Identity</td><td><a href=".gitbook/assets/Card 2 — Entra ID &#x26; hybrid identity (1600×900)@1x.png">Card 2 — Entra ID &#x26; hybrid identity (1600×900)@1x.png</a></td></tr><tr><td>Reduce alert fatigue with Elevate</td><td><a href=".gitbook/assets/Card 3 — Alert fatigue with Elevate (1600×900)@1x.png">Card 3 — Alert fatigue with Elevate (1600×900)@1x.png</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th data-hidden data-card-cover data-type="image">Cover image</th><th data-hidden data-card-cover-dark data-type="image">Cover image (dark)</th></tr></thead><tbody><tr><td>Choosing the Right Endpoint Telemetry Strategy</td><td><a href=".gitbook/assets/Card 1 — Endpoint telemetry (1600×900)@1x.png">Card 1 — Endpoint telemetry (1600×900)@1x.png</a></td><td><a href=".gitbook/assets/Dark — Card 1 Endpoint telemetry (1600×900)@1x.png">Dark — Card 1 Endpoint telemetry (1600×900)@1x.png</a></td></tr><tr><td>Securing Microsoft Entra ID and Hybrid Identity</td><td><a href=".gitbook/assets/Card 2 — Entra ID &#x26; hybrid identity (1600×900)@1x.png">Card 2 — Entra ID &#x26; hybrid identity (1600×900)@1x.png</a></td><td><a href=".gitbook/assets/Dark — Card 2 Entra ID (1600×900)@1x.png">Dark — Card 2 Entra ID (1600×900)@1x.png</a></td></tr><tr><td>Reduce alert fatigue with Elevate</td><td><a href=".gitbook/assets/Card 3 — Alert fatigue with Elevate (1600×900)@1x.png">Card 3 — Alert fatigue with Elevate (1600×900)@1x.png</a></td><td><a href=".gitbook/assets/Dark — Card 3 Elevate (1600×900)@1x.png">Dark — Card 3 Elevate (1600×900)@1x.png</a></td></tr></tbody></table>
 
 {% columns %}
 {% column %}
