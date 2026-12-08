@@ -777,6 +777,7 @@ nav:
       - Development Guidelines: integration/develop_integration/automation/development_guideline.md
       - Module: integration/develop_integration/automation/module.md
       - Trigger: integration/develop_integration/automation/trigger.md
+      - Connector: integration/develop_integration/automation/connector.md
     - Formats:
       - Overview: integration/develop_integration/formats/overview.md
       - Create a Format: integration/develop_integration/formats/create_a_format.md
