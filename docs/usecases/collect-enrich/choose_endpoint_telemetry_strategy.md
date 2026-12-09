@@ -8,21 +8,21 @@ Your SOC needs endpoint visibility, but your infrastructure does not use one end
 
 Your organization operates a mixed infrastructure:
 
-- Microsoft Defender protects most workstations.
-- A separate EDR protects critical servers.
-- Several legacy systems cannot run your standard EDR agent.
-- Active Directory Domain Controllers are subject to a strict no-agent policy.
-- Your EDR vendors charge extra to export raw telemetry at scale.
+* Microsoft Defender protects most workstations.
+* A separate EDR protects critical servers.
+* Several legacy systems cannot run your standard EDR agent.
+* Active Directory Domain Controllers are subject to a strict no-agent policy.
+* Your EDR vendors charge extra to export raw telemetry at scale.
 
 During an investigation, the SOC receives an alert on a workstation but cannot immediately determine whether the same activity affected a critical server or a Domain Controller. The team needs a collection strategy that provides broad coverage without exporting every event from every EDR.
 
 The expected result is a unified workflow where Sekoia can:
 
-- Ingest full endpoint telemetry where export is practical.
-- Query the EDR data lake only when an alert requires more context.
-- Cover systems without an EDR through the Sekoia Endpoint Agent or existing forwarders.
-- Apply the same investigation and response process across endpoint products.
-- Reduce low-value events before they increase ingestion volume.
+* Ingest full endpoint telemetry where export is practical.
+* Query the EDR data lake only when an alert requires more context.
+* Cover systems without an EDR through the Sekoia Endpoint Agent or existing forwarders.
+* Apply the same investigation and response process across endpoint products.
+* Reduce low-value events before they increase ingestion volume.
 
 ## Do it in Sekoia
 
@@ -32,23 +32,23 @@ Use the following steps to select the right endpoint telemetry method for each p
 
 Before you start, make sure that you have:
 
-- Access to a Sekoia Defend workspace with permission to create intakes and playbooks.
-- Administrative access to the EDR platforms that you want to connect.
-- API credentials for any EDR that Sekoia must query or control through playbooks.
-- Azure permissions if you plan to forward Microsoft Defender XDR events through Azure Event Hub.
-- Network access and installation permissions for hosts that will run the Sekoia Endpoint Agent or a log forwarder.
-- An active **Elevate** licence if you want Sekoia to investigate alerts automatically.
-- An active **Reveal** licence if you want to collect endpoint hygiene or application inventory data.
+* Access to a Sekoia Defend workspace with permission to create intakes and playbooks.
+* Administrative access to the EDR platforms that you want to connect.
+* API credentials for any EDR that Sekoia must query or control through playbooks.
+* Azure permissions if you plan to forward Microsoft Defender XDR events through Azure Event Hub.
+* Network access and installation permissions for hosts that will run the Sekoia Endpoint Agent or a log forwarder.
+* An active **Elevate** licence if you want Sekoia to investigate alerts automatically.
+* An active **Reveal** licence if you want to collect endpoint hygiene or application inventory data.
 
 ## Choose the collection method for each part of your infrastructure
 
 Your infrastructure may require several collection methods. Use the following table to select the most appropriate option for each asset group.
 
-| Your environment | Recommended method | Main benefit |
-| --- | --- | --- |
-| EDR with free or low-cost telemetry export, such as HarfangLab or Microsoft Defender through Azure Event Hub | **Full telemetry ingestion** | Maximum real-time detection and CTI matching with complete endpoint context |
-| EDR with costly telemetry export add-ons, such as CrowdStrike Falcon Telemetry, SentinelOne Cloud Funnel 2.0, or Palo Alto | **On-demand querying** | Avoid exporting all raw telemetry while preserving investigation context when an alert requires it |
-| Servers without an EDR, legacy operating systems, or Active Directory Domain Controllers | **Sekoia Endpoint Agent or log forwarders** | Extend endpoint visibility to systems that cannot use the standard EDR collection path |
+| Your environment                                                                                                           | Recommended method                          | Main benefit                                                                                       |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| EDR with free or low-cost telemetry export, such as HarfangLab or Microsoft Defender through Azure Event Hub               | **Full telemetry ingestion**                | Maximum real-time detection and CTI matching with complete endpoint context                        |
+| EDR with costly telemetry export add-ons, such as CrowdStrike Falcon Telemetry, SentinelOne Cloud Funnel 2.0, or Palo Alto | **On-demand querying**                      | Avoid exporting all raw telemetry while preserving investigation context when an alert requires it |
+| Servers without an EDR, legacy operating systems, or Active Directory Domain Controllers                                   | **Sekoia Endpoint Agent or log forwarders** | Extend endpoint visibility to systems that cannot use the standard EDR collection path             |
 
 You can combine these methods in the same environment. For example, you can ingest full telemetry from Microsoft Defender, query SentinelOne only when an alert requires more context, and use WEF/WEC with NXLog to collect Domain Controller events without installing an agent.
 
@@ -66,20 +66,20 @@ In Sekoia, open **Intakes** and create the integration that matches your endpoin
 
 Examples include:
 
-- [HarfangLab](https://docs.sekoia.com/integrations/categories/endpoint/harfanglab), which supports alert and telemetry collection.
-- [Microsoft Defender XDR](https://docs.sekoia.com/integrations/categories/endpoint/microsoft_365_defender), which can forward supported event types through Azure Event Hub.
-- [CrowdStrike Falcon Telemetry](https://docs.sekoia.com/integrations/categories/endpoint/crowdstrike_falcon_telemetry).
-- [SentinelOne Cloud Funnel 2.0](https://docs.sekoia.com/integrations/categories/endpoint/sentinelone_cloudfunnel2.0).
+* [HarfangLab](https://docs.sekoia.com/integrations/categories/endpoint/harfanglab), which supports alert and telemetry collection.
+* [Microsoft Defender XDR](https://docs.sekoia.com/integrations/categories/endpoint/microsoft_365_defender), which can forward supported event types through Azure Event Hub.
+* [CrowdStrike Falcon Telemetry](https://docs.sekoia.com/integrations/categories/endpoint/crowdstrike_falcon_telemetry).
+* [SentinelOne Cloud Funnel 2.0](https://docs.sekoia.com/integrations/categories/endpoint/sentinelone_cloudfunnel2.0).
 
 Forward the event types required for detection and investigation, such as:
 
-- Process execution.
-- File changes.
-- Network connections.
-- DNS activity.
-- Registry changes.
-- PowerShell or command execution.
-- Authentication and logon activity.
+* Process execution.
+* File changes.
+* Network connections.
+* DNS activity.
+* Registry changes.
+* PowerShell or command execution.
+* Authentication and logon activity.
 
 #### A.2 Use normalized endpoint events
 
@@ -111,9 +111,9 @@ Create an alert intake for your EDR and forward only the alerts that require inv
 
 Examples include:
 
-- [CrowdStrike Falcon](https://docs.sekoia.com/integrations/categories/endpoint/crowdstrike_falcon).
-- [SentinelOne](https://docs.sekoia.com/integrations/categories/endpoint/sentinelone).
-- [Microsoft Defender XDR Graph API](https://docs.sekoia.com/integrations/action_library/overview).
+* [CrowdStrike Falcon](https://docs.sekoia.com/integrations/categories/endpoint/crowdstrike_falcon).
+* [SentinelOne](https://docs.sekoia.com/integrations/categories/endpoint/sentinelone).
+* [Microsoft Defender XDR Graph API](https://docs.sekoia.com/integrations/action_library/overview).
 
 Sekoia can then correlate these alerts with network, identity, cloud, and other security data already available in the platform.
 
@@ -129,9 +129,9 @@ When an alert requires more context, use Playbooks to query the external EDR.
 
 For example:
 
-- Use **Query events in Deep Visibility** with SentinelOne to retrieve events for a specific query and time range.
-- Use **Get agent telemetry** with HarfangLab to retrieve process, network, DNS, or authentication telemetry around an alert.
-- Use **List processes** with HarfangLab to inspect the processes running on the affected endpoint.
+* Use **Query events in Deep Visibility** with SentinelOne to retrieve events for a specific query and time range.
+* Use **Get agent telemetry** with HarfangLab to retrieve process, network, DNS, or authentication telemetry around an alert.
+* Use **List processes** with HarfangLab to inspect the processes running on the affected endpoint.
 
 See the [SentinelOne automation library](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sentinelone) and the [HarfangLab automation library](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/harfanglab) for the available actions.
 
@@ -141,11 +141,11 @@ Use the Sekoia Endpoint Agent or existing log forwarders to cover systems that d
 
 This method is particularly useful for:
 
-- Critical servers without EDR coverage.
-- Legacy operating systems.
-- Linux and macOS systems outside the EDR perimeter.
-- Active Directory Domain Controllers.
-- Environments where EDR telemetry export costs are too high.
+* Critical servers without EDR coverage.
+* Legacy operating systems.
+* Linux and macOS systems outside the EDR perimeter.
+* Active Directory Domain Controllers.
+* Environments where EDR telemetry export costs are too high.
 
 #### C.1 Deploy the Sekoia Endpoint Agent
 
@@ -155,9 +155,9 @@ Create a Sekoia Endpoint Agent intake and follow the [installation guide](https:
 
 During installation, enable the collector roles that match your requirements:
 
-- **Telemetry and Active Directory:** Use the `event-collector` role to collect process, file, DNS, network, PowerShell, and Sysmon events. You can also use it to collect Active Directory security logs on Domain Controllers.
-- **Security posture checks:** Use the `compliance-collector` role to collect endpoint hygiene information, such as disk encryption and host firewall status. This feature requires Sekoia Reveal.
-- **Software and vulnerability inventory:** Use the `software-collector` role to collect installed applications, versions, and associated vulnerability information. This feature also requires Sekoia Reveal.
+* **Telemetry and Active Directory:** Use the `event-collector` role to collect process, file, DNS, network, PowerShell, and Sysmon events. You can also use it to collect Active Directory security logs on Domain Controllers.
+* **Security posture checks:** Use the `compliance-collector` role to collect endpoint hygiene information, such as disk encryption and host firewall status. This feature requires Sekoia Reveal.
+* **Software and vulnerability inventory:** Use the `software-collector` role to collect installed applications, versions, and associated vulnerability information. This feature also requires Sekoia Reveal.
 
 See [Configure the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview) for the available configuration options and [Events and fields reference](https://docs.sekoia.com/integrations/action_library/overview) for the collected data.
 
@@ -177,8 +177,8 @@ See the [Windows integration guide](https://docs.sekoia.com/integrations/categor
 
 For Elastic environments, forward existing collector streams to Sekoia:
 
-- Use [Winlogbeat](https://docs.sekoia.com/integrations/categories/endpoint/winlogbeat) for Windows Event Logs.
-- Use [Linux Auditbeat](https://docs.sekoia.com/integrations/categories/endpoint/auditbeat_linux) for Linux audit and system activity.
+* Use [Winlogbeat](https://docs.sekoia.com/integrations/categories/endpoint/winlogbeat) for Windows Event Logs.
+* Use [Linux Auditbeat](https://docs.sekoia.com/integrations/categories/endpoint/auditbeat_linux) for Linux audit and system activity.
 
 ## Control telemetry volume and ingestion costs
 
@@ -190,7 +190,7 @@ Sekoia recommends the following hierarchy:
 2. **Agent-level filtering:** When using the Sekoia Endpoint Agent, apply optimization rules on the host to remove high-volume, low-value events before transmission.
 3. **Platform-level filtering:** Use Sekoia optimization rules to filter parsed events at the intake when filtering at the source or forwarder is not possible.
 
-See [Log volume reduction strategies](log_volume_reduction_strategies.md) and [Reduce event volume with the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview).
+See [Log volume reduction strategies](../operate-optimize/log_volume_reduction_strategies.md) and [Reduce event volume with the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview).
 
 Filtering at the source or on the agent reduces network traffic and ingestion volume. Platform-level filtering takes place after the event has reached Sekoia, so it mainly reduces processing and storage.
 
@@ -200,19 +200,19 @@ The collection method does not determine how you respond to an incident. Once yo
 
 Examples include:
 
-- **Host isolation**
-  - **Isolate hosts** with CrowdStrike Falcon.
-  - **Isolate an endpoint** with SentinelOne.
-  - **Isolate a machine** with Microsoft Defender.
-  - **Isolate an agent** with HarfangLab.
-- **Hash and IOC blocking**
-  - **Block IOC** or **Push IOCs for prevention** with CrowdStrike Falcon.
-  - **Block SHA-1 and/or SHA-256** with SentinelOne.
-  - **Push IOCs** with Microsoft Defender.
-  - **Create IOCs** with HarfangLab and enable `block_on_agent`.
-- **Forensic collection**
-  - **Download File from Endpoint** with HarfangLab.
-  - **Get malwares from threat** with SentinelOne.
+* **Host isolation**
+  * **Isolate hosts** with CrowdStrike Falcon.
+  * **Isolate an endpoint** with SentinelOne.
+  * **Isolate a machine** with Microsoft Defender.
+  * **Isolate an agent** with HarfangLab.
+* **Hash and IOC blocking**
+  * **Block IOC** or **Push IOCs for prevention** with CrowdStrike Falcon.
+  * **Block SHA-1 and/or SHA-256** with SentinelOne.
+  * **Push IOCs** with Microsoft Defender.
+  * **Create IOCs** with HarfangLab and enable `block_on_agent`.
+* **Forensic collection**
+  * **Download File from Endpoint** with HarfangLab.
+  * **Get malwares from threat** with SentinelOne.
 
 See the relevant automation libraries for [CrowdStrike Falcon](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/crowdstrike-falcon), [SentinelOne](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sentinelone), [Microsoft Defender](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/microsoftdefender), and [HarfangLab](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/harfanglab).
 
@@ -222,22 +222,22 @@ If your endpoint product is not available in the library, use the [Automation SD
 
 You now have a collection strategy adapted to each part of your infrastructure:
 
-- Full telemetry ingestion provides the deepest detection and investigation context where raw export is affordable.
-- On-demand querying preserves investigation context without exporting all EDR telemetry.
-- The Sekoia Endpoint Agent and existing log forwarders cover servers, legacy systems, Linux and macOS hosts, and agentless Domain Controller deployments.
-- Source, agent, and platform filtering help control telemetry volume.
-- Playbooks connect investigation and response across your EDR tools.
+* Full telemetry ingestion provides the deepest detection and investigation context where raw export is affordable.
+* On-demand querying preserves investigation context without exporting all EDR telemetry.
+* The Sekoia Endpoint Agent and existing log forwarders cover servers, legacy systems, Linux and macOS hosts, and agentless Domain Controller deployments.
+* Source, agent, and platform filtering help control telemetry volume.
+* Playbooks connect investigation and response across your EDR tools.
 
 This gives your SOC one endpoint detection and response workflow, even when the underlying collection methods and EDR products differ.
 
 ## Related articles
 
-- [Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): Review supported operating systems, collected events, and resource usage.
-- [Install the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): Create an intake and deploy the agent on Windows, Linux, or macOS.
-- [Configure the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): Configure optional collectors and agent settings.
-- [Microsoft Defender XDR](https://docs.sekoia.com/integrations/categories/endpoint/microsoft_365_defender): Forward Defender telemetry through Azure Event Hub.
-- [HarfangLab](https://docs.sekoia.com/integrations/categories/endpoint/harfanglab): Forward HarfangLab alerts and endpoint telemetry.
-- [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Understand autonomous alert investigation and analyst validation.
-- [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/investigate-with-elevate/elevate_investigate_alert): Review an Elevate investigation and its findings.
-- [Playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate): Build workflows that query external systems and trigger response actions.
-- [Log volume reduction strategies](log_volume_reduction_strategies.md): Apply filtering at the source, forwarder, and platform levels.
+* [Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): Review supported operating systems, collected events, and resource usage.
+* [Install the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): Create an intake and deploy the agent on Windows, Linux, or macOS.
+* [Configure the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): Configure optional collectors and agent settings.
+* [Microsoft Defender XDR](https://docs.sekoia.com/integrations/categories/endpoint/microsoft_365_defender): Forward Defender telemetry through Azure Event Hub.
+* [HarfangLab](https://docs.sekoia.com/integrations/categories/endpoint/harfanglab): Forward HarfangLab alerts and endpoint telemetry.
+* [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Understand autonomous alert investigation and analyst validation.
+* [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/investigate-with-elevate/elevate_investigate_alert): Review an Elevate investigation and its findings.
+* [Playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate): Build workflows that query external systems and trigger response actions.
+* [Log volume reduction strategies](../operate-optimize/log_volume_reduction_strategies.md): Apply filtering at the source, forwarder, and platform levels.

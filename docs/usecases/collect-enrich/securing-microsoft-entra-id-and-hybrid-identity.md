@@ -1,4 +1,4 @@
-# Secure Microsoft Entra ID and hybrid identity with Sekoia
+# Secure Microsoft Entra ID and Hybrid Identity with Sekoia
 
 Microsoft Entra ID generates identity signals across cloud and on-premises environments. This use case shows how to collect those signals, add identity context, and connect detections to containment actions in Sekoia.
 
@@ -12,19 +12,19 @@ Combine Entra ID telemetry, identity asset synchronization, Active Directory cov
 
 ## Before you start
 
-- You can create intakes, asset connectors, and playbooks in your Sekoia workspace.
-- For Event Hubs collection, you can create a Resource Group, an Event Hubs Namespace, an Event Hub, and a Storage Account in Azure, and configure diagnostic settings in the Microsoft Entra admin center.
-- For Graph API collection and the Microsoft Entra ID Asset Connector, you can register an application in the Microsoft Entra admin center and grant admin consent for the required API permissions.
-- For on-premises coverage, you have a supported method to forward Windows Security Event Logs from your Domain Controllers, such as the Sekoia Endpoint Agent or Windows log collection.
-- Optionally, you have the Reveal module for Points of Interest and asset risk scores, and Elevate for automated alert investigations.
+* You can create intakes, asset connectors, and playbooks in your Sekoia workspace.
+* For Event Hubs collection, you can create a Resource Group, an Event Hubs Namespace, an Event Hub, and a Storage Account in Azure, and configure diagnostic settings in the Microsoft Entra admin center.
+* For Graph API collection and the Microsoft Entra ID Asset Connector, you can register an application in the Microsoft Entra admin center and grant admin consent for the required API permissions.
+* For on-premises coverage, you have a supported method to forward Windows Security Event Logs from your Domain Controllers, such as the Sekoia Endpoint Agent or Windows log collection.
+* Optionally, you have the Reveal module for Points of Interest and asset risk scores, and Elevate for automated alert investigations.
 
 ## How the workflow works
 
 Use Sekoia to secure your **Microsoft Entra ID** environment by combining three capabilities:
 
-- **Combine telemetry with identity context:** Stream Entra ID telemetry through Azure Event Hubs, or poll it through Microsoft Graph API for smaller environments. Use the **Microsoft Entra ID Asset Connector** to synchronize user and group context, and collect on-premises Active Directory telemetry to reduce visibility gaps.
-- **Manage alert fatigue and false positives:** Combine sign-in and audit logs, Entra ID risk telemetry, detection rules, Points of Interest, Alert Filters and Elevate investigations to improve triage quality.
-- **Contain compromised accounts:** Correlate activity across the systems associated with a user asset, then use Sekoia playbooks to revoke sign-in sessions, disable the account, reset the password or remove a malicious application.
+* **Combine telemetry with identity context:** Stream Entra ID telemetry through Azure Event Hubs, or poll it through Microsoft Graph API for smaller environments. Use the **Microsoft Entra ID Asset Connector** to synchronize user and group context, and collect on-premises Active Directory telemetry to reduce visibility gaps.
+* **Manage alert fatigue and false positives:** Combine sign-in and audit logs, Entra ID risk telemetry, detection rules, Points of Interest, Alert Filters and Elevate investigations to improve triage quality.
+* **Contain compromised accounts:** Correlate activity across the systems associated with a user asset, then use Sekoia playbooks to revoke sign-in sessions, disable the account, reset the password or remove a malicious application.
 
 Use this guide to design and deploy a Microsoft Entra ID monitoring architecture on the **Sekoia SOC platform**. Cover log ingestion, identity context synchronization, hybrid Active Directory correlation, Reveal investigation context, Elevate investigations and automated containment.
 
@@ -32,7 +32,7 @@ Use this guide to design and deploy a Microsoft Entra ID monitoring architecture
 
 Combine event and alert ingestion with identity context synchronization and on-premises Active Directory telemetry:
 
-![Microsoft Entra ID integration](assets/entra_id_integration_architecture.png)
+![Microsoft Entra ID integration](../.gitbook/assets/entra_id_integration_architecture.png)
 
 ## Implementation approaches
 
@@ -61,12 +61,12 @@ The Graph API integration is intended for smaller environments. It collects a na
 Use the [Microsoft Entra ID Asset Connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_entra_id) to periodically synchronize directory context alongside your log ingestion.
 
 1. **Configure directory read permissions:** Grant the permissions required to read user profiles, groups, group memberships, directory data and authentication methods:
-   - `User.Read.All`
-   - `Group.Read.All`
-   - `GroupMember.Read.All`
-   - `Directory.Read.All`
-   - `UserAuthenticationMethod.Read.All`
-   - `AuditLog.Read.All`
+   * `User.Read.All`
+   * `Group.Read.All`
+   * `GroupMember.Read.All`
+   * `Directory.Read.All`
+   * `UserAuthenticationMethod.Read.All`
+   * `AuditLog.Read.All`
 2. **Enable the Asset Connector in Sekoia:** Create a Microsoft Entra ID user asset connector and provide your Tenant ID, Client ID and Client Secret.
 3. **Use the identity context during investigations:** Review attributes such as department, job title, group membership, account status and authentication methods in your asset context.
 4. **Use Reveal where appropriate:** Reveal can display behavioral Points of Interest and asset-level risk scores when you have the Reveal module, relevant authentication telemetry and sufficient history. Do not interpret the asset risk score as a breach probability or as a user risk score.
@@ -83,10 +83,10 @@ Collect on-premises Active Directory telemetry to reduce the visibility gap betw
 
 Microsoft Entra ID logs generally generate a more predictable volume than endpoint or firewall telemetry. Size your Azure Event Hubs deployment using your peak event rate, event size, partition count, retention requirements and expected egress.
 
-- **Estimate throughput units:** One throughput unit provides up to 1 MB/s or 1,000 events/s, whichever comes first, for Event Hubs ingress.
-- **Configure partitions and limits:** Match the partition count and throughput capacity to your expected peak volume, and set a maximum for automatic scaling.
-- **Enable Auto-inflate when needed:** Auto-inflate can increase throughput units during traffic peaks. Set a maximum and monitor the resulting Azure cost.
-- **Select relevant diagnostic categories:** Enable the categories that match your detection scope, such as `SignInLogs`, `AuditLogs`, `NonInteractiveUserSignInLogs`, `ServicePrincipalSignInLogs`, provisioning logs and risk events.
+* **Estimate throughput units:** One throughput unit provides up to 1 MB/s or 1,000 events/s, whichever comes first, for Event Hubs ingress.
+* **Configure partitions and limits:** Match the partition count and throughput capacity to your expected peak volume, and set a maximum for automatic scaling.
+* **Enable Auto-inflate when needed:** Auto-inflate can increase throughput units during traffic peaks. Set a maximum and monitor the resulting Azure cost.
+* **Select relevant diagnostic categories:** Enable the categories that match your detection scope, such as `SignInLogs`, `AuditLogs`, `NonInteractiveUserSignInLogs`, `ServicePrincipalSignInLogs`, provisioning logs and risk events.
 
 ## Detection, false-positive management, and automated response
 
@@ -114,10 +114,10 @@ Use [Alert Filters](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules
 
 Use [Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview) to investigate alerts automatically. Elevate can:
 
-- assess the relevance of an alert and the likelihood of a false positive;
-- collect and correlate evidence across the available data sources;
-- enrich findings with threat intelligence and asset context;
-- produce an AI-generated verdict, confidence score and investigation report.
+* assess the relevance of an alert and the likelihood of a false positive;
+* collect and correlate evidence across the available data sources;
+* enrich findings with threat intelligence and asset context;
+* produce an AI-generated verdict, confidence score and investigation report.
 
 The investigation depth depends on the telemetry you ingest, the assets Sekoia can resolve and the runbook associated with the detection. Review and validate the verdict before taking a destructive response action.
 
@@ -127,17 +127,17 @@ Use the verified actions in the [Microsoft Entra ID Action Library](https://docs
 
 **Containment and remediation actions:**
 
-- `Revoke Sign in`: Invalidates the refresh tokens issued to applications for a user. Pair this action with account disablement or a password reset when you need stronger containment.
-- `Disable User`: Prevents new Entra ID sign-ins for the user. Pair it with `Revoke Sign in` to reduce the lifetime of existing sessions and refresh tokens.
-- `Reset User Password`: Resets the password and can force a password change at the next sign-in, depending on the action parameters.
-- `Delete app`: Deletes the specified Microsoft Entra application object. Validate the object ID and associated service principal before executing this action.
-- `Enable User`: Restore access only after you complete remediation and validate the account.
+* `Revoke Sign in`: Invalidates the refresh tokens issued to applications for a user. Pair this action with account disablement or a password reset when you need stronger containment.
+* `Disable User`: Prevents new Entra ID sign-ins for the user. Pair it with `Revoke Sign in` to reduce the lifetime of existing sessions and refresh tokens.
+* `Reset User Password`: Resets the password and can force a password change at the next sign-in, depending on the action parameters.
+* `Delete app`: Deletes the specified Microsoft Entra application object. Validate the object ID and associated service principal before executing this action.
+* `Enable User`: Restore access only after you complete remediation and validate the account.
 
 **Investigation and context enrichment actions:**
 
-- `Get User`: Retrieve user profile metadata, department, job title and account status.
-- `Get SignIns`: Retrieve recent sign-in history for the user.
-- `Get User Authentication Methods`: Review registered authentication methods and MFA-related information.
+* `Get User`: Retrieve user profile metadata, department, job title and account status.
+* `Get SignIns`: Retrieve recent sign-in history for the user.
+* `Get User Authentication Methods`: Review registered authentication methods and MFA-related information.
 
 Use separate Entra ID applications for read-only collection and write-capable response actions where possible. Grant only the permissions required by each intake, connector or action. Add an approval step before destructive actions such as disabling a user, resetting a password or deleting an application.
 
@@ -149,13 +149,13 @@ Sekoia now collects Microsoft Entra ID and on-premises Active Directory telemetr
 
 ## Related articles
 
-- [Microsoft Entra ID via Azure Event Hubs](https://docs.sekoia.com/integrations/categories/iam/entra_id): Configure Event Hubs to collect Microsoft Entra ID telemetry.
-- [Microsoft Entra ID via Graph API](https://docs.sekoia.com/integrations/categories/iam/entra_id_graph_api): Configure polling-based collection for smaller environments.
-- [Microsoft Entra ID Asset Connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_entra_id): Synchronize Entra ID users, groups and authentication context.
-- [Microsoft Active Directory user asset connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_ad_user): Synchronize on-premises Active Directory user assets.
-- [Synchronize Assets with an Active Directory](synchronize_asset_with_ad.md): Merge and enrich user assets using your Active Directory data.
-- [Discover Points of Interest](https://docs.sekoia.com/sekoia-solutions/reveal/investigate-assets/points_of_interest): Investigate behavioral signals surfaced by Reveal.
-- [Asset risk scoring](https://docs.sekoia.com/sekoia-solutions/reveal/investigate-assets/asset_risk_scoring): Understand how Reveal calculates and displays asset priority.
-- [Reference: `asset_poi` and `asset_risk_scores` data sources](https://docs.sekoia.com/sekoia-solutions/defend/investigate/sol_ref_datasources): Query Points of Interest and current asset risk scores with SOL.
-- [Elevate overview](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Investigate alerts with AI-generated findings, verdicts and confidence scores.
-- [Microsoft Entra ID Action Library](https://docs.sekoia.com/integrations/action_library/iam/microsoft-entra-id): Automate Entra ID enrichment, containment and remediation actions.
+* [Microsoft Entra ID via Azure Event Hubs](https://docs.sekoia.com/integrations/categories/iam/entra_id): Configure Event Hubs to collect Microsoft Entra ID telemetry.
+* [Microsoft Entra ID via Graph API](https://docs.sekoia.com/integrations/categories/iam/entra_id_graph_api): Configure polling-based collection for smaller environments.
+* [Microsoft Entra ID Asset Connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_entra_id): Synchronize Entra ID users, groups and authentication context.
+* [Microsoft Active Directory user asset connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_ad_user): Synchronize on-premises Active Directory user assets.
+* [Synchronize Assets with an Active Directory](synchronize_asset_with_ad.md): Merge and enrich user assets using your Active Directory data.
+* [Discover Points of Interest](https://docs.sekoia.com/sekoia-solutions/reveal/investigate-assets/points_of_interest): Investigate behavioral signals surfaced by Reveal.
+* [Asset risk scoring](https://docs.sekoia.com/sekoia-solutions/reveal/investigate-assets/asset_risk_scoring): Understand how Reveal calculates and displays asset priority.
+* [Reference: `asset_poi` and `asset_risk_scores` data sources](https://docs.sekoia.com/sekoia-solutions/defend/investigate/sol_ref_datasources): Query Points of Interest and current asset risk scores with SOL.
+* [Elevate overview](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Investigate alerts with AI-generated findings, verdicts and confidence scores.
+* [Microsoft Entra ID Action Library](https://docs.sekoia.com/integrations/action_library/iam/microsoft-entra-id): Automate Entra ID enrichment, containment and remediation actions.

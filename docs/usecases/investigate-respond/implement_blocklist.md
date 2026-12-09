@@ -20,11 +20,11 @@ Sekoia provides the list; the receiving equipment enforces the blocking policy.
 
 ## Before you start
 
-- You have a Sekoia Defend or Sekoia Intelligence subscription with access to IOC Collections.
-- You have the **View IOC collections** and **Manage IOC collections** permissions in the community where you create the blocklist.
-- The equipment must be able to reach the Sekoia API over HTTPS, authenticate, and periodically refresh an external list.
-- [Create an API key](https://docs.sekoia.com/getting-started/admin/manage_api_keys) for the equipment with the **View IOC collections** permission in the collection's community. The **Guest** role or a custom role containing that permission can be used.
-- Check which observable types and text formats the equipment supports.
+* You have a Sekoia Defend or Sekoia Intelligence subscription with access to IOC Collections.
+* You have the **View IOC collections** and **Manage IOC collections** permissions in the community where you create the blocklist.
+* The equipment must be able to reach the Sekoia API over HTTPS, authenticate, and periodically refresh an external list.
+* [Create an API key](https://docs.sekoia.com/getting-started/admin/manage_api_keys) for the equipment with the **View IOC collections** permission in the collection's community. The **Guest** role or a custom role containing that permission can be used.
+* Check which observable types and text formats the equipment supports.
 
 ## Create your blocklist
 
@@ -38,8 +38,8 @@ Use a dedicated collection per observable type, such as IP addresses, domains, o
 
 Add indicators through the interface using one of these methods:
 
-- **Text import**: enter a list of observable values through the interface.
-- **File import**: upload a CSV, XLS, or XLSX file and map its columns to indicator properties.
+* **Text import**: enter a list of observable values through the interface.
+* **File import**: upload a CSV, XLS, or XLSX file and map its columns to indicator properties.
 
 For each indicator, set a **Description** to explain the blocking reason and review its **Valid From** and **Valid Until** dates. With text import, the properties you enter apply to all imported values. File import can provide a different description for each indicator.
 
@@ -55,8 +55,8 @@ Use the API base URL for the region where your community is hosted. See [Find yo
 
 In the examples below, replace `BASE_URL` with that regional API base URL, without a trailing slash. For example:
 
-- **FRA1**: replace `BASE_URL` with `https://api.sekoia.io`.
-- **FRA2**: replace `BASE_URL` with `https://app.fra2.sekoia.io/api`.
+* **FRA1**: replace `BASE_URL` with `https://api.sekoia.io`.
+* **FRA2**: replace `BASE_URL` with `https://app.fra2.sekoia.io/api`.
 
 Keep the `/v2/inthreat/...` path and query parameters after the base URL. For other regions, use the corresponding value from the same table.
 
@@ -64,7 +64,7 @@ Keep the `/v2/inthreat/...` path and query parameters after the base URL. For ot
 
 Replace `YOUR-IOC-COLLECTION-FEED-ID` with the copied Feed ID:
 
-```text
+```
 BASE_URL/v2/inthreat/collections/YOUR-IOC-COLLECTION-FEED-ID/objects?format=text&limit=10000&skip_expired=true&include_revoked=false
 ```
 
@@ -74,13 +74,13 @@ This format returns observable values on separate lines.
 
 If the equipment supports inline comments in the `observable # comment` format, use the custom template `$observables # $description`:
 
-```text
+```
 BASE_URL/v2/inthreat/collections/YOUR-IOC-COLLECTION-FEED-ID/objects?format=custom&template=%24observables%20%23%20%24description&limit=10000&skip_expired=true&include_revoked=false
 ```
 
 Example response:
 
-```text
+```
 192.0.2.10 # Indicator added after investigating a phishing alert
 192.0.2.11 #
 ```
@@ -101,9 +101,9 @@ Configure the refresh interval and blocking policy according to your equipment's
 
 Use your vendor's instructions to configure retrieval, authentication, and policy enforcement:
 
-- [Palo Alto: External Dynamic List](https://docs.paloaltonetworks.com/pan-os/9-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/external-dynamic-list)
-- [Check Point: Custom Intelligence Feed](https://support.checkpoint.com/results/sk/sk132193)
-- [Fortinet: External Block List](https://docs.fortinet.com/document/fortigate/6.2.0/new-features/625349/external-block-list-threat-feed-policy)
+* [Palo Alto: External Dynamic List](https://docs.paloaltonetworks.com/pan-os/9-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/external-dynamic-list)
+* [Check Point: Custom Intelligence Feed](https://support.checkpoint.com/results/sk/sk132193)
+* [Fortinet: External Block List](https://docs.fortinet.com/document/fortigate/6.2.0/new-features/625349/external-block-list-threat-feed-policy)
 
 ## Verify the integration
 
@@ -124,11 +124,11 @@ Once the blocklist works with manual updates, you can use a playbook to add arti
 
 ### Playbook prerequisites
 
-- A **Sekoia Defend** subscription is required for playbook automation.
-- The user configuring the playbook needs the **SYMPHONY** permissions.
-- The playbook needs an API key with the **Analyst** role or a custom role containing the permissions required by the selected template: **View alerts**, **View intakes**, **View IOC collections**, **Manage IOC collections**, **View observables**, and **View intelligence**.
+* A **Sekoia Defend** subscription is required for playbook automation.
+* The user configuring the playbook needs the **SYMPHONY** permissions.
+* The playbook needs an API key with the **Analyst** role or a custom role containing the permissions required by the selected template: **View alerts**, **View intakes**, **View IOC collections**, **Manage IOC collections**, **View observables**, and **View intelligence**.
 
-These permissions are for the playbook's account. The equipment only needs the consultation permission described in [Connect your firewall or proxy](#connect-your-firewall-or-proxy).
+These permissions are for the playbook's account. The equipment only needs the consultation permission described in [Connect your firewall or proxy](implement_blocklist.md#connect-your-firewall-or-proxy).
 
 ### Create your playbook
 
@@ -137,7 +137,7 @@ These permissions are for the playbook's account. The equipment only needs the c
 3. Choose **Use a template** and search for `blocklist` or `IOC Collection`.
 4. Select a template and click **Create**.
 
-![Examples of blocklist playbook templates](assets/operation_center/playbooks/blocklist-templates.png)
+![Examples of blocklist playbook templates](../.gitbook/assets/blocklist-templates.png)
 
 ### Configure your playbook
 
@@ -155,6 +155,6 @@ Your firewall or proxy retrieves the IOC Collection as a blocklist and enforces 
 
 ## Related articles
 
-- [IOC Collections](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections): Create collections, import and manage indicators, and configure custom export templates.
-- [Manage API keys](https://docs.sekoia.com/getting-started/manage_api_keys): Create and manage credentials for your equipment and playbook accounts.
-- [Playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate): Learn how playbooks automate workflows in Sekoia.
+* [IOC Collections](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections): Create collections, import and manage indicators, and configure custom export templates.
+* [Manage API keys](https://docs.sekoia.com/getting-started/manage_api_keys): Create and manage credentials for your equipment and playbook accounts.
+* [Playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate): Learn how playbooks automate workflows in Sekoia.

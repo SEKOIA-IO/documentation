@@ -12,15 +12,14 @@ Use Sekoia Elevate to investigate relevant alerts before an analyst opens them. 
 
 ## Before you start
 
-- Your subscription includes the Elevate module.
-- You have administrator access to the workspace.
-- At least one intake is configured and sending events to Sekoia.
-- Your detection rules and alert sources are producing the alerts you want Elevate to analyze.
-- You have reviewed [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview) and understand that each analysis consumes one run from your monthly run pack.
+* Your subscription includes the Elevate module.
+* You have administrator access to the workspace.
+* At least one intake is configured and sending events to Sekoia.
+* Your detection rules and alert sources are producing the alerts you want Elevate to analyze.
+* You have reviewed [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview) and understand that each analysis consumes one run from your monthly run pack.
 
 {% hint style="warning" %}
 **Run consumption starts when you enable auto-analysis**
-
 
 Enabling **Auto-analyze alerts** starts analysis for new incoming alerts across the workspace. Review your available runs before you activate the agent.
 {% endhint %}
@@ -55,7 +54,6 @@ Filters are evaluated when the alert is raised. An alert that does not match the
 
 {% hint style="info" %}
 **Filters combine**
-
 
 When you configure several filters, an alert must match all of them before Elevate analyzes it. With no filter configured, Elevate analyzes every new alert.
 {% endhint %}
@@ -95,7 +93,7 @@ The investigation follows a runbook associated with the detection rule. The runb
 
 For the alert review procedure, see [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigate_alert).
 
-![Findings section showing expandable evidence cards](assets/elevate/alert-timeline.png)
+![Findings section showing expandable evidence cards](../.gitbook/assets/alert-timeline.png)
 
 ## Keep or override the verdict
 
@@ -115,9 +113,9 @@ Elevate now investigates the alert types that match your policy and provides ana
 
 ## Related articles
 
-- [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Overview of the Elevate investigation agent, runbooks, findings, verdicts, and run packs.
-- [Activate Sekoia Elevate on a workspace](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_activate): How to enable automatic alert analysis.
-- [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigate_alert): How to read the verdict, findings, and reasoning questions.
-- [The Elevate investigation method](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigation_method): Overview of how runbooks and evidence produce a verdict.
-- [Override an Elevate verdict](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_validate_verdict): How to replace an AI verdict with an analyst verdict.
-- [Manage your Elevate runs](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_quota): How to monitor run consumption and optimize the monthly run pack.
+* [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Overview of the Elevate investigation agent, runbooks, findings, verdicts, and run packs.
+* [Activate Sekoia Elevate on a workspace](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_activate): How to enable automatic alert analysis.
+* [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigate_alert): How to read the verdict, findings, and reasoning questions.
+* [The Elevate investigation method](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigation_method): Overview of how runbooks and evidence produce a verdict.
+* [Override an Elevate verdict](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_validate_verdict): How to replace an AI verdict with an analyst verdict.
+* [Manage your Elevate runs](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_quota): How to monitor run consumption and optimize the monthly run pack.
