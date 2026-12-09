@@ -131,7 +131,7 @@ A `403` error returned by the Microsoft Defender for Endpoint API (for instance 
 
 After changing permissions, wait a few minutes before testing the connector again: Microsoft may take some time to apply the new permissions.
 
-## Further Reading
+## Related articles
 
 - [Microsoft Defender for Endpoint API documentation](https://learn.microsoft.com/en-us/defender-endpoint/api/)
 - [List machines API](https://learn.microsoft.com/en-us/defender-endpoint/api/get-machines)

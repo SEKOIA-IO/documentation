@@ -78,7 +78,7 @@ To start getting your Google Workspace users into Sekoia.io, you need to create 
 
 {!_shared_content/operations_center/integrations/generated_assets_documentation/google_user.md!}
 
-## Further Reading
+## Related articles
 - [Directory API: Users](https://developers.google.com/workspace/admin/directory/reference/rest/v1/users)
 - [Directory API: Groups](https://developers.google.com/workspace/admin/directory/reference/rest/v1/groups)
 - [Directory API: Members](https://developers.google.com/workspace/admin/directory/reference/rest/v1/members)
