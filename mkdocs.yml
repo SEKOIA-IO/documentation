@@ -316,16 +316,27 @@ nav:
         - Deactivate inactive users: getting_started/inactive_users.md
       - Reference:
         - Sekoia regions: getting_started/regions.md
-- Usecases:
-  - Investigate related alerts with cases and playbooks: xdr/usecases/investigate_an_incident_from_alert_to_verdict.md
-  - Export large volumes of events: xdr/usecases/massive_export.md
-  - Implement a blocklist in Sekoia: xdr/usecases/playbook/implement_blocklist.md
-  - Synchronize Alerts with an external tool: xdr/usecases/playbook/synchronize_alerts.md
-  - Synchronize Assets with an Active Directory: xdr/usecases/playbook/synchronize_asset_with_ad.md
-  - Send notifications to a Webhook using a playbook: xdr/usecases/playbook/notifications_using_playbooks.md
-  - Use your own CTI in Sekoia.io: xdr/usecases/use_your_own_cti.md
-  - Investigate overusage: xdr/usecases/playbook/investigate_overusage.md
-  - Log volume reduction strategies: xdr/usecases/playbook/log_volume_reduction_strategies.md
+- Use cases:
+  - Overview: xdr/usecases/index.md
+  - Collect and enrich:
+    - Choose the right endpoint telemetry strategy for your SOC: xdr/usecases/choose_endpoint_telemetry_strategy.md
+    - Secure Microsoft Entra ID and Hybrid Identity with Sekoia: xdr/usecases/securing-microsoft-entra-id-and-hybrid-identity.md
+    - Synchronize assets with Active Directory: xdr/usecases/playbook/synchronize_asset_with_ad.md
+  - Detect and prioritize:
+    - Detect threats with your own CTI: xdr/usecases/use_your_own_cti.md
+    - Reduce alert fatigue with Sekoia Elevate: xdr/usecases/reduce_alert_fatigue_with_elevate.md
+  - Investigate and respond:
+    - Investigate related alerts with cases and playbooks: xdr/usecases/investigate_an_incident_from_alert_to_verdict.md
+    - Export large volumes of events for investigation or compliance: xdr/usecases/massive_export.md
+    - Implement a blocklist in Sekoia: xdr/usecases/playbook/implement_blocklist.md
+  - Connect and automate:
+    - Synchronize alerts with an external tool: xdr/usecases/playbook/synchronize_alerts.md
+    - Send notifications to a webhook using a playbook: xdr/usecases/playbook/notifications_using_playbooks.md
+  - Operate and optimize:
+    - Investigate fair use overusage: xdr/usecases/playbook/investigate_overusage.md
+    - Reduce log volume without losing the signal you need: xdr/usecases/playbook/log_volume_reduction_strategies.md
+  - Deploy and validate:
+    - Deploy and validate Sekoia Self-Hosted in your environment: xdr/usecases/deploy_and_validate_self_hosted_restricted_environment.md
 - FAQ and troubleshooting:
   - General: xdr/FAQ.md
   - Alerts: xdr/FAQ/Alerts_qa.md
