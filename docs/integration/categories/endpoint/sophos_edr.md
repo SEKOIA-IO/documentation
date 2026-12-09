@@ -14,6 +14,9 @@ This setup guide shows how to forward events produced by Sophos EDR to Sekoia.io
 - **Detection based on**: Telemetry
 - **Supported application or feature**: File monitoring, Process monitoring
 
+!!! Note
+    This integration is not affected by the upgrade of the Sophos tenants to Sophos Fusion: it keeps working before and after the upgrade. To collect the detections of Sophos XDR and Sophos MDR on an upgraded tenant, use the [Sophos Fusion](sophos_fusion.md) integration.
+
 
 ## Configure
 
@@ -52,6 +55,6 @@ In the Sophos Central Admin console:
 
 {!_shared_content/operations_center/integrations/generated/3f330d19-fdea-48ac-96bd-91a447bb26bd.md!}
 
-## Further Readings
+## Related articles
 
 - [Sophos Central APIs: Send alert and event data to your SIEM](https://support.sophos.com/support/s/article/KB-000036372?language=en_US)

@@ -5,7 +5,7 @@ This page shows what the `sekoia-cti` plugin does in Claude Code. It follows the
 !!! note "Early Access"
     This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
 
-The guides assume the `sekoia-cti` plugin is installed. See [Install the Sekoia plugins in Claude Code](../../../../../../../../integration/mcp/install_claude_code.md). The prompts are examples: write your own, Claude Code picks the matching skill.
+The guides assume the `sekoia-cti` plugin is installed. See [Install the Sekoia plugins in Claude Code](/integration/mcp/install_claude_code.md). The prompts are examples: write your own, Claude Code picks the matching skill.
 
 | Step | Use case | Skill |
 |---|---|---|
@@ -159,7 +159,7 @@ The PDF is printed with a local Chrome or Chromium. Without one, the markdown, t
 
 Turn "are we exposed to this actor?" into a check on your own community. The `query` skill takes the threat it retrieved and asks your telemetry two questions:
 
-1. **Has Sekoia intelligence already fired here?** Sekoia [IOC detection](../../../../../../../../xdr/features/detect/iocdetection.md) raises alerts that carry the ID of the threat behind the matched indicator. The skill counts those alerts for the actor and its infrastructure, malware and tools, by threat and status.
+1. **Has Sekoia intelligence already fired here?** Sekoia [IOC detection](/xdr/features/detect/iocdetection.md) raises alerts that carry the ID of the threat behind the matched indicator. The skill counts those alerts for the actor and its infrastructure, malware and tools, by threat and status.
 2. **Do its indicators appear in your events?** The skill sweeps the indicators over a bounded window, by host and log source.
 
 Permissions: `View intelligence`, `View query builder data sources`, `Execute query`.
@@ -229,9 +229,9 @@ The hunt pack carries the strictest TLP marking of the material it uses. A hit i
 
 ## Related articles
 
-* [Sekoia MCP Server](../../../../../../../../integration/mcp/overview.md): Use cases, how the server works, access control and limits.
-* [SOC how-to guides](../../../../../../../../integration/mcp/how_to_soc.md): Alerts, cases and SOL queries in plain language.
-* [Plugins and skills](../../../../../../../../integration/mcp/plugins_skills.md): Every skill, what it is for and the permissions it needs.
-* [MCP tools](../../../../../../../../integration/mcp/tools_reference.md): Parameters, permissions and examples for every tool.
-* [Getting started with the Sekoia MCP Server](../../../../../../../../integration/mcp/getting_started.md): Investigate an alert end to end from Claude Code.
-* [IOC detection](../../../../../../../../xdr/features/detect/iocdetection.md): How Sekoia intelligence raises alerts on your events.
+* [Sekoia MCP Server](/integration/mcp/overview.md): Use cases, how the server works, access control and limits.
+* [SOC how-to guides](/integration/mcp/how_to_soc.md): Alerts, cases and SOL queries in plain language.
+* [Plugins and skills](/integration/mcp/plugins_skills.md): Every skill, what it is for and the permissions it needs.
+* [MCP tools](/integration/mcp/tools_reference.md): Parameters, permissions and examples for every tool.
+* [Getting started with the Sekoia MCP Server](/integration/mcp/getting_started.md): Investigate an alert end to end from Claude Code.
+* [IOC detection](/xdr/features/detect/iocdetection.md): How Sekoia intelligence raises alerts on your events.

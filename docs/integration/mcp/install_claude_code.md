@@ -10,7 +10,7 @@ This article explains how to connect Claude Code, Anthropic's command-line agent
 | `sekoia-cti` | CTI analysts, detection engineers, anyone who needs Sekoia threat intelligence | `query`, `exposure-assessment`, `threat-horizon-assessment`, `intelligence-delta`, `evidence-protocol`, `report-hunt` |
 | `sekoia-soc` | SOC analysts working alerts, cases and hunts on their community | `alert-details`, `case-summary`, `sol-hunt` |
 
-Install the plugin that matches your work, or both. See [Plugins and skills](../../../../../../../../integration/mcp/plugins_skills.md) for what each skill does.
+Install the plugin that matches your work, or both. See [Plugins and skills](/integration/mcp/plugins_skills.md) for what each skill does.
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ Install the plugin that matches your work, or both. See [Plugins and skills](../
 - A Sekoia API key with the permissions of the plugin you install. See [Permissions](#permissions).
 
 !!! note "Only admins can create API keys"
-    If you are not an admin, ask one to create the key for you. See [Manage API keys](../../../../../../../../getting_started/manage_api_keys.md).
+    If you are not an admin, ask one to create the key for you. See [Manage API keys](/getting_started/manage_api_keys.md).
 
 ## Permissions
 
@@ -55,7 +55,7 @@ A key with fewer permissions still works: the skills say which step they skipped
     /plugin install sekoia-soc@sekoia
     ```
 
-    Not sure which one you need? See the [SOC how-to guides](../../../../../../../../integration/mcp/how_to_soc.md) for `sekoia-soc` and the [Threat intelligence how-to guides](../../../../../../../../integration/mcp/how_to_cti.md) for `sekoia-cti`.
+    Not sure which one you need? See the [SOC how-to guides](/integration/mcp/how_to_soc.md) for `sekoia-soc` and the [Threat intelligence how-to guides](/integration/mcp/how_to_cti.md) for `sekoia-cti`.
 
 5. Restart Claude Code to load the plugins.
 
@@ -81,7 +81,7 @@ Get everything on alert AL2h7Kq9pXmW.
 
 You can also call a skill by name, for example `/sekoia-cti:query` or `/sekoia-soc:sol-hunt`.
 
-See the [SOC how-to guides](../../../../../../../../integration/mcp/how_to_soc.md) and the [Threat intelligence how-to guides](../../../../../../../../integration/mcp/how_to_cti.md) for more prompts.
+See the [SOC how-to guides](/integration/mcp/how_to_soc.md) and the [Threat intelligence how-to guides](/integration/mcp/how_to_cti.md) for more prompts.
 
 ## Update the plugins
 
@@ -126,8 +126,8 @@ The `--scope user` option makes the server available in every project; omit it t
 
 ## Related articles
 
-* [Sekoia MCP Server](../../../../../../../../integration/mcp/overview.md): Use cases, how the server works, access control and limits.
-* [Getting started with the Sekoia MCP Server](../../../../../../../../integration/mcp/getting_started.md): A first investigation with the skills.
-* [Plugins and skills](../../../../../../../../integration/mcp/plugins_skills.md): Every skill, what it is for and the permissions it needs.
-* [MCP tools](../../../../../../../../integration/mcp/tools_reference.md): Parameters and permissions for every tool.
-* [Manage API keys](../../../../../../../../getting_started/manage_api_keys.md): Create, scope and revoke API keys.
+* [Sekoia MCP Server](/integration/mcp/overview.md): Use cases, how the server works, access control and limits.
+* [Getting started with the Sekoia MCP Server](/integration/mcp/getting_started.md): A first investigation with the skills.
+* [Plugins and skills](/integration/mcp/plugins_skills.md): Every skill, what it is for and the permissions it needs.
+* [MCP tools](/integration/mcp/tools_reference.md): Parameters and permissions for every tool.
+* [Manage API keys](/getting_started/manage_api_keys.md): Create, scope and revoke API keys.
