@@ -11,14 +11,11 @@ type: reference
 
 This article lists the limits that apply to your community, from event collection to AI agents, and what happens when one is reached. Use it to design your integrations, queries and playbooks within these limits.
 
-Some limits depend on your subscription. Others are the same for every community. Sekoia can change a limit to keep the platform reliable for all customers; this page shows the current values.
-
-!!! note "Need a higher limit?"
-    If a limit blocks a legitimate use case, contact your Customer Success Manager or the support team and describe your use case.
+Some limits depend on your subscription. Others are the same for every community. Sekoia can change these limits at any time to keep the platform reliable for all customers; this page shows the current values.
 
 ## Event collection
 
-Sekoia does not limit the number of events per second or the number of intakes in a community. Your subscription sets a monthly volume allowance, described in [Log volume and fair use](/getting_started/log_volume_and_fair_use.md).
+Your subscription sets a monthly volume allowance, described in [Log volume and fair use](/getting_started/log_volume_and_fair_use.md).
 
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
@@ -36,15 +33,11 @@ Sekoia does not limit the number of events per second or the number of intakes i
 | Data | Retention | Notes |
 |---|---|---|
 | Events | Set by your subscription (hot storage and archiving duration) | See [Data storage and retention](/xdr/FAQ/data_storage_retention.md). |
-| Events that raised an alert or were added to a case | No limit | Kept as [eternal events](/xdr/features/investigate/eternal_events.md), whatever your subscription. |
-| Alerts and cases | No limit | Alerts and cases are never deleted or closed automatically. |
 | Event search results | 30 minutes by default, up to 24 hours through the API | After that, run the search again. |
 | SOL query results | 24 hours, for queries run outside a notebook | After that, run the query again. |
 | Export download link | 24 hours | Start a new export to get a new link. |
 
 ## Search and investigation
-
-The time range of a search or a query is only limited by your retention.
 
 ### Events page and exports
 
@@ -73,19 +66,17 @@ See [Understand SOL performance](/xdr/features/investigate/sol_best_practices.md
 
 ## Detection
 
-Sigma detection rules are not limited in number.
-
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
 | Enabled SOL detection rules | 100 | Community | The rule cannot be enabled. |
 | SOL detection rule query | 10,000 characters | Rule | The rule cannot be saved. |
-| SOL detection rule schedule | At least every 5 minutes. With a wider search window, at least every hour. | Rule | The rule cannot be saved. |
-| SOL detection rule search window | 24 hours | Rule | The rule cannot be saved. |
+| SOL detection rule schedule | 5 minutes to 24 hours | Rule | The rule cannot be saved. |
+| SOL detection rule search window | 1 hour to 24 hours | Rule | The rule cannot be saved. |
 | Rows per SOL detection rule run | 10,000 | Run | Only the first 10,000 rows are evaluated. |
 | Alerts per SOL detection rule run | 150 | Run | Further alerts are not raised. |
 | Failing SOL detection rule | 3 consecutive failed runs over at least 1 hour | Rule | The rule is disabled. |
 | Correlation rule timespan | 24 hours | Rule | The rule cannot be saved. |
-| Events attached to a correlation alert | 1,000, the earliest ones | Alert | Later events are not attached to the alert. |
+| Events attached to a correlation alert | 1,000 | Alert | Other events are not attached to the alert. |
 | CTI retrohunt | From 5 days before the indicator's validity start, at most 1,000 matching events | Indicator | Older events are not searched. Further matches do not raise alerts. |
 | Alert storm | 30 distinct alerts in 30 seconds | Rule, or rule and indicator for CTI rules | No alert is raised for 30 minutes. See [Alert Storm Control](/xdr/FAQ/Alerts_qa.md#alert-storm-control). |
 
@@ -93,6 +84,7 @@ Sigma detection rules are not limited in number.
 
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
+| Occurrences | 10 per minute | Alert | Further occurrences in that minute are not added to the alert. The matching events remain searchable. |
 | Alerts | 1,000 | Case | No more alerts can be added to the case. Automatic cases stop grouping new alerts. |
 | Comments | 500 | Alert, case | No more comments can be added. Delete existing comments to make room. |
 | Custom fields | 25 | Alert, case | No more custom fields can be added. |
@@ -109,8 +101,6 @@ Sigma detection rules are not limited in number.
 Asset connectors have their own rate limits and storage limits: see [Asset connector limits](/xdr/features/modules/reveal_asset_connectors_limits.md).
 
 ## Playbooks
-
-Sekoia does not limit the number of playbooks or playbook runs in a community.
 
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
@@ -130,11 +120,8 @@ Sekoia does not limit the number of playbooks or playbook runs in a community.
 | Indicators in IoC Collections | Depends on your plan: see [Understand your subscription](/getting_started/understand_your_subscription.md#defend-plan-comparison) | Community | No more indicators can be added. |
 | Objects per feed page | 10,000 in text format, 2,000 in other formats | Request | The request is refused. |
 | Objects per TAXII page | 2,000 | Request | The request is refused. |
-| External dynamic list | No size limit, updated every hour | List | Your firewall's own list limit applies. |
 
 ## Accounts, communities and API
-
-Sekoia does not limit the number of users, API keys or sub-communities.
 
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
@@ -143,10 +130,7 @@ Sekoia does not limit the number of users, API keys or sub-communities.
 | Session duration | 15 minutes to 30 days, set by the community | Session | The user is logged out. See [Session duration](/getting_started/session_duration.md). |
 | Invitation | Valid for 7 days | Invitation | The invitation expires. Send a new one. |
 | API key expiration | Optional, at least 1 day | API key | Requests with the key are refused with HTTP 401. |
-| Sub-community depth | 1 level: a sub-community cannot have sub-communities | Community | The sub-community cannot be created. |
-| Subscription templates | 50 | Workspace | The template cannot be created. |
 | Inactive users | Deactivated after 90 days, when enabled | Community | See [Deactivate inactive users](/getting_started/inactive_users.md). |
-| Page size of API lists | 100 for most endpoints, 1,000 for alerts and events | Request | The request is refused with HTTP 400. |
 
 ## Notifications
 
@@ -163,10 +147,8 @@ Elevate runs come with your Elevate subscription and are shared by your communit
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
 | Monthly runs | Set by your subscription, reset on the first day of each month (UTC) | Community and its sub-communities | New runs are not started, and alerts show **AI monthly quota limit reached**. |
-| Cost of a run | 1 run per alert, case, task or report analysis. Failed or cancelled runs are not counted. | Run | — |
 | Runs allocated to a sub-community | Set by the parent community | Sub-community | Same as the monthly runs. |
-| Usage warning | Email to community administrators at 80% of the monthly runs | Community | — |
-| Runs at the same time | 5 alert or case investigations, and 5 triggered agent runs | Community | Further runs wait in the queue. |
+| Concurrent runs | 5 alert or case investigations, and 5 triggered agent runs | Community | Further runs wait in the queue. |
 | Run duration | 20 minutes for an alert or case investigation, 10 minutes for a notebook task, 30 minutes for a triggered agent | Run | The run ends in error. |
 | Queued run | 24 hours | Run | The run expires without starting. |
 | Agent instructions | 4,000 characters | Agent | The instructions cannot be saved. |
