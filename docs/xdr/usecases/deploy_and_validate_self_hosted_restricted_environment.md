@@ -37,16 +37,10 @@ Both paths use the same preflight checks, installation stages, and post-deployme
 - For a connected deployment, you have the delivery credentials provided by Sekoia.
 
 !!! warning "Check the functional scope"
-
-```
-Sekoia Self-Hosted 1.0 does not include the AI features or the Intelligence module. The CTI database can be imported and used by Defend detections, but the Intelligence interface is not available. Elevate, AI Cases, and the AI Assistant are also unavailable. Check the [release notes](/self_hosted/1.0/release_notes.md) before planning your deployment.
-```
+    Sekoia Self-Hosted 1.0 does not include the AI features or the Intelligence module. The CTI database can be imported and used by Defend detections, but the Intelligence interface is not available. Elevate, AI Cases, and the AI Assistant are also unavailable. Check the [release notes](/self_hosted/1.0/release_notes.md) before planning your deployment.
 
 !!! note "Customer-operated platform"
-
-```
-Your team or a certified Managed Security Service Provider (MSSP) operates the installation, monitoring, backups, and security content updates. Sekoia does not operate the customer deployment.
-```
+    Your team or a certified Managed Security Service Provider (MSSP) operates the installation, monitoring, backups, and security content updates. Sekoia does not operate the customer deployment.
 
 ## Prepare and verify the release archive
 
@@ -61,10 +55,7 @@ Download the release archive and checksum from the delivery location provided by
 The archive itself is checked with SHA-256. The release also contains signed container images and security content bundles, but the SHC does not verify those signatures.
 
 !!! warning "Do not proceed after a checksum failure"
-
-```
-A checksum mismatch indicates a corrupted or incomplete download. Download the archive again and verify it before you transfer or extract it.
-```
+    A checksum mismatch indicates a corrupted or incomplete download. Download the archive again and verify it before you transfer or extract it.
 
 For the supported download commands and credential-handling examples, see [Deploy the platform](/self_hosted/1.0/deployment/deployment_guide.md#step-1-download-and-verify-the-release-archive).
 

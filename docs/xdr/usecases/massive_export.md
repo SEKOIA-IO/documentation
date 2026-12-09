@@ -5,10 +5,7 @@ This tutorial guides you through exporting up to 100 million security events fro
 By using the official CLI tool, you can automate the extraction of massive datasets and stream them directly to your infrastructure or local machine.
 
 !!! note "Reference documentation"
-
-```
-Read the [Massive event export](/xdr/features/investigate/event_export.md) overview for platform behavior and limits. For complete CLI documentation, see the [official CLI repository](https://github.com/SEKOIA-IO/sekoia-event-exporter).
-```
+    Read the [Massive event export](/xdr/features/investigate/event_export.md) overview for platform behavior and limits. For complete CLI documentation, see the [official CLI repository](https://github.com/SEKOIA-IO/sekoia-event-exporter).
 
 ## When millions of events need to leave the platform
 
@@ -316,6 +313,10 @@ with open('export_20260214.json', 'r') as f:
             print(f"{event['@timestamp']}: {event['message']}")
 ```
 ````
+
+## Result
+
+The events from your completed search are exported as a compressed JSON Lines file, either to your local machine or directly to your S3 bucket. You can analyze them with command-line tools, archive them, or share them for investigation and compliance work.
 
 ## Related articles
 
