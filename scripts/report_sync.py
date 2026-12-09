@@ -26,6 +26,8 @@ LOG_LINE = re.compile(r"^\s*(!|\||conflict:|new:|deleted at source:|manual:)")
 # sync_from_branch.sh could not add to a SUMMARY.md
 ACTION_BLOCKS = ("Porting ", "== Pages still missing from SUMMARY.md")
 REMIND_DAYS = 7
+MAX_EXCERPT = 100   # lines of the log shown in the issue
+RANGE = re.compile(r"^Porting \S+ \(([0-9a-f]+)\.\.([0-9a-f]+)\)")
 FINGERPRINT = re.compile(r"<!-- gitbook-sync:([0-9a-f]+) -->")
 CONFLICT = re.compile(r"^\s*conflict:")
 DETACHED = re.compile(r"^\s*manual:")
@@ -49,10 +51,23 @@ def parse_report(lines: list[str]) -> tuple[list[str], bool, bool]:
 
 
 def excerpt_of(report: list[str], lines: list[str]) -> list[str]:
-    """Lines of the action blocks shown in the issue; failures before the report (no "Porting"
-    block) fall back to the end of the log."""
+    """Lines of the action blocks shown in the issue, at most MAX_EXCERPT, then a line saying how
+    many were left out; failures before the report (no "Porting" block) fall back to the end of
+    the log."""
     excerpt = [line for line in report if not line or line.startswith(ACTION_BLOCKS) or LOG_LINE.match(line)]
-    return excerpt[:100] if any(LOG_LINE.match(line) for line in excerpt) else lines[-100:]
+    if not any(LOG_LINE.match(line) for line in excerpt):
+        return lines[-MAX_EXCERPT:]
+    if len(excerpt) <= MAX_EXCERPT:
+        return excerpt
+    more = len(excerpt) - MAX_EXCERPT
+    return excerpt[:MAX_EXCERPT] + [f"… truncated ({more} more lines): see the full source diff on main and the full log"]
+
+
+def source_diff_url(report: list[str]) -> "str | None":
+    """Comparison on GitHub of the source range ported by the sync, when run in GitHub Actions."""
+    repo, server = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+    ranges = [m.groups() for line in report if (m := RANGE.match(line))]
+    return f"{server}/{repo}/compare/{ranges[0][0]}...{ranges[0][1]}" if repo and ranges else None
 
 
 def fingerprint_of(report: list[str], conflict: bool, lines: list[str]) -> str:
@@ -121,7 +136,10 @@ def main() -> None:
             "**Manual update: the source of a detached include changed on main.** Apply the diff below to the page in GitBook (`migration/detached_includes.tsv`).",
             "",
         ]
-    body += ["```", *excerpt_of(report, lines), "```"]
+    excerpt = excerpt_of(report, lines)
+    body += ["```", *excerpt, "```"]
+    if excerpt and excerpt[-1].startswith("… truncated") and (url := source_diff_url(report)):
+        body += ["", f"Full source diff on main: {url}"]
     fingerprint = fingerprint_of(report, conflict, lines)
     body += ["", f"<!-- gitbook-sync:{fingerprint} -->"]
     text = "\n".join(body) + "\n"
