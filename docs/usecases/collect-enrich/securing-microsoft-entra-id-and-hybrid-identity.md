@@ -77,7 +77,7 @@ Collect on-premises Active Directory telemetry to reduce the visibility gap betw
 
 1. **Collect Domain Controller telemetry:** Forward Windows Security Event Logs and, where deployed, Sysmon logs from your Domain Controllers to Sekoia using the Sekoia Endpoint Agent, Windows log collection or another supported forwarding method.
 2. **Normalize cloud and on-premises events:** Use the relevant Sekoia intake and parser to normalize Entra ID and Windows events. Cross-environment identity correlation depends on consistent detection properties such as UPN, email address, username or SID.
-3. **Synchronize user assets:** Use the [Microsoft Active Directory user asset connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_ad_user) or the [Synchronize Assets with an Active Directory workflow](synchronize_asset_with_ad.md). Map reliable detection properties so Sekoia can merge records that represent the same user.
+3. **Synchronize user assets:** Use the [Microsoft Active Directory user asset connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_ad_user) or the [Synchronize Assets with an Active Directory workflow](synchronize-asset-with-ad.md). Map reliable detection properties so Sekoia can merge records that represent the same user.
 
 ## Sizing and cost considerations
 
@@ -153,7 +153,7 @@ Sekoia now collects Microsoft Entra ID and on-premises Active Directory telemetr
 * [Microsoft Entra ID via Graph API](https://docs.sekoia.com/integrations/categories/iam/entra_id_graph_api): Configure polling-based collection for smaller environments.
 * [Microsoft Entra ID Asset Connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_entra_id): Synchronize Entra ID users, groups and authentication context.
 * [Microsoft Active Directory user asset connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_ad_user): Synchronize on-premises Active Directory user assets.
-* [Synchronize Assets with an Active Directory](synchronize_asset_with_ad.md): Merge and enrich user assets using your Active Directory data.
+* [Synchronize Assets with an Active Directory](synchronize-asset-with-ad.md): Merge and enrich user assets using your Active Directory data.
 * [Discover Points of Interest](https://docs.sekoia.com/sekoia-solutions/reveal/investigate-assets/points_of_interest): Investigate behavioral signals surfaced by Reveal.
 * [Asset risk scoring](https://docs.sekoia.com/sekoia-solutions/reveal/investigate-assets/asset_risk_scoring): Understand how Reveal calculates and displays asset priority.
 * [Reference: `asset_poi` and `asset_risk_scores` data sources](https://docs.sekoia.com/sekoia-solutions/defend/investigate/sol_ref_datasources): Query Points of Interest and current asset risk scores with SOL.

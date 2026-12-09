@@ -53,7 +53,7 @@ Once a playbook uses this trigger as its entry node and is set to **On**, it app
 
 Chain this trigger with the **Get case** action to retrieve the case content.
 
-To start a playbook from a case and read its results, see [Run a playbook from a case](../investigate/cases/investigate-cases/run_playbook_case.md).
+To start a playbook from a case and read its results, see [Run a playbook from a case](../investigate/cases/investigate-cases/run-playbook-case.md).
 
 ### Cron trigger
 
@@ -99,8 +99,8 @@ Logs are retained for different durations depending on their severity:
 
 ## Related articles
 
-[Run a playbook from a case](../investigate/cases/investigate-cases/run_playbook_case.md): How to start a playbook directly from a case and read the run results.
+[Run a playbook from a case](../investigate/cases/investigate-cases/run-playbook-case.md): How to start a playbook directly from a case and read the run results.
 
-[Playbooks](build_playbooks.md): Overview of the playbook builder, including operators and actions.
+[Playbooks](build-playbooks.md): Overview of the playbook builder, including operators and actions.
 
 [Cases](../investigate/cases/): Overview of the case management workflow in Sekoia.

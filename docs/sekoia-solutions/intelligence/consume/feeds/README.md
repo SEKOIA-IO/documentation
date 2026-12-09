@@ -51,7 +51,7 @@ When you create or edit a feed, you select an output format. The table below sum
 | CSV | Customizable spreadsheet exports | 2,000 |
 | Custom | User-defined templates using variables such as `$tlp`, `$id`, `$name`, `$observables`, and `$description` | 2,000 |
 
-You can also [override the custom export template for an API request](manage_feeds.md#customize-the-api-export-for-a-request) without changing the saved feed configuration.
+You can also [override the custom export template for an API request](manage-feeds.md#customize-the-api-export-for-a-request) without changing the saved feed configuration.
 
 ## Dissemination links
 
@@ -77,7 +77,7 @@ Feeds include only the object types you select in the **Object type** filters. R
 
 ## Related articles
 
-- [Create a feed](create_feed.md): Configure and activate a new feed by selecting object types, sources, TLP levels, and output format.
-- [Manage feeds](manage_feeds.md): Consume, edit, duplicate, or delete an existing feed.
-- [Create a detection rule from a feed](create_detection_rule_from_feed.md): Link a feed to a CTI detection rule to automatically match IOCs against your telemetry. Requires a Defend subscription.
+- [Create a feed](create-feed.md): Configure and activate a new feed by selecting object types, sources, TLP levels, and output format.
+- [Manage feeds](manage-feeds.md): Consume, edit, duplicate, or delete an existing feed.
+- [Create a detection rule from a feed](create-detection-rule-from-feed.md): Link a feed to a CTI detection rule to automatically match IOCs against your telemetry. Requires a Defend subscription.
  

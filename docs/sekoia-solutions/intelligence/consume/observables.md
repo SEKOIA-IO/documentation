@@ -59,7 +59,7 @@ An observable can relate to other observables and intelligence objects. For exam
 - an observable can be associated with a malware, campaign, or intrusion set;
 - an observable can become an IoC when its threat context confirms malicious activity.
 
-Use these relationships to move from a technical value to the wider threat context. For relationship workflows, see [Investigate an object](investigate_an_object.md).
+Use these relationships to move from a technical value to the wider threat context. For relationship workflows, see [Investigate an object](investigate-an-object.md).
 
 ## Review observable details
 
@@ -94,8 +94,8 @@ You find several domains during an investigation and want to check whether Sekoi
 
 [Intelligence](intelligence.md): How to search and filter objects and observables.
 
-[Investigate an object](investigate_an_object.md): How to review an object’s context, relationships, graph, and reports.
+[Investigate an object](investigate-an-object.md): How to review an object’s context, relationships, graph, and reports.
 
-[Data model](../data_model.md): Reference for objects, observables, relationships, sources, and confidence.
+[Data model](../data-model.md): Reference for objects, observables, relationships, sources, and confidence.
 
-[Graph Explorations](graph_explorations.md): How to explore relationships in a visual graph.
+[Graph Explorations](graph-explorations.md): How to explore relationships in a visual graph.

@@ -15,7 +15,7 @@ To send your logs to Sekoia.io, please refer to this [section](https://docs.seko
 
 ## Search bar
 
-You can search among the list of events by using the dedicated query language. A complete documentation on how to use this language is available [here](events_query_language.md).
+You can search among the list of events by using the dedicated query language. A complete documentation on how to use this language is available [here](events-query-language.md).
 
 Fields you can use to narrow down your events search are listed [here](https://docs.sekoia.com/xdr/features/investigate/querying_events/).
 
@@ -315,7 +315,7 @@ Learn more about Anomaly Detection rules in [this section](https://docs.sekoia.c
 
 ## Related articles
 
-* [Querying events](querying_events.md): Learn about the fields available for event searches and queries.
-* [Events query language](events_query_language.md): Learn how to write queries for event searches.
-* [Case details](cases/investigate-cases/case_details.md): Review events associated with a case.
-* [Alert details](alerts/alert_details.md): Review events that triggered an alert.
+* [Querying events](querying-events.md): Learn about the fields available for event searches and queries.
+* [Events query language](events-query-language.md): Learn how to write queries for event searches.
+* [Case details](cases/investigate-cases/case-details.md): Review events associated with a case.
+* [Alert details](alerts/alert-details.md): Review events that triggered an alert.

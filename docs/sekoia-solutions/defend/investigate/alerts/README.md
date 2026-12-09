@@ -38,7 +38,7 @@ The effective similarity strategy for an alert is displayed in the **Details** t
 
 #### Similarity by rule
 
-Rules in the Rules Catalog may define a custom similarity strategy, configured at rule creation time. See [Custom similarity strategy](../../detect/rules_catalog.md#custom-similarity-strategy).
+Rules in the Rules Catalog may define a custom similarity strategy, configured at rule creation time. See [Custom similarity strategy](../../detect/rules-catalog.md#custom-similarity-strategy).
 
 #### Similarity by event
 
@@ -86,8 +86,8 @@ The alert type is determined by the rule that triggered the alert but can be ove
 
 ## Related links
 
-* [Alerts listing](alerts_listing.md): How to browse, filter, sort, and take bulk actions on alerts.
-* [Alert details](alert_details.md): How to investigate an individual alert across its details, events, and graph investigation tabs.
+* [Alerts listing](alerts-listing.md): How to browse, filter, sort, and take bulk actions on alerts.
+* [Alert details](alert-details.md): How to investigate an individual alert across its details, events, and graph investigation tabs.
 * [Custom statuses](../custom_statuses/): What custom statuses are, the three stages, and how one status serves both alerts and cases.
-* [Custom verdicts](../custom_statuses/custom_verdicts.md): How to standardize the classification of alert and case outcomes.
-* [Rules catalog](../../detect/rules_catalog.md): Reference for detection rules, including how to configure custom similarity strategies.
+* [Custom verdicts](../custom_statuses/custom-verdicts.md): How to standardize the classification of alert and case outcomes.
+* [Rules catalog](../../detect/rules-catalog.md): Reference for detection rules, including how to configure custom similarity strategies.

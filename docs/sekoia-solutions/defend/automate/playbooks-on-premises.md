@@ -177,7 +177,7 @@ You can change the selected local runner at any time. To switch a connector betw
 
 A connector that runs on-premises synchronizes once when it starts and once a day thereafter. If a synchronization cannot start, Sekoia retries it once, one hour later. A synchronization that has not finished within two hours is marked as failed.
 
-Connector logs work the same way whether the connector runs in the cloud or on a local runner: the messages that the connector logs during a synchronization appear in the connector logs panel. When a synchronization fails, Sekoia also adds an error log with the message `The sync failed:` followed by the error. See [Check asset connector health](../../reveal/asset-connectors/asset_connector_health.md).
+Connector logs work the same way whether the connector runs in the cloud or on a local runner: the messages that the connector logs during a synchronization appear in the connector logs panel. When a synchronization fails, Sekoia also adds an error log with the message `The sync failed:` followed by the error. See [Check asset connector health](../../reveal/asset-connectors/asset-connector-health.md).
 
 The **Local runners** page displays a card for each runner, with the following information:
 
@@ -279,7 +279,7 @@ The bundle is used by the Endpoint Agent and by every playbook action and asset 
 ## Related articles
 
 * [Assets](../collect/assets.md): Overview of the asset model shared by all Sekoia SOC platform users, including asset types, categories, criticality, and asset properties.
-* [Create an asset connector](../../reveal/asset-connectors/reveal_asset_connectors_create.md): How to configure an asset connector from the integration catalog.
-* [Check asset connector health](../../reveal/asset-connectors/asset_connector_health.md): How to review asset connector status and logs.
+* [Create an asset connector](../../reveal/asset-connectors/reveal-asset-connectors-create.md): How to configure an asset connector from the integration catalog.
+* [Check asset connector health](../../reveal/asset-connectors/asset-connector-health.md): How to review asset connector status and logs.
 * [Troubleshoot the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): How to collect logs and diagnose Endpoint Agent issues.
 * [Regions](../../settings/regions.md): Reference for Sekoia regions and region-specific endpoints.

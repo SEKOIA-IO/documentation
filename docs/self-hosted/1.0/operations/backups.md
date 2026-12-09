@@ -52,7 +52,7 @@ The platform stores the keys in Vault, and Vault is one of the components that t
 
     `openssl rand -hex 32` returns 64 hexadecimal characters, which matches the format of every key. Copy the three keys to a secret store outside the platform.
 
-2. To pass the keys to the SHC container, add the following options to the `docker run` command of the [execution script](../deployment/deployment_guide.md#step-4-create-the-execution-script), next to the other `-e` options:
+2. To pass the keys to the SHC container, add the following options to the `docker run` command of the [execution script](../deployment/deployment-guide.md#step-4-create-the-execution-script), next to the other `-e` options:
 
     ```bash
       -e BACKUP_VAULT_CRYPT_KEY="$BACKUP_VAULT_CRYPT_KEY" \
@@ -244,7 +244,7 @@ The restore needs the encryption keys of the Vault, ArangoDB, and ClickHouse bac
 
 ## Related links
 
-- [Configure the deployment](../deployment/deployment_configuration.md#backups): Enable the backups and set the encryption keys at installation time.
-- [Rotate the certificate and credentials](rotate_certificate_and_credentials.md): Change the backup S3 credentials, and the keys that cannot change.
-- [Reset or destroy the platform](reset_platform.md): Data kept in S3 after a reset.
-- [Use the SHC interface](controller_interface.md): Run SHC commands from the interactive interface.
+- [Configure the deployment](../deployment/deployment-configuration.md#backups): Enable the backups and set the encryption keys at installation time.
+- [Rotate the certificate and credentials](rotate-certificate-and-credentials.md): Change the backup S3 credentials, and the keys that cannot change.
+- [Reset or destroy the platform](reset-platform.md): Data kept in S3 after a reset.
+- [Use the SHC interface](controller-interface.md): Run SHC commands from the interactive interface.

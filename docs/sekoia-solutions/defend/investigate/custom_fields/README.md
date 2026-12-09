@@ -42,7 +42,7 @@ A case template can also carry custom fields. When you apply the template, its f
 Changes to custom field values are tracked on cases and playbooks:
 
 * On a case, every change is recorded in the case history.
-* On a playbook, every change creates a new version in the version history of the playbook. See [Restore a playbook version](../../automate/restore_a_playbook_version.md).
+* On a playbook, every change creates a new version in the version history of the playbook. See [Restore a playbook version](../../automate/restore-a-playbook-version.md).
 
 ## Multi-tenancy
 
@@ -64,11 +64,11 @@ The following limits apply to custom fields:
 
 ## Related articles
 
-* [Manage custom field definitions](manage_custom_field_definitions.md): How to create, edit, and delete custom field definitions in your workspace settings.
-* [Use custom fields](use_custom_fields.md): How to add and edit custom field values on individual alerts and cases.
-* [Organize playbooks with custom fields](../../automate/organize_playbooks_with_custom_fields.md): How to add custom fields to playbooks and group the playbooks list by custom field.
-* [Query custom fields](query_custom_fields.md): SOL syntax and examples for filtering, aggregating, and building dashboards from custom field data.
+* [Manage custom field definitions](manage-custom-field-definitions.md): How to create, edit, and delete custom field definitions in your workspace settings.
+* [Use custom fields](use-custom-fields.md): How to add and edit custom field values on individual alerts and cases.
+* [Organize playbooks with custom fields](../../automate/organize-playbooks-with-custom-fields.md): How to add custom fields to playbooks and group the playbooks list by custom field.
+* [Query custom fields](query-custom-fields.md): SOL syntax and examples for filtering, aggregating, and building dashboards from custom field data.
 * [Case templates](../cases/case_templates/): How case templates add predefined custom fields, tasks and a notebook to a case.
 * [Alerts](../alerts/): Overview of what alerts are, how they are triaged, and how to filter the alerts listing.
 * [Cases](../cases/): Overview of what cases are and how they are structured.
-* [Case details](../cases/investigate-cases/case_details.md): Reference for every tab and field available on the case details page.
+* [Case details](../cases/investigate-cases/case-details.md): Reference for every tab and field available on the case details page.

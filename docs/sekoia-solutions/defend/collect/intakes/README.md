@@ -56,9 +56,9 @@ Monitoring both regularly helps ensure your data collection remains healthy and 
 
 ## Related articles
 
-- [Intake details page](intakes_details.md): Reference for all metrics, indicators, and menu options available on the intake details page, including a full explanation of the event delivery metric.
+- [Intake details page](intakes-details.md): Reference for all metrics, indicators, and menu options available on the intake details page, including a full explanation of the event delivery metric.
 
-- [Manage intakes](manage_intakes.md): Step-by-step procedures for creating, configuring, renaming, and deleting intakes.
+- [Manage intakes](manage-intakes.md): Step-by-step procedures for creating, configuring, renaming, and deleting intakes.
 
 - [Turn on notifications](https://docs.sekoia.com/getting-started/create_a_notification): How to configure notification channels and triggers for intake inactivity alerts.
 

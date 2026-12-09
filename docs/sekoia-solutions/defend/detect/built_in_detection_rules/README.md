@@ -4,10 +4,10 @@ Sekoia.io provides built-in detection rules to illuminate intrusions, adversaria
 
 Please check the [dedicated FAQ page](https://docs.sekoia.com/faq-and-troubleshooting/Detection_qa) related to detection rule strategy.
 
-For Windows-related rules, Sekoia.io automatically produces [this regularly updated list](built_in_detection_rules_eventids.md) of the needed EventIDs by rule but also globally as some statistics are provided.
+For Windows-related rules, Sekoia.io automatically produces [this regularly updated list](built-in-detection-rules-eventids.md) of the needed EventIDs by rule but also globally as some statistics are provided.
 
 <!-- include:_shared_content/operations_center/detection/generated/built_in_rules_do_not_edit_manually.md -->
-Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-12-01_](rules_changelog.md)).
+Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-12-01_](rules-changelog.md)).
 ## Reconnaissance
 **Gather Victim Identity Information**
 

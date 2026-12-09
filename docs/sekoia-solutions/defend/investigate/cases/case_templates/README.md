@@ -43,5 +43,5 @@ Because tasks accumulate when multiple templates are applied, review the task li
 
 ## Related articles
 
-- [Create a case template](create_a_case_template.md): How to create and configure a template in Settings.
-- [Apply a case template to a case](apply_a_case_template.md): How to apply a template at case creation or on an existing case.
+- [Create a case template](create-a-case-template.md): How to create and configure a template in Settings.
+- [Apply a case template to a case](apply-a-case-template.md): How to apply a template at case creation or on an existing case.

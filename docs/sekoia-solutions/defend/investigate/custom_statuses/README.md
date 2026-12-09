@@ -34,7 +34,7 @@ The **Settings > Custom Statuses** page configures three distinct concepts. They
 | Verdict  | What was the conclusion of the investigation? | Alerts and cases | Inherited from the category                 |
 | Priority | How urgent is this item?                      | Cases            | Chosen when you create or edit the priority |
 
-Statuses are also the only one of the three that you can retire while it is still in use. See [Migrate custom statuses](migrate_custom_statuses.md).
+Statuses are also the only one of the three that you can retire while it is still in use. See [Migrate custom statuses](migrate-custom-statuses.md).
 
 ## History is preserved
 
@@ -48,9 +48,9 @@ The legacy alert statuses (Pending, Acknowledged, Ongoing, Closed, Rejected) are
 
 ## Related articles
 
-* [Manage custom statuses](manage_custom_statuses.md): How to create, edit, reorder and enable custom statuses for alerts and cases.
-* [Migrate custom statuses](migrate_custom_statuses.md): How to disable or delete a status that is already in use by reassigning its alerts and cases.
-* [Custom verdicts](custom_verdicts.md): How to standardize the classification of alert and case outcomes.
-* [Custom priorities](custom_priorities.md): How case priority levels are configured and ordered.
+* [Manage custom statuses](manage-custom-statuses.md): How to create, edit, reorder and enable custom statuses for alerts and cases.
+* [Migrate custom statuses](migrate-custom-statuses.md): How to disable or delete a status that is already in use by reassigning its alerts and cases.
+* [Custom verdicts](custom-verdicts.md): How to standardize the classification of alert and case outcomes.
+* [Custom priorities](custom-priorities.md): How case priority levels are configured and ordered.
 * [Alerts](../alerts/): How alerts are created, triaged and moved through their lifecycle.
 * [Cases](../cases/): Overview of what cases are and how they are structured.

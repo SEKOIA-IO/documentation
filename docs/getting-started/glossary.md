@@ -27,11 +27,11 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 ## A
 
-**Alert** A security notification generated when an incoming event matches an active detection rule. Alerts have an urgency score, a lifecycle (from Pending to Closed), and contain the events that triggered them. Alerts are the primary unit of work for SOC analysts in Sekoia Defend. See: [Triage your first alert](defend_step4_triage_first_alert.md)
+**Alert** A security notification generated when an incoming event matches an active detection rule. Alerts have an urgency score, a lifecycle (from Pending to Closed), and contain the events that triggered them. Alerts are the primary unit of work for SOC analysts in Sekoia Defend. See: [Triage your first alert](defend-step4-triage-first-alert.md)
 
 **Alert filter** An alert filter suppresses or limits future alerts that match a known false-positive pattern. Alert filters affect alert generation or handling, whereas filters used on the Events page only change which events are displayed. See: [Create an alert filter](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alert_details#create-an-alert-filter)
 
-**API key** An authentication token that grants programmatic access to the Sekoia platform. API keys are permissions-based (not role-based) and are used to connect external tools, run integrations, and operate playbooks. A key is only displayed once at creation and must be stored securely. See: [Manage API keys](admin/manage_api_keys.md)
+**API key** An authentication token that grants programmatic access to the Sekoia platform. API keys are permissions-based (not role-based) and are used to connect external tools, run integrations, and operate playbooks. A key is only displayed once at creation and must be stored securely. See: [Manage API keys](admin/manage-api-keys.md)
 
 **Asset** Any device, user account, or network element that is part of your monitored infrastructure. Assets in Sekoia have a criticality score that influences alert urgency. They are discovered automatically from event data or added manually.
 
@@ -43,15 +43,15 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 **Case** A container used to group related alerts and document an ongoing investigation. Cases allow analysts to collaborate, track timelines, and record findings across multiple alerts that belong to the same incident.
 
-**Community** An operational subdivision within a workspace. Communities allow separate configurations, intakes, detection rules, alerts, and user access for different teams or clients. Most day-to-day security operations happen at the community level. See: [Workspace and communities](workspace_and_communities.md)
+**Community** An operational subdivision within a workspace. Communities allow separate configurations, intakes, detection rules, alerts, and user access for different teams or clients. Most day-to-day security operations happen at the community level. See: [Workspace and communities](workspace-and-communities.md)
 
 **CVE (Common Vulnerabilities and Exposures)** A standardized identifier for a publicly known software vulnerability. CVEs are tracked in the Sekoia Intelligence database and can be surfaced in the Reveal module when a vulnerable asset is involved in an alert.
 
 ## D
 
-**Detection rule** A logic pattern that Sekoia applies to your event stream in real time to identify suspicious activity. Detection rules can be Sigma-based (pattern matching), CTI-based (indicator matching), or anomaly-based (statistical deviation). Sekoia provides over 1,000 verified rules mapped to the MITRE ATT\&CK framework. See: [Activate detection rules](defend_step3_activate_detection_rules.md)
+**Detection rule** A logic pattern that Sekoia applies to your event stream in real time to identify suspicious activity. Detection rules can be Sigma-based (pattern matching), CTI-based (indicator matching), or anomaly-based (statistical deviation). Sekoia provides over 1,000 verified rules mapped to the MITRE ATT\&CK framework. See: [Activate detection rules](defend-step3-activate-detection-rules.md)
 
-**Digital Risk** The Sekoia product that monitors clear, deep, and dark web sources for external exposures related to an organization, its domains, accounts, and other identifiers. Digital Risk uses Flare identifiers and policies to collect matching events, apply detection rules, and investigate exposures through the source URL stored in `event.url`. See: [Step 3: Monitor external exposure](intelligence_step3_monitor_external_exposure.md)
+**Digital Risk** The Sekoia product that monitors clear, deep, and dark web sources for external exposures related to an organization, its domains, accounts, and other identifiers. Digital Risk uses Flare identifiers and policies to collect matching events, apply detection rules, and investigate exposures through the source URL stored in `event.url`. See: [Step 3: Monitor external exposure](intelligence-step3-monitor-external-exposure.md)
 
 ## E
 
@@ -61,7 +61,7 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 **Entity** An organizational grouping for intakes within a community. Entities help you structure your data sources and scope detection rules to specific parts of your infrastructure (for example, a geographic site or a business unit).
 
-**Event** A normalized log entry ingested from one of your data sources via an intake. Events are the raw material on which detection rules operate. Sekoia normalizes events to the Elastic Common Schema (ECS) to enable technology-agnostic detection. See: [Verify event reception](defend_step2_verify_event_reception.md)
+**Event** A normalized log entry ingested from one of your data sources via an intake. Events are the raw material on which detection rules operate. Sekoia normalizes events to the Elastic Common Schema (ECS) to enable technology-agnostic detection. See: [Verify event reception](defend-step2-verify-event-reception.md)
 
 **Event search filter** A filter used to narrow the events displayed in an event search. Event search filters do not change alert generation or detection rules. See: [Filter events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events#filters) and [Querying events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/querying_events).
 
@@ -75,7 +75,7 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 **Indicator** A threat intelligence object that represents a specific pattern known to be associated with malicious activity. Indicators in Sekoia are always linked to a threat, carry an expiration date, and can automatically trigger alerts in Sekoia Defend when matched against your event stream. Indicators are always derived from one or more observables.
 
-**Intake** A configured data source connection in Sekoia Defend. An intake defines how logs from a specific technology (firewall, EDR, cloud service, etc.) are collected and normalized. Each intake has a unique intake key used to route incoming data. Intakes can be push-based (you forward logs to Sekoia) or pull-based (Sekoia fetches logs from a source API). See: [Connect a data source](defend_step1_connect_data_source.md)
+**Intake** A configured data source connection in Sekoia Defend. An intake defines how logs from a specific technology (firewall, EDR, cloud service, etc.) are collected and normalized. Each intake has a unique intake key used to route incoming data. Intakes can be push-based (you forward logs to Sekoia) or pull-based (Sekoia fetches logs from a source API). See: [Connect a data source](defend-step1-connect-data-source.md)
 
 **IOC (Indicator of Compromise)** A technical artifact, such as a file hash, IP address, domain name, or URL, that provides evidence that a system has been compromised or is in contact with a known threat. In Sekoia Intelligence, an observable becomes an IOC when it is clearly associated with malicious activity and linked to a threat.
 
@@ -89,7 +89,7 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 ## N
 
-**Notification** A rule that sends a message through one or more channels when a configured event occurs. A notification is different from an alert: an alert is a security detection, while a notification informs you about an event such as a new alert, a published report, or an intake that stopped receiving events. See: [Notification system overview](admin/notifications/notification_system_overview.md), [Create a notification](admin/notifications/create_a_notification.md), and [Notification examples](admin/notifications/notification_examples.md).
+**Notification** A rule that sends a message through one or more channels when a configured event occurs. A notification is different from an alert: an alert is a security detection, while a notification informs you about an event such as a new alert, a published report, or an intake that stopped receiving events. See: [Notification system overview](admin/notifications/notification-system-overview.md), [Create a notification](admin/notifications/create-a-notification.md), and [Notification examples](admin/notifications/notification-examples.md).
 
 ## O
 
@@ -97,7 +97,7 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 ## P
 
-**Playbook** An automated workflow in Sekoia Defend that executes a sequence of actions in response to a trigger, such as a new alert. Playbooks are used to enrich alerts with external data, change alert statuses automatically, send notifications, or interact with third-party tools. See: [Automate with playbooks](defend_step5_automate_with_playbooks.md)
+**Playbook** An automated workflow in Sekoia Defend that executes a sequence of actions in response to a trigger, such as a new alert. Playbooks are used to enrich alerts with external data, change alert statuses automatically, send notifications, or interact with third-party tools. See: [Automate with playbooks](defend-step5-automate-with-playbooks.md)
 
 **Point of Interest (PoI)** A behavioral signal surfaced by the Reveal module that highlights anomalous activity on an asset, such as unusual authentication patterns or access from unexpected locations. Points of Interest appear during triage and investigation without requiring a separate alert.
 
@@ -105,7 +105,7 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 **Report** An analytical document published in the Sekoia Intelligence database by Sekoia analysts. Reports cover threat actors, campaigns, malware, and industry-specific threats. They include context, technical indicators, and recommended defensive actions.
 
-**Role** A set of permissions assigned to a user that determines what they can view and do within a workspace or community. Sekoia has three built-in roles (Guest, Analyst, Admin) and supports custom and restricted roles. See: [Roles and permissions](admin/users-and-roles/roles_and_permissions.md)
+**Role** A set of permissions assigned to a user that determines what they can view and do within a workspace or community. Sekoia has three built-in roles (Guest, Analyst, Admin) and supports custom and restricted roles. See: [Roles and permissions](admin/users-and-roles/roles-and-permissions.md)
 
 ## S
 
@@ -138,13 +138,13 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 ## W
 
-**Workspace** The top-level environment in Sekoia that contains all communities, users, and configuration for your organization. Each workspace is isolated and has its own subscription and security settings. See: [Workspace and communities](workspace_and_communities.md)
+**Workspace** The top-level environment in Sekoia that contains all communities, users, and configuration for your organization. Each workspace is isolated and has its own subscription and security settings. See: [Workspace and communities](workspace-and-communities.md)
 
 **XDR (Extended Detection and Response)** A security platform that unifies log collection, threat detection, investigation, and automated response across all layers of an organization's environment (endpoints, networks, cloud, applications). Sekoia Defend is an XDR platform.
 
 ## Related links
 
-* [What is Sekoia](what_is_sekoia.md): Overview of the Sekoia platform and its product suite.
-* [Workspace and communities](workspace_and_communities.md): How Sekoia organizes your environment.
-* [Roles and permissions](admin/users-and-roles/roles_and_permissions.md): How user access is structured in Sekoia.
-* [Quick start: Elevate](quick_start_elevate.md): Get started with AI-powered alert triage.
+* [What is Sekoia](what-is-sekoia.md): Overview of the Sekoia platform and its product suite.
+* [Workspace and communities](workspace-and-communities.md): How Sekoia organizes your environment.
+* [Roles and permissions](admin/users-and-roles/roles-and-permissions.md): How user access is structured in Sekoia.
+* [Quick start: Elevate](quick-start-elevate.md): Get started with AI-powered alert triage.

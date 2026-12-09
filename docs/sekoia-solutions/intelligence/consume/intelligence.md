@@ -117,7 +117,7 @@ Sekoia can identify some pasted values and leave others as unknown. Review both 
 
 ## Open a result
 
-Select an object or observable name to open its details page. Continue with [Investigate an object](investigate_an_object.md) to review an object’s context, relationships, graph, and reports.
+Select an object or observable name to open its details page. Continue with [Investigate an object](investigate-an-object.md) to review an object’s context, relationships, graph, and reports.
 
 ## Result
 
@@ -127,6 +127,6 @@ You can search objects and observables from one page, apply filters without repe
 
 [Observables](observables.md): Overview of observable types, tags, validity, sources, and relationships.
 
-[Investigate an object](investigate_an_object.md): How to review an object’s context, relationships, graph, and reports.
+[Investigate an object](investigate-an-object.md): How to review an object’s context, relationships, graph, and reports.
 
-[Data model](../data_model.md): Reference for objects, observables, relationships, sources, and confidence.
+[Data model](../data-model.md): Reference for objects, observables, relationships, sources, and confidence.

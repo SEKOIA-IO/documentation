@@ -15,7 +15,7 @@ All fields of entities are editable and mandatory.
 
 The **Alert generation mode** affects the alert processing workflow. There are two generation modes:
 
-* `automatic`: the alert is set on creation to the **Alert default status** configured in **Settings > Custom Statuses**. See [Set the alert default status](../investigate/custom_statuses/manage_custom_statuses.md#set-the-alert-default-status).
+* `automatic`: the alert is set on creation to the **Alert default status** configured in **Settings > Custom Statuses**. See [Set the alert default status](../investigate/custom_statuses/manage-custom-statuses.md#set-the-alert-default-status).
 * `manual`: the alert stays in the `Pending` status until an analyst acts on it.
 
 ## Entities listing
