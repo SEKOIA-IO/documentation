@@ -472,6 +472,8 @@ The SHC saves installation and upgrade history in Git under `installation-histor
 | :--- | :--- |
 | `exec VersionsHistory` | Latest status per version. |
 | `exec VersionsHistory --verbose` or `-v` | Latest status per run, failed step, error details, and configuration used. |
+| `exec VersionsHistory --last-run` | Latest installation attempt only. Add `--verbose` for its details. |
+| `exec VersionsHistory --json` | Export the selected runs as a JSON array. Combine with `--last-run` to export one run. |
 | `exec CheckVersion` | Check whether the target version is allowed. |
 
 The history includes the validated configuration used for each run. Fields declared as secrets are masked. Read the local SHC logs for full errors and step output.
@@ -480,11 +482,11 @@ The history includes the validated configuration used for each run. Fields decla
 | :--- | :--- | :--- |
 | `pending` | Checks and preparation are running. | Minimum unchanged. |
 | `check_failed` | A check or preparation step failed before deployment. | Minimum unchanged. |
-| `in_progress` | Deployment has started. | Blocks other installations. |
-| `failed` | Deployment started but the workflow failed. | Target becomes a minimum allowed version. |
-| `success` | The workflow and any post-install hooks completed. | Target becomes a minimum allowed version. |
+| `in_progress` | Deployment has started. | Target becomes the minimum; blocks other installations. |
+| `failed` | Deployment started but the workflow failed. | Minimum retained; this run does not complete the minor. |
+| `success` | The workflow and any post-install hooks completed. | Minimum retained; allows the next permitted upgrade. |
 
-You can replay the highest version marked `failed` or `success`, or install a newer one. With no history, the SHC warns and starts tracking from the first run.
+Each minor needs at least one `success` before you can advance to the next. A failed patch does not cancel an earlier success in that minor. If your first installation fails, retry the same minor until it succeeds. With no history, the SHC warns and starts tracking from the first run.
 
 ### Purge installation history
 
