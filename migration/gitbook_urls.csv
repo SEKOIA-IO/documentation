@@ -1,0 +1,394 @@
+section_title,section_path,page_title,gitbook_path,final_url,md_file,match
+Getting started,getting-started,Welcome to Sekoia,overview,https://docs.sekoia.com/getting-started,docs/getting-started/overview.md,api
+Getting started,getting-started,What is Sekoia,understand-sekoia/what-is-sekoia,https://docs.sekoia.com/getting-started/understand-sekoia/what-is-sekoia,docs/getting-started/what-is-sekoia.md,api
+Getting started,getting-started,Workspace and communities,understand-sekoia/workspace-and-communities,https://docs.sekoia.com/getting-started/understand-sekoia/workspace-and-communities,docs/getting-started/workspace-and-communities.md,api
+Getting started,getting-started,Navigate the platform,understand-sekoia/navigate-the-platform,https://docs.sekoia.com/getting-started/understand-sekoia/navigate-the-platform,docs/getting-started/navigate-the-platform.md,api
+Getting started,getting-started,Glossary,understand-sekoia/glossary,https://docs.sekoia.com/getting-started/understand-sekoia/glossary,docs/getting-started/glossary.md,api
+Getting started,getting-started,Log in for the first time,account/log-in-for-the-first-time,https://docs.sekoia.com/getting-started/account/log-in-for-the-first-time,docs/getting-started/account/log-in-for-the-first-time.md,api
+Getting started,getting-started,Secure your account,account/secure-your-account,https://docs.sekoia.com/getting-started/account/secure-your-account,docs/getting-started/account/secure-your-account.md,api
+Getting started,getting-started,Customize your interface,account/customize-your-interface,https://docs.sekoia.com/getting-started/account/customize-your-interface,docs/getting-started/account/customize-your-interface.md,api
+Getting started,getting-started,Understand your subscription,subscription/understand-your-subscription,https://docs.sekoia.com/getting-started/subscription/understand-your-subscription,docs/getting-started/subscription/understand-your-subscription.md,api
+Getting started,getting-started,Monitor your usage,subscription/monitor-your-usage,https://docs.sekoia.com/getting-started/subscription/monitor-your-usage,docs/getting-started/subscription/monitor-your-usage.md,api
+Getting started,getting-started,Log volume and fair use,subscription/log-volume-and-fair-use,https://docs.sekoia.com/getting-started/subscription/log-volume-and-fair-use,docs/getting-started/subscription/log-volume-and-fair-use.md,api
+Getting started,getting-started,Workspace setup overview,admin/workspace-setup-overview,https://docs.sekoia.com/getting-started/admin/workspace-setup-overview,docs/getting-started/admin/workspace-setup-overview.md,api
+Getting started,getting-started,Users and roles,admin/users-and-roles,https://docs.sekoia.com/getting-started/admin/users-and-roles,docs/getting-started/admin/users-and-roles/README.md,api
+Getting started,getting-started,Invite users,admin/users-and-roles/invite-users,https://docs.sekoia.com/getting-started/admin/users-and-roles/invite-users,docs/getting-started/admin/users-and-roles/invite-users.md,api
+Getting started,getting-started,Manage users,admin/users-and-roles/manage-users,https://docs.sekoia.com/getting-started/admin/users-and-roles/manage-users,docs/getting-started/admin/users-and-roles/manage-users.md,api
+Getting started,getting-started,Roles and permissions,admin/users-and-roles/roles-and-permissions,https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions,docs/getting-started/admin/users-and-roles/roles-and-permissions.md,api
+Getting started,getting-started,Manage API keys,admin/manage-api-keys,https://docs.sekoia.com/getting-started/admin/manage-api-keys,docs/getting-started/admin/manage-api-keys.md,api
+Getting started,getting-started,Notifications,admin/notifications,https://docs.sekoia.com/getting-started/admin/notifications,docs/getting-started/admin/notifications/README.md,api
+Getting started,getting-started,Notification system overview,admin/notifications/notification-system-overview,https://docs.sekoia.com/getting-started/admin/notifications/notification-system-overview,docs/getting-started/admin/notifications/notification-system-overview.md,api
+Getting started,getting-started,Create a notification,admin/notifications/create-a-notification,https://docs.sekoia.com/getting-started/admin/notifications/create-a-notification,docs/getting-started/admin/notifications/create-a-notification.md,api
+Getting started,getting-started,Manage notifications,admin/notifications/manage-notifications,https://docs.sekoia.com/getting-started/admin/notifications/manage-notifications,docs/getting-started/admin/notifications/manage-notifications.md,api
+Getting started,getting-started,Notification examples,admin/notifications/notification-examples,https://docs.sekoia.com/getting-started/admin/notifications/notification-examples,docs/getting-started/admin/notifications/notification-examples.md,api
+Getting started,getting-started,Defend,quick-starts/defend,https://docs.sekoia.com/getting-started/quick-starts/defend,docs/getting-started/defend.md,api
+Getting started,getting-started,Quick start: Defend,quick-starts/defend/quick-start-defend,https://docs.sekoia.com/getting-started/quick-starts/defend/quick-start-defend,docs/getting-started/quick-start-defend.md,api
+Getting started,getting-started,Step 1: Connect a data source,quick-starts/defend/defend-step1-connect-data-source,https://docs.sekoia.com/getting-started/quick-starts/defend/defend-step1-connect-data-source,docs/getting-started/defend-step1-connect-data-source.md,api
+Getting started,getting-started,Step 2: Verify event reception,quick-starts/defend/defend-step2-verify-event-reception,https://docs.sekoia.com/getting-started/quick-starts/defend/defend-step2-verify-event-reception,docs/getting-started/defend-step2-verify-event-reception.md,api
+Getting started,getting-started,Step 3: Activate detection rules,quick-starts/defend/defend-step3-activate-detection-rules,https://docs.sekoia.com/getting-started/quick-starts/defend/defend-step3-activate-detection-rules,docs/getting-started/defend-step3-activate-detection-rules.md,api
+Getting started,getting-started,Step 4: Triage your first alert,quick-starts/defend/defend-step4-triage-first-alert,https://docs.sekoia.com/getting-started/quick-starts/defend/defend-step4-triage-first-alert,docs/getting-started/defend-step4-triage-first-alert.md,api
+Getting started,getting-started,Step 5: Automate with playbooks,quick-starts/defend/defend-step5-automate-with-playbooks,https://docs.sekoia.com/getting-started/quick-starts/defend/defend-step5-automate-with-playbooks,docs/getting-started/defend-step5-automate-with-playbooks.md,api
+Getting started,getting-started,Defend best practices,quick-starts/defend/best-practices,https://docs.sekoia.com/getting-started/quick-starts/defend/best-practices,docs/getting-started/best-practices.md,api
+Getting started,getting-started,Intelligence,quick-starts/intelligence,https://docs.sekoia.com/getting-started/quick-starts/intelligence,docs/getting-started/intelligence.md,api
+Getting started,getting-started,Quick start: Intelligence,quick-starts/intelligence/quick-start-intelligence,https://docs.sekoia.com/getting-started/quick-starts/intelligence/quick-start-intelligence,docs/getting-started/quick-start-intelligence.md,api
+Getting started,getting-started,Step 1: Explore the threat intelligence database,quick-starts/intelligence/intelligence-step1-explore-threat-database,https://docs.sekoia.com/getting-started/quick-starts/intelligence/intelligence-step1-explore-threat-database,docs/getting-started/intelligence-step1-explore-threat-database.md,api
+Getting started,getting-started,Step 2: Investigate and disseminate threat intelligence,quick-starts/intelligence/intelligence-step2-read-threat-reports,https://docs.sekoia.com/getting-started/quick-starts/intelligence/intelligence-step2-read-threat-reports,docs/getting-started/intelligence-step2-read-threat-reports.md,api
+Getting started,getting-started,Step 3: Monitor external exposure,quick-starts/intelligence/intelligence-step3-monitor-external-exposure,https://docs.sekoia.com/getting-started/quick-starts/intelligence/intelligence-step3-monitor-external-exposure,docs/getting-started/intelligence-step3-monitor-external-exposure.md,api
+Getting started,getting-started,Reveal,quick-starts/reveal,https://docs.sekoia.com/getting-started/quick-starts/reveal,docs/getting-started/reveal.md,api
+Getting started,getting-started,Quick start: Reveal,quick-starts/reveal/quick-start-reveal,https://docs.sekoia.com/getting-started/quick-starts/reveal/quick-start-reveal,docs/getting-started/quick-start-reveal.md,api
+Getting started,getting-started,Elevate,quick-starts/elevate,https://docs.sekoia.com/getting-started/quick-starts/elevate,docs/getting-started/elevate.md,api
+Getting started,getting-started,Quick start: Elevate,quick-starts/elevate/quick-start-elevate,https://docs.sekoia.com/getting-started/quick-starts/elevate/quick-start-elevate,docs/getting-started/quick-start-elevate.md,api
+Getting started,getting-started,Training offer overview,training/training-overview,https://docs.sekoia.com/getting-started/training/training-overview,docs/getting-started/training-overview.md,api
+Getting started,getting-started,Register for a training course,training/register-training,https://docs.sekoia.com/getting-started/training/register-training,docs/getting-started/register-training.md,api
+Getting started,getting-started,Roy AI assistant,help/ai-assistant,https://docs.sekoia.com/getting-started/help/ai-assistant,docs/getting-started/help/ai-assistant.md,api
+Getting started,getting-started,Support and resources,help/support-and-resources,https://docs.sekoia.com/getting-started/help/support-and-resources,docs/getting-started/help/support-and-resources.md,api
+Getting started,getting-started,Troubleshoot common issues,help/troubleshooting-common-issues,https://docs.sekoia.com/getting-started/help/troubleshooting-common-issues,docs/getting-started/help/troubleshooting-common-issues.md,api
+Solutions,,Sekoia documentation,overview,https://docs.sekoia.com,docs/sekoia-solutions/overview.md,api
+Solutions,,Intelligence overview,intelligence/overview,https://docs.sekoia.com/intelligence/overview,docs/sekoia-solutions/intelligence/overview.md,api
+Solutions,,Data Models,intelligence/data-model,https://docs.sekoia.com/intelligence/data-model,docs/sekoia-solutions/intelligence/data-model.md,api
+Solutions,,Consume,intelligence/consume,https://docs.sekoia.com/intelligence/consume,docs/sekoia-solutions/intelligence/consume/README.md,api
+Solutions,,Intelligence,intelligence/consume/intelligence,https://docs.sekoia.com/intelligence/consume/intelligence,docs/sekoia-solutions/intelligence/consume/intelligence.md,api
+Solutions,,Investigate an object,intelligence/consume/investigate-an-object,https://docs.sekoia.com/intelligence/consume/investigate-an-object,docs/sekoia-solutions/intelligence/consume/investigate-an-object.md,api
+Solutions,,Observables,intelligence/consume/observables,https://docs.sekoia.com/intelligence/consume/observables,docs/sekoia-solutions/intelligence/consume/observables.md,api
+Solutions,,Telemetry,intelligence/consume/telemetry,https://docs.sekoia.com/intelligence/consume/telemetry,docs/sekoia-solutions/intelligence/consume/telemetry.md,api
+Solutions,,Feeds,intelligence/consume/feeds,https://docs.sekoia.com/intelligence/consume/feeds,docs/sekoia-solutions/intelligence/consume/feeds/README.md,api
+Solutions,,Create feeds,intelligence/consume/feeds/create-feed,https://docs.sekoia.com/intelligence/consume/feeds/create-feed,docs/sekoia-solutions/intelligence/consume/feeds/create-feed.md,api
+Solutions,,Manage feeds,intelligence/consume/feeds/manage-feeds,https://docs.sekoia.com/intelligence/consume/feeds/manage-feeds,docs/sekoia-solutions/intelligence/consume/feeds/manage-feeds.md,api
+Solutions,,Create a detection rule from a feed,intelligence/consume/feeds/create-detection-rule-from-feed,https://docs.sekoia.com/intelligence/consume/feeds/create-detection-rule-from-feed,docs/sekoia-solutions/intelligence/consume/feeds/create-detection-rule-from-feed.md,api
+Solutions,,Graph Explorations,intelligence/consume/graph-explorations,https://docs.sekoia.com/intelligence/consume/graph-explorations,docs/sekoia-solutions/intelligence/consume/graph-explorations.md,api
+Solutions,,Reports,intelligence/consume/reports,https://docs.sekoia.com/intelligence/consume/reports,docs/sekoia-solutions/intelligence/consume/reports/README.md,api
+Solutions,,FLINT Reports,intelligence/consume/reports/flints,https://docs.sekoia.com/intelligence/consume/reports/flints,docs/sekoia-solutions/intelligence/consume/reports/flints.md,api
+Solutions,,External Reports,intelligence/consume/reports/external-reports,https://docs.sekoia.com/intelligence/consume/reports/external-reports,docs/sekoia-solutions/intelligence/consume/reports/external-reports.md,api
+Solutions,,Export,intelligence/consume/export,https://docs.sekoia.com/intelligence/consume/export,docs/sekoia-solutions/intelligence/consume/export.md,api
+Solutions,,IOCs Collections,intelligence/consume/ioccollections,https://docs.sekoia.com/intelligence/consume/ioccollections,docs/sekoia-solutions/intelligence/consume/ioccollections.md,api
+Solutions,,Monitor,intelligence/monitor,https://docs.sekoia.com/intelligence/monitor,docs/sekoia-solutions/intelligence/monitor/README.md,api
+Solutions,,Dashboards,intelligence/monitor/dashboard,https://docs.sekoia.com/intelligence/monitor/dashboard,docs/sekoia-solutions/intelligence/monitor/dashboard.md,api
+Solutions,,Threat Landscape,intelligence/monitor/threat-landscape,https://docs.sekoia.com/intelligence/monitor/threat-landscape,docs/sekoia-solutions/intelligence/monitor/threat-landscape.md,api
+Solutions,,Sekoia Digital Risk,intelligence/monitor/digital-risk,https://docs.sekoia.com/intelligence/monitor/digital-risk,docs/sekoia-solutions/intelligence/monitor/digital-risk.md,api
+Solutions,,External Integrations,intelligence/external-integrations,https://docs.sekoia.com/intelligence/external-integrations,docs/sekoia-solutions/intelligence/external-integrations/README.md,api
+Solutions,,Overview,intelligence/external-integrations/introduction,https://docs.sekoia.com/intelligence/external-integrations/introduction,docs/sekoia-solutions/intelligence/external-integrations/introduction.md,api
+Solutions,,API,intelligence/external-integrations/api,https://docs.sekoia.com/intelligence/external-integrations/api,docs/sekoia-solutions/intelligence/external-integrations/api.md,api
+Solutions,,TAXII,intelligence/external-integrations/taxii,https://docs.sekoia.com/intelligence/external-integrations/taxii,docs/sekoia-solutions/intelligence/external-integrations/taxii.md,api
+Solutions,,Cortex Analyzer,intelligence/external-integrations/thehive,https://docs.sekoia.com/intelligence/external-integrations/thehive,docs/sekoia-solutions/intelligence/external-integrations/thehive.md,api
+Solutions,,MISP Feed,intelligence/external-integrations/misp,https://docs.sekoia.com/intelligence/external-integrations/misp,docs/sekoia-solutions/intelligence/external-integrations/misp.md,api
+Solutions,,MISP - Import to IOC Collection,intelligence/external-integrations/misp-ids-to-ioc-collection,https://docs.sekoia.com/intelligence/external-integrations/misp-ids-to-ioc-collection,docs/sekoia-solutions/intelligence/external-integrations/misp-ids-to-ioc-collection.md,api
+Solutions,,Microsoft Sentinel,intelligence/external-integrations/microsoft-sentinel,https://docs.sekoia.com/intelligence/external-integrations/microsoft-sentinel,docs/sekoia-solutions/intelligence/external-integrations/microsoft-sentinel.md,api
+Solutions,,OpenCTI Import Connector,intelligence/external-integrations/opencti,https://docs.sekoia.com/intelligence/external-integrations/opencti,docs/sekoia-solutions/intelligence/external-integrations/opencti.md,api
+Solutions,,OpenCTI Stream Connector,intelligence/external-integrations/opencti-stream-connector,https://docs.sekoia.com/intelligence/external-integrations/opencti-stream-connector,docs/sekoia-solutions/intelligence/external-integrations/opencti-stream-connector.md,api
+Solutions,,Splunk,intelligence/external-integrations/splunk,https://docs.sekoia.com/intelligence/external-integrations/splunk,docs/sekoia-solutions/intelligence/external-integrations/splunk.md,api
+Solutions,,Splunk SOAR,intelligence/external-integrations/splunk-soar,https://docs.sekoia.com/intelligence/external-integrations/splunk-soar,docs/sekoia-solutions/intelligence/external-integrations/splunk-soar.md,api
+Solutions,,Swimlane Turbine,intelligence/external-integrations/swimlane-turbine,https://docs.sekoia.com/intelligence/external-integrations/swimlane-turbine,docs/sekoia-solutions/intelligence/external-integrations/swimlane-turbine.md,api
+Solutions,,Anomali ThreatStream,intelligence/external-integrations/anomali,https://docs.sekoia.com/intelligence/external-integrations/anomali,docs/sekoia-solutions/intelligence/external-integrations/anomali.md,api
+Solutions,,PaloAlto Cortex XSOAR,intelligence/external-integrations/paloalto-xsoar,https://docs.sekoia.com/intelligence/external-integrations/paloalto-xsoar,docs/sekoia-solutions/intelligence/external-integrations/paloalto-xsoar.md,api
+Solutions,,PaloAlto Cortex XSIAM,intelligence/external-integrations/paloalto-xsiam,https://docs.sekoia.com/intelligence/external-integrations/paloalto-xsiam,docs/sekoia-solutions/intelligence/external-integrations/paloalto-xsiam.md,api
+Solutions,,ThreatQuotient,intelligence/external-integrations/threatquotient,https://docs.sekoia.com/intelligence/external-integrations/threatquotient,docs/sekoia-solutions/intelligence/external-integrations/threatquotient.md,api
+Solutions,,Torq,intelligence/external-integrations/torq,https://docs.sekoia.com/intelligence/external-integrations/torq,docs/sekoia-solutions/intelligence/external-integrations/torq.md,api
+Solutions,,Defend overview,defend/overview,https://docs.sekoia.com/defend/overview,docs/sekoia-solutions/defend/overview.md,api
+Solutions,,Quick start guide,defend/quick-start,https://docs.sekoia.com/defend/quick-start,docs/sekoia-solutions/defend/quick-start.md,api
+Solutions,,Collect,defend/collect,https://docs.sekoia.com/defend/collect,docs/sekoia-solutions/defend/collect/README.md,api
+Solutions,,Integrations,defend/collect/integrations-hub,https://docs.sekoia.com/defend/collect/integrations-hub,docs/sekoia-solutions/defend/collect/integrations-hub.md,api
+Solutions,,Update a custom integration,defend/collect/update-a-custom-integration,https://docs.sekoia.com/defend/collect/update-a-custom-integration,docs/sekoia-solutions/defend/collect/update-a-custom-integration.md,api
+Solutions,,Intakes,defend/collect/intakes,https://docs.sekoia.com/defend/collect/intakes,docs/sekoia-solutions/defend/collect/intakes/README.md,api
+Solutions,,Intake details page,defend/collect/intakes/intakes-details,https://docs.sekoia.com/defend/collect/intakes/intakes-details,docs/sekoia-solutions/defend/collect/intakes/intakes-details.md,api
+Solutions,,Manage intakes,defend/collect/intakes/manage-intakes,https://docs.sekoia.com/defend/collect/intakes/manage-intakes,docs/sekoia-solutions/defend/collect/intakes/manage-intakes.md,api
+Solutions,,Entities,defend/collect/entities,https://docs.sekoia.com/defend/collect/entities,docs/sekoia-solutions/defend/collect/entities.md,api
+Solutions,,Assets,defend/collect/assets,https://docs.sekoia.com/defend/collect/assets,docs/sekoia-solutions/defend/collect/assets.md,api
+Solutions,,Manage assets,defend/collect/manage-assets,https://docs.sekoia.com/defend/collect/manage-assets,docs/sekoia-solutions/defend/collect/manage-assets.md,api
+Solutions,,Optimization rules,defend/collect/optimization-rules,https://docs.sekoia.com/defend/collect/optimization-rules,docs/sekoia-solutions/defend/collect/optimization-rules/README.md,api
+Solutions,,Optimization rules overview,defend/collect/optimization-rules/optimization-rules-overview,https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview,docs/sekoia-solutions/defend/collect/optimization-rules/optimization-rules-overview.md,api
+Solutions,,Create an optimization rule,defend/collect/optimization-rules/create-optimization-rule,https://docs.sekoia.com/defend/collect/optimization-rules/create-optimization-rule,docs/sekoia-solutions/defend/collect/optimization-rules/create-optimization-rule.md,api
+Solutions,,Optimization rules technical references,defend/collect/optimization-rules/optimization-rules-reference,https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-reference,docs/sekoia-solutions/defend/collect/optimization-rules/optimization-rules-reference.md,api
+Solutions,,Detect,defend/detect,https://docs.sekoia.com/defend/detect,docs/sekoia-solutions/defend/detect/README.md,api
+Solutions,,IOCs Detection,defend/detect/iocdetection,https://docs.sekoia.com/defend/detect/iocdetection,docs/sekoia-solutions/defend/detect/iocdetection.md,api
+Solutions,,Rules Catalog,defend/detect/rules-catalog,https://docs.sekoia.com/defend/detect/rules-catalog,docs/sekoia-solutions/defend/detect/rules-catalog.md,api
+Solutions,,Built-in Rules,defend/detect/built_in_detection_rules,https://docs.sekoia.com/defend/detect/built_in_detection_rules,docs/sekoia-solutions/defend/detect/built_in_detection_rules/README.md,api
+Solutions,,"Built-in detection rules, EventIDs and EventProviders relations",defend/detect/built_in_detection_rules/built-in-detection-rules-eventids,https://docs.sekoia.com/defend/detect/built_in_detection_rules/built-in-detection-rules-eventids,docs/sekoia-solutions/defend/detect/built_in_detection_rules/built-in-detection-rules-eventids.md,api
+Solutions,,Built-in detection rules changelog,defend/detect/built_in_detection_rules/rules-changelog,https://docs.sekoia.com/defend/detect/built_in_detection_rules/rules-changelog,docs/sekoia-solutions/defend/detect/built_in_detection_rules/rules-changelog.md,api
+Solutions,,Built-in Geolocalisation,defend/detect/built-in-geolocalisation,https://docs.sekoia.com/defend/detect/built-in-geolocalisation,docs/sekoia-solutions/defend/detect/built-in-geolocalisation.md,api
+Solutions,,Sigma rules,defend/detect/sigma,https://docs.sekoia.com/defend/detect/sigma,docs/sekoia-solutions/defend/detect/sigma.md,api
+Solutions,,Anomaly Detection,defend/detect/anomaly,https://docs.sekoia.com/defend/detect/anomaly,docs/sekoia-solutions/defend/detect/anomaly.md,api
+Solutions,,IOCs Collections,defend/detect/ioccollections,https://docs.sekoia.com/defend/detect/ioccollections,docs/sekoia-solutions/defend/detect/ioccollections.md,api
+Solutions,,SOL detection rules,defend/detect/sol-detection-rules,https://docs.sekoia.com/defend/detect/sol-detection-rules,docs/sekoia-solutions/defend/detect/sol-detection-rules/README.md,api
+Solutions,,SOL detection rules overview,defend/detect/sol-detection-rules/sol-detection-rule,https://docs.sekoia.com/defend/detect/sol-detection-rules/sol-detection-rule,docs/sekoia-solutions/defend/detect/sol-detection-rules/sol-detection-rule.md,api
+Solutions,,Create a SOL detection rule,defend/detect/sol-detection-rules/create-sol-detection-rule,https://docs.sekoia.com/defend/detect/sol-detection-rules/create-sol-detection-rule,docs/sekoia-solutions/defend/detect/sol-detection-rules/create-sol-detection-rule.md,api
+Solutions,,Create an Event Drop rule,defend/detect/sol-detection-rules/create-event-drop-from-source,https://docs.sekoia.com/defend/detect/sol-detection-rules/create-event-drop-from-source,docs/sekoia-solutions/defend/detect/sol-detection-rules/create-event-drop-from-source.md,api
+Solutions,,Alert similarity,defend/detect/sol-detection-rules/sol-detection-similarity,https://docs.sekoia.com/defend/detect/sol-detection-rules/sol-detection-similarity,docs/sekoia-solutions/defend/detect/sol-detection-rules/sol-detection-similarity.md,api
+Solutions,,Lag management,defend/detect/sol-detection-rules/sol-detection-lag-management,https://docs.sekoia.com/defend/detect/sol-detection-rules/sol-detection-lag-management,docs/sekoia-solutions/defend/detect/sol-detection-rules/sol-detection-lag-management.md,api
+Solutions,,Investigate,defend/investigate,https://docs.sekoia.com/defend/investigate,docs/sekoia-solutions/defend/investigate/README.md,api
+Solutions,,Alerts,defend/investigate/alerts,https://docs.sekoia.com/defend/investigate/alerts,docs/sekoia-solutions/defend/investigate/alerts/README.md,api
+Solutions,,Alerts listing,defend/investigate/alerts/alerts-listing,https://docs.sekoia.com/defend/investigate/alerts/alerts-listing,docs/sekoia-solutions/defend/investigate/alerts/alerts-listing.md,api
+Solutions,,Alerts details,defend/investigate/alerts/alert-details,https://docs.sekoia.com/defend/investigate/alerts/alert-details,docs/sekoia-solutions/defend/investigate/alerts/alert-details.md,api
+Solutions,,Events page,defend/investigate/events,https://docs.sekoia.com/defend/investigate/events,docs/sekoia-solutions/defend/investigate/events.md,api
+Solutions,,Eternal events,defend/investigate/eternal-events,https://docs.sekoia.com/defend/investigate/eternal-events,docs/sekoia-solutions/defend/investigate/eternal-events.md,api
+Solutions,,Massive event export,defend/investigate/massive-event-export,https://docs.sekoia.com/defend/investigate/massive-event-export,docs/sekoia-solutions/defend/investigate/massive-event-export/README.md,api
+Solutions,,Understand massive event export,defend/investigate/massive-event-export/event-export,https://docs.sekoia.com/defend/investigate/massive-event-export/event-export,docs/sekoia-solutions/defend/investigate/massive-event-export/event-export.md,api
+Solutions,,Export events with CLI,defend/investigate/massive-event-export/export-event-cli,https://docs.sekoia.com/defend/investigate/massive-event-export/export-event-cli,docs/sekoia-solutions/defend/investigate/massive-event-export/export-event-cli.md,api
+Solutions,,Export events with API,defend/investigate/massive-event-export/export-event-api,https://docs.sekoia.com/defend/investigate/massive-event-export/export-event-api,docs/sekoia-solutions/defend/investigate/massive-event-export/export-event-api.md,api
+Solutions,,Massive export technical specifications,defend/investigate/massive-event-export/export-reference,https://docs.sekoia.com/defend/investigate/massive-event-export/export-reference,docs/sekoia-solutions/defend/investigate/massive-event-export/export-reference.md,api
+Solutions,,Massive event export troubleshooting,defend/investigate/massive-event-export/export-event-bulk-troubleshooting,https://docs.sekoia.com/defend/investigate/massive-event-export/export-event-bulk-troubleshooting,docs/sekoia-solutions/defend/investigate/massive-event-export/export-event-bulk-troubleshooting.md,api
+Solutions,,Cases,defend/investigate/cases,https://docs.sekoia.com/defend/investigate/cases,docs/sekoia-solutions/defend/investigate/cases/README.md,api
+Solutions,,Create and manage cases,defend/investigate/cases/create-and-manage-cases,https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases,docs/sekoia-solutions/defend/investigate/cases/create-and-manage-cases/README.md,api
+Solutions,,Create a case,defend/investigate/cases/create-and-manage-cases/create-a-case,https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases/create-a-case,docs/sekoia-solutions/defend/investigate/cases/create-and-manage-cases/create-a-case.md,api
+Solutions,,Manage cases,defend/investigate/cases/create-and-manage-cases/manage-cases,https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases/manage-cases,docs/sekoia-solutions/defend/investigate/cases/create-and-manage-cases/manage-cases.md,api
+Solutions,,Case custom views,defend/investigate/cases/create-and-manage-cases/case-custom-views,https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases/case-custom-views,docs/sekoia-solutions/defend/investigate/cases/create-and-manage-cases/case-custom-views.md,api
+Solutions,,Manage case custom views,defend/investigate/cases/create-and-manage-cases/manage-case-custom-views,https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases/manage-case-custom-views,docs/sekoia-solutions/defend/investigate/cases/create-and-manage-cases/manage-case-custom-views.md,api
+Solutions,,Case templates,defend/investigate/cases/case_templates,https://docs.sekoia.com/defend/investigate/cases/case_templates,docs/sekoia-solutions/defend/investigate/cases/case_templates/README.md,api
+Solutions,,Create a case template,defend/investigate/cases/case_templates/create-a-case-template,https://docs.sekoia.com/defend/investigate/cases/case_templates/create-a-case-template,docs/sekoia-solutions/defend/investigate/cases/case_templates/create-a-case-template.md,api
+Solutions,,Apply a case template,defend/investigate/cases/case_templates/apply-a-case-template,https://docs.sekoia.com/defend/investigate/cases/case_templates/apply-a-case-template,docs/sekoia-solutions/defend/investigate/cases/case_templates/apply-a-case-template.md,api
+Solutions,,Investigate cases,defend/investigate/cases/investigate-cases,https://docs.sekoia.com/defend/investigate/cases/investigate-cases,docs/sekoia-solutions/defend/investigate/cases/investigate-cases/README.md,api
+Solutions,,Investigate case details,defend/investigate/cases/investigate-cases/case-details,https://docs.sekoia.com/defend/investigate/cases/investigate-cases/case-details,docs/sekoia-solutions/defend/investigate/cases/investigate-cases/case-details.md,api
+Solutions,,Graph investigation,defend/investigate/cases/investigate-cases/graph-investigation,https://docs.sekoia.com/defend/investigate/cases/investigate-cases/graph-investigation,docs/sekoia-solutions/defend/investigate/cases/investigate-cases/graph-investigation.md,api
+Solutions,,AI Cases,defend/investigate/cases/investigate-cases/ai-cases,https://docs.sekoia.com/defend/investigate/cases/investigate-cases/ai-cases,docs/sekoia-solutions/defend/investigate/cases/investigate-cases/ai-cases.md,api
+Solutions,,Run a playbook from a case,defend/investigate/cases/investigate-cases/run-playbook-case,https://docs.sekoia.com/defend/investigate/cases/investigate-cases/run-playbook-case,docs/sekoia-solutions/defend/investigate/cases/investigate-cases/run-playbook-case.md,api
+Solutions,,Custom fields,defend/investigate/custom_fields,https://docs.sekoia.com/defend/investigate/custom_fields,docs/sekoia-solutions/defend/investigate/custom_fields/README.md,api
+Solutions,,Use custom fields,defend/investigate/custom_fields/use-custom-fields,https://docs.sekoia.com/defend/investigate/custom_fields/use-custom-fields,docs/sekoia-solutions/defend/investigate/custom_fields/use-custom-fields.md,api
+Solutions,,Manage custom field definitions,defend/investigate/custom_fields/manage-custom-field-definitions,https://docs.sekoia.com/defend/investigate/custom_fields/manage-custom-field-definitions,docs/sekoia-solutions/defend/investigate/custom_fields/manage-custom-field-definitions.md,api
+Solutions,,Query custom fields,defend/investigate/custom_fields/query-custom-fields,https://docs.sekoia.com/defend/investigate/custom_fields/query-custom-fields,docs/sekoia-solutions/defend/investigate/custom_fields/query-custom-fields.md,api
+Solutions,,Custom statuses,defend/investigate/custom_statuses,https://docs.sekoia.com/defend/investigate/custom_statuses,docs/sekoia-solutions/defend/investigate/custom_statuses/README.md,api
+Solutions,,Manage custom statuses,defend/investigate/custom_statuses/manage-custom-statuses,https://docs.sekoia.com/defend/investigate/custom_statuses/manage-custom-statuses,docs/sekoia-solutions/defend/investigate/custom_statuses/manage-custom-statuses.md,api
+Solutions,,Migrate custom statuses,defend/investigate/custom_statuses/migrate-custom-statuses,https://docs.sekoia.com/defend/investigate/custom_statuses/migrate-custom-statuses,docs/sekoia-solutions/defend/investigate/custom_statuses/migrate-custom-statuses.md,api
+Solutions,,Custom verdicts,defend/investigate/custom_statuses/custom-verdicts,https://docs.sekoia.com/defend/investigate/custom_statuses/custom-verdicts,docs/sekoia-solutions/defend/investigate/custom_statuses/custom-verdicts.md,api
+Solutions,,Custom priorities,defend/investigate/custom_statuses/custom-priorities,https://docs.sekoia.com/defend/investigate/custom_statuses/custom-priorities,docs/sekoia-solutions/defend/investigate/custom_statuses/custom-priorities.md,api
+Solutions,,Asset Context Panel,defend/investigate/asset-context-panel,https://docs.sekoia.com/defend/investigate/asset-context-panel,docs/sekoia-solutions/defend/investigate/asset-context-panel.md,api
+Solutions,,Investigate assets,defend/investigate/investigate-assets,https://docs.sekoia.com/defend/investigate/investigate-assets,docs/sekoia-solutions/defend/investigate/investigate-assets.md,api
+Solutions,,Interpret asset risk scores,defend/investigate/interpret-asset-risk-scores,https://docs.sekoia.com/defend/investigate/interpret-asset-risk-scores,docs/sekoia-solutions/defend/investigate/interpret-asset-risk-scores.md,api
+Solutions,,Events Query Language,defend/investigate/events-query-language,https://docs.sekoia.com/defend/investigate/events-query-language,docs/sekoia-solutions/defend/investigate/events-query-language.md,api
+Solutions,,Querying Events,defend/investigate/querying-events,https://docs.sekoia.com/defend/investigate/querying-events,docs/sekoia-solutions/defend/investigate/querying-events.md,api
+Solutions,,Query Builder,defend/investigate/query_builder,https://docs.sekoia.com/defend/investigate/query_builder,docs/sekoia-solutions/defend/investigate/query_builder/README.md,api
+Solutions,,Create and manage queries,defend/investigate/query_builder/create-manage-queries,https://docs.sekoia.com/defend/investigate/query_builder/create-manage-queries,docs/sekoia-solutions/defend/investigate/query_builder/create-manage-queries.md,api
+Solutions,,Share and duplicate queries,defend/investigate/query_builder/share-queries,https://docs.sekoia.com/defend/investigate/query_builder/share-queries,docs/sekoia-solutions/defend/investigate/query_builder/share-queries.md,api
+Solutions,,Data visualization guide,defend/investigate/query_builder/data-visualization-guide,https://docs.sekoia.com/defend/investigate/query_builder/data-visualization-guide,docs/sekoia-solutions/defend/investigate/query_builder/data-visualization-guide.md,api
+Solutions,,Query builder form mode reference,defend/investigate/query_builder/query-builder-form-reference,https://docs.sekoia.com/defend/investigate/query_builder/query-builder-form-reference,docs/sekoia-solutions/defend/investigate/query_builder/query-builder-form-reference.md,api
+Solutions,,Sekoia Operating Language,defend/investigate/sekoia-operating-language,https://docs.sekoia.com/defend/investigate/sekoia-operating-language,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/README.md,api
+Solutions,,SOL overview,defend/investigate/sekoia-operating-language/sol-overview,https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-overview,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-overview.md,api
+Solutions,,Getting started,defend/investigate/sekoia-operating-language/sol-getting-started,https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-getting-started,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-getting-started.md,api
+Solutions,,Understand SOL performance,defend/investigate/sekoia-operating-language/sol-best-practices,https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-best-practices,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-best-practices.md,api
+Solutions,,How-to guides,defend/investigate/sekoia-operating-language/sol-how-to-guides,https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-how-to-guides,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-how-to-guides.md,api
+Solutions,,SOL Datasets,defend/investigate/sekoia-operating-language/sol-datasets,https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-datasets,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-datasets.md,api
+Solutions,,Query examples,defend/investigate/sekoia-operating-language/sol-query-examples,https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-query-examples,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-query-examples.md,api
+Solutions,,Reference: Datasources,defend/investigate/sekoia-operating-language/sol-ref-datasources,https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-ref-datasources,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-ref-datasources.md,api
+Solutions,,Reference: Operators,defend/investigate/sekoia-operating-language/sol-ref-operators,https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-ref-operators,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-ref-operators.md,api
+Solutions,,Reference: Functions,defend/investigate/sekoia-operating-language/sol-ref-functions,https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-ref-functions,docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-ref-functions.md,api
+Solutions,,Notebooks,defend/investigate/notebooks,https://docs.sekoia.com/defend/investigate/notebooks,docs/sekoia-solutions/defend/investigate/notebooks.md,api
+Solutions,,Report,defend/report,https://docs.sekoia.com/defend/report,docs/sekoia-solutions/defend/report/README.md,api
+Solutions,,Dashboards,defend/report/dashboards,https://docs.sekoia.com/defend/report/dashboards,docs/sekoia-solutions/defend/report/dashboards/README.md,api
+Solutions,,Create and manage dashboards,defend/report/dashboards/create-dashboards,https://docs.sekoia.com/defend/report/dashboards/create-dashboards,docs/sekoia-solutions/defend/report/dashboards/create-dashboards.md,api
+Solutions,,Configure widgets and layout,defend/report/dashboards/add-widgets-dashboards,https://docs.sekoia.com/defend/report/dashboards/add-widgets-dashboards,docs/sekoia-solutions/defend/report/dashboards/add-widgets-dashboards.md,api
+Solutions,,Filter data in dashboards,defend/report/dashboards/dashboards-filters,https://docs.sekoia.com/defend/report/dashboards/dashboards-filters,docs/sekoia-solutions/defend/report/dashboards/dashboards-filters.md,api
+Solutions,,Share dashboards,defend/report/dashboards/share-dashboards,https://docs.sekoia.com/defend/report/dashboards/share-dashboards,docs/sekoia-solutions/defend/report/dashboards/share-dashboards.md,api
+Solutions,,Built-in widgets reference,defend/report/dashboards/built-in-widget-reference,https://docs.sekoia.com/defend/report/dashboards/built-in-widget-reference,docs/sekoia-solutions/defend/report/dashboards/built-in-widget-reference.md,api
+Solutions,,Threat Landscape,defend/report/threat-landscape,https://docs.sekoia.com/defend/report/threat-landscape,docs/sekoia-solutions/defend/report/threat-landscape.md,api
+Solutions,,Automate,defend/automate,https://docs.sekoia.com/defend/automate,docs/sekoia-solutions/defend/automate/README.md,api
+Solutions,,Playbooks,defend/automate/playbooks,https://docs.sekoia.com/defend/automate/playbooks,docs/sekoia-solutions/defend/automate/playbooks.md,api
+Solutions,,Local runners,defend/automate/playbooks-on-premises,https://docs.sekoia.com/defend/automate/playbooks-on-premises,docs/sekoia-solutions/defend/automate/playbooks-on-premises.md,api
+Solutions,,Manage accounts,defend/automate/manage-accounts,https://docs.sekoia.com/defend/automate/manage-accounts,docs/sekoia-solutions/defend/automate/manage-accounts.md,api
+Solutions,,Navigate playbooks,defend/automate/navigate-playbooks,https://docs.sekoia.com/defend/automate/navigate-playbooks,docs/sekoia-solutions/defend/automate/navigate-playbooks.md,api
+Solutions,,Keyboard shortcuts in the playbook canvas,defend/automate/keyboard-shortcuts-playbook,https://docs.sekoia.com/defend/automate/keyboard-shortcuts-playbook,docs/sekoia-solutions/defend/automate/keyboard-shortcuts-playbook.md,api
+Solutions,,Build playbooks,defend/automate/build-playbooks,https://docs.sekoia.com/defend/automate/build-playbooks,docs/sekoia-solutions/defend/automate/build-playbooks.md,api
+Solutions,,Organize playbooks with custom fields,defend/automate/organize-playbooks-with-custom-fields,https://docs.sekoia.com/defend/automate/organize-playbooks-with-custom-fields,docs/sekoia-solutions/defend/automate/organize-playbooks-with-custom-fields.md,api
+Solutions,,Restore a playbook version,defend/automate/restore-a-playbook-version,https://docs.sekoia.com/defend/automate/restore-a-playbook-version,docs/sekoia-solutions/defend/automate/restore-a-playbook-version.md,api
+Solutions,,Triggers,defend/automate/triggers,https://docs.sekoia.com/defend/automate/triggers,docs/sekoia-solutions/defend/automate/triggers.md,api
+Solutions,,Operators,defend/automate/operators,https://docs.sekoia.com/defend/automate/operators,docs/sekoia-solutions/defend/automate/operators.md,api
+Solutions,,Actions,defend/automate/actions,https://docs.sekoia.com/defend/automate/actions,docs/sekoia-solutions/defend/automate/actions.md,api
+Solutions,,Debug playbooks,defend/automate/debug-playbooks,https://docs.sekoia.com/defend/automate/debug-playbooks,docs/sekoia-solutions/defend/automate/debug-playbooks.md,api
+Solutions,,Playbooks JSON Schema,defend/automate/playbooks-format-json-schema,https://docs.sekoia.com/defend/automate/playbooks-format-json-schema,docs/sekoia-solutions/defend/automate/playbooks-format-json-schema.md,api
+Solutions,,External integrations,defend/external-integrations,https://docs.sekoia.com/defend/external-integrations,docs/sekoia-solutions/defend/external-integrations/README.md,api
+Solutions,,FortiSOAR,defend/external-integrations/fortisoar,https://docs.sekoia.com/defend/external-integrations/fortisoar,docs/sekoia-solutions/defend/external-integrations/fortisoar.md,api
+Solutions,,Harven,defend/external-integrations/harven,https://docs.sekoia.com/defend/external-integrations/harven,docs/sekoia-solutions/defend/external-integrations/harven.md,api
+Solutions,,Palo Alto Cortex XSOAR,defend/external-integrations/interconnect-sekoia-with-xsoar,https://docs.sekoia.com/defend/external-integrations/interconnect-sekoia-with-xsoar,docs/sekoia-solutions/defend/external-integrations/interconnect-sekoia-with-xsoar.md,api
+Solutions,,Qevlar,defend/external-integrations/qevlar,https://docs.sekoia.com/defend/external-integrations/qevlar,docs/sekoia-solutions/defend/external-integrations/qevlar.md,api
+Solutions,,Swimlane Turbine,defend/external-integrations/swimlane-turbine,https://docs.sekoia.com/defend/external-integrations/swimlane-turbine,docs/sekoia-solutions/defend/external-integrations/swimlane-turbine.md,api
+Solutions,,Elevate overview,elevate/overview,https://docs.sekoia.com/elevate/overview,docs/sekoia-solutions/elevate/overview.md,api
+Solutions,,The investigation method,elevate/elevate-investigation-method,https://docs.sekoia.com/elevate/elevate-investigation-method,docs/sekoia-solutions/elevate/elevate-investigation-method.md,api
+Solutions,,Elevate kick start guide,elevate/elevate-kick-start-guide,https://docs.sekoia.com/elevate/elevate-kick-start-guide,docs/sekoia-solutions/elevate/elevate-kick-start-guide/README.md,api
+Solutions,,Activate Elevate,elevate/elevate-kick-start-guide/elevate-activate,https://docs.sekoia.com/elevate/elevate-kick-start-guide/elevate-activate,docs/sekoia-solutions/elevate/elevate-kick-start-guide/elevate-activate.md,api
+Solutions,,Elevate analysis states,elevate/elevate-kick-start-guide/elevate-analysis-states,https://docs.sekoia.com/elevate/elevate-kick-start-guide/elevate-analysis-states,docs/sekoia-solutions/elevate/elevate-kick-start-guide/elevate-analysis-states.md,api
+Solutions,,Investigate with Elevate,elevate/investigate-with-elevate,https://docs.sekoia.com/elevate/investigate-with-elevate,docs/sekoia-solutions/elevate/investigate-with-elevate/README.md,api
+Solutions,,Investigate an alert with Elevate,elevate/investigate-with-elevate/elevate-investigate-alert,https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-investigate-alert,docs/sekoia-solutions/elevate/investigate-with-elevate/elevate-investigate-alert.md,api
+Solutions,,Investigate a case with Elevate,elevate/investigate-with-elevate/elevate-investigate-case,https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-investigate-case,docs/sekoia-solutions/elevate/investigate-with-elevate/elevate-investigate-case.md,api
+Solutions,,Audit with Traces,elevate/investigate-with-elevate/elevate-traces,https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-traces,docs/sekoia-solutions/elevate/investigate-with-elevate/elevate-traces.md,api
+Solutions,,Override a verdict,elevate/investigate-with-elevate/elevate-validate-verdict,https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-validate-verdict,docs/sekoia-solutions/elevate/investigate-with-elevate/elevate-validate-verdict.md,api
+Solutions,,Trigger an analysis,elevate/investigate-with-elevate/elevate-manual-analysis,https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-manual-analysis,docs/sekoia-solutions/elevate/investigate-with-elevate/elevate-manual-analysis.md,api
+Solutions,,Tune Elevate agents,elevate/tune-elevate-agents,https://docs.sekoia.com/elevate/tune-elevate-agents,docs/sekoia-solutions/elevate/tune-elevate-agents/README.md,api
+Solutions,,Add custom instructions,elevate/tune-elevate-agents/elevate-custom-instructions,https://docs.sekoia.com/elevate/tune-elevate-agents/elevate-custom-instructions,docs/sekoia-solutions/elevate/tune-elevate-agents/elevate-custom-instructions.md,api
+Solutions,,Customize a detection rule's runbook,elevate/tune-elevate-agents/elevate-customize-runbook,https://docs.sekoia.com/elevate/tune-elevate-agents/elevate-customize-runbook,docs/sekoia-solutions/elevate/tune-elevate-agents/elevate-customize-runbook.md,api
+Solutions,,Write effective instructions,elevate/tune-elevate-agents/elevate-instructions-best-practices,https://docs.sekoia.com/elevate/tune-elevate-agents/elevate-instructions-best-practices,docs/sekoia-solutions/elevate/tune-elevate-agents/elevate-instructions-best-practices.md,api
+Solutions,,Manage Elevate,elevate/manage-elevate,https://docs.sekoia.com/elevate/manage-elevate,docs/sekoia-solutions/elevate/manage-elevate/README.md,api
+Solutions,,Override community settings,elevate/manage-elevate/elevate-community-override,https://docs.sekoia.com/elevate/manage-elevate/elevate-community-override,docs/sekoia-solutions/elevate/manage-elevate/elevate-community-override.md,api
+Solutions,,Scope auto-analysis with filters,elevate/manage-elevate/elevate-rule-filter,https://docs.sekoia.com/elevate/manage-elevate/elevate-rule-filter,docs/sekoia-solutions/elevate/manage-elevate/elevate-rule-filter.md,api
+Solutions,,Manage Elevate runs,elevate/manage-elevate/elevate-quota,https://docs.sekoia.com/elevate/manage-elevate/elevate-quota,docs/sekoia-solutions/elevate/manage-elevate/elevate-quota.md,api
+Solutions,,Measure Elevate impact,elevate/manage-elevate/elevate-analytics,https://docs.sekoia.com/elevate/manage-elevate/elevate-analytics,docs/sekoia-solutions/elevate/manage-elevate/elevate-analytics.md,api
+Solutions,,Reveal overview,reveal/overview,https://docs.sekoia.com/reveal/overview,docs/sekoia-solutions/reveal/overview.md,api
+Solutions,,Get started with Reveal,reveal/get-started-with-reveal,https://docs.sekoia.com/reveal/get-started-with-reveal,docs/sekoia-solutions/reveal/get-started-with-reveal/README.md,api
+Solutions,,Reveal quick start guide,reveal/get-started-with-reveal/reveal-getting-started,https://docs.sekoia.com/reveal/get-started-with-reveal/reveal-getting-started,docs/sekoia-solutions/reveal/get-started-with-reveal/reveal-getting-started.md,api
+Solutions,,Reveal enablement matrix,reveal/get-started-with-reveal/reveal-feature-enablement,https://docs.sekoia.com/reveal/get-started-with-reveal/reveal-feature-enablement,docs/sekoia-solutions/reveal/get-started-with-reveal/reveal-feature-enablement.md,api
+Solutions,,Understand passive asset discovery,reveal/get-started-with-reveal/reveal-asset-discovery,https://docs.sekoia.com/reveal/get-started-with-reveal/reveal-asset-discovery,docs/sekoia-solutions/reveal/get-started-with-reveal/reveal-asset-discovery.md,api
+Solutions,,Asset connectors,reveal/asset-connectors,https://docs.sekoia.com/reveal/asset-connectors,docs/sekoia-solutions/reveal/asset-connectors/README.md,api
+Solutions,,Create asset connectors,reveal/asset-connectors/reveal-asset-connectors-create,https://docs.sekoia.com/reveal/asset-connectors/reveal-asset-connectors-create,docs/sekoia-solutions/reveal/asset-connectors/reveal-asset-connectors-create.md,api
+Solutions,,Check asset connector health,reveal/asset-connectors/asset-connector-health,https://docs.sekoia.com/reveal/asset-connectors/asset-connector-health,docs/sekoia-solutions/reveal/asset-connectors/asset-connector-health.md,api
+Solutions,,Troubleshoot asset connectors,reveal/asset-connectors/reveal-asset-connectors-troubleshoot,https://docs.sekoia.com/reveal/asset-connectors/reveal-asset-connectors-troubleshoot,docs/sekoia-solutions/reveal/asset-connectors/reveal-asset-connectors-troubleshoot.md,api
+Solutions,,Asset connector limits,reveal/asset-connectors/reveal-asset-connectors-limits,https://docs.sekoia.com/reveal/asset-connectors/reveal-asset-connectors-limits,docs/sekoia-solutions/reveal/asset-connectors/reveal-asset-connectors-limits.md,api
+Solutions,,Map asset connector data to asset categories,reveal/asset-connectors/reveal-asset-connector-category-mapping,https://docs.sekoia.com/reveal/asset-connectors/reveal-asset-connector-category-mapping,docs/sekoia-solutions/reveal/asset-connectors/reveal-asset-connector-category-mapping.md,api
+Solutions,,Investigate assets,reveal/investigate-assets,https://docs.sekoia.com/reveal/investigate-assets,docs/sekoia-solutions/reveal/investigate-assets/README.md,api
+Solutions,,Explore assets context,reveal/investigate-assets/reveal-asset-context-panel,https://docs.sekoia.com/reveal/investigate-assets/reveal-asset-context-panel,docs/sekoia-solutions/reveal/investigate-assets/reveal-asset-context-panel.md,api
+Solutions,,Asset risk scoring,reveal/investigate-assets/asset-risk-scoring,https://docs.sekoia.com/reveal/investigate-assets/asset-risk-scoring,docs/sekoia-solutions/reveal/investigate-assets/asset-risk-scoring.md,api
+Solutions,,Visualize attack paths,reveal/investigate-assets/attack-path-visualization,https://docs.sekoia.com/reveal/investigate-assets/attack-path-visualization,docs/sekoia-solutions/reveal/investigate-assets/attack-path-visualization.md,api
+Solutions,,Discover Points of Interest,reveal/investigate-assets/points-of-interest,https://docs.sekoia.com/reveal/investigate-assets/points-of-interest,docs/sekoia-solutions/reveal/investigate-assets/points-of-interest.md,api
+Solutions,,Check Endpoint Hygiene,reveal/investigate-assets/reveal-hygiene,https://docs.sekoia.com/reveal/investigate-assets/reveal-hygiene,docs/sekoia-solutions/reveal/investigate-assets/reveal-hygiene.md,api
+Solutions,,Leverage Vulnerability Enrichment,reveal/investigate-assets/reveal-vulnerabilities,https://docs.sekoia.com/reveal/investigate-assets/reveal-vulnerabilities,docs/sekoia-solutions/reveal/investigate-assets/reveal-vulnerabilities.md,api
+Solutions,,Discover installed Applications status,reveal/investigate-assets/reveal-applications,https://docs.sekoia.com/reveal/investigate-assets/reveal-applications,docs/sekoia-solutions/reveal/investigate-assets/reveal-applications.md,api
+Solutions,,Rely on Security Controls,reveal/investigate-assets/reveal-security-controls,https://docs.sekoia.com/reveal/investigate-assets/reveal-security-controls,docs/sekoia-solutions/reveal/investigate-assets/reveal-security-controls.md,api
+Solutions,,Subscriptions,settings/subscriptions,https://docs.sekoia.com/settings/subscriptions,docs/sekoia-solutions/settings/subscriptions.md,api
+Solutions,,Create a subscription,settings/subscriptions/create-a-subscription,https://docs.sekoia.com/settings/subscriptions/create-a-subscription,docs/sekoia-solutions/settings/create-a-subscription.md,api
+Solutions,,Assign a subscription,settings/subscriptions/assign-a-subscription,https://docs.sekoia.com/settings/subscriptions/assign-a-subscription,docs/sekoia-solutions/settings/assign-a-subscription.md,api
+Solutions,,Subscription notifications,settings/subscriptions/subscriptions-notifications,https://docs.sekoia.com/settings/subscriptions/subscriptions-notifications,docs/sekoia-solutions/settings/subscriptions-notifications.md,api
+Solutions,,Advanced configuration,settings/advanced-configuration,https://docs.sekoia.com/settings/advanced-configuration,docs/sekoia-solutions/settings/advanced-configuration.md,api
+Solutions,,Security and access,settings/advanced-configuration/security-and-access,https://docs.sekoia.com/settings/advanced-configuration/security-and-access,docs/sekoia-solutions/settings/security-and-access.md,api
+Solutions,,Security tokens,settings/advanced-configuration/security-and-access/securitytokens,https://docs.sekoia.com/settings/advanced-configuration/security-and-access/securitytokens,docs/sekoia-solutions/settings/securitytokens.md,api
+Solutions,,Password management policy,settings/advanced-configuration/security-and-access/password-management-policy,https://docs.sekoia.com/settings/advanced-configuration/security-and-access/password-management-policy,docs/sekoia-solutions/settings/password-management-policy.md,api
+Solutions,,Session duration,settings/advanced-configuration/security-and-access/session-duration,https://docs.sekoia.com/settings/advanced-configuration/security-and-access/session-duration,docs/sekoia-solutions/settings/session-duration.md,api
+Solutions,,Workspace two-factor authentication,settings/advanced-configuration/security-and-access/twofactor-workspace,https://docs.sekoia.com/settings/advanced-configuration/security-and-access/twofactor-workspace,docs/sekoia-solutions/settings/twofactor-workspace.md,api
+Solutions,,SSO with OpenID Connect,settings/advanced-configuration/security-and-access/openid-connect,https://docs.sekoia.com/settings/advanced-configuration/security-and-access/openid-connect,docs/sekoia-solutions/settings/openid-connect.md,api
+Solutions,,SSO with Microsoft Entra ID,settings/advanced-configuration/security-and-access/azure,https://docs.sekoia.com/settings/advanced-configuration/security-and-access/azure,docs/sekoia-solutions/settings/azure.md,api
+Solutions,,SSO with Okta,settings/advanced-configuration/security-and-access/okta,https://docs.sekoia.com/settings/advanced-configuration/security-and-access/okta,docs/sekoia-solutions/settings/okta.md,api
+Solutions,,User lifecycle,settings/advanced-configuration/user-lifecycle,https://docs.sekoia.com/settings/advanced-configuration/user-lifecycle,docs/sekoia-solutions/settings/user-lifecycle.md,api
+Solutions,,Deactivate inactive users,settings/advanced-configuration/user-lifecycle/inactive-users,https://docs.sekoia.com/settings/advanced-configuration/user-lifecycle/inactive-users,docs/sekoia-solutions/settings/inactive-users.md,api
+Solutions,,Reference,settings/advanced-configuration/reference,https://docs.sekoia.com/settings/advanced-configuration/reference,docs/sekoia-solutions/settings/reference.md,api
+Solutions,,Sekoia regions,settings/advanced-configuration/reference/regions,https://docs.sekoia.com/settings/advanced-configuration/reference/regions,docs/sekoia-solutions/settings/regions.md,api
+Use cases,use-cases,Use cases,use-cases-index,https://docs.sekoia.com/use-cases,docs/usecases/use-cases-index.md,api
+Use cases,use-cases,Choose the right endpoint telemetry strategy for your SOC,collect-enrich/choose-endpoint-telemetry-strategy,https://docs.sekoia.com/use-cases/collect-enrich/choose-endpoint-telemetry-strategy,docs/usecases/collect-enrich/choose-endpoint-telemetry-strategy.md,api
+Use cases,use-cases,Secure Microsoft Entra ID and Hybrid Identity with Sekoia,collect-enrich/securing-microsoft-entra-id-and-hybrid-identity,https://docs.sekoia.com/use-cases/collect-enrich/securing-microsoft-entra-id-and-hybrid-identity,docs/usecases/collect-enrich/securing-microsoft-entra-id-and-hybrid-identity.md,api
+Use cases,use-cases,Synchronize assets with Active Directory,collect-enrich/synchronize-asset-with-ad,https://docs.sekoia.com/use-cases/collect-enrich/synchronize-asset-with-ad,docs/usecases/collect-enrich/synchronize-asset-with-ad.md,api
+Use cases,use-cases,Detect threats with your own CTI,detect-prioritize/use-your-own-cti,https://docs.sekoia.com/use-cases/detect-prioritize/use-your-own-cti,docs/usecases/detect-prioritize/use-your-own-cti.md,api
+Use cases,use-cases,Reduce alert fatigue with Sekoia Elevate,detect-prioritize/reduce-alert-fatigue-with-elevate,https://docs.sekoia.com/use-cases/detect-prioritize/reduce-alert-fatigue-with-elevate,docs/usecases/detect-prioritize/reduce-alert-fatigue-with-elevate.md,api
+Use cases,use-cases,Investigate related alerts with cases and playbooks,investigate-respond/investigate-an-incident-from-alert-to-verdict,https://docs.sekoia.com/use-cases/investigate-respond/investigate-an-incident-from-alert-to-verdict,docs/usecases/investigate-respond/investigate-an-incident-from-alert-to-verdict.md,api
+Use cases,use-cases,Export large volumes of events for investigation or compliance,investigate-respond/massive-export,https://docs.sekoia.com/use-cases/investigate-respond/massive-export,docs/usecases/investigate-respond/massive-export.md,api
+Use cases,use-cases,Implement a blocklist in Sekoia,investigate-respond/implement-blocklist,https://docs.sekoia.com/use-cases/investigate-respond/implement-blocklist,docs/usecases/investigate-respond/implement-blocklist.md,api
+Use cases,use-cases,Synchronize alerts with an external tool,connect-automate/synchronize-alerts,https://docs.sekoia.com/use-cases/connect-automate/synchronize-alerts,docs/usecases/connect-automate/synchronize-alerts.md,api
+Use cases,use-cases,Send notifications to a webhook using a playbook,connect-automate/notifications-using-playbooks,https://docs.sekoia.com/use-cases/connect-automate/notifications-using-playbooks,docs/usecases/connect-automate/notifications-using-playbooks.md,api
+Use cases,use-cases,Investigate fair use overusage,operate-optimize/investigate-overusage,https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage,docs/usecases/operate-optimize/investigate-overusage.md,api
+Use cases,use-cases,Reduce log volume without losing the signal you need,operate-optimize/log-volume-reduction-strategies,https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies,docs/usecases/operate-optimize/log-volume-reduction-strategies.md,api
+Use cases,use-cases,Deploy and validate Sekoia Self-Hosted in your environment,deploy-validate/deploy-and-validate-self-hosted-restricted-environment,https://docs.sekoia.com/use-cases/deploy-validate/deploy-and-validate-self-hosted-restricted-environment,docs/usecases/deploy-validate/deploy-and-validate-self-hosted-restricted-environment.md,api
+FAQ & Troubleshooting,faq,General,general,https://docs.sekoia.com/faq,docs/faq-and-troubleshooting/general.md,api
+FAQ & Troubleshooting,faq,Alerts,alerts-qa,https://docs.sekoia.com/faq/alerts-qa,docs/faq-and-troubleshooting/alerts-qa.md,api
+FAQ & Troubleshooting,faq,Events FAQ,events/get-events,https://docs.sekoia.com/faq/events/get-events,docs/faq-and-troubleshooting/get-events.md,api
+FAQ & Troubleshooting,faq,Events QA,events/events-qa,https://docs.sekoia.com/faq/events/events-qa,docs/faq-and-troubleshooting/events-qa.md,api
+FAQ & Troubleshooting,faq,Facing issues with logs collection,events/log-collection-troubleshoot,https://docs.sekoia.com/faq/events/log-collection-troubleshoot,docs/faq-and-troubleshooting/log-collection-troubleshoot.md,api
+FAQ & Troubleshooting,faq,Data storage and retention,storage/data-storage-retention,https://docs.sekoia.com/faq/storage/data-storage-retention,docs/faq-and-troubleshooting/data-storage-retention.md,api
+FAQ & Troubleshooting,faq,Restore Data from cold storage,storage/restore-data-cold-storage,https://docs.sekoia.com/faq/storage/restore-data-cold-storage,docs/faq-and-troubleshooting/restore-data-cold-storage.md,api
+FAQ & Troubleshooting,faq,Understand Exalog storage engine,storage/exalog-storage-engine,https://docs.sekoia.com/faq/storage/exalog-storage-engine,docs/faq-and-troubleshooting/exalog-storage-engine.md,api
+FAQ & Troubleshooting,faq,Migrate to Exalog,storage/migrate-workspace-to-exalog,https://docs.sekoia.com/faq/storage/migrate-workspace-to-exalog,docs/faq-and-troubleshooting/migrate-workspace-to-exalog.md,api
+FAQ & Troubleshooting,faq,Detection,detection/detection-qa,https://docs.sekoia.com/faq/detection/detection-qa,docs/faq-and-troubleshooting/detection/detection-qa.md,api
+FAQ & Troubleshooting,faq,Questions about IoC revokation,detection/revoke-ioc,https://docs.sekoia.com/faq/detection/revoke-ioc,docs/faq-and-troubleshooting/detection/revoke-ioc.md,api
+FAQ & Troubleshooting,faq,Questions about detection rules,detection/detection-rules,https://docs.sekoia.com/faq/detection/detection-rules,docs/faq-and-troubleshooting/detection/detection-rules.md,api
+FAQ & Troubleshooting,faq,Assets,detection/assets-qa,https://docs.sekoia.com/faq/detection/assets-qa,docs/faq-and-troubleshooting/detection/assets-qa.md,api
+FAQ & Troubleshooting,faq,Delay with event ingestion or alert creation,ingestion/ingestion-delay,https://docs.sekoia.com/faq/ingestion/ingestion-delay,docs/faq-and-troubleshooting/ingestion-delay.md,api
+FAQ & Troubleshooting,faq,Sekoia.io Endpoint agent,ingestion/endpoint-agent,https://docs.sekoia.com/faq/ingestion/endpoint-agent,docs/faq-and-troubleshooting/endpoint-agent.md,api
+FAQ & Troubleshooting,faq,Datetime representation,ingestion/datetime,https://docs.sekoia.com/faq/ingestion/datetime,docs/faq-and-troubleshooting/datetime.md,api
+FAQ & Troubleshooting,faq,Troubleshoot Reveal module first steps,reveal-troubleshooting/reveal-troubleshoot,https://docs.sekoia.com/faq/reveal-troubleshooting/reveal-troubleshoot,docs/faq-and-troubleshooting/reveal-troubleshoot.md,api
+FAQ & Troubleshooting,faq,Troubleshoot application inventory,reveal-troubleshooting/troubleshoot-application-inventory,https://docs.sekoia.com/faq/reveal-troubleshooting/troubleshoot-application-inventory,docs/faq-and-troubleshooting/troubleshoot-application-inventory.md,api
+Self-Hosted V1.0,self-hosted,Introduction,overview,https://docs.sekoia.com/self-hosted,docs/self-hosted/overview.md,api
+Self-Hosted V1.0,self-hosted,Documentation versions,versions,https://docs.sekoia.com/self-hosted/versions,docs/self-hosted/versions.md,api
+Self-Hosted V1.0,self-hosted,Overview,v1.0/overview,https://docs.sekoia.com/self-hosted/v1.0/overview,docs/self-hosted/1.0/overview.md,api
+Self-Hosted V1.0,self-hosted,Architecture,v1.0/architecture,https://docs.sekoia.com/self-hosted/v1.0/architecture,docs/self-hosted/1.0/architecture/architecture.md,api
+Self-Hosted V1.0,self-hosted,Deployment,v1.0/deployment,https://docs.sekoia.com/self-hosted/v1.0/deployment,docs/self-hosted/1.0/deployment.md,api
+Self-Hosted V1.0,self-hosted,Technical requirements,v1.0/deployment/deployment-prerequisites,https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-prerequisites,docs/self-hosted/1.0/deployment/deployment-prerequisites.md,api
+Self-Hosted V1.0,self-hosted,Network requirements,v1.0/deployment/network-requirements,https://docs.sekoia.com/self-hosted/v1.0/deployment/network-requirements,docs/self-hosted/1.0/deployment/network-requirements.md,api
+Self-Hosted V1.0,self-hosted,The deployment process,v1.0/deployment/deployment-process,https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-process,docs/self-hosted/1.0/deployment/deployment-process.md,api
+Self-Hosted V1.0,self-hosted,Configure the deployment,v1.0/deployment/deployment-configuration,https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-configuration,docs/self-hosted/1.0/deployment/deployment-configuration.md,api
+Self-Hosted V1.0,self-hosted,Deploy the platform,v1.0/deployment/deployment-guide,https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-guide,docs/self-hosted/1.0/deployment/deployment-guide.md,api
+Self-Hosted V1.0,self-hosted,Upgrade the platform,v1.0/deployment/upgrade-guide,https://docs.sekoia.com/self-hosted/v1.0/deployment/upgrade-guide,docs/self-hosted/1.0/deployment/upgrade-guide.md,api
+Self-Hosted V1.0,self-hosted,Operations,v1.0/operations,https://docs.sekoia.com/self-hosted/v1.0/operations,docs/self-hosted/1.0/operations.md,api
+Self-Hosted V1.0,self-hosted,Set up the first administrator account,v1.0/operations/first-login,https://docs.sekoia.com/self-hosted/v1.0/operations/first-login,docs/self-hosted/1.0/operations/first-login.md,api
+Self-Hosted V1.0,self-hosted,Use the SHC interface,v1.0/operations/controller-interface,https://docs.sekoia.com/self-hosted/v1.0/operations/controller-interface,docs/self-hosted/1.0/operations/controller-interface.md,api
+Self-Hosted V1.0,self-hosted,Import the CTI database,v1.0/operations/import-cti-database,https://docs.sekoia.com/self-hosted/v1.0/operations/import-cti-database,docs/self-hosted/1.0/operations/import-cti-database.md,api
+Self-Hosted V1.0,self-hosted,Back up the platform,v1.0/operations/backups,https://docs.sekoia.com/self-hosted/v1.0/operations/backups,docs/self-hosted/1.0/operations/backups.md,api
+Self-Hosted V1.0,self-hosted,Update the security content,v1.0/operations/update-security-content,https://docs.sekoia.com/self-hosted/v1.0/operations/update-security-content,docs/self-hosted/1.0/operations/update-security-content.md,api
+Self-Hosted V1.0,self-hosted,Apply a configuration change,v1.0/operations/apply-configuration-change,https://docs.sekoia.com/self-hosted/v1.0/operations/apply-configuration-change,docs/self-hosted/1.0/operations/apply-configuration-change.md,api
+Self-Hosted V1.0,self-hosted,Apply a patch release,v1.0/operations/apply-patch-release,https://docs.sekoia.com/self-hosted/v1.0/operations/apply-patch-release,docs/self-hosted/1.0/operations/apply-patch-release.md,api
+Self-Hosted V1.0,self-hosted,Rotate the certificate and credentials,v1.0/operations/rotate-certificate-and-credentials,https://docs.sekoia.com/self-hosted/v1.0/operations/rotate-certificate-and-credentials,docs/self-hosted/1.0/operations/rotate-certificate-and-credentials.md,api
+Self-Hosted V1.0,self-hosted,Patch and restart the nodes,v1.0/operations/node-maintenance,https://docs.sekoia.com/self-hosted/v1.0/operations/node-maintenance,docs/self-hosted/1.0/operations/node-maintenance.md,api
+Self-Hosted V1.0,self-hosted,Reset or destroy the platform,v1.0/operations/reset-platform,https://docs.sekoia.com/self-hosted/v1.0/operations/reset-platform,docs/self-hosted/1.0/operations/reset-platform.md,api
+Self-Hosted V1.0,self-hosted,Monitoring and troubleshooting,v1.0/monitoring-and-troubleshooting,https://docs.sekoia.com/self-hosted/v1.0/monitoring-and-troubleshooting,docs/self-hosted/1.0/monitoring-and-troubleshooting.md,api
+Self-Hosted V1.0,self-hosted,Monitor your platform,v1.0/monitoring-and-troubleshooting/monitoring-guide,https://docs.sekoia.com/self-hosted/v1.0/monitoring-and-troubleshooting/monitoring-guide,docs/self-hosted/1.0/monitoring/monitoring-guide.md,api
+Self-Hosted V1.0,self-hosted,Run platform diagnostics,v1.0/monitoring-and-troubleshooting/run-diagnostics,https://docs.sekoia.com/self-hosted/v1.0/monitoring-and-troubleshooting/run-diagnostics,docs/self-hosted/1.0/monitoring/run-diagnostics.md,api
+Self-Hosted V1.0,self-hosted,Platform alerts reference,v1.0/monitoring-and-troubleshooting/platform-alerts,https://docs.sekoia.com/self-hosted/v1.0/monitoring-and-troubleshooting/platform-alerts,docs/self-hosted/1.0/monitoring/platform-alerts.md,api
+Self-Hosted V1.0,self-hosted,Debug your deployment,v1.0/monitoring-and-troubleshooting/debug-tool,https://docs.sekoia.com/self-hosted/v1.0/monitoring-and-troubleshooting/debug-tool,docs/self-hosted/1.0/troubleshooting/debug-tool.md,api
+Self-Hosted V1.0,self-hosted,Common issues,v1.0/monitoring-and-troubleshooting/common-issues,https://docs.sekoia.com/self-hosted/v1.0/monitoring-and-troubleshooting/common-issues,docs/self-hosted/1.0/troubleshooting/common-issues.md,api
+Self-Hosted V1.0,self-hosted,Release notes,v1.0/release-notes,https://docs.sekoia.com/self-hosted/v1.0/release-notes,docs/self-hosted/1.0/release-notes.md,api
+API Reference,api,Sekoia API documentation,api,https://docs.sekoia.com/api,,unmatched
+API Reference,api,Tutorials,tutorials,https://docs.sekoia.com/api/tutorials,,unmatched
+API Reference,api,Filtering,tutorials/filtering,https://docs.sekoia.com/api/tutorials/filtering,,unmatched
+API Reference,api,Create a SIGMA rule,tutorials/create_sigma_rule,https://docs.sekoia.com/api/tutorials/create_sigma_rule,,unmatched
+API Reference,api,Search events,tutorials/search_events,https://docs.sekoia.com/api/tutorials/search_events,,unmatched
+API Reference,api,Search for rules,tutorials/search_rules,https://docs.sekoia.com/api/tutorials/search_rules,,unmatched
+API Reference,api,User Authentication,user/user-authentication,https://docs.sekoia.com/api/user/user-authentication,,unmatched
+API Reference,api,User Profile,user/user-profile,https://docs.sekoia.com/api/user/user-profile,,unmatched
+API Reference,api,MFA,user/mfa,https://docs.sekoia.com/api/user/mfa,,unmatched
+API Reference,api,Permissions,user/permissions,https://docs.sekoia.com/api/user/permissions,,unmatched
+API Reference,api,Communities,workspace/communities,https://docs.sekoia.com/api/workspace/communities,,unmatched
+API Reference,api,API Keys,workspace/api-keys,https://docs.sekoia.com/api/workspace/api-keys,,unmatched
+API Reference,api,Licenses,workspace/licenses,https://docs.sekoia.com/api/workspace/licenses,,unmatched
+API Reference,api,Invitations,workspace/invitations,https://docs.sekoia.com/api/workspace/invitations,,unmatched
+API Reference,api,Plans,workspace/plans,https://docs.sekoia.com/api/workspace/plans,,unmatched
+API Reference,api,Sub Communities,workspace/sub-communities,https://docs.sekoia.com/api/workspace/sub-communities,,unmatched
+API Reference,api,Avatars,workspace/avatars,https://docs.sekoia.com/api/workspace/avatars,,unmatched
+API Reference,api,Users,workspace/users,https://docs.sekoia.com/api/workspace/users,,unmatched
+API Reference,api,Roles,workspace/roles,https://docs.sekoia.com/api/workspace/roles,,unmatched
+API Reference,api,Teams,workspace/teams,https://docs.sekoia.com/api/workspace/teams,,unmatched
+API Reference,api,Gated Features,workspace/gated-features,https://docs.sekoia.com/api/workspace/gated-features,,unmatched
+API Reference,api,Terms,workspace/terms,https://docs.sekoia.com/api/workspace/terms,,unmatched
+API Reference,api,Entities,configuration/entities,https://docs.sekoia.com/api/configuration/entities,,unmatched
+API Reference,api,Intakes,configuration/intakes,https://docs.sekoia.com/api/configuration/intakes,,unmatched
+API Reference,api,Assets,configuration/assets,https://docs.sekoia.com/api/configuration/assets,,unmatched
+API Reference,api,Formats,configuration/formats,https://docs.sekoia.com/api/configuration/formats,,unmatched
+API Reference,api,Objects,intelligence/objects,https://docs.sekoia.com/api/intelligence/objects,,unmatched
+API Reference,api,Indicators,intelligence/indicators,https://docs.sekoia.com/api/intelligence/indicators,,unmatched
+API Reference,api,Observables,intelligence/observables,https://docs.sekoia.com/api/intelligence/observables,,unmatched
+API Reference,api,Observable Relationships,intelligence/observable-relationships,https://docs.sekoia.com/api/intelligence/observable-relationships,,unmatched
+API Reference,api,Exports,intelligence/exports,https://docs.sekoia.com/api/intelligence/exports,,unmatched
+API Reference,api,Outgoing Feeds,intelligence/outgoing-feeds,https://docs.sekoia.com/api/intelligence/outgoing-feeds,,unmatched
+API Reference,api,Collections,intelligence/collections,https://docs.sekoia.com/api/intelligence/collections,,unmatched
+API Reference,api,MISP,intelligence/misp,https://docs.sekoia.com/api/intelligence/misp,,unmatched
+API Reference,api,Bundles,intelligence/bundles,https://docs.sekoia.com/api/intelligence/bundles,,unmatched
+API Reference,api,Images,intelligence/images,https://docs.sekoia.com/api/intelligence/images,,unmatched
+API Reference,api,Labels,intelligence/labels,https://docs.sekoia.com/api/intelligence/labels,,unmatched
+API Reference,api,Relationships,intelligence/relationships,https://docs.sekoia.com/api/intelligence/relationships,,unmatched
+API Reference,api,Reports,intelligence/reports,https://docs.sekoia.com/api/intelligence/reports,,unmatched
+API Reference,api,IOC Collections,intelligence/ioc-collections,https://docs.sekoia.com/api/intelligence/ioc-collections,,unmatched
+API Reference,api,Sources,intelligence/sources,https://docs.sekoia.com/api/intelligence/sources,,unmatched
+API Reference,api,Vulnerabilities,intelligence/vulnerabilities,https://docs.sekoia.com/api/intelligence/vulnerabilities,,unmatched
+API Reference,api,Kill Chains,intelligence/kill-chains,https://docs.sekoia.com/api/intelligence/kill-chains,,unmatched
+API Reference,api,Rules,detection/rules,https://docs.sekoia.com/api/detection/rules,,unmatched
+API Reference,api,Compilation Reports,detection/compilation-reports,https://docs.sekoia.com/api/detection/compilation-reports,,unmatched
+API Reference,api,Rules Catalog Multi Tenant,detection/rules-catalog-multi-tenant,https://docs.sekoia.com/api/detection/rules-catalog-multi-tenant,,unmatched
+API Reference,api,Alerts,detection/alerts,https://docs.sekoia.com/api/detection/alerts,,unmatched
+API Reference,api,Datasources,detection/datasources,https://docs.sekoia.com/api/detection/datasources,,unmatched
+API Reference,api,Generation Modes,detection/generation-modes,https://docs.sekoia.com/api/detection/generation-modes,,unmatched
+API Reference,api,Alert Filters,detection/alert-filters,https://docs.sekoia.com/api/detection/alert-filters,,unmatched
+API Reference,api,Alert Entities,detection/alert-entities,https://docs.sekoia.com/api/detection/alert-entities,,unmatched
+API Reference,api,Alert Type,detection/alert-type,https://docs.sekoia.com/api/detection/alert-type,,unmatched
+API Reference,api,Countermeasures,detection/countermeasures,https://docs.sekoia.com/api/detection/countermeasures,,unmatched
+API Reference,api,Cyber Kill Chain,detection/cyber-kill-chain,https://docs.sekoia.com/api/detection/cyber-kill-chain,,unmatched
+API Reference,api,Cases,investigation/cases,https://docs.sekoia.com/api/investigation/cases,,unmatched
+API Reference,api,Comments,investigation/comments,https://docs.sekoia.com/api/investigation/comments,,unmatched
+API Reference,api,Notebooks,investigation/notebooks,https://docs.sekoia.com/api/investigation/notebooks,,unmatched
+API Reference,api,Playbooks,automation/playbooks,https://docs.sekoia.com/api/automation/playbooks,,unmatched
+API Reference,api,Playbooks Runs,automation/playbooks-runs,https://docs.sekoia.com/api/automation/playbooks-runs,,unmatched
+API Reference,api,Node Runs,automation/node-runs,https://docs.sekoia.com/api/automation/node-runs,,unmatched
+API Reference,api,Actions,automation/actions,https://docs.sekoia.com/api/automation/actions,,unmatched
+API Reference,api,Connectors,automation/connectors,https://docs.sekoia.com/api/automation/connectors,,unmatched
+API Reference,api,Modules,automation/modules,https://docs.sekoia.com/api/automation/modules,,unmatched
+API Reference,api,Runs,automation/runs,https://docs.sekoia.com/api/automation/runs,,unmatched
+API Reference,api,Triggers,automation/triggers,https://docs.sekoia.com/api/automation/triggers,,unmatched
+API Reference,api,SSH Keys,automation/ssh-keys,https://docs.sekoia.com/api/automation/ssh-keys,,unmatched
+API Reference,api,Webhooks,automation/webhooks,https://docs.sekoia.com/api/automation/webhooks,,unmatched
+API Reference,api,Dashboards,reporting/dashboards,https://docs.sekoia.com/api/reporting/dashboards,,unmatched
+API Reference,api,Intelligence,reporting/intelligence,https://docs.sekoia.com/api/reporting/intelligence,,unmatched
+API Reference,api,Intelligence Statistics,reporting/intelligence-statistics,https://docs.sekoia.com/api/reporting/intelligence-statistics,,unmatched
+API Reference,api,Events,reporting/events,https://docs.sekoia.com/api/reporting/events,,unmatched
+API Reference,api,Automation Statistics,reporting/automation-statistics,https://docs.sekoia.com/api/reporting/automation-statistics,,unmatched
+API Reference,api,AI Assistant,reporting/ai-assistant,https://docs.sekoia.com/api/reporting/ai-assistant,,unmatched
+API Reference,api,AI Usage,reporting/ai-usage,https://docs.sekoia.com/api/reporting/ai-usage,,unmatched
+API Reference,api,Statistics,reporting/statistics,https://docs.sekoia.com/api/reporting/statistics,,unmatched
+API Reference,api,Models,models,https://docs.sekoia.com/api/models,,unmatched
