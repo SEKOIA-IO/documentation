@@ -9,31 +9,31 @@
 * [Navigate the platform](navigate_the_platform.md)
 * [Glossary](glossary.md)
 
-## Set up your account
+## Set up your account <a href="#account" id="account"></a>
 
-* [Log in for the first time](log_in_for_the_first_time.md)
-* [Secure your account](secure_your_account.md)
-* [Customize your interface](customize_your_interface.md)
+* [Log in for the first time](account/log_in_for_the_first_time.md)
+* [Secure your account](account/secure_your_account.md)
+* [Customize your interface](account/customize_your_interface.md)
 
-## Understand your subscription and usage
+## Understand your subscription and usage <a href="#subscription" id="subscription"></a>
 
-* [Understand your subscription](understand_your_subscription.md)
-* [Monitor your usage](monitor_your_usage.md)
-* [Log volume and fair use](log_volume_and_fair_use.md)
+* [Understand your subscription](subscription/understand_your_subscription.md)
+* [Monitor your usage](subscription/monitor_your_usage.md)
+* [Log volume and fair use](subscription/log_volume_and_fair_use.md)
 
-## Set up your workspace (Admin)
+## Set up your workspace (Admin) <a href="#admin" id="admin"></a>
 
-* [Workspace setup overview](workspace_setup_overview.md)
-* [Users and roles](users-and-roles.md)
-  * [Invite users](invite_users.md)
-  * [Manage users](manage_users.md)
-  * [Roles and permissions](roles_and_permissions.md)
-* [Manage API keys](manage_api_keys.md)
-* [Notifications](notifications.md)
-  * [Notification system overview](notification_system_overview.md)
-  * [Create a notification](create_a_notification.md)
-  * [Manage notifications](manage_notifications.md)
-  * [Notification examples](notification_examples.md)
+* [Workspace setup overview](admin/workspace_setup_overview.md)
+* [Users and roles](admin/users-and-roles/README.md)
+  * [Invite users](admin/users-and-roles/invite_users.md)
+  * [Manage users](admin/users-and-roles/manage_users.md)
+  * [Roles and permissions](admin/users-and-roles/roles_and_permissions.md)
+* [Manage API keys](admin/manage_api_keys.md)
+* [Notifications](admin/notifications/README.md)
+  * [Notification system overview](admin/notifications/notification_system_overview.md)
+  * [Create a notification](admin/notifications/create_a_notification.md)
+  * [Manage notifications](admin/notifications/manage_notifications.md)
+  * [Notification examples](admin/notifications/notification_examples.md)
 
 ## Quick starts
 
@@ -60,8 +60,8 @@
 * [Training offer overview](training_overview.md)
 * [Register for a training course](register_training.md)
 
-## Get help
+## Get help <a href="#help" id="help"></a>
 
-* [Roy AI assistant](ai_assistant.md)
-* [Support and resources](support_and_resources.md)
-* [Troubleshoot common issues](troubleshooting_common_issues.md)
+* [Roy AI assistant](help/ai_assistant.md)
+* [Support and resources](help/support_and_resources.md)
+* [Troubleshoot common issues](help/troubleshooting_common_issues.md)

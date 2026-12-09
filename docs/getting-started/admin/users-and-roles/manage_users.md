@@ -1,10 +1,18 @@
 ---
-title: "Manage users"
-description: "View, edit, deactivate, and remove user accounts in your Sekoia workspace."
-keywords: [users, manage, deactivate, delete, roles, admin, workspace, account management]
+title: Manage users
+keywords:
+  - users
+  - manage
+  - deactivate
+  - delete
+  - roles
+  - admin
+  - workspace
+  - account management
 audience: admin
 module: all
 type: task
+description: View, edit, deactivate, and remove user accounts in your Sekoia workspace.
 ---
 
 # Manage users
@@ -13,7 +21,7 @@ After your team has been invited to Sekoia, you may need to update user roles, d
 
 ## Before you begin
 
-- You must have the **Admin** role to manage users.
+* You must have the **Admin** role to manage users.
 
 ## View the user list
 
@@ -98,6 +106,6 @@ To enable this setting:
 
 ## Related links
 
-- [Invite users](invite_users.md): How to add new users to a workspace or community.
-- [Roles and permissions](roles_and_permissions.md): Overview of role types and permission levels.
-- [Secure your account](secure_your_account.md): How to reset a user's two-factor authentication.
+* [Invite users](invite_users.md): How to add new users to a workspace or community.
+* [Roles and permissions](roles_and_permissions.md): Overview of role types and permission levels.
+* [Secure your account](../../account/secure_your_account.md): How to reset a user's two-factor authentication.

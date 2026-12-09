@@ -55,7 +55,7 @@ If you have no existing rules, the listing page appears empty with a **+ Notific
    * **Webhook**: Enter the URL of your HTTP endpoint to receive a JSON payload.
 9. Click **Save**.
 
-Your rule is now active and appears in your personal notification list. ![Notification creation form with trigger, conditions, and email delivery options configured](.gitbook/assets/notification_form.png)
+Your rule is now active and appears in your personal notification list. ![Notification creation form with trigger, conditions, and email delivery options configured](../../.gitbook/assets/notification_form.png)
 
 ## Example: High-urgency alert on a production asset
 

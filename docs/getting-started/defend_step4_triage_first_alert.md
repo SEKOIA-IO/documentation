@@ -129,4 +129,4 @@ By default, the current alert is also rejected when the filter is created. The f
 ## Related links
 
 * [Step 5: Automate with playbooks](defend_step5_automate_with_playbooks.md): Set up automated enrichment and response workflows for your alerts.
-* [Notification system overview](notification_system_overview.md): Receive an email or Slack message when a high-urgency alert is raised.
+* [Notification system overview](admin/notifications/notification_system_overview.md): Receive an email or Slack message when a high-urgency alert is raised.

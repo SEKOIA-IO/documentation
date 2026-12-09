@@ -130,9 +130,9 @@ Use the **Up** and **Down** arrow keys to navigate filter options, **Enter** to 
 
 You can pin pages to favorites and reorder navigation sections to match your daily workflow.
 
-See [Customize your interface](customize_your_interface.md) for the step-by-step procedures.
+See [Customize your interface](account/customize_your_interface.md) for the step-by-step procedures.
 
 ## Related links
 
 * [Workspace and communities](workspace_and_communities.md): Explanation of the workspace and community structure and what each level controls.
-* [Customize your interface](customize_your_interface.md): Add pages to favorites, reorder menu sections, and configure table columns.
+* [Customize your interface](account/customize_your_interface.md): Add pages to favorites, reorder menu sections, and configure table columns.

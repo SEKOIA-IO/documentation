@@ -1,10 +1,21 @@
 ---
-title: "Invite users"
-description: "Add users to a Sekoia workspace or community by sending them an email invitation."
-keywords: [invite, users, workspace, community, email, onboarding, admin, sso, okta]
+title: Invite users
+keywords:
+  - invite
+  - users
+  - workspace
+  - community
+  - email
+  - onboarding
+  - admin
+  - sso
+  - okta
 audience: admin
 module: all
 type: task
+description: >-
+  Add users to a Sekoia workspace or community by sending them an email
+  invitation.
 ---
 
 # Invite users
@@ -13,8 +24,8 @@ To give a team member access to Sekoia, you send them an invitation from the wor
 
 ## Before you begin
 
-- You must have the **Admin** role to invite users.
-- Decide which community the user should join and which role they should receive. See [Roles and permissions](roles_and_permissions.md) if you need help choosing.
+* You must have the **Admin** role to invite users.
+* Decide which community the user should join and which role they should receive. See [Roles and permissions](roles_and_permissions.md) if you need help choosing.
 
 ## Invite a user by email
 
@@ -51,8 +62,8 @@ If your workspace uses SSO with Okta, you can configure Sekoia to automatically 
 
 When automatic creation is enabled:
 
-- A new user account is created on first login without requiring a manual invitation.
-- You can set the default role assigned to automatically created users.
+* A new user account is created on first login without requiring a manual invitation.
+* You can set the default role assigned to automatically created users.
 
 To configure this option, navigate to **Settings > Workspace > Security > SSO** and enable **Automatic user creation**.
 
@@ -60,6 +71,6 @@ See the SSO configuration guide for the full setup procedure.
 
 ## Related links
 
-- [Manage users](manage_users.md): How to edit roles, deactivate accounts, and remove users after they have been invited.
-- [Roles and permissions](roles_and_permissions.md): Overview of built-in and custom roles to help you choose the right access level.
-- [Workspace setup overview](workspace_setup_overview.md): Full admin checklist for configuring a workspace.
+* [Manage users](manage_users.md): How to edit roles, deactivate accounts, and remove users after they have been invited.
+* [Roles and permissions](roles_and_permissions.md): Overview of built-in and custom roles to help you choose the right access level.
+* [Workspace setup overview](../workspace_setup_overview.md): Full admin checklist for configuring a workspace.

@@ -1,10 +1,22 @@
 ---
-title: "Roles and permissions"
-description: "Roles in Sekoia control what each user can see and do within a workspace or community. This article explains the built-in roles, custom roles, and restricted roles available to administrators."
-keywords: [roles, permissions, analyst, admin, guest, custom role, restricted role, access control, user management]
+title: Roles and permissions
+keywords:
+  - roles
+  - permissions
+  - analyst
+  - admin
+  - guest
+  - custom role
+  - restricted role
+  - access control
+  - user management
 audience: admin
 module: all
 type: concept
+description: >-
+  Roles in Sekoia control what each user can see and do within a workspace or
+  community. This article explains the built-in roles, custom roles, and
+  restricted roles available to administrators.
 ---
 
 # Roles and permissions
@@ -15,22 +27,22 @@ Roles in Sekoia control what each user can see and do within a workspace or comm
 
 Every Sekoia community includes three built-in roles that cover the most common access patterns. Built-in roles cannot be modified.
 
-| Role | Access level | Typical users |
-|---|---|---|
-| **Guest** | Read-only access to platform data | External stakeholders, auditors, clients who need visibility but not interaction |
-| **Analyst** | Read and write access for security operations | SOC analysts, threat intelligence analysts, security engineers |
-| **Admin** | Full access including community management, user administration, and configuration | Security managers, platform administrators, MSSP (Managed Security Service Provider) operators |
+| Role        | Access level                                                                       | Typical users                                                                                  |
+| ----------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Guest**   | Read-only access to platform data                                                  | External stakeholders, auditors, clients who need visibility but not interaction               |
+| **Analyst** | Read and write access for security operations                                      | SOC analysts, threat intelligence analysts, security engineers                                 |
+| **Admin**   | Full access including community management, user administration, and configuration | Security managers, platform administrators, MSSP (Managed Security Service Provider) operators |
 
 ### What the Admin role can do
 
 The Admin role includes all Analyst permissions plus:
 
-- Invite and remove users
-- Assign and modify roles
-- Create and revoke API keys
-- Manage subscriptions and community settings
-- Reset user 2FA
-- Configure SSO and workspace security policies
+* Invite and remove users
+* Assign and modify roles
+* Create and revoke API keys
+* Manage subscriptions and community settings
+* Reset user 2FA
+* Configure SSO and workspace security policies
 
 {% hint style="success" %}
 **Least privilege principle**
@@ -44,15 +56,15 @@ If the built-in roles do not match your team's access requirements, administrato
 
 Custom roles are useful when you need:
 
-- A role with analyst-level access but without the ability to modify detection rules
-- A role restricted to viewing alerts and cases but not playbooks
-- A role for an external API integration with narrowly scoped permissions
+* A role with analyst-level access but without the ability to modify detection rules
+* A role restricted to viewing alerts and cases but not playbooks
+* A role for an external API integration with narrowly scoped permissions
 
 To create a custom role, navigate to **Settings > Workspace > Roles** and click the **+ Role** button.
 
 You can discover all available permissions from the same page. Permissions are grouped by feature area (Alerts, Rules, Playbooks, Users, etc.).
 
-Custom roles are available with Defend Advanced and Defend Prime. See the [Defend plan comparison](understand_your_subscription.md#defend-plan-comparison).
+Custom roles are available with Defend Advanced and Defend Prime. See the [Defend plan comparison](../../subscription/understand_your_subscription.md#defend-plan-comparison).
 
 ## Restricted roles
 
@@ -81,6 +93,6 @@ A user can hold multiple roles simultaneously. Their effective permissions are t
 
 ## Related links
 
-- [Invite users](invite_users.md): How to add users and assign roles during the invitation process.
-- [Manage users](manage_users.md): How to view and modify user access after onboarding.
-- [Workspace setup overview](workspace_setup_overview.md): Full checklist for configuring your workspace.
+* [Invite users](invite_users.md): How to add users and assign roles during the invitation process.
+* [Manage users](manage_users.md): How to view and modify user access after onboarding.
+* [Workspace setup overview](../workspace_setup_overview.md): Full checklist for configuring your workspace.

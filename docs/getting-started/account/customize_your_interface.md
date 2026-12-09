@@ -48,7 +48,7 @@ You can customize the appearance of the Sekoia interface from your profile setti
 
 Your appearance preferences are saved to your account and apply across your Sekoia sessions.
 
-![!Profile appearance settings showing theme, accent color, and contrast options](.gitbook/assets/settings_profile.png)
+![!Profile appearance settings showing theme, accent color, and contrast options](../.gitbook/assets/settings_profile.png)
 
 ## Reorder menu sections
 
@@ -60,7 +60,7 @@ To reorder a section:
 2. Drag it to the desired position in the menu.
 3. Release to place it in the new position.
 
-![!Navigation menu showing a section being moved by drag and drop](.gitbook/assets/reorder_menu_gif.gif)
+![!Navigation menu showing a section being moved by drag and drop](../.gitbook/assets/reorder_menu_gif.gif)
 
 ## Customize table columns
 
@@ -95,5 +95,5 @@ To set up or change your authentication configuration, see [Secure your account]
 
 ## Related links
 
-* [Navigate the platform](navigate_the_platform.md): How the navigation menu is structured and how to use filters.
+* [Navigate the platform](../navigate_the_platform.md): How the navigation menu is structured and how to use filters.
 * [Secure your account](secure_your_account.md): Enable two-factor authentication and manage your authentication settings.

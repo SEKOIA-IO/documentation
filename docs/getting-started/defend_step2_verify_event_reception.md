@@ -76,7 +76,7 @@ If your intake shows zero valid events after 30 minutes:
 | **Push**    | Confirm the intake key is deployed correctly on your data source. Verify that firewall or network rules allow outbound connections to the Sekoia intake endpoint.      |
 | **Pull**    | Open the **Connector log** tab on the intake detail page. Look for error messages that indicate an authentication failure or a connectivity issue with the source API. |
 
-For region-specific intake endpoint URLs, refer to [Log in for the first time](log_in_for_the_first_time.md).
+For region-specific intake endpoint URLs, refer to [Log in for the first time](account/log_in_for_the_first_time.md).
 
 ## Set up an intake monitoring notification
 
@@ -89,7 +89,7 @@ To receive an alert when your intake stops sending events:
 
 This ensures you are informed immediately if a critical data source goes silent.
 
-See: [Create a notification](create_a_notification.md) for the full procedure.
+See: [Create a notification](admin/notifications/create_a_notification.md) for the full procedure.
 
 ## Acceptable thresholds
 
@@ -103,5 +103,5 @@ If warning or invalid rates exceed these thresholds, review the technology-speci
 ## Related links
 
 * [Step 3: Activate detection rules](defend_step3_activate_detection_rules.md): Start enabling rules once your events are flowing correctly.
-* [Create a notification](create_a_notification.md): Set up alerts for intake monitoring and other triggers.
-* [Troubleshooting common issues](troubleshooting_common_issues.md): Solutions for connectivity and ingestion problems.
+* [Create a notification](admin/notifications/create_a_notification.md): Set up alerts for intake monitoring and other triggers.
+* [Troubleshooting common issues](help/troubleshooting_common_issues.md): Solutions for connectivity and ingestion problems.

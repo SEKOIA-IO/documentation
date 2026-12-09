@@ -148,13 +148,13 @@ Roy supports analysts during their daily work. It does not replace the investiga
 
 Your next step depends on your role and the products available in your workspace.
 
-| Role                        | Start here                                              | What you will do                                                                     |
-| --------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| **Defend analyst**          | Quick start: [Defend](defend.md)                        | Connect a data source, activate detection content, and investigate your first alerts |
-| **Intelligence analyst**    | Quick start: [Intelligence](intelligence.md)            | Search threat intelligence, explore reports, and create a feed                       |
-| **Reveal user**             | Quick start: [Reveal](reveal.md)                        | Explore assets, exposure, vulnerabilities, and attack paths                          |
-| **Elevate user**            | Quick start: [Elevate](elevate.md)                      | Configure agentic triage and review investigation verdicts                           |
-| **Workspace administrator** | [Workspace setup overview](workspace_setup_overview.md) | Configure your workspace, invite users, assign roles, and connect integrations       |
+| Role                        | Start here                                                    | What you will do                                                                     |
+| --------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Defend analyst**          | Quick start: [Defend](defend.md)                              | Connect a data source, activate detection content, and investigate your first alerts |
+| **Intelligence analyst**    | Quick start: [Intelligence](intelligence.md)                  | Search threat intelligence, explore reports, and create a feed                       |
+| **Reveal user**             | Quick start: [Reveal](reveal.md)                              | Explore assets, exposure, vulnerabilities, and attack paths                          |
+| **Elevate user**            | Quick start: [Elevate](elevate.md)                            | Configure agentic triage and review investigation verdicts                           |
+| **Workspace administrator** | [Workspace setup overview](admin/workspace_setup_overview.md) | Configure your workspace, invite users, assign roles, and connect integrations       |
 
 If you are new to Sekoia, start with the Workspace setup overview, then follow the quick start guide for the products available in your workspace.
 
@@ -197,7 +197,7 @@ The products available to you depend on your subscription and workspace configur
 ### Related links
 
 * [Workspace and communities](workspace_and_communities.md): Learn how Sekoia organizes your environment and what each level controls.
-* [Workspace setup overview:](workspace_setup_overview.md) Configure your workspace, invite users, assign roles, and prepare your integrations.
+* [Workspace setup overview:](admin/workspace_setup_overview.md) Configure your workspace, invite users, assign roles, and prepare your integrations.
 * [Glossary](glossary.md): Find definitions for key Sekoia, security operations, and cybersecurity terms.
 * [Quick start: Defend](defend.md): Connect a data source, activate detection content, and investigate your first alerts.
 * [Quick start: Intelligence](intelligence.md): Search threat intelligence, explore reports, and create a feed for your organization.

@@ -1,10 +1,21 @@
 ---
-title: "Support and resources"
-description: "Find support, training, and community resources to help you get the most out of Sekoia."
-keywords: [support, help, academy, training, community, status, changelog, contribution, documentation]
+title: Support and resources
+keywords:
+  - support
+  - help
+  - academy
+  - training
+  - community
+  - status
+  - changelog
+  - contribution
+  - documentation
 audience: all
 module: all
 type: reference
+description: >-
+  Find support, training, and community resources to help you get the most out
+  of Sekoia.
 ---
 
 # Support and resources
@@ -36,10 +47,10 @@ Access the support portal at [support.sekoia.io](https://support.sekoia.io).
 
 Use the support portal when:
 
-- You encounter a bug or unexpected platform behavior.
-- A technical issue prevents you from using the platform as expected.
-- You need to submit an improvement request to your TAM or CSM.
-- You need to escalate a technical issue affecting your operations.
+* You encounter a bug or unexpected platform behavior.
+* A technical issue prevents you from using the platform as expected.
+* You need to submit an improvement request to your TAM or CSM.
+* You need to escalate a technical issue affecting your operations.
 
 ### Status page
 
@@ -61,10 +72,10 @@ Access the Academy at [academy.sekoia.io](https://academy.sekoia.io).
 
 The Academy covers:
 
-- Platform navigation and first steps
-- Defend: intake configuration, rules activation, alert triage
-- Intelligence: database navigation, report reading, feed configuration
-- Advanced topics: playbook design, threat hunting, MITRE ATT&CK coverage analysis
+* Platform navigation and first steps
+* Defend: intake configuration, rules activation, alert triage
+* Intelligence: database navigation, report reading, feed configuration
+* Advanced topics: playbook design, threat hunting, MITRE ATT\&CK coverage analysis
 
 Each quick start guide in this documentation links to the corresponding Academy module.
 
@@ -100,5 +111,5 @@ The full documentation repository is available at [github.com/SEKOIA-IO/document
 
 ## Related links
 
-- [Troubleshooting common issues](troubleshooting_common_issues.md): First-level solutions for login, connectivity, and intake problems.
-- [Log in for the first time](log_in_for_the_first_time.md): Includes region URL reference if you cannot reach the login page.
+* [Troubleshooting common issues](troubleshooting_common_issues.md): First-level solutions for login, connectivity, and intake problems.
+* [Log in for the first time](../account/log_in_for_the_first_time.md): Includes region URL reference if you cannot reach the login page.

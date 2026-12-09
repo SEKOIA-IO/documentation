@@ -1,10 +1,20 @@
 ---
-title: "Secure your account"
-description: "Enable two-factor authentication, generate backup codes, and manage your account security settings in Sekoia."
-keywords: [2fa, two-factor authentication, mfa, security, backup codes, authenticator, password, account security]
+title: Secure your account
+keywords:
+  - 2fa
+  - two-factor authentication
+  - mfa
+  - security
+  - backup codes
+  - authenticator
+  - password
+  - account security
 audience: all
 module: all
 type: task
+description: >-
+  Enable two-factor authentication, generate backup codes, and manage your
+  account security settings in Sekoia.
 ---
 
 # Secure your account
@@ -17,7 +27,7 @@ Sekoia strongly recommends enabling 2FA for all accounts. Your administrator may
 
 ### Prerequisites
 
-- An authenticator app installed on your mobile device (such as Google Authenticator, Authy, or LastPass Authenticator)
+* An authenticator app installed on your mobile device (such as Google Authenticator, Authy, or LastPass Authenticator)
 
 ### Steps
 
@@ -111,10 +121,8 @@ The user receives an email notification informing them that their 2FA has been r
 If a user needs both their password and their 2FA reset at the same time, contact Sekoia support directly.
 {% endhint %}
 
-
-
 ## Related links
 
-- [Log in for the first time](log_in_for_the_first_time.md): How to accept your invitation and access the platform.
-- [Troubleshooting common issues](troubleshooting_common_issues.md): What to do if you are locked out of your account.
-- [Workspace setup overview](workspace_setup_overview.md): How administrators configure workspace-level security policies.
+* [Log in for the first time](log_in_for_the_first_time.md): How to accept your invitation and access the platform.
+* [Troubleshooting common issues](../help/troubleshooting_common_issues.md): What to do if you are locked out of your account.
+* [Workspace setup overview](../admin/workspace_setup_overview.md): How administrators configure workspace-level security policies.

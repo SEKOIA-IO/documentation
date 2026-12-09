@@ -85,4 +85,4 @@ For **pull intakes**, the intake is inactive by default. To start data collectio
 
 * [Step 2: Verify event reception](defend_step2_verify_event_reception.md): Confirm that logs are arriving and being parsed correctly.
 * [Integration catalog](https://docs.sekoia.com/integrations/categories): Technology-specific setup guides for each supported data source.
-* [Notification system overview](notification_system_overview.md): How to set up alerts when an intake stops receiving data.
+* [Notification system overview](admin/notifications/notification_system_overview.md): How to set up alerts when an intake stops receiving data.

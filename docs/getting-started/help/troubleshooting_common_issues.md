@@ -1,10 +1,21 @@
 ---
-title: "Troubleshoot common issues"
-description: "First-level solutions for the most common login, connectivity, and data ingestion issues in Sekoia."
-keywords: [troubleshooting, login, websocket, intake, no events, connectivity, 2fa, password, network]
+title: Troubleshoot common issues
+keywords:
+  - troubleshooting
+  - login
+  - websocket
+  - intake
+  - no events
+  - connectivity
+  - 2fa
+  - password
+  - network
 audience: all
 module: all
 type: task
+description: >-
+  First-level solutions for the most common login, connectivity, and data
+  ingestion issues in Sekoia.
 ---
 
 # Troubleshoot common issues
@@ -19,7 +30,7 @@ This article covers the most common issues you may encounter when using Sekoia a
 
 **What to do:**
 
-1. Verify your region URL with your administrator. Each Sekoia region has a different app URL (see [Log in for the first time](log_in_for_the_first_time.md) for the full table).
+1. Verify your region URL with your administrator. Each Sekoia region has a different app URL (see [Log in for the first time](../account/log_in_for_the_first_time.md) for the full table).
 2. Try accessing the URL directly in your browser instead of using a saved bookmark.
 3. Check that your network does not block access to `*.sekoia.io`.
 
@@ -41,8 +52,7 @@ If your workspace uses Single Sign-On (SSO), your login URL may differ from the 
 {% hint style="info" %}
 **First-time access and SSO**
 
-If you have never logged in before, password reset will not work. Use the invitation link from your welcome email to activate your account first.
-Password reset is not available for users who log in using Single Sign-On (SSO). Contact your IT administrator to reset your SSO credentials.
+If you have never logged in before, password reset will not work. Use the invitation link from your welcome email to activate your account first. Password reset is not available for users who log in using Single Sign-On (SSO). Contact your IT administrator to reset your SSO credentials.
 {% endhint %}
 
 ### Your two-factor authentication code is not accepted
@@ -55,7 +65,7 @@ Password reset is not available for users who log in using Single Sign-On (SSO).
 2. Wait for your authenticator app to generate a new code before trying again.
 3. If the problem persists, contact your workspace administrator and ask them to reset your 2FA.
 
-See: [Secure your account](secure_your_account.md) for the administrator reset procedure.
+See: [Secure your account](../account/secure_your_account.md) for the administrator reset procedure.
 
 ### Your account has been deactivated
 
@@ -74,11 +84,12 @@ Contact your workspace administrator. They can reactivate your account from **Se
 **What to do:**
 
 1. Contact your network administrator and ask them to verify that WebSocket connections are permitted to `wss://app.sekoia.io/live`.
-2. If the problem persists, collect a network log (HAR file) for investigation and attach it to your support ticket:
-    - For Google Chrome, follow the [Chrome HAR capture instructions](https://support.google.com/admanager/answer/10358597).
-    - For Mozilla Firefox, use the Network Monitor in DevTools: open DevTools (F12), go to the **Network** tab, reproduce the issue, right-click any request, and select **Save All as HAR**.
-    - For Microsoft Edge, follow the [Edge network log instructions](https://learn.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/network/reference).
-    - For other browsers, refer to your browser vendor's documentation for capturing a HAR file.
+2.  If the problem persists, collect a network log (HAR file) for investigation and attach it to your support ticket:
+
+    * For Google Chrome, follow the [Chrome HAR capture instructions](https://support.google.com/admanager/answer/10358597).
+    * For Mozilla Firefox, use the Network Monitor in DevTools: open DevTools (F12), go to the **Network** tab, reproduce the issue, right-click any request, and select **Save All as HAR**.
+    * For Microsoft Edge, follow the [Edge network log instructions](https://learn.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/network/reference).
+    * For other browsers, refer to your browser vendor's documentation for capturing a HAR file.
 
     Open a support ticket at [support.sekoia.io](https://support.sekoia.io) and attach the log file.
 
@@ -88,9 +99,9 @@ Contact your workspace administrator. They can reactivate your account from **Se
 
 **What to do:**
 
-- Reduce your request frequency to fewer than 5 requests per second.
-- If your script encounters two 4XX or 5XX errors within 10 seconds, add a pause before retrying.
-- If multiple users share a VPN exit point, coordinate API usage to stay within collective limits.
+* Reduce your request frequency to fewer than 5 requests per second.
+* If your script encounters two 4XX or 5XX errors within 10 seconds, add a pause before retrying.
+* If multiple users share a VPN exit point, coordinate API usage to stay within collective limits.
 
 ## Intake and event ingestion issues
 
@@ -98,10 +109,10 @@ Contact your workspace administrator. They can reactivate your account from **Se
 
 **What to do:**
 
-| Intake type | Check |
-|---|---|
-| **Push** | Verify the intake key is correctly deployed in your data source configuration. Confirm your firewall permits outbound connections to the Sekoia intake endpoint for your region. |
-| **Pull** | Open the intake detail page and check the **Connector log** tab for error messages. Look for authentication failures or API connectivity errors. Verify the credentials you entered during intake setup are correct. |
+| Intake type | Check                                                                                                                                                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Push**    | Verify the intake key is correctly deployed in your data source configuration. Confirm your firewall permits outbound connections to the Sekoia intake endpoint for your region.                                     |
+| **Pull**    | Open the intake detail page and check the **Connector log** tab for error messages. Look for authentication failures or API connectivity errors. Verify the credentials you entered during intake setup are correct. |
 
 Allow up to 30 minutes after configuration before concluding that no events are arriving.
 
@@ -111,7 +122,7 @@ Allow up to 30 minutes after configuration before concluding that no events are 
 If you are using the Sekoia.io Forwarder to send events, consult the [Forwarder troubleshooting guide](https://docs.sekoia.com/integrations/ingestion_methods/syslog/sekoiaio_forwarder) for specific diagnostic steps.
 {% endhint %}
 
-See: [Verify event reception](defend_step2_verify_event_reception.md) for the full verification procedure.
+See: [Verify event reception](../defend_step2_verify_event_reception.md) for the full verification procedure.
 
 ### Your intake shows a high rate of warning or invalid events
 
@@ -133,12 +144,12 @@ In the intake documentation for your technology, the **Raw event** section shows
 
 If none of the steps above resolve your issue, contact the Sekoia support team:
 
-- Open a ticket at [support.sekoia.io](https://support.sekoia.io).
-- Include your workspace name, the region, the affected feature, and a description of the steps you already tried.
+* Open a ticket at [support.sekoia.io](https://support.sekoia.io).
+* Include your workspace name, the region, the affected feature, and a description of the steps you already tried.
 
 ## Related links
 
-- [Support and resources](support_and_resources.md): Full list of support and learning resources.
-- [Log in for the first time](log_in_for_the_first_time.md): Region URL reference and invitation troubleshooting.
-- [Secure your account](secure_your_account.md): 2FA reset procedure for administrators.
-- [Verify event reception](defend_step2_verify_event_reception.md): Intake health checks and monitoring setup.
+* [Support and resources](support_and_resources.md): Full list of support and learning resources.
+* [Log in for the first time](../account/log_in_for_the_first_time.md): Region URL reference and invitation troubleshooting.
+* [Secure your account](../account/secure_your_account.md): 2FA reset procedure for administrators.
+* [Verify event reception](../defend_step2_verify_event_reception.md): Intake health checks and monitoring setup.
