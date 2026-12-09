@@ -25,9 +25,6 @@ global:
     endpoint: "${env.STORAGE_S3_ENDPOINT}"
     access_key: "${env.STORAGE_S3_ACCESS_KEY}"
     secret_key: "${env.STORAGE_S3_SECRET_KEY}"
-  version:
-    platform:
-      version: "v1.0.2"
   logging:
     file: /opt/sekoia/logs/self-hosted-controller.log
 
@@ -186,11 +183,9 @@ The following optional fields adjust how the platform reaches the storage:
 | `global.platform_storage.force_path_style_access` | `true` to send path-style requests, so bucket names do not need DNS records. Set it to `false` only when your storage requires virtual-hosted-style requests. | `true` |
 | `modules.platform_configuration.config.quickwit.searcher.s3_max_get_object_connections` | Maximum number of concurrent S3 GET connections of each ExaLog searcher. Lower it to limit the load that searches put on the storage. The limit applies to each searcher, so the total grows with the number of searchers, set in `quickwit.searcher.replicaCount`. | `1024` |
 
-### Release
+### Platform release
 
-| Field | Description |
-| :--- | :--- |
-| `global.version.platform.version` | Sekoia Self-Hosted release to deploy. Set it to `v1.0.2`, the latest patch release of 1.0. |
+The SHC image supplies the platform release version. Use the SHC image and release files from the same archive. Do not set `global.version.platform.version` in your site configuration; remove this override from configurations created with an earlier SHC.
 
 ### Kubernetes node access
 

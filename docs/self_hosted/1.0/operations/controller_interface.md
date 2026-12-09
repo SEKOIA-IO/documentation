@@ -63,6 +63,7 @@ The Controller tab pairs a log panel with a command input. It accepts the same c
 | `exec <Module> --set KEY=VALUE` | Execute a module with runtime configuration overrides. |
 | `list` | List the available modules. |
 | `help [<Module>]` | Show the top-level command overview, or the runtime overrides a module accepts. |
+| `version` | Display the Self-Hosted Controller version embedded in the image. |
 | `config help [prefix]` | Show the configuration reference. |
 | `config show [prefix]` | Render the resolved configuration as YAML, with every secret in clear. |
 | `quit` or `exit` | Close the interface. |

@@ -1,8 +1,8 @@
 # Apply a patch release
 
-A patch release fixes issues in a minor version of Sekoia Self-Hosted, for example 1.0.2 for 1.0. To apply it to an installed platform, you extract its archive, load its self-hosted-controller (SHC), set the new release in `config.yml`, and run `Install`.
+A patch release fixes issues in a minor version of Sekoia Self-Hosted, for example 1.0.2 for 1.0. To apply it to an installed platform, you extract its archive, load its self-hosted-controller (SHC), and run `Install` with that image.
 
-This procedure applies to every patch release of 1.0, from any earlier patch release of 1.0. A patch release adds no feature, configuration key, or CLI command: your `config.yml` stays valid, and the procedures of this documentation stay the same. The [release notes](/self_hosted/1.0/release_notes.md#patch-releases) list the fixes and the updated components of each patch release.
+This procedure applies to every patch release of 1.0, from any earlier patch release of 1.0. The SHC image supplies the release version. If `config.yml` sets `global.version.platform.version`, remove that override before using the new image. The [release notes](/self_hosted/1.0/release_notes.md#patch-releases) list the fixes and the updated components of each patch release.
 
 !!! warning "Plan a maintenance window: Install restarts K3s"
     `Install` runs every stage of the installation again. It restarts the K3s service on the nodes where the K3s files changed, restarts the secret operator of the platform, and redeploys the components updated by the patch release. See [Apply a configuration change](/self_hosted/1.0/operations/apply_configuration_change.md).
@@ -32,28 +32,21 @@ This procedure applies to every patch release of 1.0, from any earlier patch rel
 4. Load the SHC image of the new release and tag it `v1.0`. Follow [Step 3: Load the self-hosted-controller (SHC) Docker image](/self_hosted/1.0/deployment/deployment_guide.md#step-3-load-the-self-hosted-controller-shc-docker-image).
 
     !!! warning "Load the new SHC before you run Install"
-        Each SHC only accepts the releases it supports. The SHC of an earlier patch release rejects the new release with an `UnsupportedReleaseError`.
+        Each SHC image is tied to the release in its archive. Load the image from the new release before running checks or installation.
 
     The `v1.0` tag moves to the new image, so the execution script `run-shc.sh` stays unchanged. To confirm, run `docker images sekoialab/self-hosted-controller-cli`: the `v1.0` tag has the same image ID as the image that you loaded.
 
-5. Copy the current configuration for the target release and point `SEKOIA_CONFIG_FILE` to that copy. Set the target version:
+5. Copy the current configuration for the new run and point `SEKOIA_CONFIG_FILE` to that copy. Remove `global.version.platform.version` if it is present; the SHC image supplies the release version.
 
-    ```yaml
-    global:
-      version:
-        platform:
-          version: "v1.0.2"
-    ```
-
-6. Start the SHC so that it reads the new value, then validate the configuration:
+6. Start the SHC, confirm it reports the release you loaded, then validate the configuration:
 
     ```bash
     exec CheckLocalConfig
     exec CheckVersion
-    config show global.version.platform.version
+    ./run-shc.sh version
     ```
 
-    In the interactive interface, quit the interface and open it again after you edit `config.yml`. In one-shot CLI mode, each `./run-shc.sh <command>` reads the current file.
+    In the interactive interface, quit the interface and open it again after you edit `config.yml`. In one-shot CLI mode, each `./run-shc.sh <command>` reads the current file. The `version` command reports the version embedded in the SHC image.
 
 7. To apply the release, run:
 

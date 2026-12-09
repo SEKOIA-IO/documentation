@@ -15,7 +15,7 @@ This page describes the general procedure, for example for a new SMTP server, a 
 - The platform is installed and healthy: `exec Diagnostic` reports `OK` for every check. Fix the current issues first, so that a failure of the run has one cause.
 - You run the SHC from the orchestration node, with the execution script and the environment variables described in [Deploy the platform](/self_hosted/1.0/deployment/deployment_guide.md#step-4-create-the-execution-script).
 - For a run of `Install`, the release files and the security content bundles are still extracted in `$SEKOIA_LOCAL_DIR`, or the online mode credentials are set. `Install` validates the release files again. It also publishes the images, the charts, and the bundles again.
-- `global.version.platform.version` keeps its current value. To apply a patch release, follow [Apply a patch release](/self_hosted/1.0/operations/apply_patch_release.md).
+- Keep using the SHC image for the installed platform release. To apply a patch release, load the image from the new release archive and follow [Apply a patch release](/self_hosted/1.0/operations/apply_patch_release.md).
 - No other SHC session is installing or updating the platform. See [Interrupted Helm operations](/self_hosted/1.0/deployment/deployment_process.md#interrupted-helm-operations).
 
 ## Change worker replica counts

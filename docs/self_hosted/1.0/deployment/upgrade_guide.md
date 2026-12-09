@@ -16,7 +16,7 @@ To change major, first complete the current major's last minor successfully, the
     export SEKOIA_CONFIG_FILE="$HOME/config-v1.1.0.yaml"
     ```
 
-3. In the new file, set `global.version.platform.version` to the target release (`v1.1.0` here) and apply any configuration changes required by its release notes.
+3. In the new file, remove `global.version.platform.version` if the current configuration sets it. The SHC image from the target release archive supplies the platform version. Apply any configuration changes required by the release notes.
 
     Keep the same site, node addresses, storage, Git repository, branch, and history directory. Preserve inherited files and their container mounts.
 
@@ -25,7 +25,7 @@ To change major, first complete the current major's last minor successfully, the
 !!! warning "One SHC instance per environment"
     Confirm that the previous SHC process and installer job have stopped before starting another run.
 
-Load your credentials as for installation, then check the target and run the upgrade:
+Load your credentials as for installation, then check the target version and run the upgrade:
 
 ```bash
 ./run-shc.sh exec CheckVersion
@@ -33,15 +33,15 @@ Load your credentials as for installation, then check the target and run the upg
 ./run-shc.sh exec VersionsHistory
 ```
 
-Confirm that the target reports `success`, then complete [Post-deployment validation](/self_hosted/1.0/deployment/deployment_guide.md#post-deployment-validation).
+Confirm that the target version reports `success`, then complete [Post-deployment validation](/self_hosted/1.0/deployment/deployment_guide.md#post-deployment-validation).
 
 ## Diagnose and retry
 
 Run `./run-shc.sh exec VersionsHistory --last-run --verbose` to identify the failed step of the latest attempt. Read the local SHC log or `upgrade-v1.1.0.log` for the full error and step output; these logs are not stored in Git.
 
-If `CheckVersion` refuses the target, read the command output or local SHC log for the reason. No installation attempt is recorded.
+If `CheckVersion` refuses the target version, read the command output or local SHC log for the reason. No installation attempt is recorded.
 
-Fix the cause and retry `Install` with the target configuration. A `check_failed` attempt leaves the minimum version unchanged. A `failed` attempt keeps the target as the minimum: retry it or a newer patch of the same minor. You can advance to the next minor only after a run of the current minor reports `success`.
+Fix the cause and retry `Install` with the configuration for the target version. A `check_failed` attempt leaves the minimum version unchanged. A `failed` attempt keeps the target version as the minimum: retry it or a newer patch of the same minor. You can advance to the next minor only after a run of the current minor reports `success`.
 
 If the run remains `pending` or `in_progress` after an interruption, follow [Recover an interrupted installation](/self_hosted/1.0/troubleshooting/debug_tool.md#recover-an-interrupted-installation) before retrying.
 

@@ -32,9 +32,8 @@ The check reports:
 
 ??? example "Example failure output"
     ```text
-    Missing required config description=Platform release version to deploy key=global.version.platform.version
     Format mismatch expected_format=^[a-zA-Z0-9][a-zA-Z0-9\-\.]*(:\d+)?$ key=utils.oci_registry.host
-    Configuration validation failed: 2 error(s) found. Missing required configuration: global.version.platform.version (Platform release version to deploy).
+    Configuration validation failed: 1 error(s) found.
     ```
 
 Each error names the configuration key and the expected format. It never displays the rejected value.
@@ -229,13 +228,13 @@ exec CheckKubernetesCluster
 
 ### CheckLocalReleaseFiles
 
-Verifies that the platform release directory, `<global.version.platform.path>/<global.version.platform.version>`, exists on the orchestration node and is not empty. The command does not check the content of the directory or the security content bundles.
+Verifies that the platform release directory exists and is not empty, then checks that its `manifest.yaml` declares the release selected by the SHC image. It does not check that every archive listed in the manifest is present or validate the security content bundles.
 
 ```bash
 exec CheckLocalReleaseFiles
 ```
 
-**What to do after a failure:** In online mode, run `DownloadReleaseFiles` first: the release directory does not exist until the download completes, and `Install` runs the download before this check. In air-gapped mode, confirm that the release archive was fully extracted and that `global.version.platform.path` points to the correct directory.
+**What to do after a failure:** In online mode, run `DownloadReleaseFiles` first: the release directory does not exist until the download completes, and `Install` runs the download before this check. In air-gapped mode, confirm that the release archive matching the loaded SHC image was fully extracted under `global.version.platform.path`. A missing or mismatched manifest means the archive and SHC image do not match.
 
 !!! note "Missing security content bundles"
     A missing or unreadable bundle in `data/<TYPE>/` does not fail the checks. `PushDataBundles` reports it as a warning and skips it, and the platform keeps the content version shipped with the release. Look for these warnings in the `push` stage output.
@@ -441,7 +440,7 @@ The history includes the validated configuration used for each run. Fields decla
 | :--- | :--- | :--- |
 | `pending` | Checks and preparation are running. | Minimum unchanged. |
 | `check_failed` | A check or preparation step failed before deployment. | Minimum unchanged. |
-| `in_progress` | Deployment has started. | Target becomes the minimum; blocks other installations. |
+| `in_progress` | Deployment has started. | Target version becomes the minimum; blocks other installations. |
 | `failed` | Deployment started but the workflow failed. | Minimum retained; this run does not complete the minor. |
 | `success` | The workflow and any post-install hooks completed. | Minimum retained; allows the next permitted upgrade. |
 
@@ -466,7 +465,7 @@ This changes only Git history and also works if `CheckVersion` fails or the hist
     Stop the original SHC process and installer job before resetting. The reset changes only the Git record.
 
 1. Run `exec VersionsHistory --verbose` and identify the interrupted attempt.
-2. Set `global.version.platform.version` to that attempt's version and reload the SHC.
+2. Load the SHC image used by the interrupted attempt and remove any explicit release override from the site configuration. The image supplies the version that `CheckVersion --reset` uses to select the attempt.
 3. Run `exec CheckVersion --reset`: `pending` becomes `check_failed`; `in_progress` becomes `failed`.
 4. Fix the cause and retry the original `Install` or `PlatformInstallation` command. The version rules above still apply.
 
