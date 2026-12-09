@@ -1,5 +1,5 @@
 
-### Raw Events Samples
+### Raw Events Samples { data-search-exclude }
 
 In this section, you will find examples of raw logs as generated natively by the source. These examples are provided to help integrators understand the data format before ingestion into Sekoia.io. It is crucial for setting up the correct parsing stages and ensuring that all relevant information is captured.
 
@@ -54,7 +54,7 @@ In this section, you will find examples of raw logs as generated natively by the
 
     ```json
 	{
-        "insertId": "17ahw8eg29q74y6",
+        "insertId": "test-insert-id-001",
         "jsonPayload": {
             "reportingComponent": "",
             "reason": "Pulling",
@@ -94,16 +94,16 @@ In this section, you will find examples of raw logs as generated natively by the
                         "time": "2022-06-01T14:05:30Z"
                     }
                 ],
-                "uid": "658b3d26-ed26-4d32-a5b4-3bb87bdefa99",
-                "name": "kube-dns-56494768b7-544n6.16f48435f72a4bd9"
+                "uid": "33333333-3333-3333-3333-333333333333",
+                "name": "kube-dns-1111111111-aaaaa.1111111111111111"
             },
             "involvedObject": {
                 "resourceVersion": "6551",
                 "namespace": "kube-system",
                 "fieldPath": "spec.containers{prometheus-to-sd}",
                 "apiVersion": "v1",
-                "name": "kube-dns-56494768b7-544n6",
-                "uid": "52017f74-5157-4788-a62e-b83c4eac4acf",
+                "name": "kube-dns-1111111111-aaaaa",
+                "uid": "22222222-2222-2222-2222-222222222222",
                 "kind": "Pod"
             }
         },
@@ -113,7 +113,7 @@ In this section, you will find examples of raw logs as generated natively by the
                 "location": "europe-west1-c",
                 "namespace_name": "kube-system",
                 "cluster_name": "cluster-1",
-                "pod_name": "kube-dns-56494768b7-544n6",
+                "pod_name": "kube-dns-1111111111-aaaaa",
                 "project_id": "my-project"
             }
         },
@@ -131,7 +131,7 @@ In this section, you will find examples of raw logs as generated natively by the
 
     ```json
 	{
-        "insertId": "17ahw8eg29q74yc",
+        "insertId": "test-insert-id-002",
         "jsonPayload": {
             "eventTime": null,
             "reportingInstance": "",
@@ -141,7 +141,7 @@ In this section, you will find examples of raw logs as generated natively by the
                 "resourceVersion": "960",
                 "name": "host.example.com",
                 "namespace": "kube-system",
-                "uid": "828b8cd3-1eec-4093-95fb-907ebeab0efa",
+                "uid": "66666666-6666-6666-6666-666666666666",
                 "creationTimestamp": "2022-06-01T14:05:33Z",
                 "managedFields": [
                     {
@@ -173,7 +173,7 @@ In this section, you will find examples of raw logs as generated natively by the
             },
             "involvedObject": {
                 "apiVersion": "v1",
-                "uid": "75cc3b54-2a5f-42fa-8dd9-1669695113cd",
+                "uid": "44444444-4444-4444-4444-444444444444",
                 "kind": "Endpoints",
                 "namespace": "kube-system",
                 "resourceVersion": "7416",
@@ -203,16 +203,16 @@ In this section, you will find examples of raw logs as generated natively by the
 
     ```json
 	{
-        "insertId": "17ahw8eg29q74yb",
+        "insertId": "test-insert-id-003",
         "jsonPayload": {
             "involvedObject": {
                 "namespace": "kube-system",
-                "uid": "52017f74-5157-4788-a62e-b83c4eac4acf",
+                "uid": "22222222-2222-2222-2222-222222222222",
                 "kind": "Pod",
                 "resourceVersion": "6551",
                 "fieldPath": "spec.containers{prometheus-to-sd}",
                 "apiVersion": "v1",
-                "name": "kube-dns-56494768b7-544n6"
+                "name": "kube-dns-1111111111-aaaaa"
             },
             "kind": "Event",
             "apiVersion": "v1",
@@ -243,9 +243,9 @@ In this section, you will find examples of raw logs as generated natively by the
                 ],
                 "namespace": "kube-system",
                 "creationTimestamp": "2022-06-01T14:05:32Z",
-                "name": "kube-dns-56494768b7-544n6.16f48436899e3f4a",
+                "name": "kube-dns-1111111111-aaaaa.2222222222222222",
                 "resourceVersion": "959",
-                "uid": "2836bb34-8703-4475-a7d8-5cf0ec2232f8"
+                "uid": "11111111-1111-1111-1111-111111111111"
             },
             "message": "Created container prometheus-to-sd",
             "reason": "Created",
@@ -262,11 +262,87 @@ In this section, you will find examples of raw logs as generated natively by the
                 "project_id": "my-project",
                 "namespace_name": "kube-system",
                 "cluster_name": "cluster-1",
-                "pod_name": "kube-dns-56494768b7-544n6",
+                "pod_name": "kube-dns-1111111111-aaaaa",
                 "location": "europe-west1-c"
             }
         },
         "timestamp": "2022-06-01T14:05:32Z",
+        "severity": "INFO",
+        "logName": "User1",
+        "receiveTimestamp": "2022-06-01T14:05:39.683992581Z"
+    }
+    ```
+
+
+
+=== "gke_log_id_event_scheduled"
+
+
+    ```json
+	{
+        "insertId": "test-insert-id-001",
+        "jsonPayload": {
+            "reportingComponent": "default-scheduler",
+            "reason": "Scheduled",
+            "eventTime": null,
+            "reportingInstance": "",
+            "kind": "Event",
+            "message": "Successfully assigned kube-system/kube-dns-1111111111-aaaaa to host.example.com",
+            "apiVersion": "v1",
+            "type": "Normal",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "metadata": {
+                "resourceVersion": "954",
+                "creationTimestamp": "2022-06-01T14:05:30Z",
+                "namespace": "kube-system",
+                "managedFields": [
+                    {
+                        "manager": "kubelet",
+                        "apiVersion": "v1",
+                        "fieldsV1": {
+                            "f:message": {},
+                            "f:involvedObject": {},
+                            "f:lastTimestamp": {},
+                            "f:source": {
+                                "f:host": {},
+                                "f:component": {}
+                            },
+                            "f:type": {},
+                            "f:reason": {},
+                            "f:count": {},
+                            "f:firstTimestamp": {}
+                        },
+                        "operation": "Update",
+                        "fieldsType": "FieldsV1",
+                        "time": "2022-06-01T14:05:30Z"
+                    }
+                ],
+                "uid": "33333333-3333-3333-3333-333333333333",
+                "name": "kube-dns-1111111111-aaaaa.1111111111111111"
+            },
+            "involvedObject": {
+                "resourceVersion": "6551",
+                "namespace": "kube-system",
+                "fieldPath": "spec.containers{prometheus-to-sd}",
+                "apiVersion": "v1",
+                "name": "kube-dns-1111111111-aaaaa",
+                "uid": "22222222-2222-2222-2222-222222222222",
+                "kind": "Pod"
+            }
+        },
+        "resource": {
+            "type": "k8s_pod",
+            "labels": {
+                "location": "europe-west1-c",
+                "namespace_name": "kube-system",
+                "cluster_name": "cluster-1",
+                "pod_name": "kube-dns-1111111111-aaaaa",
+                "project_id": "my-project"
+            }
+        },
+        "timestamp": "2022-06-01T14:05:30Z",
         "severity": "INFO",
         "logName": "User1",
         "receiveTimestamp": "2022-06-01T14:05:39.683992581Z"
@@ -280,7 +356,7 @@ In this section, you will find examples of raw logs as generated natively by the
 
     ```json
 	{
-        "insertId": "32ez47f5wz17i",
+        "insertId": "test-insert-id-004",
         "jsonPayload": {
             "apiVersion": "v1",
             "eventTime": null,
@@ -315,10 +391,10 @@ In this section, you will find examples of raw logs as generated natively by the
                         "time": "2022-06-15T01:55:51Z"
                     }
                 ],
-                "name": "gke-cluster-1-default-pool-eb66079e-k3zf.16f8813a8514b8c0",
+                "name": "gke-cluster-1-default-pool-11111111-aaaa.3333333333333333",
                 "namespace": "default",
                 "resourceVersion": "894",
-                "uid": "7e26b736-331a-4896-961f-96688918ba7e"
+                "uid": "55555555-5555-5555-5555-555555555555"
             },
             "reason": "NodeSysctlChange",
             "reportingComponent": "",

@@ -1,0 +1,101 @@
+# docs.sekoia.com migration: MkDocs Material -> GitBook
+
+## Context
+
+- Current source: MkDocs Material (`mkdocs.yml`, nav, mkdocs-redirects plugin, includes
+  `{!_shared_content/...!}`, symlinks to `_shared_content`).
+- `main` keeps feeding the production MkDocs site until the cutover.
+- The Integrations team works on `gitbook-migration-tooling`, scope `docs/integration/`.
+  NEVER modify `docs/integration/` or `_shared_content/integration/` without asking me.
+- `gitbook` branch: connected to GitBook through Git Sync. The structure (renames, page order,
+  SUMMARY.md) is driven FROM GITBOOK. Planned example: `xdr` renamed to `defend`.
+
+## Mandatory rules
+
+- Always `git pull` the `gitbook` branch before doing anything: GitBook pushes its own commits there.
+- Do not move or rename files locally on `gitbook` unless explicitly asked, and only when no change
+  request is open in GitBook. Never rename the README.md files of parent pages: this is GitBook's
+  convention, and their URL uses the folder name.
+- Never edit or remove the `<a href="#..." id="..."></a>` anchors on group headings in SUMMARY.md:
+  they hold the group slugs set in GitBook, which are part of the published URLs.
+  GitBook may also move files (pages with children become `<folder>/README.md`): this is expected.
+- Never convert syntax by hand: use `scripts/convert_mkdocs.py`.
+- Do not modify the content between `<!-- include:... -->` and `<!-- endinclude:... -->`:
+  it is regenerated from `_shared_content` on every sync.
+- Always run without `--write` first, show me the result, wait for my approval.
+- Everything pushed to GitHub is in English: branches, commit messages, PRs, issues, scripts.
+
+## Commands
+
+- First conversion (once only): `scripts/prepare_gitbook_branch.sh`
+- Regular sync: `scripts/sync_from_branch.sh main` then `scripts/sync_from_branch.sh gitbook-migration-tooling`
+  (no `git merge`: changes are converted, then applied by `scripts/port_changes.py`).
+  On conflict (exit code 2): resolve the `<<<<<<<` markers, then `FINISH=1 scripts/sync_from_branch.sh <source>`.
+  NEVER run the normal sync again before running FINISH.
+  The sync from `main` never ports the Integrations content (`docs/integration/`,
+  `_shared_content/integration/`, `docs/assets/integration/`): it reaches `gitbook` through the
+  Integrations generators and branch only (`SKIP` variable of `sync_from_branch.sh`).
+  A daily GitHub workflow on `main` (`sync-gitbook.yml`) runs the sync from `main` and opens or
+  comments on the `gitbook-sync` issue when a conflict or a manual action needs me.
+  An issue that reports a manual update (`manual:` line: the source of a page listed in
+  `migration/detached_includes.tsv` changed on main) stays open after clean syncs: close it by
+  hand once the page is updated in GitBook.
+  New pages ported from main are renamed to lowercase with hyphens by the sync; this is a standing request.
+
+On a sync conflict: explain each conflict to me file by file and propose a resolution.
+Default rule: structure and location = `gitbook` version; text = source version.
+
+## Cutover steps
+
+### Before the freeze
+
+- All open PRs on `main` are merged or closed.
+- The Integrations content is merged into `gitbook` (converted pages, `action_library`, SUMMARY.md)
+  and their generators point to `gitbook`.
+- The GitBook equivalent of the UUID redirects (`plugins/integration_by_uuid.py`) is ready.
+
+### At the freeze (no more merges on `main` from then on)
+
+1. `git fetch`, then put the `mkdocs-final` tag on `origin/main` and push it:
+   `git fetch origin && git tag mkdocs-final origin/main && git push origin mkdocs-final`.
+2. Last sync: `scripts/sync_from_branch.sh main`, then the Integrations generators.
+3. `python3 scripts/check_links.py`: zero everywhere.
+4. `python3 scripts/export_redirects.py`, then import `migration/redirects.csv` into the GitBook site
+   redirects (together with the Integrations-specific redirects).
+5. `python3 scripts/check_urls.py --sitemap https://docs.sekoia.com/sitemap.xml --new-base <GitBook site URL> --extra migration/redirects.csv`:
+   zero failures.
+
+### Cutover day
+
+6. Disable the MkDocs deployment workflow on `main` (GitHub > Actions > Disable workflow),
+   then the `main` → `gitbook` sync workflow.
+7. Point docs.sekoia.com to the GitBook site (custom domain).
+8. `git checkout gitbook && git merge -s ours main`, then bring `main` to `gitbook`
+   (`git checkout main && git merge --ff-only gitbook`, or a `gitbook` → `main` PR) and push.
+9. Check that no change request is open in GitBook, then reconnect each space to the `main` branch.
+10. Run `check_urls.py` again with `--new-base https://docs.sekoia.com`.
+
+### After the cutover
+
+- Port late PRs with `scripts/port_changes.py`, then open a new PR.
+- Remove what is no longer used: `_shared_content/` (except what the Integrations generators still
+  use), `docs/assets/`, `plugins/`, `lib/openapi-viewer/` and `mise.toml` (with the API team),
+  then archive `migration/` and the migration scripts.
+- Rewrite `README.md` as a GitBook contribution guide.
+- Delete the `gitbook` branch once the spaces are reconnected to `main`.
+
+## Generated content (never edit in GitBook or by hand)
+
+- `docs/integration/` (intakes, from SEKOIA-IO/intake-formats)
+- Asset connectors (from SEKOIA-IO/automation-module)
+- `integration/action_library/` (playbook library, ~100 pages: lives in Integrations;
+  the Defend copy was removed during the section split and its URLs redirected)
+- The included block in `built_in_detection_rules.md` (detection rules)
+Any change to these pages must go through the Integrations team's generators.
+
+## GitBook syntax produced
+
+- `!!!` -> `{% hint style="info|success|warning|danger" %}` ... `{% endhint %}`
+- `???` -> `<details><summary>...</summary>` ... `</details>`
+- `===` -> `{% tabs %}{% tab title="..." %}` ... `{% endtab %}{% endtabs %}`
+- Internal links: relative, to the `.md` file.

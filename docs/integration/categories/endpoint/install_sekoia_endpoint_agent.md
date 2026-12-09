@@ -154,30 +154,35 @@ For example, to use the `fra2` region:
 
 You can enable Host Hygiene and Application Discovery during agent installation or by updating the agent configuration file after installation.
 Enable the corresponding roles:
-- Host Hygiene: --compliance-collector
-- Application Discovery: --software-collector
 
+**Host Hygiene:**
+
+```--compliance-collector```
+
+**Application Discovery:**
+
+```--software-collector```
 
 ### During installation
 
-Append the `--compliance-collector` flag to the install command:
+Append the `--compliance-collector` flag, the `--software-collector` flag, or both, to the install command. Both flags require `--intake-key`:
 
 === "Windows"
 
     ```shell
-    .\agent-latest.exe install --intake-key <INTAKE_KEY> --compliance-collector
+    .\agent-latest.exe install --intake-key <INTAKE_KEY> --compliance-collector --software-collector
     ```
 
 === "Linux"
 
     ```shell
-    ./agent-latest install --intake-key <INTAKE_KEY> --compliance-collector
+    ./agent-latest install --intake-key <INTAKE_KEY> --compliance-collector --software-collector
     ```
 
 === "macOS"
 
     ```shell
-    sudo /Applications/SekoiaEndpointAgent.app/Contents/MacOs/SekoiaEndpointAgent install --intake-key <INTAKE_KEY> --compliance-collector
+    sudo /Applications/SekoiaEndpointAgent.app/Contents/MacOs/SekoiaEndpointAgent install --intake-key <INTAKE_KEY> --compliance-collector --software-collector
     ```
 
 ### After installation

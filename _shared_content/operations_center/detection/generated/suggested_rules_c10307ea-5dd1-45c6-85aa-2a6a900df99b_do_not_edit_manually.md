@@ -867,6 +867,12 @@ The following Sekoia.io built-in rules match the intake **Elastic Winlogbeat**. 
     
     - **Effort:** advanced
 
+??? abstract "LSASS Access From Non System Account"
+    
+    Detects LSASS Access from Non System Account (e.g. Mimikatz)
+    
+    - **Effort:** master
+
 ??? abstract "LanManServer Registry Modify"
     
     Detects when the LanManServer registry sub-key MaxMpxCt is modified. An attacker can modified this value to increase the maximum number of outstanding client requests supported. 
@@ -1040,6 +1046,12 @@ The following Sekoia.io built-in rules match the intake **Elastic Winlogbeat**. 
     Detects command line being used by attackers to uninstall Malwarebytes.
     
     - **Effort:** intermediate
+
+??? abstract "Mass User And Computer Account Deleted"
+    
+    Detects when mutiple user and computer accounts are deleted in a short time.
+    
+    - **Effort:** master
 
 ??? abstract "MavInject Process Injection"
     
@@ -1773,6 +1785,12 @@ The following Sekoia.io built-in rules match the intake **Elastic Winlogbeat**. 
     
     - **Effort:** elementary
 
+??? abstract "Registry Checked For Lanmanserver DisableCompression Parameter"
+    
+    Detects registry access for Lanmanserver\Parameters. The check of the value DisableCompression could be a sign of an attack trying to exploit SMBGhost vulnerability (CVE-2020-0796).
+    
+    - **Effort:** master
+
 ??? abstract "Registry Persistence Using 'Image File Execution' And 'SilentProcessExit' Keys"
     
     Detects persistence registry keys. Logging for Registry events is needed, it can be done in the Sysmon configuration (events 12 and 13).
@@ -1893,17 +1911,17 @@ The following Sekoia.io built-in rules match the intake **Elastic Winlogbeat**. 
     
     - **Effort:** master
 
+??? abstract "Secure Deletion With SDelete"
+    
+    Detects renaming of file while deletion with SDelete tool. SDelete is a tool that permits to securely delete files by overwriting them (no recovery possible). Few threat actors are using it to delete traces of their malware.
+    
+    - **Effort:** intermediate
+
 ??? abstract "Security Support Provider (SSP) Added to LSA Configuration"
     
     Detects the addition of a SSP to the registry. This is commonly used for persistence. Upon a reboot or API call, SSP DLLs gain access to encrypted and plaintext passwords stored in Windows. Logging for Registry events is needed for this rule to work (this can be done through Sysmon EventIDs 12 and 13).
     
     - **Effort:** elementary
-
-??? abstract "Sekoia.io Activity Logs Rule Deactivation Bulk"
-    
-    Detects a massive rule deactivation observed threw Sekoia.io activity logs.
-    
-    - **Effort:** master
 
 ??? abstract "Sekoia.io EICAR Detection"
     

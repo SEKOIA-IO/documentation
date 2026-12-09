@@ -23,7 +23,7 @@ In details, the following table denotes the type of events produced by this inte
 
 
 
-### Transformed Events Samples after Ingestion
+### Transformed Events Samples after Ingestion { data-search-exclude }
 
 This section demonstrates how the raw logs will be transformed by our parsers. It shows the extracted fields that will be available for use in the [built-in detection rules](/xdr/features/detect/rules_catalog.md) and hunting activities in the [events page](/xdr/features/investigate/events.md). Understanding these transformations is essential for analysts to create effective detection mechanisms with [custom detection rules](/xdr/features/detect/sigma.md) and to leverage the full potential of the collected data.
 
@@ -109,7 +109,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
     ```json
 	
     {
-        "message": "{\n  \"insertId\": \"17ahw8eg29q74y6\",\n  \"jsonPayload\": {\n    \"reportingComponent\": \"\",\n    \"reason\": \"Pulling\",\n    \"eventTime\": null,\n    \"reportingInstance\": \"\",\n    \"kind\": \"Event\",\n    \"message\": \"Pulling image \\\"gke.gcr.io/prometheus-to-sd:v0.11.3-gke.0\\\"\",\n    \"apiVersion\": \"v1\",\n    \"type\": \"Normal\",\n    \"source\": {\n      \"host\": \"host.example.com\",\n      \"component\": \"kubelet\"\n    },\n    \"metadata\": {\n      \"resourceVersion\": \"954\",\n      \"creationTimestamp\": \"2022-06-01T14:05:30Z\",\n      \"namespace\": \"kube-system\",\n      \"managedFields\": [\n        {\n          \"manager\": \"kubelet\",\n          \"apiVersion\": \"v1\",\n          \"fieldsV1\": {\n            \"f:message\": {},\n            \"f:involvedObject\": {},\n            \"f:lastTimestamp\": {},\n            \"f:source\": {\n              \"f:host\": {},\n              \"f:component\": {}\n            },\n            \"f:type\": {},\n            \"f:reason\": {},\n            \"f:count\": {},\n            \"f:firstTimestamp\": {}\n          },\n          \"operation\": \"Update\",\n          \"fieldsType\": \"FieldsV1\",\n          \"time\": \"2022-06-01T14:05:30Z\"\n        }\n      ],\n      \"uid\": \"658b3d26-ed26-4d32-a5b4-3bb87bdefa99\",\n      \"name\": \"kube-dns-56494768b7-544n6.16f48435f72a4bd9\"\n    },\n    \"involvedObject\": {\n      \"resourceVersion\": \"6551\",\n      \"namespace\": \"kube-system\",\n      \"fieldPath\": \"spec.containers{prometheus-to-sd}\",\n      \"apiVersion\": \"v1\",\n      \"name\": \"kube-dns-56494768b7-544n6\",\n      \"uid\": \"52017f74-5157-4788-a62e-b83c4eac4acf\",\n      \"kind\": \"Pod\"\n    }\n  },\n  \"resource\": {\n    \"type\": \"k8s_pod\",\n    \"labels\": {\n      \"location\": \"europe-west1-c\",\n      \"namespace_name\": \"kube-system\",\n      \"cluster_name\": \"cluster-1\",\n      \"pod_name\": \"kube-dns-56494768b7-544n6\",\n      \"project_id\": \"my-project\"\n    }\n  },\n  \"timestamp\": \"2022-06-01T14:05:30Z\",\n  \"severity\": \"INFO\",\n  \"logName\": \"User1\",\n  \"receiveTimestamp\": \"2022-06-01T14:05:39.683992581Z\"\n}",
+        "message": "{\n  \"insertId\": \"test-insert-id-001\",\n  \"jsonPayload\": {\n    \"reportingComponent\": \"\",\n    \"reason\": \"Pulling\",\n    \"eventTime\": null,\n    \"reportingInstance\": \"\",\n    \"kind\": \"Event\",\n    \"message\": \"Pulling image \\\"gke.gcr.io/prometheus-to-sd:v0.11.3-gke.0\\\"\",\n    \"apiVersion\": \"v1\",\n    \"type\": \"Normal\",\n    \"source\": {\n      \"host\": \"host.example.com\",\n      \"component\": \"kubelet\"\n    },\n    \"metadata\": {\n      \"resourceVersion\": \"954\",\n      \"creationTimestamp\": \"2022-06-01T14:05:30Z\",\n      \"namespace\": \"kube-system\",\n      \"managedFields\": [\n        {\n          \"manager\": \"kubelet\",\n          \"apiVersion\": \"v1\",\n          \"fieldsV1\": {\n            \"f:message\": {},\n            \"f:involvedObject\": {},\n            \"f:lastTimestamp\": {},\n            \"f:source\": {\n              \"f:host\": {},\n              \"f:component\": {}\n            },\n            \"f:type\": {},\n            \"f:reason\": {},\n            \"f:count\": {},\n            \"f:firstTimestamp\": {}\n          },\n          \"operation\": \"Update\",\n          \"fieldsType\": \"FieldsV1\",\n          \"time\": \"2022-06-01T14:05:30Z\"\n        }\n      ],\n      \"uid\": \"33333333-3333-3333-3333-333333333333\",\n      \"name\": \"kube-dns-1111111111-aaaaa.1111111111111111\"\n    },\n    \"involvedObject\": {\n      \"resourceVersion\": \"6551\",\n      \"namespace\": \"kube-system\",\n      \"fieldPath\": \"spec.containers{prometheus-to-sd}\",\n      \"apiVersion\": \"v1\",\n      \"name\": \"kube-dns-1111111111-aaaaa\",\n      \"uid\": \"22222222-2222-2222-2222-222222222222\",\n      \"kind\": \"Pod\"\n    }\n  },\n  \"resource\": {\n    \"type\": \"k8s_pod\",\n    \"labels\": {\n      \"location\": \"europe-west1-c\",\n      \"namespace_name\": \"kube-system\",\n      \"cluster_name\": \"cluster-1\",\n      \"pod_name\": \"kube-dns-1111111111-aaaaa\",\n      \"project_id\": \"my-project\"\n    }\n  },\n  \"timestamp\": \"2022-06-01T14:05:30Z\",\n  \"severity\": \"INFO\",\n  \"logName\": \"User1\",\n  \"receiveTimestamp\": \"2022-06-01T14:05:39.683992581Z\"\n}",
         "event": {
             "action": "Pulling",
             "category": [
@@ -127,15 +127,15 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             }
         },
         "google_kubernetes_engine": {
-            "insertId": "17ahw8eg29q74y6",
+            "insertId": "test-insert-id-001",
             "jsonPayload": {
                 "apiVersion": "v1",
                 "involvedObject": {
                     "fieldPath": "spec.containers{prometheus-to-sd}",
                     "kind": "Pod",
-                    "name": "kube-dns-56494768b7-544n6",
+                    "name": "kube-dns-1111111111-aaaaa",
                     "resourceVersion": "6551",
-                    "uid": "52017f74-5157-4788-a62e-b83c4eac4acf"
+                    "uid": "22222222-2222-2222-2222-222222222222"
                 },
                 "kind": "Event",
                 "metadata": {
@@ -162,8 +162,9 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
                             "time": "2022-06-01T14:05:30Z"
                         }
                     ],
+                    "name": "kube-dns-1111111111-aaaaa.1111111111111111",
                     "resourceVersion": "954",
-                    "uid": "658b3d26-ed26-4d32-a5b4-3bb87bdefa99"
+                    "uid": "33333333-3333-3333-3333-333333333333"
                 },
                 "source": {
                     "component": "kubelet"
@@ -184,7 +185,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             },
             "namespace": "kube-system",
             "resource": {
-                "name": "kube-dns-56494768b7-544n6",
+                "name": "kube-dns-1111111111-aaaaa",
                 "type": "k8s_pod"
             },
             "type": "kubernetes"
@@ -204,7 +205,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
     ```json
 	
     {
-        "message": "{\n  \"insertId\": \"17ahw8eg29q74yc\",\n  \"jsonPayload\": {\n    \"eventTime\": null,\n    \"reportingInstance\": \"\",\n    \"type\": \"Warning\",\n    \"reportingComponent\": \"\",\n    \"metadata\": {\n      \"resourceVersion\": \"960\",\n      \"name\": \"host.example.com\",\n      \"namespace\": \"kube-system\",\n      \"uid\": \"828b8cd3-1eec-4093-95fb-907ebeab0efa\",\n      \"creationTimestamp\": \"2022-06-01T14:05:33Z\",\n      \"managedFields\": [\n        {\n          \"apiVersion\": \"v1\",\n          \"operation\": \"Update\",\n          \"fieldsV1\": {\n            \"f:firstTimestamp\": {},\n            \"f:involvedObject\": {},\n            \"f:reason\": {},\n            \"f:count\": {},\n            \"f:lastTimestamp\": {},\n            \"f:type\": {},\n            \"f:message\": {},\n            \"f:source\": {\n              \"f:component\": {}\n            }\n          },\n          \"manager\": \"kube-controller-manager\",\n          \"time\": \"2022-06-01T14:05:33Z\",\n          \"fieldsType\": \"FieldsV1\"\n        }\n      ]\n    },\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Event\",\n    \"message\": \"Failed to update endpoint kube-system/kube-dns: Operation cannot be fulfilled on endpoints \\\"kube-dns\\\": the object has been modified; please apply your changes to the latest version and try again\",\n    \"source\": {\n      \"component\": \"endpoint-controller\"\n    },\n    \"involvedObject\": {\n      \"apiVersion\": \"v1\",\n      \"uid\": \"75cc3b54-2a5f-42fa-8dd9-1669695113cd\",\n      \"kind\": \"Endpoints\",\n      \"namespace\": \"kube-system\",\n      \"resourceVersion\": \"7416\",\n      \"name\": \"kube-dns\"\n    },\n    \"reason\": \"FailedToUpdateEndpoint\"\n  },\n  \"resource\": {\n    \"type\": \"k8s_cluster\",\n    \"labels\": {\n      \"cluster_name\": \"cluster-1\",\n      \"location\": \"europe-west1-c\",\n      \"project_id\": \"my-project\"\n    }\n  },\n  \"timestamp\": \"2022-06-01T14:05:33Z\",\n  \"severity\": \"WARNING\",\n  \"logName\": \"User1\",\n  \"receiveTimestamp\": \"2022-06-01T14:05:39.683992581Z\"\n}",
+        "message": "{\n  \"insertId\": \"test-insert-id-002\",\n  \"jsonPayload\": {\n    \"eventTime\": null,\n    \"reportingInstance\": \"\",\n    \"type\": \"Warning\",\n    \"reportingComponent\": \"\",\n    \"metadata\": {\n      \"resourceVersion\": \"960\",\n      \"name\": \"host.example.com\",\n      \"namespace\": \"kube-system\",\n      \"uid\": \"66666666-6666-6666-6666-666666666666\",\n      \"creationTimestamp\": \"2022-06-01T14:05:33Z\",\n      \"managedFields\": [\n        {\n          \"apiVersion\": \"v1\",\n          \"operation\": \"Update\",\n          \"fieldsV1\": {\n            \"f:firstTimestamp\": {},\n            \"f:involvedObject\": {},\n            \"f:reason\": {},\n            \"f:count\": {},\n            \"f:lastTimestamp\": {},\n            \"f:type\": {},\n            \"f:message\": {},\n            \"f:source\": {\n              \"f:component\": {}\n            }\n          },\n          \"manager\": \"kube-controller-manager\",\n          \"time\": \"2022-06-01T14:05:33Z\",\n          \"fieldsType\": \"FieldsV1\"\n        }\n      ]\n    },\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Event\",\n    \"message\": \"Failed to update endpoint kube-system/kube-dns: Operation cannot be fulfilled on endpoints \\\"kube-dns\\\": the object has been modified; please apply your changes to the latest version and try again\",\n    \"source\": {\n      \"component\": \"endpoint-controller\"\n    },\n    \"involvedObject\": {\n      \"apiVersion\": \"v1\",\n      \"uid\": \"44444444-4444-4444-4444-444444444444\",\n      \"kind\": \"Endpoints\",\n      \"namespace\": \"kube-system\",\n      \"resourceVersion\": \"7416\",\n      \"name\": \"kube-dns\"\n    },\n    \"reason\": \"FailedToUpdateEndpoint\"\n  },\n  \"resource\": {\n    \"type\": \"k8s_cluster\",\n    \"labels\": {\n      \"cluster_name\": \"cluster-1\",\n      \"location\": \"europe-west1-c\",\n      \"project_id\": \"my-project\"\n    }\n  },\n  \"timestamp\": \"2022-06-01T14:05:33Z\",\n  \"severity\": \"WARNING\",\n  \"logName\": \"User1\",\n  \"receiveTimestamp\": \"2022-06-01T14:05:39.683992581Z\"\n}",
         "event": {
             "action": "FailedToUpdateEndpoint",
             "category": [
@@ -222,14 +223,14 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             }
         },
         "google_kubernetes_engine": {
-            "insertId": "17ahw8eg29q74yc",
+            "insertId": "test-insert-id-002",
             "jsonPayload": {
                 "apiVersion": "v1",
                 "involvedObject": {
                     "kind": "Endpoints",
                     "name": "kube-dns",
                     "resourceVersion": "7416",
-                    "uid": "75cc3b54-2a5f-42fa-8dd9-1669695113cd"
+                    "uid": "44444444-4444-4444-4444-444444444444"
                 },
                 "kind": "Event",
                 "metadata": {
@@ -255,8 +256,9 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
                             "time": "2022-06-01T14:05:33Z"
                         }
                     ],
+                    "name": "host.example.com",
                     "resourceVersion": "960",
-                    "uid": "828b8cd3-1eec-4093-95fb-907ebeab0efa"
+                    "uid": "66666666-6666-6666-6666-666666666666"
                 },
                 "source": {
                     "component": "endpoint-controller"
@@ -266,9 +268,6 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             "logName": "User1",
             "receiveTimestamp": "2022-06-01T14:05:39.683992581Z",
             "severity": "WARNING"
-        },
-        "host": {
-            "name": "host.example.com"
         },
         "orchestrator": {
             "api_version": "v1",
@@ -296,7 +295,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
     ```json
 	
     {
-        "message": "{\n  \"insertId\": \"17ahw8eg29q74yb\",\n  \"jsonPayload\": {\n    \"involvedObject\": {\n      \"namespace\": \"kube-system\",\n      \"uid\": \"52017f74-5157-4788-a62e-b83c4eac4acf\",\n      \"kind\": \"Pod\",\n      \"resourceVersion\": \"6551\",\n      \"fieldPath\": \"spec.containers{prometheus-to-sd}\",\n      \"apiVersion\": \"v1\",\n      \"name\": \"kube-dns-56494768b7-544n6\"\n    },\n    \"kind\": \"Event\",\n    \"apiVersion\": \"v1\",\n    \"eventTime\": null,\n    \"reportingInstance\": \"\",\n    \"metadata\": {\n      \"managedFields\": [\n        {\n          \"time\": \"2022-06-01T14:05:32Z\",\n          \"manager\": \"kubelet\",\n          \"fieldsType\": \"FieldsV1\",\n          \"operation\": \"Update\",\n          \"apiVersion\": \"v1\",\n          \"fieldsV1\": {\n            \"f:count\": {},\n            \"f:type\": {},\n            \"f:involvedObject\": {},\n            \"f:source\": {\n              \"f:component\": {},\n              \"f:host\": {}\n            },\n            \"f:reason\": {},\n            \"f:firstTimestamp\": {},\n            \"f:message\": {},\n            \"f:lastTimestamp\": {}\n          }\n        }\n      ],\n      \"namespace\": \"kube-system\",\n      \"creationTimestamp\": \"2022-06-01T14:05:32Z\",\n      \"name\": \"kube-dns-56494768b7-544n6.16f48436899e3f4a\",\n      \"resourceVersion\": \"959\",\n      \"uid\": \"2836bb34-8703-4475-a7d8-5cf0ec2232f8\"\n    },\n    \"message\": \"Created container prometheus-to-sd\",\n    \"reason\": \"Created\",\n    \"type\": \"Normal\",\n    \"source\": {\n      \"host\": \"host.example.com\",\n      \"component\": \"kubelet\"\n    },\n    \"reportingComponent\": \"\"\n  },\n  \"resource\": {\n    \"type\": \"k8s_pod\",\n    \"labels\": {\n      \"project_id\": \"my-project\",\n      \"namespace_name\": \"kube-system\",\n      \"cluster_name\": \"cluster-1\",\n      \"pod_name\": \"kube-dns-56494768b7-544n6\",\n      \"location\": \"europe-west1-c\"\n    }\n  },\n  \"timestamp\": \"2022-06-01T14:05:32Z\",\n  \"severity\": \"INFO\",\n  \"logName\": \"User1\",\n  \"receiveTimestamp\": \"2022-06-01T14:05:39.683992581Z\"\n}",
+        "message": "{\n  \"insertId\": \"test-insert-id-003\",\n  \"jsonPayload\": {\n    \"involvedObject\": {\n      \"namespace\": \"kube-system\",\n      \"uid\": \"22222222-2222-2222-2222-222222222222\",\n      \"kind\": \"Pod\",\n      \"resourceVersion\": \"6551\",\n      \"fieldPath\": \"spec.containers{prometheus-to-sd}\",\n      \"apiVersion\": \"v1\",\n      \"name\": \"kube-dns-1111111111-aaaaa\"\n    },\n    \"kind\": \"Event\",\n    \"apiVersion\": \"v1\",\n    \"eventTime\": null,\n    \"reportingInstance\": \"\",\n    \"metadata\": {\n      \"managedFields\": [\n        {\n          \"time\": \"2022-06-01T14:05:32Z\",\n          \"manager\": \"kubelet\",\n          \"fieldsType\": \"FieldsV1\",\n          \"operation\": \"Update\",\n          \"apiVersion\": \"v1\",\n          \"fieldsV1\": {\n            \"f:count\": {},\n            \"f:type\": {},\n            \"f:involvedObject\": {},\n            \"f:source\": {\n              \"f:component\": {},\n              \"f:host\": {}\n            },\n            \"f:reason\": {},\n            \"f:firstTimestamp\": {},\n            \"f:message\": {},\n            \"f:lastTimestamp\": {}\n          }\n        }\n      ],\n      \"namespace\": \"kube-system\",\n      \"creationTimestamp\": \"2022-06-01T14:05:32Z\",\n      \"name\": \"kube-dns-1111111111-aaaaa.2222222222222222\",\n      \"resourceVersion\": \"959\",\n      \"uid\": \"11111111-1111-1111-1111-111111111111\"\n    },\n    \"message\": \"Created container prometheus-to-sd\",\n    \"reason\": \"Created\",\n    \"type\": \"Normal\",\n    \"source\": {\n      \"host\": \"host.example.com\",\n      \"component\": \"kubelet\"\n    },\n    \"reportingComponent\": \"\"\n  },\n  \"resource\": {\n    \"type\": \"k8s_pod\",\n    \"labels\": {\n      \"project_id\": \"my-project\",\n      \"namespace_name\": \"kube-system\",\n      \"cluster_name\": \"cluster-1\",\n      \"pod_name\": \"kube-dns-1111111111-aaaaa\",\n      \"location\": \"europe-west1-c\"\n    }\n  },\n  \"timestamp\": \"2022-06-01T14:05:32Z\",\n  \"severity\": \"INFO\",\n  \"logName\": \"User1\",\n  \"receiveTimestamp\": \"2022-06-01T14:05:39.683992581Z\"\n}",
         "event": {
             "action": "Created",
             "category": [
@@ -314,15 +313,15 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             }
         },
         "google_kubernetes_engine": {
-            "insertId": "17ahw8eg29q74yb",
+            "insertId": "test-insert-id-003",
             "jsonPayload": {
                 "apiVersion": "v1",
                 "involvedObject": {
                     "fieldPath": "spec.containers{prometheus-to-sd}",
                     "kind": "Pod",
-                    "name": "kube-dns-56494768b7-544n6",
+                    "name": "kube-dns-1111111111-aaaaa",
                     "resourceVersion": "6551",
-                    "uid": "52017f74-5157-4788-a62e-b83c4eac4acf"
+                    "uid": "22222222-2222-2222-2222-222222222222"
                 },
                 "kind": "Event",
                 "metadata": {
@@ -349,8 +348,9 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
                             "time": "2022-06-01T14:05:32Z"
                         }
                     ],
+                    "name": "kube-dns-1111111111-aaaaa.2222222222222222",
                     "resourceVersion": "959",
-                    "uid": "2836bb34-8703-4475-a7d8-5cf0ec2232f8"
+                    "uid": "11111111-1111-1111-1111-111111111111"
                 },
                 "source": {
                     "component": "kubelet"
@@ -371,7 +371,101 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             },
             "namespace": "kube-system",
             "resource": {
-                "name": "kube-dns-56494768b7-544n6",
+                "name": "kube-dns-1111111111-aaaaa",
+                "type": "k8s_pod"
+            },
+            "type": "kubernetes"
+        },
+        "server": {
+            "geo": {
+                "name": "europe-west1-c"
+            }
+        }
+    }
+    	
+	```
+
+
+=== "gke_log_id_event_scheduled.json"
+
+    ```json
+	
+    {
+        "message": "{\n  \"insertId\": \"test-insert-id-001\",\n  \"jsonPayload\": {\n    \"reportingComponent\": \"default-scheduler\",\n    \"reason\": \"Scheduled\",\n    \"eventTime\": null,\n    \"reportingInstance\": \"\",\n    \"kind\": \"Event\",\n    \"message\": \"Successfully assigned kube-system/kube-dns-1111111111-aaaaa to host.example.com\",\n    \"apiVersion\": \"v1\",\n    \"type\": \"Normal\",\n    \"source\": {\n      \"component\": \"default-scheduler\"\n    },\n    \"metadata\": {\n      \"resourceVersion\": \"954\",\n      \"creationTimestamp\": \"2022-06-01T14:05:30Z\",\n      \"namespace\": \"kube-system\",\n      \"managedFields\": [\n        {\n          \"manager\": \"kubelet\",\n          \"apiVersion\": \"v1\",\n          \"fieldsV1\": {\n            \"f:message\": {},\n            \"f:involvedObject\": {},\n            \"f:lastTimestamp\": {},\n            \"f:source\": {\n              \"f:host\": {},\n              \"f:component\": {}\n            },\n            \"f:type\": {},\n            \"f:reason\": {},\n            \"f:count\": {},\n            \"f:firstTimestamp\": {}\n          },\n          \"operation\": \"Update\",\n          \"fieldsType\": \"FieldsV1\",\n          \"time\": \"2022-06-01T14:05:30Z\"\n        }\n      ],\n      \"uid\": \"33333333-3333-3333-3333-333333333333\",\n      \"name\": \"kube-dns-1111111111-aaaaa.1111111111111111\"\n    },\n    \"involvedObject\": {\n      \"resourceVersion\": \"6551\",\n      \"namespace\": \"kube-system\",\n      \"fieldPath\": \"spec.containers{prometheus-to-sd}\",\n      \"apiVersion\": \"v1\",\n      \"name\": \"kube-dns-1111111111-aaaaa\",\n      \"uid\": \"22222222-2222-2222-2222-222222222222\",\n      \"kind\": \"Pod\"\n    }\n  },\n  \"resource\": {\n    \"type\": \"k8s_pod\",\n    \"labels\": {\n      \"location\": \"europe-west1-c\",\n      \"namespace_name\": \"kube-system\",\n      \"cluster_name\": \"cluster-1\",\n      \"pod_name\": \"kube-dns-1111111111-aaaaa\",\n      \"project_id\": \"my-project\"\n    }\n  },\n  \"timestamp\": \"2022-06-01T14:05:30Z\",\n  \"severity\": \"INFO\",\n  \"logName\": \"User1\",\n  \"receiveTimestamp\": \"2022-06-01T14:05:39.683992581Z\"\n}",
+        "event": {
+            "action": "Scheduled",
+            "category": [
+                "process"
+            ],
+            "reason": "\"Successfully assigned kube-system/kube-dns-1111111111-aaaaa to host.example.com\"",
+            "type": [
+                "change"
+            ]
+        },
+        "@timestamp": "2022-06-01T14:05:30Z",
+        "cloud": {
+            "project": {
+                "id": "my-project"
+            }
+        },
+        "google_kubernetes_engine": {
+            "insertId": "test-insert-id-001",
+            "jsonPayload": {
+                "apiVersion": "v1",
+                "involvedObject": {
+                    "fieldPath": "spec.containers{prometheus-to-sd}",
+                    "kind": "Pod",
+                    "name": "kube-dns-1111111111-aaaaa",
+                    "resourceVersion": "6551",
+                    "uid": "22222222-2222-2222-2222-222222222222"
+                },
+                "kind": "Event",
+                "metadata": {
+                    "creationTimestamp": "2022-06-01T14:05:30Z",
+                    "managedFields": [
+                        {
+                            "apiVersion": "v1",
+                            "fieldsType": "FieldsV1",
+                            "fieldsV1": {
+                                "f:count": {},
+                                "f:firstTimestamp": {},
+                                "f:involvedObject": {},
+                                "f:lastTimestamp": {},
+                                "f:message": {},
+                                "f:reason": {},
+                                "f:source": {
+                                    "f:component": {},
+                                    "f:host": {}
+                                },
+                                "f:type": {}
+                            },
+                            "manager": "kubelet",
+                            "operation": "Update",
+                            "time": "2022-06-01T14:05:30Z"
+                        }
+                    ],
+                    "name": "kube-dns-1111111111-aaaaa.1111111111111111",
+                    "resourceVersion": "954",
+                    "uid": "33333333-3333-3333-3333-333333333333"
+                },
+                "reportingComponent": "default-scheduler",
+                "source": {
+                    "component": "default-scheduler"
+                },
+                "type": "Normal"
+            },
+            "logName": "User1",
+            "receiveTimestamp": "2022-06-01T14:05:39.683992581Z",
+            "severity": "INFO"
+        },
+        "orchestrator": {
+            "api_version": "v1",
+            "cluster": {
+                "name": "cluster-1"
+            },
+            "namespace": "kube-system",
+            "resource": {
+                "name": "kube-dns-1111111111-aaaaa",
                 "type": "k8s_pod"
             },
             "type": "kubernetes"
@@ -391,7 +485,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
     ```json
 	
     {
-        "message": "{\"insertId\":\"32ez47f5wz17i\",\"jsonPayload\":{\"apiVersion\":\"v1\",\"eventTime\":null,\"involvedObject\":{\"kind\":\"Node\",\"name\":\"host.example.com\",\"uid\":\"host.example.com\"},\"kind\":\"Event\",\"message\":\"{\\\"unmanaged\\\": {\\\"net.netfilter.nf_conntrack_buckets\\\": \\\"32768\\\"}}\",\"metadata\":{\"creationTimestamp\":\"2022-06-15T01:55:51Z\",\"managedFields\":[{\"apiVersion\":\"v1\",\"fieldsType\":\"FieldsV1\",\"fieldsV1\":{\"f:count\":{},\"f:firstTimestamp\":{},\"f:involvedObject\":{},\"f:lastTimestamp\":{},\"f:message\":{},\"f:reason\":{},\"f:source\":{\"f:component\":{},\"f:host\":{}},\"f:type\":{}},\"manager\":\"node-problem-detector\",\"operation\":\"Update\",\"time\":\"2022-06-15T01:55:51Z\"}],\"name\":\"gke-cluster-1-default-pool-eb66079e-k3zf.16f8813a8514b8c0\",\"namespace\":\"default\",\"resourceVersion\":\"894\",\"uid\":\"7e26b736-331a-4896-961f-96688918ba7e\"},\"reason\":\"NodeSysctlChange\",\"reportingComponent\":\"\",\"reportingInstance\":\"\",\"source\":{\"component\":\"sysctl-monitor\",\"host\":\"host.example.com\"},\"type\":\"Warning\"},\"logName\":\"User1\",\"receiveTimestamp\":\"2022-06-15T01:55:52.012275121Z\",\"resource\":{\"labels\":{\"cluster_name\":\"cluster-1\",\"location\":\"europe-central2-a\",\"node_name\":\"host.example.com\",\"project_id\":\"my-project\"},\"type\":\"k8s_node\"},\"severity\":\"WARNING\",\"timestamp\":\"2022-06-15T01:55:51Z\"}",
+        "message": "{\"insertId\":\"test-insert-id-004\",\"jsonPayload\":{\"apiVersion\":\"v1\",\"eventTime\":null,\"involvedObject\":{\"kind\":\"Node\",\"name\":\"host.example.com\",\"uid\":\"host.example.com\"},\"kind\":\"Event\",\"message\":\"{\\\"unmanaged\\\": {\\\"net.netfilter.nf_conntrack_buckets\\\": \\\"32768\\\"}}\",\"metadata\":{\"creationTimestamp\":\"2022-06-15T01:55:51Z\",\"managedFields\":[{\"apiVersion\":\"v1\",\"fieldsType\":\"FieldsV1\",\"fieldsV1\":{\"f:count\":{},\"f:firstTimestamp\":{},\"f:involvedObject\":{},\"f:lastTimestamp\":{},\"f:message\":{},\"f:reason\":{},\"f:source\":{\"f:component\":{},\"f:host\":{}},\"f:type\":{}},\"manager\":\"node-problem-detector\",\"operation\":\"Update\",\"time\":\"2022-06-15T01:55:51Z\"}],\"name\":\"gke-cluster-1-default-pool-11111111-aaaa.3333333333333333\",\"namespace\":\"default\",\"resourceVersion\":\"894\",\"uid\":\"55555555-5555-5555-5555-555555555555\"},\"reason\":\"NodeSysctlChange\",\"reportingComponent\":\"\",\"reportingInstance\":\"\",\"source\":{\"component\":\"sysctl-monitor\",\"host\":\"host.example.com\"},\"type\":\"Warning\"},\"logName\":\"User1\",\"receiveTimestamp\":\"2022-06-15T01:55:52.012275121Z\",\"resource\":{\"labels\":{\"cluster_name\":\"cluster-1\",\"location\":\"europe-central2-a\",\"node_name\":\"host.example.com\",\"project_id\":\"my-project\"},\"type\":\"k8s_node\"},\"severity\":\"WARNING\",\"timestamp\":\"2022-06-15T01:55:51Z\"}",
         "event": {
             "action": "NodeSysctlChange",
             "category": [
@@ -409,7 +503,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             }
         },
         "google_kubernetes_engine": {
-            "insertId": "32ez47f5wz17i",
+            "insertId": "test-insert-id-004",
             "jsonPayload": {
                 "apiVersion": "v1",
                 "involvedObject": {
@@ -442,8 +536,9 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
                             "time": "2022-06-15T01:55:51Z"
                         }
                     ],
+                    "name": "gke-cluster-1-default-pool-11111111-aaaa.3333333333333333",
                     "resourceVersion": "894",
-                    "uid": "7e26b736-331a-4896-961f-96688918ba7e"
+                    "uid": "55555555-5555-5555-5555-555555555555"
                 },
                 "source": {
                     "component": "sysctl-monitor"
@@ -655,6 +750,7 @@ The following table lists the fields that are extracted, normalized under the EC
 |`google_kubernetes_engine.jsonPayload.kind` | `keyword` |  |
 |`google_kubernetes_engine.jsonPayload.metadata.creationTimestamp` | `keyword` |  |
 |`google_kubernetes_engine.jsonPayload.metadata.managedFields` | `array` |  |
+|`google_kubernetes_engine.jsonPayload.metadata.name` | `keyword` | Name of the Kubernetes object in the event metadata. |
 |`google_kubernetes_engine.jsonPayload.metadata.resourceVersion` | `keyword` |  |
 |`google_kubernetes_engine.jsonPayload.metadata.uid` | `keyword` |  |
 |`google_kubernetes_engine.jsonPayload.reportingComponent` | `keyword` |  |

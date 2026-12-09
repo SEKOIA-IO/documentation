@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""
+Converts the MkDocs Material syntax of the Sekoia docs to GitBook syntax.
+
+Idempotent: safe to re-run (content already converted is no longer detected).
+
+Conversions:
+  !!! type "Title"         -> {% hint style="..." %}   (title kept in bold)
+  ??? type "Title"         -> <details><summary>Title</summary> ... </details>
+  === "Tab"                -> {% tabs %}{% tab title="Tab" %} ... {% endtabs %}
+  ![img](x){: style=...}   -> ![img](x)                (MkDocs attributes removed)
+  ](/xdr/page.md)          -> ](../../xdr/page.md)     (absolute links -> relative)
+  {!_shared_content/x.md!} -> content of the included file (--inline-includes option)
+
+Usage:
+  python scripts/convert_mkdocs.py docs/ --exclude integration            # dry run
+  python scripts/convert_mkdocs.py docs/ --exclude integration --write
+  python scripts/convert_mkdocs.py docs/ --since gitbook-last-sync --write  # changed files only
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+from urllib.parse import quote, unquote
+
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import section_links as SL  # noqa: E402
+
+HINT_STYLE = {
+    "note": "info", "info": "info", "abstract": "info", "summary": "info", "example": "info",
+    "quote": "info", "question": "info", "alternative": "info",
+    "tip": "success", "tips": "success", "success": "success", "check": "success", "done": "success",
+    "warning": "warning", "important": "warning", "caution": "warning", "attention": "warning",
+    "danger": "danger", "error": "danger", "failure": "danger", "bug": "danger",
+}
+ADMON_RE = re.compile(r'^(?P<ind>[ \t]*)(?P<mark>!!!|\?\?\?\+?)\s*(?P<type>[\w-]+)?\s*(?:"(?P<title>[^"]*)")?\s*$')
+TAB_RE = re.compile(r'^(?P<ind>[ \t]*)===\+?\s+"(?P<title>[^"]*)"\s*$')
+FENCE_RE = re.compile(r'^\s*(`{3,}|~{3,})')
+ATTR_RE = re.compile(r'(\]\([^)]*\))\{[^}\n]*\}')
+LINK_RE = re.compile(r'(\]\(<?)(/[^)\s#>]*(?: [^)#>]*)?)(#[^)\s>]*)?(>?\))')
+INCLUDE_RE = re.compile(r'\{!\s*([^!\s]+)\s*!\}')
+# Included content is wrapped in markers so it can be refreshed
+# when the source file in _shared_content changes (generated content in particular).
+MARKED_RE = re.compile(r'<!-- include:(?P<p>[^ ]+) -->\n.*?\n<!-- endinclude:(?P=p) -->', re.S)
+
+stats = Counter()
+CURRENT = [""]  # current file, for messages
+
+
+def indent_width(s):
+    return len(s.expandtabs(4)) - len(s.expandtabs(4).lstrip(" "))
+
+
+def take_block(lines, i, base):
+    """Collects the indented lines (body of an admonition or a tab)."""
+    body = []
+    while i < len(lines):
+        line = lines[i]
+        if line.strip() == "":
+            body.append("")
+            i += 1
+            continue
+        if indent_width(line) > base:
+            body.append(line.expandtabs(4)[base + 4:] if indent_width(line) >= base + 4 else line.lstrip())
+            i += 1
+            continue
+        break
+    while body and body[-1] == "":
+        body.pop()
+        i -= 1
+    return body, i
+
+
+def convert_blocks(lines):
+    out, i, fence = [], 0, None
+    while i < len(lines):
+        line = lines[i]
+        m_f = FENCE_RE.match(line)
+        if m_f:
+            mk = m_f.group(1)
+            if fence is None:
+                fence = (mk[0], len(mk))
+            elif mk[0] == fence[0] and len(mk) >= fence[1]:
+                fence = None
+            out.append(line)
+            i += 1
+            continue
+        if fence:
+            out.append(line)
+            i += 1
+            continue
+
+        m = ADMON_RE.match(line)
+        if m:
+            ind, base = m.group("ind"), indent_width(line)
+            kind = (m.group("type") or "note").lower()
+            title = m.group("title")
+            body, i = take_block(lines, i + 1, base)
+            if not any(b.strip() for b in body):
+                stats["empty admonitions in the source (text not indented: fix by hand)"] += 1
+                print(f"  ! {CURRENT[0]}: empty admonition: '{line.strip()}' (the text that follows is not indented)", file=sys.stderr)
+            body = [ind + b if b else "" for b in convert_blocks(body)]
+            if m.group("mark").startswith("???"):
+                summary = title or kind.capitalize()
+                out += [f"{ind}<details>", f"{ind}<summary>{summary}</summary>", ""] + body + ["", f"{ind}</details>"]
+                stats["??? collapsibles"] += 1
+            else:
+                style = HINT_STYLE.get(kind, "info")
+                if kind not in HINT_STYLE:
+                    stats[f"unknown admonition type '{kind}' -> info"] += 1
+                head = [f"{ind}**{title}**", ""] if title else []
+                out += [f'{ind}{{% hint style="{style}" %}}'] + head + body + [f"{ind}{{% endhint %}}"]
+                stats["!!! admonitions"] += 1
+            continue
+
+        m = TAB_RE.match(line)
+        if m:
+            ind, base = m.group("ind"), indent_width(line)
+            out.append(f"{ind}{{% tabs %}}")
+            while True:
+                body, i = take_block(lines, i + 1, base)
+                body = [ind + b if b else "" for b in convert_blocks(body)]
+                out += [f'{ind}{{% tab title="{m.group("title")}" %}}'] + body + [f"{ind}{{% endtab %}}"]
+                stats["=== tabs"] += 1
+                j = i
+                while j < len(lines) and lines[j].strip() == "":
+                    j += 1
+                m = TAB_RE.match(lines[j]) if j < len(lines) else None
+                if not m or indent_width(lines[j]) != base:
+                    break
+                i = j
+            out.append(f"{ind}{{% endtabs %}}")
+            continue
+
+        out.append(line)
+        i += 1
+    return out
+
+
+def convert_inline(text, path, docs_root):
+    def attr(m):
+        stats["{: ...} attributes removed"] += 1
+        return m.group(1)
+    text = ATTR_RE.sub(attr, text)
+
+    sectioned = SL.config() and docs_root == Path("docs").absolute()
+
+    def link(m):
+        target = unquote(m.group(2))
+        abs_target = docs_root / target.lstrip("/")
+        if not abs_target.exists() and not Path(target).suffix:
+            abs_target = docs_root / (target.strip("/") + ".md")
+        if not abs_target.exists() and sectioned:   # old path: follow the moves
+            moved = SL.map_path("docs/" + abs_target.relative_to(docs_root).as_posix())
+            abs_target = Path(moved).absolute()
+        if not abs_target.exists():
+            stats["absolute links to a missing target (left as is)"] += 1
+            print(f"  ! link target not found: {path}: {target}", file=sys.stderr)
+            return m.group(0)
+        if sectioned:
+            rel = quote(SL.link_for(abs_target.relative_to(docs_root).as_posix(),
+                                    path.relative_to(docs_root).as_posix(), docs_root), safe="/:#")
+        else:
+            rel = quote(os.path.relpath(abs_target, path.parent).replace(os.sep, "/"))
+        stats["absolute links -> relative"] += 1
+        return f"{m.group(1)}{rel}{m.group(3) or ''}{m.group(4)}"
+    return LINK_RE.sub(link, text)
+
+
+REL_RE = re.compile(r'(\]\(<?|src=")([^/<)"\s#:?][^)"\s#?>]*)((?:#[^)"\s>]*)?>?[)"])')
+
+
+def rebase_included(content):
+    """After the section split, included content re-inserted into a moved page keeps relative links
+    written for the page's old location: recompute them (section rules)."""
+    cur = CURRENT[0]
+    docs_root = Path("docs").absolute()
+    if not (SL.config() and cur and (docs_root / cur).exists()):
+        return content
+    inverse = {v: k for k, v in SL.rename_map()[0].items()}
+    orig = inverse.get("docs/" + cur, "docs/" + cur)[len("docs/"):]
+    if orig == cur:
+        return content
+
+    def fix(m):
+        t = unquote(m.group(2))
+        old_target = os.path.normpath(os.path.join(os.path.dirname(orig), t))
+        if old_target.startswith("assets/"):
+            new_rel = old_target
+        else:
+            moved = SL.map_path("docs/" + old_target)
+            if not Path(moved).exists():
+                return m.group(0)
+            new_rel = moved[len("docs/"):]
+        return m.group(1) + SL.link_for(new_rel, cur, docs_root) + m.group(3)
+    return REL_RE.sub(fix, content)
+
+
+def inline_includes(text, repo_root, depth=0):
+    def raw(rel):
+        content = (repo_root / rel).read_text(encoding="utf-8").rstrip("\n")
+        content = inline_includes(content, repo_root, depth + 1) if depth < 5 else content
+        return rebase_included(content) if depth == 0 else content
+
+    def repl(m):
+        rel = m.group(1)
+        if not (repo_root / rel).exists():
+            stats["includes not found"] += 1
+            print(f"  ! {CURRENT[0]}: include not found: {rel}", file=sys.stderr)
+            return m.group(0)
+        stats["{!...!} includes replaced"] += 1
+        if depth:  # nested include: no markers
+            return raw(rel)
+        return f"<!-- include:{rel} -->\n{raw(rel)}\n<!-- endinclude:{rel} -->"
+
+    def refresh(m):
+        rel = m.group("p")
+        if not (repo_root / rel).exists():
+            return m.group(0)
+        return f"<!-- include:{rel} -->\n{raw(rel)}\n<!-- endinclude:{rel} -->"
+
+    if depth == 0:
+        text = MARKED_RE.sub(refresh, text)
+    return INCLUDE_RE.sub(repl, text)
+
+
+def convert(text, path, docs_root, repo_root, do_includes):
+    if do_includes:
+        text = inline_includes(text, repo_root)
+    text = "\n".join(convert_blocks(text.split("\n")))
+    return convert_inline(text, path, docs_root)
+
+
+def changed_files(ref, root):
+    top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
+                              text=True, check=True).stdout.strip())
+    out = subprocess.run(["git", "diff", "--name-only", "-M", "-l0", "--diff-filter=ACMR", ref, "HEAD", "--", str(root)],
+                         capture_output=True, text=True, check=True).stdout
+    return [(top / f).absolute() for f in out.splitlines() if f.endswith(".md") and (top / f).exists()]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("docs_root", type=Path)
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--check", action="store_true", help="exit code 1 if files remain to be converted (CI)")
+    ap.add_argument("--since", metavar="REF", help="only files changed since this tag/commit")
+    ap.add_argument("--exclude", action="append", default=[], help="subfolder to skip (repeatable)")
+    ap.add_argument("--only", action="append", default=[], help="only process this subfolder (repeatable)")
+    ap.add_argument("--inline-includes", action="store_true", help="replace {!...!} with the included content")
+    ap.add_argument("--repo-root", type=Path, default=Path("."), help="base of the {!...!} paths (default: .)")
+    args = ap.parse_args()
+
+    docs_root = args.docs_root.absolute()
+    files = changed_files(args.since, args.docs_root) if args.since else sorted(docs_root.rglob("*.md"))
+    if args.since and args.inline_includes:
+        # Pages whose included content changed in _shared_content since REF
+        repo = args.repo_root.absolute()
+        shared = {p.relative_to(repo).as_posix() for p in changed_files(args.since, repo / "_shared_content")}
+        if shared:
+            for p in docs_root.rglob("*.md"):
+                if not p.is_symlink() and any(f"<!-- include:{r} -->" in p.read_text(encoding="utf-8") for r in shared):
+                    files.append(p.absolute())
+            files = sorted(set(files))
+    changed = []
+    for path in files:
+        path = path.absolute()
+        rel = path.relative_to(docs_root).as_posix()
+        if any(rel.startswith(e.strip("/") + "/") for e in args.exclude):
+            continue
+        if args.only and not any(rel.startswith(o.strip("/") + "/") for o in args.only):
+            continue
+        if path.is_symlink():
+            stats["symlinks (to replace with real files, not followed)"] += 1
+            print(f"  ! symlink: {rel} -> {os.readlink(path)}", file=sys.stderr)
+            continue
+        CURRENT[0] = rel
+        original = path.read_text(encoding="utf-8")
+        new = convert(original, path, docs_root, args.repo_root.resolve(), args.inline_includes)
+        if new != original:
+            changed.append(rel)
+            if args.write:
+                path.write_text(new, encoding="utf-8")
+
+    print(f"{len(changed)} file(s) {'converted' if args.write else 'to convert'}")
+    for k, v in sorted(stats.items()):
+        print(f"  {v:5}  {k}")
+    if args.check and changed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

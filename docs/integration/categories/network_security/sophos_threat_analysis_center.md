@@ -1,8 +1,13 @@
 uuid: 99da26fc-bf7b-4e5b-a76c-408472fcfebb
-name: Sophos Threat Analysis Center
+name: Sophos Threat Analysis Center (deprecated)
 type: intake
 
 ## Overview
+
+!!! Warning
+    This integration is deprecated in favor of [Sophos Fusion](../endpoint/sophos_fusion.md) and will be removed once Sophos has upgraded all its tenants.
+    Sophos is upgrading the Sophos XDR and Sophos MDR tenants to Sophos Fusion, where `Security Operations` replaces the Threat Analysis Center. On an upgraded tenant, the Sophos data lake no longer receives new IoCs and this integration collects nothing.
+    Keep this integration only for the tenants that are not upgraded yet, and switch to [Sophos Fusion](../endpoint/sophos_fusion.md#switch-from-the-sophos-threat-analysis-center-integration) as soon as the console shows the upgrade.
 
 The Sophos Threat Analysis Center (STAC), is a dedicated tool for research and analysis of cybersecurity threats. so it can help continuously on monitoring the cyber threat landscape and analyze new forms of malware, attack techniques, and cybercrime trends. which has also the most important part which the _live Discover_ , with usage of queries you can have device information from Sophos data lake.
 
@@ -70,7 +75,7 @@ To enable hydrating the data lake for server:
         - No need to change the **API Url of the Sophos Central API**
         - No need to change the **Oauth2 Authorization Url** for the moment (this's the only endpoint to get a JWT token).
 
-3. In the intake configuration section choose a `frequency` - Default is `60` -.
+3. In the intake configuration section choose a `frequency` - Default is `300` -.
 
 
 {!_shared_content/operations_center/integrations/generated/99da26fc-bf7b-4e5b-a76c-408472fcfebb_sample.md!}
@@ -81,8 +86,9 @@ To enable hydrating the data lake for server:
 {!_shared_content/operations_center/detection/generated/suggested_rules_99da26fc-bf7b-4e5b-a76c-408472fcfebb_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/99da26fc-bf7b-4e5b-a76c-408472fcfebb.md!}
 
-## Further Readings
+## Related articles
 
 - [Sophos Analysis Threat Center documentation](https://doc.sophos.com/central/customer/help/en-us/ManageYourProducts/ThreatAnalysisCenter/index.html)
 - [Sophos Analysis Threat Center guide](https://community.sophos.com/intercept-x-endpoint/f/recommended-reads/130364/getting-started-with-sophos-xdr-data-lake-hydration)
+- [Migrating to Sophos Fusion APIs](https://developer.sophos.com/migrate-to-fusion/)
 - [Identify your region](https://support.sophos.com/support/s/article/KB-000044836?language=en_US)
