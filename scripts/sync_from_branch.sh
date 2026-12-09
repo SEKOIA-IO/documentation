@@ -61,7 +61,10 @@ if [ "${FINISH:-0}" = "1" ]; then
 fi
 
 git diff --quiet && git diff --cached --quiet || { echo "Uncommitted local changes. Aborting."; exit 1; }
-git fetch -q origin   # no --force on tags: unpushed local tags stay intact
+git fetch -q origin   # no --force on the other tags: unpushed local tags stay intact
+# Sync tags: the remote ones are authoritative (the daily workflow moves them), stale local
+# copies would make the sync port again changes already ported
+git fetch -q origin "+refs/tags/sync/*:refs/tags/sync/*" "+refs/tags/gitbook-last-sync:refs/tags/gitbook-last-sync"
 git checkout -q "$GB"
 git pull -q --ff-only origin "$GB"     # commits made by GitBook (renames, edits)
 
