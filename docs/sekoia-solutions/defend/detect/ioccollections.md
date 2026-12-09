@@ -1,5 +1,3 @@
-# IOCs Collections
-
 {% hint style="info" %}
 **Defend plan availability**
 
