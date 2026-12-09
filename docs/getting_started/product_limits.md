@@ -77,7 +77,7 @@ See [Understand SOL performance](/xdr/features/investigate/sol_best_practices.md
 | Failing SOL detection rule | 3 consecutive failed runs over at least 1 hour | Rule | The rule is disabled. |
 | Correlation rule timespan | 24 hours | Rule | The rule cannot be saved. |
 | Events attached to a correlation alert | 1,000 | Alert | Other events are not attached to the alert. |
-| CTI retrohunt | From 5 days before the indicator's validity start, at most 1,000 matching events | Indicator | Older events are not searched. Further matches do not raise alerts. |
+| CTI retrohunt | From 5 days before the indicator's validity start, at most 1,000 matching events | Community and indicator | Older events are not searched. Further matches do not raise alerts. |
 | Alert storm | 30 distinct alerts in 30 seconds | Rule, or rule and indicator for CTI rules | No alert is raised for 30 minutes. See [Alert Storm Control](/xdr/FAQ/Alerts_qa.md#alert-storm-control). |
 
 ## Alerts and cases
@@ -118,7 +118,7 @@ Asset connectors have their own rate limits and storage limits: see [Asset conne
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
 | Indicators in IoC Collections | Depends on your plan: see [Understand your subscription](/getting_started/understand_your_subscription.md#defend-plan-comparison) | Community | No more indicators can be added. |
-| Objects per feed page | 10,000 in text format, 2,000 in other formats | Request | The request is refused. |
+| Objects per feed page | 10,000 in text format, 2,000 in other formats | Request | Above 10,000, the request is refused. In other formats, a page returns at most 2,000 objects. |
 | Objects per TAXII page | 2,000 | Request | The request is refused. |
 
 ## Accounts, communities and API
