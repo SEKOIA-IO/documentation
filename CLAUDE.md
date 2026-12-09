@@ -14,6 +14,9 @@
 
 - Always `git pull` the `gitbook` branch before doing anything: GitBook pushes its own commits there.
 - Never move or rename a file locally on `gitbook`: it is done in GitBook.
+- Never edit or remove the `<a href="#..." id="..."></a>` anchors on group headings in SUMMARY.md:
+  they hold the group slugs set in GitBook, which are part of the published URLs.
+  GitBook may also move files (pages with children become `<folder>/README.md`): this is expected.
 - Never convert syntax by hand: use `scripts/convert_mkdocs.py`.
 - Do not modify the content between `<!-- include:... -->` and `<!-- endinclude:... -->`:
   it is regenerated from `_shared_content` on every sync.
