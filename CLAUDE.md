@@ -37,6 +37,9 @@
   Integrations generators and branch only (`SKIP` variable of `sync_from_branch.sh`).
   A daily GitHub workflow on `main` (`sync-gitbook.yml`) runs the sync from `main` and opens or
   comments on the `gitbook-sync` issue when a conflict or a manual action needs me.
+  An issue that reports a manual update (`manual:` line: the source of a page listed in
+  `migration/detached_includes.tsv` changed on main) stays open after clean syncs: close it by
+  hand once the page is updated in GitBook.
   New pages ported from main are renamed to lowercase with hyphens by the sync; this is a standing request.
 
 On a sync conflict: explain each conflict to me file by file and propose a resolution.
