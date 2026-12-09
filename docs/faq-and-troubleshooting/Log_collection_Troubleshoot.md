@@ -14,13 +14,13 @@ Please find some general information that will help you to troubleshoot your log
 
 Please consult our documentation for each technology used
 
-*Using a playbook connector*
+_Using a playbook connector_
 
 1. Check the playbook logs
 2. Check your account configuration (credentials, url...)
 3. Check if the logs are generated on your technological platform
 
-*Using a log concentrator*
+_Using a log concentrator_
 
 1. Check the logs and send it to a local file for testing
 2. Redo the installation following our documentation
@@ -33,18 +33,16 @@ When possible, we recommend using Sekoia.io Forwarder as it is simple and quick 
 
 1. Check the field `sekoia.intake.parsing_error` in the events page
 2. Compare events sent with the `Event Samples` of the intake documentation (expected log format)
-3. For most intakes, it is possible to test through `intakes page > + new intake > <intake name>` and click on `See format`
-![Intake parser access](assets/operation_center/intakes/Intake_parser_access.png)
-
+3. For most intakes, it is possible to test through `intakes page > + new intake > <intake name>` and click on `See format` ![Intake parser access](.gitbook/assets/Intake_parser_access.png)
 4. Paste log and check the field `sekoia.intake.parsing_error`, please refer to [this section to test your log](https://docs.sekoia.com/xdr/features/collect/intakes/#panel-overview)
 
 **Fields to observe**
 
-|fields|meaning|
-|--|--|
-|`sekoiaio.intake.parsing_status`|result of the parsing (success / failure)|
-|`sekoiaio.intake.parsing_error`|when the parsing is in failure, this field is available with information on the error that causes the failure|
-|`sekoiaio.intake.parsing_warning`|some fields are not parsed correctly (detail will be displayed)|
+| fields                            | meaning                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `sekoiaio.intake.parsing_status`  | result of the parsing (success / failure)                                                                     |
+| `sekoiaio.intake.parsing_error`   | when the parsing is in failure, this field is available with information on the error that causes the failure |
+| `sekoiaio.intake.parsing_warning` | some fields are not parsed correctly (detail will be displayed)                                               |
 
 {% hint style="info" %}
 Please contact Support if you have any questions or feedbacks. We will be glad to assist you.
@@ -64,24 +62,24 @@ Sekoia drops any event that exceeds 250 KiB. These events are never ingested, pa
 
 The feedback you receive depends on the ingestion method:
 
-| Ingestion method | Rejection behavior |
-|---|---|
-| `intake.sekoia.io` (single event) | Returns an HTTP `413` error |
-| `intake.sekoia.io` (batch) | Returns a per-event ingestion status in the response body and an HTTP `413` error when all the events in the batch are rejected |
-| Syslog | Events are dropped silently, no feedback is returned |
+| Ingestion method                  | Rejection behavior                                                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `intake.sekoia.io` (single event) | Returns an HTTP `413` error                                                                                                     |
+| `intake.sekoia.io` (batch)        | Returns a per-event ingestion status in the response body and an HTTP `413` error when all the events in the batch are rejected |
+| Syslog                            | Events are dropped silently, no feedback is returned                                                                            |
 
 ### What to do when events are rejected
 
 **Identify oversized events**
 
-- For `intake.sekoia.io`, monitor your HTTP responses. A `413` error confirms that a single event exceeded the 250 KiB limit. For batches, inspect the per-event status returned in the response to identify which events were rejected.
-- For syslog ingestion, there is no built-in rejection signal. Check the size of raw events at the source or at each component of your collection chain before they reach Sekoia.
+* For `intake.sekoia.io`, monitor your HTTP responses. A `413` error confirms that a single event exceeded the 250 KiB limit. For batches, inspect the per-event status returned in the response to identify which events were rejected.
+* For syslog ingestion, there is no built-in rejection signal. Check the size of raw events at the source or at each component of your collection chain before they reach Sekoia.
 
 **Reduce event size at the source**
 
-- Review your log source configuration and filter out unnecessary fields before forwarding events.
-- If your EDR or security tool generates very large events (for example, events containing full process memory dumps or large JSON payloads), configure it to reduce verbosity or split the data across multiple smaller events.
-- For structured formats such as JSON, ensure the payload is valid and does not include redundant or base64-encoded binary blobs.
+* Review your log source configuration and filter out unnecessary fields before forwarding events.
+* If your EDR or security tool generates very large events (for example, events containing full process memory dumps or large JSON payloads), configure it to reduce verbosity or split the data across multiple smaller events.
+* For structured formats such as JSON, ensure the payload is valid and does not include redundant or base64-encoded binary blobs.
 
 {% hint style="success" %}
 **Test before deploying**

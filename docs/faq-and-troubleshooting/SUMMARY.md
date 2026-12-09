@@ -16,12 +16,12 @@
 * [Understand Exalog storage engine](exalog_storage_engine.md)
 * [Migrate to Exalog](migrate_workspace_to_exalog.md)
 
-## Intelligence
+## Detection
 
-* [Detection](Detection_qa.md)
-* [Questions about IoC revokation](revoke_ioc.md)
-* [Questions about detection rules](detection_rules.md)
-* [Assets](Assets_qa.md)
+* [Detection](detection/detection_qa.md)
+* [Questions about IoC revokation](detection/revoke_ioc.md)
+* [Questions about detection rules](detection/detection_rules.md)
+* [Assets](detection/assets_qa.md)
 
 ## Ingestion
 
