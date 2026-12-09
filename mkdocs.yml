@@ -56,6 +56,7 @@ nav:
     - Understand your subscription: getting_started/understand_your_subscription.md
     - Monitor your usage: getting_started/monitor_your_usage.md
     - Log volume and fair use: getting_started/log_volume_and_fair_use.md
+    - Product limits: getting_started/product_limits.md
   - Set up your workspace (Admin):
     - Workspace setup overview: getting_started/workspace_setup_overview.md
     - Users and roles:
