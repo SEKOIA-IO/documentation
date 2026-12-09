@@ -5,8 +5,8 @@ description: >-
   platform.
 cover:
   light: >-
-    .gitbook/assets/GitBook cover — lighthouse rays, fade to white (1990×480)@1x
-    (3).png
+    .gitbook/assets/GitBook cover — horizontal beam low, under the tagline
+    (1990×480)@1x.png
   dark: .gitbook/assets/Dark — GitBook cover pattern only (1990×480)@1x.png
 coverY: 0
 layout:
