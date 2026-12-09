@@ -5,7 +5,7 @@ This page lists every tool exposed by the Sekoia MCP Server, with its parameters
 !!! note "Early Access"
     This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
 
-With the [Sekoia plugins for Claude Code](../../../../../../../../integration/mcp/plugins_skills.md), the skills choose and chain these tools for you. This page is useful to understand what they call, or to use the tools from another MCP client.
+With the [Sekoia plugins for Claude Code](/integration/mcp/plugins_skills.md), the skills choose and chain these tools for you. This page is useful to understand what they call, or to use the tools from another MCP client.
 
 ## Summary
 
@@ -17,7 +17,7 @@ The server only lists the tools your API key is allowed to use. The permission n
 | [get_case](#get_case) | Retrieve a case with its alerts and events | `View cases` |
 | [get_events_from_alert](#get_events_from_alert) | Retrieve the events behind an alert | `View alerts`, `View events` |
 | [get_rule](#get_rule) | Retrieve a detection rule by its UUID | `View Rules Catalog` |
-| [run_sol_query](#run_sol_query) | Run a SOL query and return its results | `View query builder data sources`, `Execute query` |
+| [run_sol_query](#run_sol_query) | Run a SOL query and return its results | `Execute query`, `View notebook queries`, plus the permissions of the tables read (see [run_sol_query](#run_sol_query)) |
 | [search_cti](#search_cti) | Search threat intelligence objects by keyword | `View intelligence` |
 | [get_cti_object_by_id](#get_cti_object_by_id) | Retrieve a threat intelligence object | `View intelligence` |
 | [get_cti_object_relationships_by_id](#get_cti_object_relationships_by_id) | Retrieve the relationships of an object | `View intelligence` |
@@ -109,6 +109,17 @@ Runs a Sekoia Operating Language (SOL) query and returns the results with execut
 
 **Returns** the query, a run UUID and the result rows.
 
+!!! note "Permissions"
+    The API key needs `Execute query` to see the tool and `View notebook queries` to run a query and read its results. Each table read by the query also needs its own permission, or the query is rejected with a 403:
+
+    | Table | Required permission |
+    | --- | --- |
+    | `events`, `eternal_events` | `View events`, `View intakes` |
+    | `alerts` | `View alerts` |
+    | `cases` | `View cases` |
+    | Asset tables | `View existing assets` |
+    | Uploaded CSV datasets | `View query builder data sources` |
+
 !!! warning "Bound queries on events"
     Queries on the `events` and `eternal_events` tables must be bounded in time at both ends, for example `where timestamp between (ago(30d) .. now())`. A query with only `timestamp > ago(30d)` is rejected without running. Queries on `alerts` and `cases` accept `where created_at > ago(7d)`.
 
@@ -131,7 +142,7 @@ Runs a Sekoia Operating Language (SOL) query and returns the results with execut
     | limit 1
     ```
 
-See [Sekoia Operating Language (SOL)](../../../../../../../../xdr/features/investigate/sol_overview.md) for the syntax.
+See [Sekoia Operating Language (SOL)](/xdr/features/investigate/sol_overview.md) for the syntax.
 
 ## Threat intelligence tools
 
@@ -227,10 +238,10 @@ Looks up observables (IP addresses, domains, URLs, file hashes and more) in the 
 
 ## Related articles
 
-* [Sekoia MCP Server](../../../../../../../../integration/mcp/overview.md): Use cases, how the server works, access control and limits.
-* [Plugins and skills](../../../../../../../../integration/mcp/plugins_skills.md): The skills that call these tools for you.
-* [SOC how-to guides](../../../../../../../../integration/mcp/how_to_soc.md): Alerts, cases and SOL queries in plain language.
-* [Threat intelligence how-to guides](../../../../../../../../integration/mcp/how_to_cti.md): Explore, report and check your telemetry.
-* [Install in Claude Code](../../../../../../../../integration/mcp/install_claude_code.md): Install the Sekoia plugins and connect the server.
-* [Sekoia Operating Language (SOL)](../../../../../../../../xdr/features/investigate/sol_overview.md): The query language behind `run_sol_query`.
-* [Manage API keys](../../../../../../../../getting_started/manage_api_keys.md): Create, scope and revoke API keys.
+* [Sekoia MCP Server](/integration/mcp/overview.md): Use cases, how the server works, access control and limits.
+* [Plugins and skills](/integration/mcp/plugins_skills.md): The skills that call these tools for you.
+* [SOC how-to guides](/integration/mcp/how_to_soc.md): Alerts, cases and SOL queries in plain language.
+* [Threat intelligence how-to guides](/integration/mcp/how_to_cti.md): Explore, report and check your telemetry.
+* [Install in Claude Code](/integration/mcp/install_claude_code.md): Install the Sekoia plugins and connect the server.
+* [Sekoia Operating Language (SOL)](/xdr/features/investigate/sol_overview.md): The query language behind `run_sol_query`.
+* [Manage API keys](/getting_started/manage_api_keys.md): Create, scope and revoke API keys.
