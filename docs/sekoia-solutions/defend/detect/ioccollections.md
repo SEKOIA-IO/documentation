@@ -139,7 +139,7 @@ For example, `$observables # $description` exports the observable values followe
 BASE_URL/v2/inthreat/collections/YOUR-IOC-COLLECTION-FEED-ID/objects?format=custom&template=%24observables%20%23%20%24description&limit=10000&skip_expired=true&include_revoked=false
 ```
 
-Authenticate using an API key with the **View IOC collections** permission. See the [blocklist integration guide](https://docs.sekoia.com/usecases/implement_blocklist#connect-your-firewall-or-proxy) for equipment authentication and configuration.
+Authenticate using an API key with the **View IOC collections** permission. See the [blocklist integration guide](https://docs.sekoia.com/usecases/investigate-respond/implement_blocklist#connect-your-firewall-or-proxy) for equipment authentication and configuration.
 
 Example response:
 
@@ -162,7 +162,7 @@ Choose a template and observable types that your receiving tool accepts.
 
 ## Related articles
 
-- [Implement a blocklist](https://docs.sekoia.com/usecases/implement_blocklist): Connect an IOC Collection to a firewall or proxy and maintain its indicators.
+- [Implement a blocklist](https://docs.sekoia.com/usecases/investigate-respond/implement_blocklist): Connect an IOC Collection to a firewall or proxy and maintain its indicators.
 - [Manage feeds](../../intelligence/consume/feeds/manage_feeds.md): Consume CTI feeds and override their custom export templates for an API request.
 - [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage_api_keys): Create and manage the credentials used to access collections through the API.
 <!-- endinclude:_shared_content/ioccollections.md -->
