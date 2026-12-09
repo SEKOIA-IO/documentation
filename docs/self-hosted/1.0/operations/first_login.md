@@ -4,9 +4,9 @@ During the installation, the self-hosted-controller (SHC) displays the platform 
 
 ## Before you begin
 
-- You completed the post-deployment validation steps in [Deploy the platform](../deployment/deployment_guide.md).
-- You have the platform URL configured in `global.host` (for example, `https://app.sekoia.local`).
-- You have the license file provided by Sekoia for your subscription.
+* You completed the post-deployment validation steps in [Deploy the platform](../deployment/deployment_guide.md).
+* You have the platform URL configured in `global.host` (for example, `https://app.sekoia.local`).
+* You have the license file provided by Sekoia for your subscription.
 
 ## Retrieve the initial credentials
 
@@ -21,9 +21,10 @@ The output holds the administrator passwords of the Sekoia platform, ArgoCD, and
 {% endhint %}
 
 <details>
+
 <summary>Example output</summary>
 
-```text
+```
 Instance access
 
 argocd
@@ -60,9 +61,10 @@ exec PlatformAccess
 ```
 
 <details>
+
 <summary>Example output (sensitive)</summary>
 
-```text
+```
 Instance access
 
 argocd
@@ -100,9 +102,9 @@ You are now logged in to the **Administration Community**. This community is ded
 
 Your instance contains two built-in communities after installation, each with a built-in account:
 
-| Community                | Built-in account          | Purpose                                                                                          |
-| :---                     | :---                      | :---                                                                                             |
-| Administration Community | `instanceadmin@sekoia.io` | Manages users and communities across the instance. Use this community for administrative tasks only. |
+| Community                | Built-in account          | Purpose                                                                                                                                                                                                                  |
+| ------------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Administration Community | `instanceadmin@sekoia.io` | Manages users and communities across the instance. Use this community for administrative tasks only.                                                                                                                     |
 | sekoia community         | `admin@sekoia.io`         | Reserved for internal platform operations: it holds the permissions of the platform applications. Do not use or modify this community or its account. `PlatformAccess` does not display the credentials of this account. |
 
 You must create a separate community to run your security operations.
@@ -110,7 +112,7 @@ You must create a separate community to run your security operations.
 
 ## Create your community
 
-![The Communities page of the Administration Community, listing the two built-in communities, with the Create button in the top right corner.](../../assets/self_hosted/1.0/first_login/communities.png)
+![The Communities page of the Administration Community, listing the two built-in communities, with the Create button in the top right corner.](<../../.gitbook/assets/communities (1).png>)
 
 1. In the left navigation panel, select **Communities**.
 2. In the top right corner, select **+ Create**.
@@ -125,7 +127,7 @@ Your new community appears in the list alongside the two built-in communities.
 
 Your community has no active subscription until you import the license file provided by Sekoia.
 
-![The Subscriptions tab of a new community with no active subscription, and the Allocate a subscription button.](../../assets/self_hosted/1.0/first_login/allocate.png)
+![The Subscriptions tab of a new community with no active subscription, and the Allocate a subscription button.](<../../.gitbook/assets/allocate (1).png>)
 
 1. In the communities list, select your community.
 2. Select the **Subscriptions** tab.
@@ -136,7 +138,7 @@ Your community has no active subscription until you import the license file prov
 
 Your subscription appears in the **Subscriptions** tab with its tier name, validity period, asset limit, and storage option.
 
-![The Subscriptions tab of a community showing the imported subscription with its tier, validity period, region, asset limit, and storage options.](../../assets/self_hosted/1.0/first_login/subscription.png)
+![The Subscriptions tab of a community showing the imported subscription with its tier, validity period, region, asset limit, and storage options.](<../../.gitbook/assets/subscription (1).png>)
 
 ## Connect to your community
 
@@ -153,9 +155,9 @@ Sekoia Self-Hosted supports Single Sign-On via OpenID Connect. SSO is configured
 
 1. Connect to your target community.
 2. Navigate to **Settings > General**.
-3. Look at the URL in your browser. The community UUID is the segment between `/communities/` and `/community-details`.
+3.  Look at the URL in your browser. The community UUID is the segment between `/communities/` and `/community-details`.
 
-    ```text
+    ```
     https://app.sekoia.local/communities/<community-uuid>/community-details
     ```
 
@@ -184,13 +186,13 @@ curl 'https://<PLATFORM-DOMAIN>/api/v1/communities/<COMMUNITY-UUID>/domains' \
   --cacert '<CA-BUNDLE>'
 ```
 
-| Placeholder          | Value                                                                           |
-| :---                 | :---                                                                            |
-| `<PLATFORM-DOMAIN>`  | The FQDN configured in `global.host` (for example, `app.sekoia.local`)          |
-| `<COMMUNITY-UUID>`   | The UUID retrieved in step 1                                                    |
-| `<API-KEY>`          | The API key retrieved in step 2                                                 |
-| `<SSO-DOMAIN>`       | The domain name to register for SSO (for example, `example.com`)                |
-| `<CA-BUNDLE>`        | The path of the PEM bundle of the private certificate authority that signs the platform certificate. If a certificate authority that the orchestration node already trusts signs it, remove the `--cacert` option. |
+| Placeholder         | Value                                                                                                                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `<PLATFORM-DOMAIN>` | The FQDN configured in `global.host` (for example, `app.sekoia.local`)                                                                                                                                             |
+| `<COMMUNITY-UUID>`  | The UUID retrieved in step 1                                                                                                                                                                                       |
+| `<API-KEY>`         | The API key retrieved in step 2                                                                                                                                                                                    |
+| `<SSO-DOMAIN>`      | The domain name to register for SSO (for example, `example.com`)                                                                                                                                                   |
+| `<CA-BUNDLE>`       | The path of the PEM bundle of the private certificate authority that signs the platform certificate. If a certificate authority that the orchestration node already trusts signs it, remove the `--cacert` option. |
 
 {% hint style="warning" %}
 **Self-signed test certificate**
@@ -213,6 +215,6 @@ For the full OpenID Connect configuration, see [Configure SSO with OpenID Connec
 
 ## Related links
 
-- [Deploy the platform](../deployment/deployment_guide.md): Deployment steps and post-deployment validation.
-- [Monitor your platform](../monitoring/monitoring_guide.md): How to set up alerts and dashboards for daily operations.
-- [Release notes v1.0](../release_notes.md): Feature scope and functional constraints.
+* [Deploy the platform](../deployment/deployment_guide.md): Deployment steps and post-deployment validation.
+* [Monitor your platform](../monitoring/monitoring_guide.md): How to set up alerts and dashboards for daily operations.
+* [Release notes v1.0](../release_notes.md): Feature scope and functional constraints.
