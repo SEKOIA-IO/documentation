@@ -46,7 +46,7 @@
 
 ## Detect, Hunt and Respond (Defend) <a href="#defend" id="defend"></a>
 
-* [Defend overview](defend/index.md)
+* [Defend overview](defend/index.md) 
 * [Quick start guide](defend/xdr_quick_start.md)
 * [Collect](defend/collect/README.md)
   * [Integrations](defend/collect/integrations_hub.md)
