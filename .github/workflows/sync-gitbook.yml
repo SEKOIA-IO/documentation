@@ -1,6 +1,10 @@
 # Automatic sync main -> gitbook (content converted to GitBook syntax).
 # Must live on the main branch: GitHub only runs scheduled workflows from the default branch.
 # The workflow then works on the gitbook branch, using the scripts from that branch.
+# Conflicts and manual actions are reported to the open "gitbook-sync" issue (scripts/report_sync.py).
+# A clean sync closes it, except an issue that reports a manual update of a detached include
+# (migration/detached_includes.tsv on gitbook): it stays open after clean syncs, close it by hand
+# once the page is updated in GitBook.
 name: Sync main -> GitBook
 
 on:
