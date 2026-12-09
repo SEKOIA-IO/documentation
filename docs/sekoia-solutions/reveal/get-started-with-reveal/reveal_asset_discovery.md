@@ -33,7 +33,7 @@ Reveal calls these identifying values **atoms**. An asset can have several atoms
 
 Some atoms are exclusive identifiers. For example, an Active Directory user has exactly one Windows SID.
 
-![Tracked atoms](<../../.gitbook/assets/atoms-list (1).png>)
+![Tracked atoms](../../.gitbook/assets/atoms-list.png)
 
 Reveal tracks atoms even when the asset they identify is not fully qualified:
 

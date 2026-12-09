@@ -4,7 +4,7 @@ The **Assets** page lists the hosts, accounts, and networks in your inventory an
 
 ## Review the asset inventory
 
-![Asset list](<../../.gitbook/assets/assets-list (1).png>)
+![Asset list](../../.gitbook/assets/assets-list.png)
 
 To open the inventory, go to **Assets** in the main menu. Each row of the table represents one asset.
 

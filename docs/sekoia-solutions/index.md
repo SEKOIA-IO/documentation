@@ -2,10 +2,11 @@
 title: Sekoia documentation
 description: >-
   Guides, integrations and API reference for the Sekoia autonomous cyber defense
-  platform. Ask the assistant and get a sourced answer, or browse by what you
-  need to do.
+  platform.
 cover:
-  light: .gitbook/assets/GitBook cover — pattern only (1990×480)@1x.png
+  light: >-
+    .gitbook/assets/GitBook cover — lighthouse rays, fade to white (1990×480)@1x
+    (3).png
   dark: .gitbook/assets/Dark — GitBook cover pattern only (1990×480)@1x.png
 coverY: 0
 layout:
@@ -36,6 +37,8 @@ layout:
 
 # Sekoia documentation
 
+### Turn your questions into clarity.
+
 <button type="button" class="button primary" data-action="ask" data-icon="gitbook-assistant">Ask a question…</button>
 
 <a href="https://app.gitbook.com/o/FRgG5MCPyFJTTnijtbfj/s/xVYUvCypkCliFh3vy4dV/" class="button primary" data-icon="rocket-launch">Quick start</a><a href="https://www.youtube.com/watch?v=F8hrBpErA7E" class="button primary" data-icon="youtube">Product tour - 1 min</a>
@@ -44,11 +47,11 @@ layout:
 
 ## Pick your path
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td><h4>SOC analysts</h4></td><td><i class="fa-bell">:bell:</i> <a href="elevate/investigate-with-elevate/">Investigate alerts with Elevate (AI)</a></td><td><i class="fa-magnifying-glass">:magnifying-glass:</i> <a href="defend/investigate/sekoia-operating-language/sol_overview.md">Query events with SOL</a></td><td><i class="fa-bolt">:bolt:</i> <a href="defend/investigate/cases/investigate-cases/run_playbook_case.md">Run a playbook</a></td></tr><tr><td><h4>Detection engineers</h4></td><td><i class="fa-shield-check">:shield-check:</i> <a href="defend/detect/sigma.md">Write a Sigma rule</a></td><td><i class="fa-code">:code:</i> <a href="defend/detect/sol-detection-rules/">Create a SOL detection rule</a></td><td><i class="fa-book-open">:book-open:</i> <a href="defend/detect/rules_catalog.md">Browse the rules catalog</a></td></tr><tr><td><h4>MSSPs</h4></td><td><i class="fa-network-wired">:network-wired:</i> <a href="https://app.gitbook.com/s/xVYUvCypkCliFh3vy4dV/understand-sekoia/workspace_and_communities">Workspaces and Communities</a></td><td><i class="fa-user-pen">:user-pen:</i> <a href="https://app.gitbook.com/s/xVYUvCypkCliFh3vy4dV/set-up-your-workspace-admin/workspace_setup_overview#step-4-create-communities-multi-tenant-only">Create a client community</a></td><td><i class="fa-chart-column">:chart-column:</i> <a href="https://app.gitbook.com/s/xVYUvCypkCliFh3vy4dV/understand-your-subscription-and-usage/monitor_your_usage#review-multi-tenant-consumption">Monitor multi-tenant consumption</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td><h4>SOC analysts</h4></td><td><i class="fa-bell">:bell:</i> <a href="elevate/investigate-with-elevate/">Investigate alerts with Elevate (AI)</a></td><td><i class="fa-magnifying-glass">:magnifying-glass:</i> <a href="defend/investigate/sekoia-operating-language/sol_overview.md">Query events with SOL</a></td><td><i class="fa-bolt">:bolt:</i> <a href="defend/investigate/cases/investigate-cases/run_playbook_case.md">Run a playbook</a></td></tr><tr><td><h4>Detection engineers</h4></td><td><i class="fa-shield-check">:shield-check:</i> <a href="defend/detect/sigma.md">Write a Sigma rule</a></td><td><i class="fa-code">:code:</i> <a href="defend/detect/sol-detection-rules/">Create a SOL detection rule</a></td><td><i class="fa-book-open">:book-open:</i> <a href="defend/detect/rules_catalog.md">Browse the rules catalog</a></td></tr><tr><td><h4>MSSPs</h4></td><td><i class="fa-network-wired">:network-wired:</i> <a href="https://app.gitbook.com/s/xVYUvCypkCliFh3vy4dV/understand-sekoia/workspace_and_communities">Workspaces and Communities</a></td><td><i class="fa-user-pen">:user-pen:</i> <a href="https://app.gitbook.com/s/xVYUvCypkCliFh3vy4dV/admin/workspace_setup_overview#step-4-create-communities-multi-tenant-only">Create a client community</a></td><td><i class="fa-chart-column">:chart-column:</i> <a href="https://app.gitbook.com/s/xVYUvCypkCliFh3vy4dV/subscription/monitor_your_usage#review-multi-tenant-consumption">Monitor multi-tenant consumption</a></td></tr></tbody></table>
 
 ## Recipes from the field
 
-<table data-view="cards"><thead><tr><th></th><th data-hidden data-card-cover data-type="image">Cover image</th><th data-hidden data-card-cover-dark data-type="image">Cover image (dark)</th></tr></thead><tbody><tr><td>Choosing the Right Endpoint Telemetry Strategy</td><td><a href=".gitbook/assets/Card 1 — Endpoint telemetry (1600×900)@1x.png">Card 1 — Endpoint telemetry (1600×900)@1x.png</a></td><td><a href=".gitbook/assets/Dark — Card 1 Endpoint telemetry (1600×900)@1x.png">Dark — Card 1 Endpoint telemetry (1600×900)@1x.png</a></td></tr><tr><td>Securing Microsoft Entra ID and Hybrid Identity</td><td><a href=".gitbook/assets/Card 2 — Entra ID &#x26; hybrid identity (1600×900)@1x.png">Card 2 — Entra ID &#x26; hybrid identity (1600×900)@1x.png</a></td><td><a href=".gitbook/assets/Dark — Card 2 Entra ID (1600×900)@1x.png">Dark — Card 2 Entra ID (1600×900)@1x.png</a></td></tr><tr><td>Reduce alert fatigue with Elevate</td><td><a href=".gitbook/assets/Card 3 — Alert fatigue with Elevate (1600×900)@1x.png">Card 3 — Alert fatigue with Elevate (1600×900)@1x.png</a></td><td><a href=".gitbook/assets/Dark — Card 3 Elevate (1600×900)@1x.png">Dark — Card 3 Elevate (1600×900)@1x.png</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th data-hidden data-card-cover data-type="image">Cover image</th><th data-hidden data-card-cover-dark data-type="image">Cover image (dark)</th></tr></thead><tbody><tr><td>Choosing the Right Endpoint Telemetry Strategy</td><td><a href=".gitbook/assets/Card 1 — Endpoint telemetry (1600×900)@1x (1).png">Card 1 — Endpoint telemetry (1600×900)@1x (1).png</a></td><td><a href=".gitbook/assets/Dark — Card 1 Endpoint telemetry (1600×900)@1x.png">Dark — Card 1 Endpoint telemetry (1600×900)@1x.png</a></td></tr><tr><td>Securing Microsoft Entra ID and Hybrid Identity</td><td><a href=".gitbook/assets/Card 2 — Entra ID &#x26; hybrid identity (1600×900)@1x (1).png">Card 2 — Entra ID &#x26; hybrid identity (1600×900)@1x (1).png</a></td><td><a href=".gitbook/assets/Dark — Card 2 Entra ID (1600×900)@1x.png">Dark — Card 2 Entra ID (1600×900)@1x.png</a></td></tr><tr><td>Reduce alert fatigue with Elevate</td><td><a href=".gitbook/assets/Card 3 — Alert fatigue with Elevate (1600×900)@1x (1).png">Card 3 — Alert fatigue with Elevate (1600×900)@1x (1).png</a></td><td><a href=".gitbook/assets/Dark — Card 3 Elevate (1600×900)@1x.png">Dark — Card 3 Elevate (1600×900)@1x.png</a></td></tr></tbody></table>
 
 {% columns %}
 {% column %}

@@ -84,7 +84,7 @@ Sekoia uses two kinds of properties: detection properties identify an asset in e
 
 ### Detection properties
 
-![Detection properties](<../../.gitbook/assets/detection-properties (1).png>)
+![Detection properties](../../.gitbook/assets/detection-properties.png)
 
 Detection properties are the values that identify an asset in event fields, such as an IP address, a hostname, or an email address. When an event matches a detection property, Sekoia adds the asset UUID to the event and enriches the event with the asset's contextual properties, including its criticality.
 
@@ -102,7 +102,7 @@ An asset with more than 1,000 detection properties in total receives no new auto
 
 ### Contextual properties
 
-![Contextual properties](<../../.gitbook/assets/context-properties (1).png>)
+![Contextual properties](../../.gitbook/assets/context-properties.png)
 
 Contextual properties add information to an asset without being used to match events. They can contain names, labels, descriptions, owners, locations, or custom identifiers.
 

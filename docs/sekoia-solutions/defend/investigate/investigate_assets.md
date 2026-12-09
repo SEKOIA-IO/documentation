@@ -61,7 +61,7 @@ The asset investigation view shows an asset's history and a selection of past ac
 
 The authentication view lists the authentications that involve the asset.
 
-![Asset authentications](<../../.gitbook/assets/asset_authentications (1).png>)
+![Asset authentications](../../.gitbook/assets/asset_authentications.png)
 
 Each authentication shows the following properties:
 
@@ -82,7 +82,7 @@ The view also shows the trend of the top 10 target accounts and the top 5 source
 
 Click a source host, target host, source account, or target account in the authentication view to open the details of that asset.
 
-![Asset authentication pivot](<../../.gitbook/assets/asset_auth_pivot (1).png>)
+![Asset authentication pivot](../../.gitbook/assets/asset_auth_pivot.png)
 
 | Pivot          | What you can review                                                                                           |
 | -------------- | ------------------------------------------------------------------------------------------------------------- |
