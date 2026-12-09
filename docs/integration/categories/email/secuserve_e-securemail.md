@@ -29,13 +29,16 @@ The connector pulls the events of one protected domain from the e-securemail SIE
 4. In the **Endpoint & authentication** section, copy the **Domain API key**.
 
 !!! note
-    The API key is specific to a domain. To collect several domains, create one intake per domain, each with the API key of its domain.
+    The API key is specific to a domain. To collect several domains, create one account and one intake per domain, each with the API key of its domain.
 
 ### Create your intake
 
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the `e-securemail` format.
-2. Set the module configuration with the `api_host`: the URL of the e-securemail administration console, `https://www.security-mail.net` by default.
-3. Set the connector configuration with the `api_key` retrieved in the previous step.
+2. Create the account of the domain:
+    - `api_host`: the URL of the e-securemail administration console, `https://www.security-mail.net` by default. Only `https://` URLs are accepted.
+    - `api_key`: the Domain API key retrieved in the previous step.
+
+    The account is validated against the e-securemail API: a wrong key or a disabled domain is reported when the account is saved.
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
@@ -44,14 +47,15 @@ The connector pulls the events of one protected domain from the e-securemail SIE
 | e-securemail value | Sekoia field | Meaning |
 | --- | --- | --- |
 | `stamp_filter` | `@timestamp` | Time the message was filtered. |
-| `action` | `event.action`, `event.type` | Action taken on the message: `pass`, `blocked`, `rejected` or `bounced`. `pass` becomes the `allowed` event type, the other actions `denied`. |
-| `verdict` | `event.reason`, `secuserve.verdict` | Filtering verdict: `valid`, `spam`, `refused`, `rejected`, `virus`, `tagged`, `oversize`, `content` or `unchecked`. |
+| `stamp_queued` | `event.start` | Time the message entered the e-securemail queue. |
+| `action` | `event.action`, `event.type` | Action taken on the message: `pass`, `blocked` (stopped by the filter, then held in quarantine or destroyed), `rejected` (refused during the SMTP session with a temporary `4xx` reply) or `bounced` (refused during the SMTP session with a permanent `5xx` reply). `pass` becomes the `allowed` event type, the other actions `denied`. |
+| `verdict` | `event.reason` | Filtering verdict: `valid`, `tagged`, `spam`, `phishing`, `bec` (business email compromise), `virus`, `content`, `oversize`, `malformed`, `advertising`, `newsletter`, `social`, `refused`, `rejected` or `unchecked`. |
 | `antispam_score` | `event.risk_score` | Antispam score of the message. |
-| `filter_info` | `secuserve.filter.info`, `secuserve.filter.rules` | Antispam rules triggered by the message, with their score. |
-| `delivery_status` | `secuserve.delivery.status`, `event.outcome` | Delivery towards the recipient server: `sent` becomes `success`; `bounced`, `rejected` and `disconnected` become `failure`; `deferred` and `quarantine` stay `unknown`. |
-| `delivery_info` | `secuserve.delivery.info`, `error.message` | SMTP response of the recipient server, also copied to `error.message` when the delivery failed. |
-| `message_id` | `email.local_id`, `email.message_id` | e-securemail identifier of the message. `email.message_id` is set only when it is the `Message-ID` header of the message. |
-| `message_parts` | `email.attachments`, `secuserve.qrcode` | Parts of the message, with their name, MIME type, size and SHA-1. `secuserve.qrcode` flags a message holding at least one part that carries a QR code. |
+| `filter_info` | `secuserve.e_securemail.filter.info`, `secuserve.e_securemail.filter.rules` | Filtering rules triggered by the message, with their score. |
+| `delivery_status` | `secuserve.e_securemail.delivery.status`, `event.outcome` | Delivery towards the recipient server: `sent` becomes `success`; `bounced`, `rejected` and `disconnected` become `failure`; `deferred`, `quarantine`, `destroyed` and `unknown` stay `unknown`. `disconnected` means that the sending server left the SMTP session before transmitting the message. |
+| `delivery_info` | `secuserve.e_securemail.delivery.info`, `error.message`, `error.code` | SMTP response of the recipient server, or of e-securemail when it refused the message. On a failure, it is copied to `error.message` and its SMTP reply code to `error.code`. |
+| `message_id` | `email.local_id`, `email.message_id` | Identifier of the message: the e-securemail identifier goes to `email.local_id`, the `Message-ID` header of the message to `email.message_id`. |
+| `message_parts` | `email.attachments`, `secuserve.e_securemail.qrcode` | Named parts of the message, with their name, MIME type, size and SHA-1. `secuserve.e_securemail.qrcode` flags a message holding at least one part that carries a QR code. |
 
 ## Event samples and extracted fields
 
