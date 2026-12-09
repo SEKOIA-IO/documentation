@@ -13,7 +13,9 @@
 ## Mandatory rules
 
 - Always `git pull` the `gitbook` branch before doing anything: GitBook pushes its own commits there.
-- Never move or rename a file locally on `gitbook`: it is done in GitBook.
+- Do not move or rename files locally on `gitbook` unless explicitly asked, and only when no change
+  request is open in GitBook. Never rename the README.md files of parent pages: this is GitBook's
+  convention, and their URL uses the folder name.
 - Never edit or remove the `<a href="#..." id="..."></a>` anchors on group headings in SUMMARY.md:
   they hold the group slugs set in GitBook, which are part of the published URLs.
   GitBook may also move files (pages with children become `<folder>/README.md`): this is expected.
