@@ -1,30 +1,38 @@
 # Investigate fair use overusage
 
-The fair use policy ensures optimal performance and cost-predictability across the Sekoia.io platform. This guide explains how to identify the specific sources and events responsible for log volume that exceeds your community threshold.
+The fair use policy ensures optimal performance and cost-predictability across the Sekoia platform. This guide explains how to identify the specific sources and events responsible for log volume that exceeds your community threshold.
 
-## Prerequisites
+## When event volume suddenly rises
+
+Your monthly usage is higher than expected, but the dashboard does not immediately show why. The increase may come from one noisy intake, a change in a log source, or a small number of verbose event types. You need evidence before you filter anything, because removing the wrong data can reduce visibility.
+
+## Do it in Sekoia
+
+Use the **Usage** dashboard and SOL queries to move from the community-level volume to the intake, dialect, event type, or asset responsible for the increase. Keep the complete drill-down workflow so you can identify the source before choosing a reduction strategy.
+
+## Before you start
 
 * You have access to the **Usage** dashboard.
-* You have the SOL (Sekoia.io Operating Language) permissions to query the `event_telemetry` and `events` datasources.
+* You have the SOL (Sekoia Operating Language) permissions to query the `event_telemetry` and `events` datasources.
 
 ## Identify the community in overusage
 
 To begin your investigation, you must confirm which community is exceeding its limits.
 
-1. Navigate to **Settings > Usage**.
+1. Go to **Settings > Usage**.
 2. Compare the monthly community usage against the fair use threshold.
 
 {% hint style="info" %}
 **Reference documentation**
 
-For more information on reading usage metrics, see the [Usage page documentation](https://docs.sekoia.com/getting_started/usage/).
+For more information on reading usage metrics, see the [Usage page documentation](https://docs.sekoia.com/getting-started/subscription/monitor_your_usage).
 {% endhint %}
 
 ## Identify the top-consuming intakes
 
 Once you identify the community, you must determine if the volume is concentrated on specific intakes.
 
-1. Navigate to **Investigate > Queries**.
+1. Go to **Investigate > Queries**.
 2. Select the **event_telemetry** datasource.
 3. Enter the following query to view the monthly volume evolution per intake:
 
@@ -46,7 +54,7 @@ event_telemetry
 
 If the volume is spread across multiple intakes, you must analyze the volume by dialect.
 
-1. Navigate to **Investigate > Queries**.
+1. Go to **Investigate > Queries**.
 2. Select the **event_telemetry** datasource.
 3. Enter the following query:
 
@@ -68,7 +76,7 @@ event_telemetry
 
 After identifying the intake or dialect, you must find the specific verbose logs or assets.
 
-1. Navigate to **Investigate > Queries**.
+1. Go to **Investigate > Queries**.
 2. Select the **events** datasource.
 3. To filter by a specific dialect, enter a query similar to the following:
 
@@ -114,6 +122,7 @@ events
 
 You have identified the specific logs, event codes, or hosts responsible for the volume increase. You can now apply filtering strategies to reduce the ingestion volume.
 
-## See also
-* [Optimization rules overview](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization_rules_overview)to learn more about optimization rules.
-* [Create an optimization rule](https://docs.sekoia.com/sekoia-solutions/defend/collect/create_optimization_rule) to start creating your rule thanks to our step by step guide. 
+## Related articles
+
+- [Optimization rules overview](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization-rules/optimization_rules_overview): Overview of optimization rules.
+- [Create an optimization rule](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization-rules/create_optimization_rule): How to create an optimization rule step by step.

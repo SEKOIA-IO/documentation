@@ -30,3 +30,9 @@ docs/xdr/usecases/reduce_alert_fatigue_with_elevate.md	docs/usecases/reduce_aler
 docs/cti/features/digital_risk.md	docs/sekoia-solutions/cti/digital_risk.md
 docs/getting_started/intelligence_step3_monitor_external_exposure.md	docs/getting-started/intelligence_step3_monitor_external_exposure.md
 docs/self_hosted/1.0/deployment/upgrade_guide.md	docs/self-hosted/1.0/deployment/upgrade_guide.md
+docs/xdr/features/investigate/sol_ref_datasources.md	docs/sekoia-solutions/defend/investigate/sekoia-operating-language/sol_ref_datasources.md
+docs/xdr/usecases/choose_endpoint_telemetry_strategy.md	docs/usecases/choose_endpoint_telemetry_strategy.md
+docs/xdr/usecases/deploy_and_validate_self_hosted_restricted_environment.md	docs/usecases/deploy_and_validate_self_hosted_restricted_environment.md
+docs/xdr/usecases/index.md	docs/usecases/use_cases_index.md
+docs/xdr/usecases/investigate_an_incident_from_alert_to_verdict.md	docs/usecases/investigate_an_incident_from_alert_to_verdict.md
+docs/xdr/usecases/securing-microsoft-entra-id-and-hybrid-identity.md	docs/usecases/securing-microsoft-entra-id-and-hybrid-identity.md

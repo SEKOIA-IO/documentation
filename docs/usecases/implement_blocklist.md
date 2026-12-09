@@ -2,6 +2,14 @@
 
 Use an IOC Collection as a blocklist to share IP addresses, domains, URLs, or other observable values with a firewall or proxy. You can populate the collection through the interface, import a file, or automate updates with a playbook.
 
+## When a detected indicator must be blocked
+
+An analyst confirms that an IP address, domain, or URL should no longer reach the organization's users or systems. The decision is clear, but manually copying indicators into every firewall or proxy is slow and creates gaps between the investigation and the control that must enforce it.
+
+## Do it in Sekoia
+
+Use an IOC Collection as the source of truth. Sekoia publishes the observable values, while the firewall or proxy retrieves the feed, applies its own blocking policy, and refreshes the list according to its capabilities.
+
 ## How blocklists work
 
 1. Add the indicators you want to block to an IOC Collection.
@@ -10,9 +18,15 @@ Use an IOC Collection as a blocklist to share IP addresses, domains, URLs, or ot
 
 Sekoia provides the list; the receiving equipment enforces the blocking policy.
 
-## Create your blocklist
+## Before you start
 
-You need a Sekoia Defend or Sekoia Intelligence subscription with access to IOC Collections, and permissions to **View IOC collections** and **Manage IOC collections** in the community where you create the blocklist.
+- You have a Sekoia Defend or Sekoia Intelligence subscription with access to IOC Collections.
+- You have the **View IOC collections** and **Manage IOC collections** permissions in the community where you create the blocklist.
+- The equipment must be able to reach the Sekoia API over HTTPS, authenticate, and periodically refresh an external list.
+- [Create an API key](https://docs.sekoia.com/getting-started/admin/manage_api_keys) for the equipment with the **View IOC collections** permission in the collection's community. The **Guest** role or a custom role containing that permission can be used.
+- Check which observable types and text formats the equipment supports.
+
+## Create your blocklist
 
 1. [Create an IOC Collection](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections#create-an-ioc-collection).
 2. Return to the **IOC Collections** page.
@@ -32,12 +46,6 @@ For each indicator, set a **Description** to explain the blocking reason and rev
 Follow [Import IOCs inside a collection](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections#import-iocs-inside-a-collection) for detailed instructions.
 
 ## Connect your firewall or proxy
-
-### Prerequisites
-
-- The equipment must be able to reach the Sekoia API over HTTPS, authenticate, and periodically refresh an external list.
-- [Create an API key](https://docs.sekoia.com/getting-started/manage_api_keys) for the equipment with the **View IOC collections** permission in the collection's community. The **Guest** role or a custom role containing that permission can be used.
-- Check which observable types and text formats the equipment supports.
 
 Basic authentication is supported: use `username` as the username and the **API key as the password**. Configure these credentials in the equipment's authentication settings.
 
@@ -93,9 +101,9 @@ Configure the refresh interval and blocking policy according to your equipment's
 
 Use your vendor's instructions to configure retrieval, authentication, and policy enforcement:
 
-- [Palo Alto — External Dynamic List](https://docs.paloaltonetworks.com/pan-os/9-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/external-dynamic-list)
-- [Check Point — Custom Intelligence Feed](https://support.checkpoint.com/results/sk/sk132193)
-- [Fortinet — External Block List](https://docs.fortinet.com/document/fortigate/6.2.0/new-features/625349/external-block-list-threat-feed-policy)
+- [Palo Alto: External Dynamic List](https://docs.paloaltonetworks.com/pan-os/9-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/external-dynamic-list)
+- [Check Point: Custom Intelligence Feed](https://support.checkpoint.com/results/sk/sk132193)
+- [Fortinet: External Block List](https://docs.fortinet.com/document/fortigate/6.2.0/new-features/625349/external-block-list-threat-feed-policy)
 
 ## Verify the integration
 
@@ -140,6 +148,10 @@ These permissions are for the playbook's account. The equipment only needs the c
 5. Verify that a playbook execution adds the expected indicator to the collection and that the equipment retrieves it on refresh.
 
 The custom export reads descriptions already stored on indicators. Do not assume that the selected action or template fills the description with alert context; check its available inputs and the resulting indicator. You can add or edit the description through the interface.
+
+## Result
+
+Your firewall or proxy retrieves the IOC Collection as a blocklist and enforces its own blocking policy on the indicators it contains. Expired and revoked indicators leave the list at the next refresh, and a playbook can add indicators found in alerts automatically.
 
 ## Related articles
 

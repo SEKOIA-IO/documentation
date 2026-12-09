@@ -95,7 +95,7 @@ The investigation follows a runbook associated with the detection rule. The runb
 
 For the alert review procedure, see [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigate_alert).
 
-> 📸 [SCREENSHOT SUGGESTION: Alert details page showing the Elevate verdict, confidence score, findings, and reasoning questions. | ALT TEXT: Alert details page with an Elevate verdict and investigation evidence.]
+![Findings section showing expandable evidence cards](assets/elevate/alert-timeline.png)
 
 ## Keep or override the verdict
 
