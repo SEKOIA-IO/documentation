@@ -99,6 +99,17 @@ The agent uses HTTPS (port 443) to send events and includes an automatic update 
     * <https://intake.sgp1.sekoia.io/>
     * <https://app.sgp1.sekoia.io/>
 
+## Connection encryption
+
+The agent connects to Sekoia over TLS 1.2 or later. From version X.Y.Z, with TLS 1.3 it always offers the hybrid post-quantum key exchanges `X25519MLKEM768`, `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`, even when the `GODEBUG` environment variable disables them on the host. With a server that does not support them, it falls back to a classical key exchange.
+
+The legacy Windows release line does not offer post-quantum key exchanges.
+
+!!! note
+    Behind a proxy that inspects TLS traffic, the proxy opens its own connection to Sekoia, so the key exchange of that connection depends on the proxy, not on the agent.
+
+To check the key exchange of a host, see [Check the encryption of the connection](/integration/categories/endpoint/troubleshoot_sekoia_endpoint_agent.md#check-the-encryption-of-the-connection).
+
 ## Events collected
 
 The following lists show a non-exhaustive sample of events the agent detects. The exact events depend on context, configuration, and agent version.
