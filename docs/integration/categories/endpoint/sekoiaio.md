@@ -101,7 +101,7 @@ The agent uses HTTPS (port 443) to send events and includes an automatic update 
 
 ## Connection encryption
 
-The agent connects to Sekoia over TLS 1.2 or later. From version X.Y.Z, with TLS 1.3 it always offers the hybrid post-quantum key exchanges `X25519MLKEM768`, `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`, even when the `GODEBUG` environment variable disables them on the host. With a server that does not support them, it falls back to a classical key exchange.
+The agent connects to Sekoia over TLS 1.2 or later. From version 1.13.1, with TLS 1.3 it always offers the hybrid post-quantum key exchanges `X25519MLKEM768`, `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`, even when the `GODEBUG` environment variable disables them on the host. With a server that does not support them, it falls back to a classical key exchange.
 
 The legacy Windows release line does not offer post-quantum key exchanges.
 

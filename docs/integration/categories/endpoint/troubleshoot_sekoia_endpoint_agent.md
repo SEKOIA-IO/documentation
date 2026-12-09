@@ -39,7 +39,7 @@ For network or TLS-related issues, support may also request a network capture (P
 
 ## Check the encryption of the connection
 
-From version X.Y.Z, the agent logs the TLS version and the key exchange of each connection at debug level.
+From version 1.13.1, the agent logs the TLS version and the key exchange of each connection at debug level.
 
 1. Open the configuration file (see [Edit the configuration file](/integration/categories/endpoint/configure_sekoia_endpoint_agent.md#edit-the-configuration-file)) and set:
 
