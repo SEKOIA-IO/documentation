@@ -19,13 +19,15 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 
-LOG_LINE = re.compile(r"^\s*(!|conflict:|new:|deleted at source:)")
+# "manual:" and "|" (diff of its source): a detached include, whose page is updated by hand
+LOG_LINE = re.compile(r"^\s*(!|\||conflict:|new:|deleted at source:|manual:)")
 # Blocks of the sync log that list actions: the port_changes.py report and the pages that
 # sync_from_branch.sh could not add to a SUMMARY.md
 ACTION_BLOCKS = ("Porting ", "== Pages still missing from SUMMARY.md")
 REMIND_DAYS = 7
 FINGERPRINT = re.compile(r"<!-- gitbook-sync:([0-9a-f]+) -->")
 CONFLICT = re.compile(r"^\s*conflict:")
+DETACHED = re.compile(r"^\s*manual:")
 
 
 def parse_report(lines: list[str]) -> tuple[list[str], bool, bool]:
@@ -43,6 +45,13 @@ def parse_report(lines: list[str]) -> tuple[list[str], bool, bool]:
     conflict = any(CONFLICT.match(line) for line in report)
     manual = any(line.lstrip().startswith("!") for line in report)
     return report, conflict, manual
+
+
+def excerpt_of(report: list[str], lines: list[str]) -> list[str]:
+    """Lines of the action blocks shown in the issue; failures before the report (no "Porting"
+    block) fall back to the end of the log."""
+    excerpt = [line for line in report if not line or line.startswith(ACTION_BLOCKS) or LOG_LINE.match(line)]
+    return excerpt[:100] if any(LOG_LINE.match(line) for line in excerpt) else lines[-100:]
 
 
 def fingerprint_of(report: list[str], conflict: bool, lines: list[str]) -> str:
@@ -97,10 +106,12 @@ def main() -> None:
             "Locally: `scripts/sync_from_branch.sh main`, resolve the `<<<<<<<` markers, then `FINISH=1 scripts/sync_from_branch.sh main`.",
             "",
         ]
-    # Failures before the report (no "Porting" block) fall back to the end of the log.
-    excerpt = [line for line in report if not line or line.startswith(ACTION_BLOCKS) or LOG_LINE.match(line)]
-    excerpt = excerpt[:100] if any(LOG_LINE.match(line) for line in excerpt) else lines[-100:]
-    body += ["```", *excerpt, "```"]
+    if any(DETACHED.match(line) for line in report):
+        body += [
+            "**Manual update: the source of a detached include changed on main.** Apply the diff below to the page in GitBook (`migration/detached_includes.tsv`).",
+            "",
+        ]
+    body += ["```", *excerpt_of(report, lines), "```"]
     fingerprint = fingerprint_of(report, conflict, lines)
     body += ["", f"<!-- gitbook-sync:{fingerprint} -->"]
     text = "\n".join(body) + "\n"

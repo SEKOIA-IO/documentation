@@ -3,7 +3,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from report_sync import REMIND_DAYS, fingerprint_of, is_already_reported, parse_report
+from report_sync import REMIND_DAYS, excerpt_of, fingerprint_of, is_already_reported, parse_report
 
 NOW = datetime(2026, 12, 7, 9, 0, tzinfo=timezone.utc)
 CONFLICT_LOG = [
@@ -34,6 +34,33 @@ class ParseReportTests(unittest.TestCase):
         lines = ["  ! link target not found: x.md", "Porting main (1a2b3c4d..5e6f7a8b)", "  applied: 2"]
         _, _, manual = parse_report(lines)
         self.assertFalse(manual)
+
+
+DETACHED_LOG = [
+    "Porting main (1a2b3c4d..5e6f7a8b)",
+    "  applied: 1",
+    "    - docs/c.md",
+    "  manual: 1",
+    "    ! docs/page.md: update it in GitBook, its source _shared_content/x.md was changed at source (detached include; diff of the source below)",
+    "      | @@ -1 +1 @@",
+    "      | -old line",
+    "      | +new line",
+]
+
+
+class DetachedIncludeTests(unittest.TestCase):
+    def test_detached_include_needs_a_manual_action(self):
+        _, conflict, manual = parse_report(DETACHED_LOG)
+        self.assertFalse(conflict)
+        self.assertTrue(manual)
+
+    def test_issue_shows_the_page_and_the_diff_of_the_source(self):
+        report, _, _ = parse_report(DETACHED_LOG)
+        excerpt = excerpt_of(report, DETACHED_LOG)
+        self.assertIn("  manual: 1", excerpt)
+        self.assertIn(DETACHED_LOG[4], excerpt)
+        self.assertIn("      | +new line", excerpt)
+        self.assertNotIn("    - docs/c.md", excerpt)
 
 
 class FingerprintTests(unittest.TestCase):
