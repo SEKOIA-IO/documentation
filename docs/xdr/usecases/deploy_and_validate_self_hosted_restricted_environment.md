@@ -13,9 +13,16 @@ The procedure below focuses on air-gapped execution because it requires addition
 Prepare the release, select the deployment mode, run the SHC preflight checks, install the platform, and validate the cluster and services. By the end, you will have a repeatable deployment path and a validation record for configuration, Kubernetes nodes, ArgoCD applications, databases, and platform diagnostics.
 
 | Deployment mode | Release files | `global.version.fetch.offline` |
-|---|---|---|
+| --- | --- | --- |
 | Connected private or cloud environment | Downloaded by the SHC from the Sekoia delivery service | `false` |
 | Restricted or air-gapped environment | Transferred and extracted on the orchestration node | `true` |
+
+Choose the deployment path according to whether the orchestration node can reach the Sekoia delivery service at `https://self-hosted.delivery.sekoia.io`. The label used for the environment is not enough to determine the path.
+
+- **Connected deployment**: The SHC downloads the release files and security content bundles from the Sekoia delivery service. Download the release archive directly on the orchestration node when you need it to load the SHC image and run the supplied scripts. Skip the manual transfer step and the offline configuration section.
+- **Restricted or air-gapped deployment**: Transfer and extract the release archive on the orchestration node, set `global.version.fetch.offline` to `true`, and use the local release files.
+
+Both paths use the same preflight checks, installation stages, and post-deployment validation. In connected mode, the `Install` workflow downloads the release files as an automatic prerequisite.
 
 ## Before you start
 
@@ -31,11 +38,15 @@ Prepare the release, select the deployment mode, run the SHC preflight checks, i
 
 !!! warning "Check the functional scope"
 
-    Sekoia Self-Hosted 1.0 does not include the AI features or the Intelligence module. The CTI database can be imported and used by Defend detections, but the Intelligence interface is not available. Elevate, AI Cases, and the AI Assistant are also unavailable. Check the [release notes](/self_hosted/1.0/release_notes.md) before planning your deployment.
+```
+Sekoia Self-Hosted 1.0 does not include the AI features or the Intelligence module. The CTI database can be imported and used by Defend detections, but the Intelligence interface is not available. Elevate, AI Cases, and the AI Assistant are also unavailable. Check the [release notes](/self_hosted/1.0/release_notes.md) before planning your deployment.
+```
 
 !!! note "Customer-operated platform"
 
-    Your team or a certified Managed Security Service Provider (MSSP) operates the installation, monitoring, backups, and security content updates. Sekoia does not operate the customer deployment.
+```
+Your team or a certified Managed Security Service Provider (MSSP) operates the installation, monitoring, backups, and security content updates. Sekoia does not operate the customer deployment.
+```
 
 ## Prepare and verify the release archive
 
@@ -51,18 +62,24 @@ The archive itself is checked with SHA-256. The release also contains signed con
 
 !!! warning "Do not proceed after a checksum failure"
 
-    A checksum mismatch indicates a corrupted or incomplete download. Download the archive again and verify it before you transfer or extract it.
+```
+A checksum mismatch indicates a corrupted or incomplete download. Download the archive again and verify it before you transfer or extract it.
+```
 
 For the supported download commands and credential-handling examples, see [Deploy the platform](/self_hosted/1.0/deployment/deployment_guide.md#step-1-download-and-verify-the-release-archive).
 
-## Transfer and extract the release
+## Make the release available to the orchestration node
 
-Move the archive and checksum into the restricted environment, then verify the checksum again on the orchestration node.
+Use the path that matches your deployment mode.
 
-1. Transfer the archive and checksum to the orchestration node.
-2. Verify the checksum in the release directory.
-3. Confirm that the orchestration node has enough free space for both the archive and the extracted files.
-4. Extract the archive into the directory used by your deployment.
+- **Connected deployment**: Download the archive and checksum directly on the orchestration node. Skip the transfer step.
+- **Restricted or air-gapped deployment**: Transfer the archive and checksum from the connected machine to the orchestration node.
+
+After the archive is available on the orchestration node:
+
+1. Verify the checksum in the release directory.
+2. Confirm that the orchestration node has enough free space for both the archive and the extracted files.
+3. Extract the archive into the directory used by your deployment.
 
 The extracted release content includes the platform files and security content bundles. In air-gapped mode, download the CTI archive or collections separately and transfer them to the orchestration node before importing the CTI database. See [Import the CTI database](/self_hosted/1.0/operations/import_cti_database.md#prepare-the-cti-export-in-air-gapped-mode).
 
@@ -114,6 +131,12 @@ The exact image filename is release-specific. Use the filename and execution ins
 ## Validate the environment before installation
 
 Run the SHC preflight checks before changing the nodes. These checks identify configuration, registry, release-file, tool, hardware, SSH, and network problems while the environment is still unchanged.
+
+In connected mode, run `DownloadReleaseFiles` before `CheckLocalReleaseFiles` when you execute the checks individually. The `Install` workflow runs it automatically as a prerequisite.
+
+```bash
+./run-shc.sh exec DownloadReleaseFiles
+```
 
 From the orchestration node, run the checks that apply to your deployment:
 
