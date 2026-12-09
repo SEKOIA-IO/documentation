@@ -38,28 +38,25 @@ This guide uses the **Sekoia Event Exporter CLI tool** to make exports simple an
 3. Replace `<search_job_uuid>` with the UUID you copied from your search.
 
 !!! note "Export status"
+    The tool:
 
-````
-The tool:
+    - Start the export
+    - Show progress in real-time
+    - Download the file automatically
+    - Save it in your current folder
 
-- Start the export
-- Show progress in real-time
-- Download the file automatically
-- Save it in your current folder
+    What You'll See: 
 
-What You'll See: 
+    ```
+    ✓ Export triggered
 
-```
-✓ Export triggered
+    Exporting: ████████████░░░░░░░░ 40.0% | 4M / 10M events | ⏱ 2m 30s
 
-Exporting: ████████████░░░░░░░░ 40.0% | 4M / 10M events | ⏱ 2m 30s
+    ✓ Export ready!
+    Downloading: export_20260214_143842.json.gz
+    ✓ Download complete (15.0 MB)
 
-✓ Export ready!
-Downloading: export_20260214_143842.json.gz
-✓ Download complete (15.0 MB)
-
-```
-````
+    ```
 
 ## Common use cases
 
@@ -142,8 +139,8 @@ Downloading: export_20260214_143842.json.gz
    - Transfer to cold storage
    - Keep the encryption key - you'll need it if you want to re-download from S3 later
 
-!!! note\
-The downloaded file is gzip-compressed but not encrypted (encryption is only for S3 storage)
+!!! note
+    The downloaded file is gzip-compressed but not encrypted (encryption is only for S3 storage)
 
 ### Sharing with External Partners
 
@@ -164,17 +161,14 @@ The downloaded file is gzip-compressed but not encrypted (encryption is only for
    ```
 
 !!! note "Export status"
+    The tool will display:
+    ```
+    ✓ Export ready!
+    Download URL: https://s3.storage.com/...
+    Encryption key: dGhpc2lzYW5leGFtcGxl...
 
-````
-The tool will display:
-```
-✓ Export ready!
-Download URL: https://s3.storage.com/...
-Encryption key: dGhpc2lzYW5leGFtcGxl...
-
-⚠️  URL valid for 24 hours
-```
-````
+    ⚠️  URL valid for 24 hours
+    ```
 
 3. **Securely share with your partner**
    ```
@@ -301,18 +295,15 @@ cat export_*.json | jq 'select(.["source.ip"] == "192.168.1.100")'
 ```
 
 ??? "Python Analysis Example"
+    ```python
+    import json
 
-````
-```python
-import json
-
-with open('export_20260214.json', 'r') as f:
-    for line in f:
-        event = json.loads(line)
-        if event.get('source.ip') == '192.168.1.100':
-            print(f"{event['@timestamp']}: {event['message']}")
-```
-````
+    with open('export_20260214.json', 'r') as f:
+        for line in f:
+            event = json.loads(line)
+            if event.get('source.ip') == '192.168.1.100':
+                print(f"{event['@timestamp']}: {event['message']}")
+    ```
 
 ## Result
 
