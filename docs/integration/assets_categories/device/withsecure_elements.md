@@ -12,7 +12,7 @@ This setup guide shows how to forward device assets from WithSecure Elements to 
 - **Product**: WithSecure Elements
 - **Supported environment**: Cloud
 
-!!! Note
+!!! note
     The connector collects the active devices of the default organization of the API client.
 
 ## Configure
@@ -46,6 +46,8 @@ To start getting your WithSecure Elements assets into Sekoia.io, you need to cre
     - **Client ID**: The client ID of the API client you created in the WithSecure Elements Security Center.
     - **Secret**: The secret of the API client you created in the WithSecure Elements Security Center.
 
-4. Click the **Create asset connector** button.
+4. Test the connection by clicking the **Test connector** button.
+
+5. Click the **Create asset connector** button.
 
 {!_shared_content/operations_center/integrations/generated_assets_documentation/withsecure_device.md!}
