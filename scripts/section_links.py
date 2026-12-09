@@ -162,8 +162,19 @@ def url_of(target_rel):
             # flat path -> category (the team's redirects), otherwise fallback page
             key_tail = key.split("/", 1)[1] if key.count("/") else key
             inner = redirects.get(key) or redirects.get(f"{key.split('/')[0]}/{key_tail}") or fallback or inner
+    if inner == _readme(sec["dir"]):
+        inner = ""   # the space home page is served at the root of the space
     inner = re.sub(r"(^|/)(README|index)$", "", inner[:-3] if inner.endswith(".md") else inner)
     return f"{config()['site_url'].rstrip('/')}/{sec['url']}/{inner}".rstrip("/")
+
+
+@lru_cache(maxsize=None)
+def _readme(sec_dir):
+    """Home page of a space (structure.readme of its .gitbook.yaml), relative to the section folder."""
+    gb = Path(f"docs/{sec_dir}/.gitbook.yaml")
+    if not gb.exists():
+        return None
+    return ((yaml.safe_load(gb.read_text(encoding="utf-8")) or {}).get("structure") or {}).get("readme")
 
 
 def link_for(target_rel, from_rel, docs_root, copy_from=None):
