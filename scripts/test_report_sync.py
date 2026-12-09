@@ -3,7 +3,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from report_sync import REMIND_DAYS, excerpt_of, fingerprint_of, is_already_reported, parse_report
+from report_sync import REMIND_DAYS, excerpt_of, fingerprint_of, has_manual_update, is_already_reported, parse_report
 
 NOW = datetime(2026, 12, 7, 9, 0, tzinfo=timezone.utc)
 CONFLICT_LOG = [
@@ -61,6 +61,14 @@ class DetachedIncludeTests(unittest.TestCase):
         self.assertIn(DETACHED_LOG[4], excerpt)
         self.assertIn("      | +new line", excerpt)
         self.assertNotIn("    - docs/c.md", excerpt)
+
+    def test_issue_with_a_manual_update_stays_open(self):
+        body = "\n".join(["```", *DETACHED_LOG, "```"])
+        self.assertTrue(has_manual_update({"body": "conflicts", "comments": [{"body": body}]}))
+
+    def test_issue_with_conflicts_only_can_be_closed(self):
+        body = "\n".join(["```", *CONFLICT_LOG, "```"])
+        self.assertFalse(has_manual_update({"body": body, "comments": []}))
 
 
 class FingerprintTests(unittest.TestCase):

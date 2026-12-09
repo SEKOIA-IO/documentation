@@ -8,7 +8,8 @@ created without assignee (the mention still notifies).
 
 The same actions are not reported again for REMIND_DAYS days: each report carries a fingerprint
 of its actions, compared with the last report in the issue. A clean sync closes the open issue,
-so that a later conflict opens a new one.
+so that a later conflict opens a new one, except when the issue reports a manual update of a
+detached include: that issue stays open until it is closed by hand.
 """
 
 import hashlib
@@ -73,6 +74,12 @@ def is_already_reported(previous: list[tuple[str, str]], fingerprint: str, now: 
     return last == fingerprint and age < timedelta(days=REMIND_DAYS)
 
 
+def has_manual_update(issue: dict) -> bool:
+    """Whether the issue reports a manual update (a detached include whose source changed)."""
+    bodies = [issue.get("body") or ""] + [c.get("body") or "" for c in issue.get("comments", [])]
+    return any(DETACHED.match(line) for body in bodies for line in body.splitlines())
+
+
 def gh(*args: str, text: "str | None" = None) -> str:
     return subprocess.run(["gh", *args], input=text, text=True, capture_output=True, check=True).stdout.strip()
 
@@ -89,7 +96,10 @@ def main() -> None:
     report, conflict, manual = parse_report(lines)
     number = open_issue_number()
     if status == "0" and not manual:
-        if number:
+        if number and has_manual_update(json.loads(gh("issue", "view", number, "--json", "body,comments"))):
+            # The page is updated by hand: a clean sync does not mean it was done
+            print(f"Clean sync: issue #{number} kept open (manual update to do, close it by hand).")
+        elif number:
             gh("issue", "close", number, "--comment", f"Clean sync again ({run_url}): closing.")
             print(f"Clean sync: issue #{number} closed.")
         else:
