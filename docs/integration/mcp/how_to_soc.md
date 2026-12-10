@@ -5,7 +5,7 @@ This page shows what the `sekoia-soc` plugin does for SOC analysts in Claude Cod
 !!! note "Early Access"
     This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
 
-The guides assume the `sekoia-soc` plugin is installed. See [Install the Sekoia plugins in Claude Code](../../../../../../../../integration/mcp/install_claude_code.md). The prompts are examples: write your own, Claude Code picks the matching skill.
+The guides assume the `sekoia-soc` plugin is installed. See [Install the Sekoia plugins in Claude Code](/integration/mcp/install_claude_code.md). The prompts are examples: write your own, Claude Code picks the matching skill.
 
 | Use case | Skill |
 |---|---|
@@ -193,9 +193,9 @@ Permissions: `View query builder data sources`, `Execute query`.
 
 ## Related articles
 
-* [Sekoia MCP Server](../../../../../../../../integration/mcp/overview.md): Use cases, how the server works, access control and limits.
-* [Threat intelligence how-to guides](../../../../../../../../integration/mcp/how_to_cti.md): Explore, report and check your telemetry.
-* [Plugins and skills](../../../../../../../../integration/mcp/plugins_skills.md): Every skill, what it is for and the permissions it needs.
-* [MCP tools](../../../../../../../../integration/mcp/tools_reference.md): Parameters, permissions and examples for every tool.
-* [Getting started with the Sekoia MCP Server](../../../../../../../../integration/mcp/getting_started.md): Investigate an alert end to end from Claude Code.
-* [SOL how-to guides](../../../../../../../../xdr/features/investigate/sol_how_to_guides.md): Write aggregations, joins and dashboards in SOL yourself.
+* [Sekoia MCP Server](/integration/mcp/overview.md): Use cases, how the server works, access control and limits.
+* [Threat intelligence how-to guides](/integration/mcp/how_to_cti.md): Explore, report and check your telemetry.
+* [Plugins and skills](/integration/mcp/plugins_skills.md): Every skill, what it is for and the permissions it needs.
+* [MCP tools](/integration/mcp/tools_reference.md): Parameters, permissions and examples for every tool.
+* [Getting started with the Sekoia MCP Server](/integration/mcp/getting_started.md): Investigate an alert end to end from Claude Code.
+* [SOL how-to guides](/xdr/features/investigate/sol_how_to_guides.md): Write aggregations, joins and dashboards in SOL yourself.

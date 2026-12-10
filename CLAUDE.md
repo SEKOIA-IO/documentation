@@ -16,7 +16,12 @@
 ## Mandatory rules
 
 - Always `git pull` the `gitbook` branch before doing anything: GitBook pushes its own commits there.
-- Never move or rename a file locally on `gitbook`: it is done in GitBook.
+- Do not move or rename files locally on `gitbook` unless explicitly asked, and only when no change
+  request is open in GitBook. Never rename the README.md files of parent pages: this is GitBook's
+  convention, and their URL uses the folder name.
+- Never edit or remove the `<a href="#..." id="..."></a>` anchors on group headings in SUMMARY.md:
+  they hold the group slugs set in GitBook, which are part of the published URLs.
+  GitBook may also move files (pages with children become `<folder>/README.md`): this is expected.
 - Never convert syntax by hand: use `scripts/convert_mkdocs.py`.
 - Do not modify the content between `<!-- include:... -->` and `<!-- endinclude:... -->`:
   it is regenerated from `_shared_content` on every sync.
@@ -35,6 +40,10 @@
   Integrations generators and branch only (`SKIP` variable of `sync_from_branch.sh`).
   A daily GitHub workflow on `main` (`sync-gitbook.yml`) runs the sync from `main` and opens or
   comments on the `gitbook-sync` issue when a conflict or a manual action needs me.
+  An issue that reports a manual update (`manual:` line: the source of a page listed in
+  `migration/detached_includes.tsv` changed on main) stays open after clean syncs: close it by
+  hand once the page is updated in GitBook.
+  New pages ported from main are renamed to lowercase with hyphens by the sync; this is a standing request.
 
 On a sync conflict: explain each conflict to me file by file and propose a resolution.
 Default rule: structure and location = `gitbook` version; text = source version.

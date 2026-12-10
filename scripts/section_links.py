@@ -16,6 +16,7 @@ import yaml
 
 CONFIG = Path("migration/sections.yaml")
 PORTED = Path("migration/ported_pages.tsv")   # source path -> page created by the sync
+RENAMED = Path("migration/renamed_on_port.tsv")   # source path -> new page renamed by the sync
 BASELINE = "gitbook-baseline"
 
 
@@ -80,11 +81,12 @@ def rename_map():
 
     # Pages added by the sync: their source path never existed on this branch, so Git history
     # cannot link it to the page; the sync records it (later moves are followed below)
-    if PORTED.exists():
-        for line in PORTED.read_text(encoding="utf-8").splitlines():
-            if "\t" in line:
-                src, dest = line.split("\t")
-                files[src] = dest
+    for manifest in (PORTED, RENAMED):
+        if manifest.exists():
+            for line in manifest.read_text(encoding="utf-8").splitlines():
+                if "\t" in line and not line.startswith("#"):
+                    src, dest = line.split("\t")
+                    files[src] = dest
     follow(subprocess.run(["git", "log", "--reverse", "-M", "-l0", "--name-status", "--format=",
                            f"{BASELINE}..HEAD"], capture_output=True, text=True).stdout)
     # --cached: moves staged but not committed yet (during the section split)
@@ -117,6 +119,13 @@ def _dir_destination(d):
 
 
 def map_path(path):
+    dest = _map_path(path)
+    if dest.endswith(".md") and not Path(dest).exists() and (path in rename_map()[0] or path in _premigration()):
+        dest = _same_page(dest) or dest
+    return dest
+
+
+def _map_path(path):
     files, _ = rename_map()
     if path in files:
         return files[path]
@@ -127,6 +136,36 @@ def map_path(path):
             return dest + path[len(d):]
         d = os.path.dirname(d)
     return path
+
+
+def _page_key(path):
+    """Name of a page whatever GitBook did to it: x_y.md, x-y.md and x_y/README.md give x-y."""
+    d, b = os.path.split(path)
+    return (os.path.basename(d) if b == "README.md" else b[:-3]).lower().replace("_", "-")
+
+
+@lru_cache(maxsize=1)
+def _premigration():
+    out = subprocess.run(["git", "ls-tree", "-r", "--name-only", "pre-migration", "docs"],
+                         capture_output=True, text=True).stdout.split()
+    return set(out)
+
+
+@lru_cache(maxsize=1)
+def _pages_by_key():
+    pages = {}
+    for f in subprocess.run(["git", "ls-files", "docs"], capture_output=True, text=True).stdout.split():
+        if f.endswith(".md") and "/.gitbook/" not in f and os.path.basename(f) != "SUMMARY.md":
+            pages.setdefault(_page_key(f), []).append(f)
+    return pages
+
+
+def _same_page(dest):
+    """Page moved by GitBook below Git's rename threshold (moved and reformatted in one commit,
+    seen as deleted + added): the only page of the same section with the same name, if any."""
+    section = "/".join(dest.split("/")[:2]) + "/"
+    found = [f for f in _pages_by_key().get(_page_key(dest), []) if f.startswith(section)]
+    return found[0] if len(found) == 1 else None
 
 
 @lru_cache(maxsize=None)
@@ -162,8 +201,19 @@ def url_of(target_rel):
             # flat path -> category (the team's redirects), otherwise fallback page
             key_tail = key.split("/", 1)[1] if key.count("/") else key
             inner = redirects.get(key) or redirects.get(f"{key.split('/')[0]}/{key_tail}") or fallback or inner
+    if inner == _readme(sec["dir"]):
+        inner = ""   # the space home page is served at the root of the space
     inner = re.sub(r"(^|/)(README|index)$", "", inner[:-3] if inner.endswith(".md") else inner)
     return f"{config()['site_url'].rstrip('/')}/{sec['url']}/{inner}".rstrip("/")
+
+
+@lru_cache(maxsize=None)
+def _readme(sec_dir):
+    """Home page of a space (structure.readme of its .gitbook.yaml), relative to the section folder."""
+    gb = Path(f"docs/{sec_dir}/.gitbook.yaml")
+    if not gb.exists():
+        return None
+    return ((yaml.safe_load(gb.read_text(encoding="utf-8")) or {}).get("structure") or {}).get("readme")
 
 
 def link_for(target_rel, from_rel, docs_root, copy_from=None, copy=True):

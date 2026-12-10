@@ -5,7 +5,7 @@ The Sekoia plugins for Claude Code connect the Sekoia MCP Server and add skills.
 !!! note "Early Access"
     This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
 
-The plugins are published in the [Sekoia marketplace for Claude Code](https://github.com/SEKOIA-IO/claude-marketplace). See [Install the Sekoia plugins in Claude Code](../../../../../../../../integration/mcp/install_claude_code.md).
+The plugins are published in the [Sekoia marketplace for Claude Code](https://github.com/SEKOIA-IO/claude-marketplace). See [Install the Sekoia plugins in Claude Code](/integration/mcp/install_claude_code.md).
 
 ## Use a skill
 
@@ -34,7 +34,7 @@ When the API key lacks a permission, the skill does what it can with the remaini
 
 ## Related articles
 
-* [Install in Claude Code](../../../../../../../../integration/mcp/install_claude_code.md): Install, update and remove the plugins.
-* [SOC how-to guides](../../../../../../../../integration/mcp/how_to_soc.md): The `sekoia-soc` skills in practice.
-* [Threat intelligence how-to guides](../../../../../../../../integration/mcp/how_to_cti.md): The `sekoia-cti` skills in practice.
-* [MCP tools](../../../../../../../../integration/mcp/tools_reference.md): The tools the skills call.
+* [Install in Claude Code](/integration/mcp/install_claude_code.md): Install, update and remove the plugins.
+* [SOC how-to guides](/integration/mcp/how_to_soc.md): The `sekoia-soc` skills in practice.
+* [Threat intelligence how-to guides](/integration/mcp/how_to_cti.md): The `sekoia-cti` skills in practice.
+* [MCP tools](/integration/mcp/tools_reference.md): The tools the skills call.

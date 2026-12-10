@@ -27,7 +27,22 @@ import section_links as SL  # noqa: E402
 
 BASELINE = "gitbook-baseline"   # end of preparation: starting point of GitBook renames
 MANIFEST = Path("migration/materialized.tsv")
+# Pages whose included content is maintained in GitBook: a change to their source is reported
+DETACHED = Path("migration/detached_includes.tsv")
 LINK_RE = re.compile(r'(\]\(|src=")([^)"\s#:?]+)(#[^)"\s]*)?(\)|")')
+
+
+def normalized(path):
+    """File name of a new page on gitbook: lowercase, hyphens instead of underscores."""
+    d, b = os.path.split(path)
+    return os.path.join(d, b.lower().replace("_", "-")) if b.endswith(".md") else path
+
+
+def read_tsv(path):
+    if not path.exists():
+        return []
+    return [l.split("\t") for l in path.read_text(encoding="utf-8").splitlines()
+            if "\t" in l and not l.startswith("#")]
 
 
 def git(*a, check=True):
@@ -84,14 +99,44 @@ def main():
     wt = Path(tempfile.mkdtemp(prefix="port-src-"))
     git("worktree", "add", "--detach", "-f", str(wt), src_ref)
     new_pages = []
-    report = {"applied": [], "conflict": [], "new": [], "deleted at source": [], "copied raw": []}
+    renamed = []      # new pages whose file name was normalized: (path at source, path on gitbook)
+    detached = {}     # _shared_content source -> pages that no longer include it
+    for page, src in read_tsv(DETACHED):
+        detached.setdefault(src, []).append(page)
+    manual_diffs = {}
+    report = {"applied": [], "conflict": [], "new": [], "deleted at source": [], "manual": [], "copied raw": []}
     try:
         diff = git("diff", "-M", "-l0", "--name-status", base_ref, src_ref, "--", args.docs, "_shared_content")
+        skipped = lambda paths: any(p == s or p.startswith(s.rstrip("/") + "/") for p in paths for s in args.skip)
+
+        # New pages get a normalized file name: decided before the loop, so that the links of
+        # the pages ported in the same run already point to the new name
+        planned = {}
+        for line in diff.splitlines():
+            st, *paths = line.split("\t")
+            if st[0] == "D" or not paths[-1].endswith(".md") or paths[-1].startswith("_shared_content/") \
+                    or skipped(paths):
+                continue
+            dest = map_path(paths[-1], files_map, dirs_map)
+            if not Path(dest).exists() and normalized(dest) != dest:
+                planned[paths[-1]] = normalized(dest)
+
+        def dest_of(path):
+            return planned.get(path) or map_path(path, files_map, dirs_map)
+
         for line in diff.splitlines():
             st, *paths = line.split("\t")
             old_src, new_src = (paths[0], paths[-1])
-            if any(p == s or p.startswith(s.rstrip("/") + "/") for p in (old_src, new_src) for s in args.skip):
+            if skipped((old_src, new_src)):
                 continue   # owned by another team (e.g. Integrations): never ported from this source
+            for src in dict.fromkeys(p for p in (old_src, new_src) if p in detached):
+                # Included content maintained in GitBook: the page is updated by hand
+                manual_diffs[src] = git("diff", base_ref, src_ref, "--", src)
+                # Version of the source in the report line: a new change is reported again
+                now = git("rev-parse", "-q", "--short", "--verify", f"{src_ref}:{src}", check=False).strip()
+                what = f"changed at source (now {now})" if now else "deleted or moved at source"
+                for page in detached[src]:
+                    report["manual"].append((page, src, what))
             if new_src.startswith("_shared_content/"):
                 # Raw mirror (for includes), then port into the copy, if any
                 if args.write and st[0] != "D":
@@ -137,7 +182,7 @@ def main():
 
             base_txt = conv(show(base_ref, old_src))
             src_txt = conv(show(src_ref, new_src))
-            dest = map_path(docs_path, files_map, dirs_map)
+            dest = dest_of(docs_path)
             ours = Path(dest).read_text(encoding="utf-8") if Path(dest).exists() else None
 
             # The source versions have links written for the source location: rebase them
@@ -152,7 +197,7 @@ def main():
                     return m.group(0)
                 tgt_rel = tgt[len(args.docs) + 1:]
                 if not tgt_rel.startswith("assets/"):
-                    tgt_rel = map_path(tgt)[len(args.docs) + 1:]
+                    tgt_rel = dest_of(tgt)[len(args.docs) + 1:]
                 new = SL.link_for(tgt_rel, dest[len(args.docs) + 1:], Path(args.docs), wt / args.docs)
                 return f"{m.group(1)}{new}{m.group(3) or ''}{m.group(4)}"
             if base_txt is not None:
@@ -164,6 +209,8 @@ def main():
                 result, conflicts = src_txt, 0
                 report["new"].append(dest)
                 new_pages.append((docs_path, dest))
+                if dest != map_path(docs_path, files_map, dirs_map):
+                    renamed.append((docs_path, dest))
             else:
                 with tempfile.TemporaryDirectory() as td:
                     o, b, s = (Path(td) / n for n in ("ours", "base", "src"))
@@ -182,7 +229,14 @@ def main():
 
     print(f"Porting {args.source} ({base_ref[:8]}..{src_ref[:8]})")
     for k, v in report.items():
-        if v and k != "copied raw":
+        if v and k == "manual":
+            print(f"  {k}: {len(v)}")
+            for page, src, what in v:
+                print(f"    ! {page}: update it in GitBook, its source {src} was {what}"
+                      " (detached include; diff of the source below)")
+                for d in manual_diffs[src].splitlines():
+                    print(f"      | {d}")
+        elif v and k != "copied raw":
             print(f"  {k}: {len(v)}")
             for p in v:
                 print(f"    {'!' if k in ('conflict', 'deleted at source') else '-'} {p}")
@@ -193,6 +247,12 @@ def main():
             known = SL.PORTED.read_text(encoding="utf-8").splitlines() if SL.PORTED.exists() else []
             known += [f"{a}\t{b}" for a, b in new_pages if f"{a}\t{b}" not in known]
             SL.PORTED.write_text("\n".join(known) + "\n", encoding="utf-8")
+        if renamed:
+            # Path at source -> normalized path on gitbook, so that the next syncs find the page
+            known = SL.RENAMED.read_text(encoding="utf-8").splitlines() if SL.RENAMED.exists() \
+                else ["# path on the source branch\tpath on gitbook (new page renamed by the sync)"]
+            known += [f"{a}\t{b}" for a, b in renamed if f"{a}\t{b}" not in known]
+            SL.RENAMED.write_text("\n".join(known) + "\n", encoding="utf-8")
     sys.exit(2 if report["conflict"] else 0)
 
 

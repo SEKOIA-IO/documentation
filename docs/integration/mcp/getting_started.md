@@ -12,7 +12,7 @@ The alert, host and user in this tutorial are fictitious. To follow along, pick 
 
 ## Step 1: Install the plugins
 
-Follow [Install the Sekoia plugins in Claude Code](../../../../../../../../integration/mcp/install_claude_code.md) and install both `sekoia-soc` and `sekoia-cti`. Type `/mcp` to confirm that the `sekoia` server is connected and lists its tools.
+Follow [Install the Sekoia plugins in Claude Code](/integration/mcp/install_claude_code.md) and install both `sekoia-soc` and `sekoia-cti`. Type `/mcp` to confirm that the `sekoia` server is connected and lists its tools.
 
 For this tutorial, your API key needs the `View alerts`, `View cases`, `View events`, `View Rules Catalog`, `View intelligence`, `View query builder data sources` and `Execute query` permissions. If a step is skipped, the skill names the permission that is missing.
 
@@ -35,7 +35,7 @@ For this tutorial, your API key needs the `View alerts`, `View cases`, `View eve
 
     It ends with the next pivots: the linked case, a hunt on the host or the user.
 
-For more ways to ask about an alert, see [Get everything on an alert](../../../../../../../../integration/mcp/how_to_soc.md#get-everything-on-an-alert).
+For more ways to ask about an alert, see [Get everything on an alert](/integration/mcp/how_to_soc.md#get-everything-on-an-alert).
 
 ## Step 3: Check the indicators against threat intelligence
 
@@ -52,7 +52,7 @@ For more ways to ask about an alert, see [Get everything on an alert](../../../.
 !!! tip "Pivot further"
     Ask which malware and tools the threat uses, or which reports cover it, to build a short brief without leaving the session.
 
-For more on indicator lookups, see [Enrich an indicator](../../../../../../../../integration/mcp/how_to_cti.md#enrich-an-indicator).
+For more on indicator lookups, see [Enrich an indicator](/integration/mcp/how_to_cti.md#enrich-an-indicator).
 
 ## Step 4: Follow the user in your events
 
@@ -87,7 +87,7 @@ For more on indicator lookups, see [Enrich an indicator](../../../../../../../..
 
     For example: a successful login from the internal network, followed by ordinary process creations and DNS resolutions. Each count comes with its time window; an empty result reads "no rows for that filter in that window", never "it never happened".
 
-For more questions you can ask about your events, see [Query your data in plain language](../../../../../../../../integration/mcp/how_to_soc.md#query-your-data-in-plain-language).
+For more questions you can ask about your events, see [Query your data in plain language](/integration/mcp/how_to_soc.md#query-your-data-in-plain-language).
 
 ## Step 5: Summarise the case
 
@@ -101,7 +101,7 @@ For more questions you can ask about your events, see [Query your data in plain 
 
     The `case-summary` skill returns the case status and priority, a timeline of its alerts in chronological order with the host, user and rule of each, the entities involved and a five-line narrative of facts. Its assessment, if any, is labelled as such.
 
-For more on case summaries, see [Summarise a case](../../../../../../../../integration/mcp/how_to_soc.md#summarise-a-case).
+For more on case summaries, see [Summarise a case](/integration/mcp/how_to_soc.md#summarise-a-case).
 
 ## Outcome
 
@@ -116,15 +116,15 @@ You can now decide on the alert in the platform with the full context, or paste 
 
 ## What to try next
 
-- Ask an exposure question: "Has Sekoia CTI on APT28 fired in our tenant over the last 30 days?" See [Check whether you were exposed to a threat](../../../../../../../../integration/mcp/how_to_cti.md#check-whether-you-were-exposed-to-a-threat).
-- Turn a FLINT report into a hunt pack. See [Hunt the behaviours of a FLINT report](../../../../../../../../integration/mcp/how_to_cti.md#hunt-the-behaviours-of-a-flint-report).
-- Save the SOL queries the assistant wrote as [saved queries](../../../../../../../../xdr/features/investigate/create_manage_queries.md) for your team.
+- Ask an exposure question: "Has Sekoia CTI on APT28 fired in our tenant over the last 30 days?" See [Check whether you were exposed to a threat](/integration/mcp/how_to_cti.md#check-whether-you-were-exposed-to-a-threat).
+- Turn a FLINT report into a hunt pack. See [Hunt the behaviours of a FLINT report](/integration/mcp/how_to_cti.md#hunt-the-behaviours-of-a-flint-report).
+- Save the SOL queries the assistant wrote as [saved queries](/xdr/features/investigate/create_manage_queries.md) for your team.
 
 ## Related articles
 
-* [Sekoia MCP Server](../../../../../../../../integration/mcp/overview.md): Use cases, how the server works, access control and limits.
-* [Install in Claude Code](../../../../../../../../integration/mcp/install_claude_code.md): Install the Sekoia plugins and connect the server.
-* [SOC how-to guides](../../../../../../../../integration/mcp/how_to_soc.md): Alerts, cases and SOL queries in plain language.
-* [Threat intelligence how-to guides](../../../../../../../../integration/mcp/how_to_cti.md): Explore, report and check your telemetry.
-* [Plugins and skills](../../../../../../../../integration/mcp/plugins_skills.md): Every skill, what it is for and the permissions it needs.
-* [Getting started with SOL](../../../../../../../../xdr/features/investigate/sol_getting_started.md): Learn to write SOL queries yourself.
+* [Sekoia MCP Server](/integration/mcp/overview.md): Use cases, how the server works, access control and limits.
+* [Install in Claude Code](/integration/mcp/install_claude_code.md): Install the Sekoia plugins and connect the server.
+* [SOC how-to guides](/integration/mcp/how_to_soc.md): Alerts, cases and SOL queries in plain language.
+* [Threat intelligence how-to guides](/integration/mcp/how_to_cti.md): Explore, report and check your telemetry.
+* [Plugins and skills](/integration/mcp/plugins_skills.md): Every skill, what it is for and the permissions it needs.
+* [Getting started with SOL](/xdr/features/investigate/sol_getting_started.md): Learn to write SOL queries yourself.

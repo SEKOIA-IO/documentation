@@ -13,6 +13,9 @@
 set -euo pipefail
 SRC="${1:-main}"; GB="${GB_BRANCH:-gitbook}"; ROOT="${DOCS_ROOT:-docs}"
 TAG="gitbook-last-sync"; SYNC_TAG="sync/$SRC"
+# Manifests of the pages added (and renamed) by the sync, written by port_changes.py: committed
+# with the pages (evaluated at commit time: port_changes.py may create them)
+manifests() { for f in migration/ported_pages.tsv migration/renamed_on_port.tsv; do [ -e "$f" ] && echo "$f"; done; }
 EXARGS=(); for e in ${EXCLUDE-integration}; do EXARGS+=(--exclude "$e"); done
 if [ -z "${SKIP+x}" ]; then
   if [ "$SRC" = main ]; then SKIP="$ROOT/integration _shared_content/integration $ROOT/assets/integration"; else SKIP=""; fi
@@ -53,12 +56,15 @@ for f in map(str.strip, sys.stdin):
 
 # After resolving conflicts manually: FINISH=1 scripts/sync_from_branch.sh <source>
 if [ "${FINISH:-0}" = "1" ]; then
-  git add -A "$ROOT" _shared_content && git commit -qm "Sync from $SRC (conflicts resolved)" || true
+  git add -A "$ROOT" _shared_content $(manifests) && git commit -qm "Sync from $SRC (conflicts resolved)" || true
   finish; exit 0
 fi
 
 git diff --quiet && git diff --cached --quiet || { echo "Uncommitted local changes. Aborting."; exit 1; }
-git fetch -q origin   # no --force on tags: unpushed local tags stay intact
+git fetch -q origin   # no --force on the other tags: unpushed local tags stay intact
+# Sync tags: the remote ones are authoritative (the daily workflow moves them), stale local
+# copies would make the sync port again changes already ported
+git fetch -q origin "+refs/tags/sync/*:refs/tags/sync/*" "+refs/tags/gitbook-last-sync:refs/tags/gitbook-last-sync"
 git checkout -q "$GB"
 git pull -q --ff-only origin "$GB"     # commits made by GitBook (renames, edits)
 
@@ -76,5 +82,5 @@ if [ $status -eq 2 ]; then
   echo "  FINISH=1 scripts/sync_from_branch.sh $SRC"
   exit 2
 fi
-git add -A "$ROOT" _shared_content && git commit -qm "Sync from $SRC (converted)" || true
+git add -A "$ROOT" _shared_content $(manifests) && git commit -qm "Sync from $SRC (converted)" || true
 finish

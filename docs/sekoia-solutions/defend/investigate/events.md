@@ -15,7 +15,7 @@ To send your logs to Sekoia.io, please refer to this [section](https://docs.seko
 
 ## Search bar
 
-You can search among the list of events by using the dedicated query language. A complete documentation on how to use this language is available [here](events_query_language.md).
+You can search among the list of events by using the dedicated query language. A complete documentation on how to use this language is available [here](events-query-language.md).
 
 Fields you can use to narrow down your events search are listed [here](https://docs.sekoia.com/xdr/features/investigate/querying_events/).
 
@@ -26,11 +26,7 @@ Fields you can use to narrow down your events search are listed [here](https://d
 It is possible to further restrict the scope of your events search by using filters. Filters are combined together and with the search query with a logical AND.
 
 {% hint style="info" %}
-There is one exception: multiple equality (`=`) filters on the **dialect**
-field (`sekoiaio.intake.dialect`) are combined with a logical `OR`. This
-lets you show events from technology A or technology B in the same search.
-The dialect filters are combined with the rest of your filters and query
-using `AND`.
+There is one exception: multiple equality (`=`) filters on the **dialect** field (`sekoiaio.intake.dialect`) are combined with a logical `OR`. This lets you show events from technology A or technology B in the same search. The dialect filters are combined with the rest of your filters and query using `AND`.
 {% endhint %}
 
 You can easily add filters by using the icon buttons provided when hovering over a value inside a `Smart Description` or an event's `Details`:
@@ -64,30 +60,20 @@ To clear current filters, you can use the `Clear all` button at the end of the f
 
 ### Filter by dialect
 
-Use the **All dialects** dropdown above the event list to filter events by the
-technologies, or dialects, available in the selected community. You do not need
-to know an intake key, intake UUID, or the events query language.
+Use the **All dialects** dropdown above the event list to filter events by the technologies, or dialects, available in the selected community. You do not need to know an intake key, intake UUID, or the events query language.
 
-![All dialects filter](../../assets/dialect_filter.png)
+![All dialects filter](../../.gitbook/assets/dialect_filter.png)
 
-The dropdown includes a search field to help you find a dialect. Select one or
-more dialects:
+The dropdown includes a search field to help you find a dialect. Select one or more dialects:
 
-- Each selection adds a filter badge below the search bar.
-- When you select multiple dialects, the search returns events matching any of
-  them. The equality filters on the dialect field are combined with a logical
-  `OR`.
-- Selecting a dialect includes events from all intakes associated with that
-  dialect.
+* Each selection adds a filter badge below the search bar.
+* When you select multiple dialects, the search returns events matching any of them. The equality filters on the dialect field are combined with a logical `OR`.
+* Selecting a dialect includes events from all intakes associated with that dialect.
 
-The filter badges created from the dropdown work like other filter badges. You
-can edit, invert, temporarily disable, re-enable, or remove them. To remove all
-filters, click **Clear all**.
+The filter badges created from the dropdown work like other filter badges. You can edit, invert, temporarily disable, re-enable, or remove them. To remove all filters, click **Clear all**.
 
 {% hint style="info" %}
-In a Managed Security Service Provider (MSSP) context, the dialect list
-follows the selected community scope. When you select several child
-communities, the dropdown displays a consolidated list for that scope.
+In a Managed Security Service Provider (MSSP) context, the dialect list follows the selected community scope. When you select several child communities, the dropdown displays a consolidated list for that scope.
 {% endhint %}
 
 ### Save search query
@@ -156,7 +142,7 @@ You can select a date range by clicking on the histogram and dragging the cursor
 The columns by default are:
 
 * `Timestamp`: Event date
-* `Event.dialect`: Type of intake that sent the event. To filter on one or more technologies by name, use the [All dialects filter](#filter-by-dialect).
+* `Event.dialect`: Type of intake that sent the event. To filter on one or more technologies by name, use the [All dialects filter](events.md#filter-by-dialect).
 * `Description`: Smart description with clickable links formatted by Sekoia.io to show the most important elements and make them easily accessible, such as IP address, type or entity
 
 {% hint style="info" %}
@@ -329,7 +315,7 @@ Learn more about Anomaly Detection rules in [this section](https://docs.sekoia.c
 
 ## Related articles
 
-- [Querying events](querying_events.md): Learn about the fields available for event searches and queries.
-- [Events query language](events_query_language.md): Learn how to write queries for event searches.
-- [Case details](case_details.md): Review events associated with a case.
-- [Alert details](alert_details.md): Review events that triggered an alert.
+* [Querying events](querying-events.md): Learn about the fields available for event searches and queries.
+* [Events query language](events-query-language.md): Learn how to write queries for event searches.
+* [Case details](cases/investigate-cases/case-details.md): Review events associated with a case.
+* [Alert details](alerts/alert-details.md): Review events that triggered an alert.
