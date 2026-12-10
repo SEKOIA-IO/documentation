@@ -1,5 +1,5 @@
 version = 1
-revision = 2
+revision = 3
 requires-python = ">=3.11, <4.0.0"
 
 [[package]]
@@ -100,7 +100,7 @@ wheels = [
 [[package]]
 name = "update-mkdocs"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "jinja2" },
     { name = "pyyaml" },
