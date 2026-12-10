@@ -710,6 +710,7 @@ nav:
       - Stormshield SES: integration/action_library/stormshield-ses.md
       - TrendMicro VisionOne: integration/action_library/trendmicro-visionone.md
       - WithSecure: integration/action_library/withsecure.md
+      - WithSecure: integration/action_library/withsecure.md
     - Generic:
       - HTTP: integration/action_library/http.md
       - OpenAI: integration/action_library/openai.md
