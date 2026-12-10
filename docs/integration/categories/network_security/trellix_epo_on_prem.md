@@ -35,7 +35,7 @@ This setup guide will show you how to forward your Trellix ePO events to Sekoia.
 
 ### Forward logs to Sekoia.io
 
-For more information on forwarding logs to Sekoia.io, see [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md)
+For more information on forwarding logs to Sekoia.io, see [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md)
 
 ### Create an intake
 
@@ -44,7 +44,7 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 {!_shared_content/operations_center/integrations/generated/448f83c3-623d-4a07-a1d4-a1f96be1519b_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_448f83c3-623d-4a07-a1d4-a1f96be1519b_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/448f83c3-623d-4a07-a1d4-a1f96be1519b.md!}

@@ -17,11 +17,11 @@ Broadcom Edge Security Web Gateway provides comprehensive protection for web tra
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![broadcom_edge_secure_web_gateway_architecture](/assets/integration/broadcom_edge_secure_web_gateway_architecture.png){: style="max-width:100%"}
+![broadcom_edge_secure_web_gateway_architecture](../../assets/integration/broadcom_edge_secure_web_gateway_architecture.png)
 
-!!! Alternative
-
-    This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% hint style="info" %}
+This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% endhint %}
 
 ## Specification
 
@@ -45,8 +45,9 @@ Broadcom Edge Security Web Gateway provides comprehensive protection for web tra
 - **Supported type(s) of structure**: Plain text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -79,13 +80,13 @@ This setup guide will show you how to provide an integration between Broadcom Ed
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/2886cd2d-f686-4e7d-9976-250cba2eaf5b_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_2886cd2d-f686-4e7d-9976-250cba2eaf5b_do_not_edit_manually.md!}
 

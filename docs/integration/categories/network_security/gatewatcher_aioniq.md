@@ -38,8 +38,9 @@ Gatewatcher AionIQ is a detection and response platform for your network that id
 - **Supported type(s) of structure**: JSON
 - **Supported verbosity level**: Alert / Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -62,15 +63,15 @@ See GCenter documentation for more details:
 - [Syslog configuration for v101](https://docs.gatewatcher.com/en/gcenter/2.5.3/101/itg-ext/syslog.html)
 - [Syslog configuration for v102](https://docs.gatewatcher.com/en/gcenter/2.5.3/102/08_use_cases_administrator/05_gcenter_admin/01_data_management.html)
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/bba2bed2-d925-440f-a0ce-dbcae04eaf26_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_bba2bed2-d925-440f-a0ce-dbcae04eaf26_do_not_edit_manually.md!}
 

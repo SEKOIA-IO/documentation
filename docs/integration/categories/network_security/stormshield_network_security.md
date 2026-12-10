@@ -19,7 +19,7 @@ In this documentation we will explain how to collect and send Stormshield Networ
 ### Instruction on Sekoia
 #### Create your intake
 
-Everything you need to do for this part of the configuration is described [here](/xdr/features/collect/intakes.md).
+Everything you need to do for this part of the configuration is described [here](https://docs.sekoia.com/sekoia-solutions/defend/collect/intakes).
 
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the `Stormshield Network Security`.
 2. Copy the associated Intake key
@@ -57,7 +57,7 @@ On a device, please download the `ISRG ROOT X1` certificate: <https://letsencryp
 
 {!_shared_content/operations_center/integrations/generated/79029ef9-e5d3-44f3-b70f-fd3b54ba1fe4_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_79029ef9-e5d3-44f3-b70f-fd3b54ba1fe4_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/79029ef9-e5d3-44f3-b70f-fd3b54ba1fe4.md!}

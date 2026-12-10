@@ -17,7 +17,7 @@ Check Point’s Next Generation Firewalls (NGFWs) are trusted by customers for t
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![check_point_ngfw_architecture](/assets/check_point_ngfw_architecture.png){: style="max-width:100%"}
+![check_point_ngfw_architecture](../../assets/check_point_ngfw_architecture.png)
 
 ## Specification
 
@@ -41,8 +41,9 @@ Check Point’s Next Generation Firewalls (NGFWs) are trusted by customers for t
 - **Supported type(s) of structure**: CEF
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -56,13 +57,13 @@ The solution to collect Check Point logs leverages the [Log Exporter](https://su
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/f0a10c21-37d1-419f-8671-77903dc8de69_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_f0a10c21-37d1-419f-8671-77903dc8de69_do_not_edit_manually.md!}
 

@@ -12,10 +12,11 @@ AWS WAF is a web application firewall that lets you monitor the HTTP(S) requests
 
 ## Configure
 
-!!! important
-    In this guide, your S3 bucket for AWS WAF logging must start with `aws-waf-logs-` and can end with any suffix you want. For example, `aws-waf-logs-DOC-EXAMPLE-BUCKET-SUFFIX`. More information in [this guide](https://docs.aws.amazon.com/waf/latest/developerguide/logging-s3.html)
+{% hint style="warning" %}
+In this guide, your S3 bucket for AWS WAF logging must start with `aws-waf-logs-` and can end with any suffix you want. For example, `aws-waf-logs-DOC-EXAMPLE-BUCKET-SUFFIX`. More information in [this guide](https://docs.aws.amazon.com/waf/latest/developerguide/logging-s3.html)
+{% endhint %}
 
-{!_shared_content/operations_center/integrations/aws_create_s3_sqs_notification.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-aws_create_s3_sqs_notification.md" %}
 
 #### Forward traffic logs to S3
 
@@ -29,7 +30,7 @@ To forward events produced by AWS WAF to S3, you have to:
 6. Check `S3 bucket` as `Logging destination` and select your bucket in the dropdown
 7. Click the button `Save`
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Pull events
 #### Create your intake
@@ -42,7 +43,7 @@ To forward events produced by AWS WAF to S3, you have to:
 
 {!_shared_content/operations_center/integrations/generated/46e45417-187b-45bb-bf81-30df7b1963a0_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_46e45417-187b-45bb-bf81-30df7b1963a0_do_not_edit_manually.md!}
 

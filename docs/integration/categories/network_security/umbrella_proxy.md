@@ -13,7 +13,7 @@ Cisco Umbrella offers flexible, cloud-delivered security. It combines multiple s
 
 ## Configure
 
-{!_shared_content/operations_center/integrations/cisco_umbrella_set_aws_forwarding.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-cisco_umbrella_set_aws_forwarding.md" %}
 
 ### Create a S3 Event notification
 
@@ -26,16 +26,17 @@ Once created:
 3. As the destination, choose the SQS service
 4. Select the queue you created in the previous section
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/connector_configuration.md!}
+{% include "../../.gitbook/includes/integration-connector_configuration.md" %}
 
-!!! Info
-    Refer to the **AWS Authentication Setup** section above for instructions on configuring either OIDC (recommended) or static access keys.
+{% hint style="info" %}
+Refer to the **AWS Authentication Setup** section above for instructions on configuring either OIDC (recommended) or static access keys.
+{% endhint %}
 
 {!_shared_content/operations_center/integrations/generated/5a8ef52f-d143-4735-8546-98539fc07725_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_5a8ef52f-d143-4735-8546-98539fc07725_do_not_edit_manually.md!}
 

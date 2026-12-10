@@ -11,8 +11,9 @@ Nanocorp provides network observability and security events, offering centralize
 - **Detection based on**: Telemetry
 - **Supported application or feature**: Network events
 
-!!! Warning
-	Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% endhint %}
 
 ## Configure
 
@@ -51,7 +52,7 @@ Before starting, ensure you have:
 
 {!_shared_content/operations_center/integrations/generated/48121ba7-6091-4bbc-accd-50e7c286e7af_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_48121ba7-6091-4bbc-accd-50e7c286e7af_do_not_edit_manually.md!}
 

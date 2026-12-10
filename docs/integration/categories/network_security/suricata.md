@@ -44,14 +44,14 @@ Given this Suricata configuration, your local built-in rsyslog service will hand
 Once your Suricata is configured to log threw syslog you have many options to forward those logs to Sekoia.io app. All of those solutions have their advantages. You will find more details about the type of events that are handled by each of them and how to set up those solutions on the dedicated documentations that follows:
 
 - [Collect logs in files with Sekoia.io agent and send them directly to Sekoia.io via HTTP](https://docs.sekoia.com/integration/integrations/endpoint/sekoiaio/#collect-logs-in-files)
-- [Forward local logs to a central Sekoia.io Forwarder prior to be transferred to Sekoia.io via Syslog](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md)
+- [Forward local logs to a central Sekoia.io Forwarder prior to be transferred to Sekoia.io via Syslog](../../ingestion_methods/syslog/sekoiaio_forwarder.md)
 - [Update the local Rsyslog to send updated logs to a central Sekoia.io Forwarder or directly to Sekoia.io via Syslog](https://docs.sekoia.com/integration/ingestion_methods/syslog/rsyslog/)
 
 
 {!_shared_content/operations_center/integrations/generated/331fa58d-8cf9-454a-a87f-48a3dc07d4d3_sample.md!}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_331fa58d-8cf9-454a-a87f-48a3dc07d4d3_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/331fa58d-8cf9-454a-a87f-48a3dc07d4d3.md!}

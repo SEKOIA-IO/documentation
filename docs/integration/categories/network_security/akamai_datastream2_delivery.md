@@ -25,11 +25,11 @@ This integration allows you to ingest Akamai DataStream 2 delivery telemetry int
 1. Log in to Akamai Control Center with an account that has DataStream access.
 2. Open the main menu, then select `Analytics & monitor` > `DataStream`.
 
-    ![Akamai main menu](/assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/datastream_menu.jpg){: style="max-width:100%"}
+    ![Akamai main menu](../../assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/datastream_menu.jpg)
 
 3. On the `Stream list` page, click `Create stream` and select `Delivery Products`.
 
-    ![Create a delivery stream](/assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/create_stream.jpg){: style="max-width:100%"}
+    ![Create a delivery stream](../../assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/create_stream.jpg)
 
 4. In the `Configuration` step:
     - **Display Name**: enter a name for the stream (for example, `Sekoia`).
@@ -39,11 +39,11 @@ This integration allows you to ingest Akamai DataStream 2 delivery telemetry int
 
     Click `Next`.
 
-    ![Stream configuration](/assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/stream_configuration.jpg){: style="max-width:100%"}
+    ![Stream configuration](../../assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/stream_configuration.jpg)
 
 5. In the `Data sets` step, select the data set fields to log (client and request metadata, response metadata, TLS, cache, EdgeWorker…). Then, in the `Log file` section, set `Log format` to `Json` and click `Next`.
 
-    ![Log format](/assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/log_format.jpg){: style="max-width:100%"}
+    ![Log format](../../assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/log_format.jpg)
 
 6. In the `Delivery` step, configure the destination:
     - **Destination**: `Custom HTTPS`
@@ -56,15 +56,17 @@ This integration allows you to ingest Akamai DataStream 2 delivery telemetry int
 
     Click `Validate & Save`. Akamai sends a test request to the endpoint and only saves the destination if the validation succeeds.
 
-    ![Custom HTTPS destination](/assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/custom_https_destination.jpg){: style="max-width:100%"}
+    ![Custom HTTPS destination](../../assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/custom_https_destination.jpg)
 
-    !!! warning
-        The URL above works for the FRA1 region. For any other region, replace `https://intake.sekoia.io` with the HTTP intake endpoint of your region, listed on the [Regions page](https://docs.sekoia.com/getting_started/regions/).
+    {% hint style="warning" %}
+    The URL above works for the FRA1 region. For any other region, replace `https://intake.sekoia.io` with the HTTP intake endpoint of your region, listed on the [Regions page](https://docs.sekoia.com/getting_started/regions/).
+    {% endhint %}
 
 7. In the `Summary` step, review the configuration, check `Activate stream upon saving`, and save the stream.
 
-!!! note
-    Activating a stream takes about 60 minutes. For streams that rely on Property Manager (not DataStream managed streams), you must also enable the DataStream behavior on each monitored property before logs are sent.
+{% hint style="info" %}
+Activating a stream takes about 60 minutes. For streams that rely on Property Manager (not DataStream managed streams), you must also enable the DataStream behavior on each monitored property before logs are sent.
+{% endhint %}
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
@@ -104,6 +106,6 @@ Typical fields included in the delivery stream:
 
 {!_shared_content/operations_center/integrations/generated/364584f1-59ba-4616-ba18-52bb9cd8ca32.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_364584f1-59ba-4616-ba18-52bb9cd8ca32_do_not_edit_manually.md!}

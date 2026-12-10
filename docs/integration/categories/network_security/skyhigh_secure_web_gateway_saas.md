@@ -16,7 +16,7 @@ Skyhigh Secure Web Gateway (SWG) (previously McAfee Web Gateway (MWG)) is a web 
 
 #### Configure a Rule Set
 
-Prior to the configuration, download the “Rule Set” configuration [`SEKOIAIO_SKYHIGH_swg.xml`](/assets/integration/network/skyhigh_secure_web_gateway/SEKOIAIO_SKYHIGH_swg.xml).
+Prior to the configuration, download the “Rule Set” configuration [`SEKOIAIO_SKYHIGH_swg.xml`](../../assets/integration/network/skyhigh_secure_web_gateway/SEKOIAIO_SKYHIGH_swg.xml).
 
 In your SWG console:
 
@@ -31,7 +31,7 @@ In your SWG console:
 2. Click `Global Configuration > Tenant Authentication`. 
 3. The Customer ID is displayed under `Global Settings`.
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 
 #### Pull the logs to collect them on Sekoia.io
@@ -59,7 +59,7 @@ Go to the Sekoia.io [playbook page](https://app.sekoia.io/operations/playbooks),
 
 {!_shared_content/operations_center/integrations/generated/40bac399-2d8e-40e3-af3b-f73a622c9687_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_40bac399-2d8e-40e3-af3b-f73a622c9687_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/40bac399-2d8e-40e3-af3b-f73a622c9687.md!}

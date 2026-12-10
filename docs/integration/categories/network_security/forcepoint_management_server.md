@@ -39,7 +39,7 @@ To configure Forcepoint Management Server to forward logs to Sekoia.io, follow t
 
 ### Forward logs to Sekoia.io
 
-Please consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 ### Create an intake
 
@@ -48,6 +48,6 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 {!_shared_content/operations_center/integrations/generated/b02a2580-3457-49fd-9991-bae9d2fe7768_sample.md!}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/integrations/generated/b02a2580-3457-49fd-9991-bae9d2fe7768.md!}

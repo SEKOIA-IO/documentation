@@ -17,11 +17,11 @@ Akamai Web Application Firewall (WAF) is a cloud-based security solution designe
 
 1. Navigate to `Identity and Access Management`. In the Control Center, click the Main Menu icon (☰) and select `ACCOUNT ADMIN` > `Identity & access`.
 
-    ![step 1](/assets/operation_center/integration_catalog/network_security/akamai_waf/identity_and_access_button.png){: style="max-width:100%"}
+    ![step 1](../../assets/operation_center/integration_catalog/network_security/akamai_waf/identity_and_access_button.png)
 
 2. In the `Users and API Clients` section, click `Create API client`.
 
-     ![step 2](/assets/operation_center/integration_catalog/network_security/akamai_waf/create_api_button.png){: style="max-width:100%"}
+     ![step 2](../../assets/operation_center/integration_catalog/network_security/akamai_waf/create_api_button.png)
 
 3. Select the `Quick` option to automatically generate an API client.
 
@@ -33,15 +33,15 @@ Akamai Web Application Firewall (WAF) is a cloud-based security solution designe
 
 1. Navigate to the `Security Configurations`. In the Control Center, click the Main Menu icon (☰) and select `WEB & DATA CENTER SECURITY` > `Security Configurations`.
 
-    ![step 1](/assets/operation_center/integration_catalog/network_security/akamai_waf/security_configuration_button.png){: style="max-width:100%"}
+    ![step 1](../../assets/operation_center/integration_catalog/network_security/akamai_waf/security_configuration_button.png)
 
 2. Click on `Edit Configuration` for the app you want to enable data collection on.
 
-    ![step 2](/assets/operation_center/integration_catalog/network_security/akamai_waf/edit_configuration_button.png){: style="max-width:100%"}
+    ![step 2](../../assets/operation_center/integration_catalog/network_security/akamai_waf/edit_configuration_button.png)
 
 3. On the current version, under `Advanced settings`, turn `Data collection for SIEM integration` on and click `Activate`.
 
-    ![step 3](/assets/operation_center/integration_catalog/network_security/akamai_waf/data_collection_siem.png){: style="max-width:100%"}
+    ![step 3](../../assets/operation_center/integration_catalog/network_security/akamai_waf/data_collection_siem.png)
 
 ### Create your intake
 
@@ -53,7 +53,7 @@ Akamai Web Application Firewall (WAF) is a cloud-based security solution designe
 
 {!_shared_content/operations_center/integrations/generated/4c4f3256-c3c7-415f-9515-75261514f861_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_4c4f3256-c3c7-415f-9515-75261514f861_do_not_edit_manually.md!}
 

@@ -28,7 +28,7 @@ This setup guide will show you how to forward logs produced by your Vectra Appli
 
 {!_shared_content/operations_center/integrations/generated/48146ba4-4c79-4aa9-8eb3-660e984bda95_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_48146ba4-4c79-4aa9-8eb3-660e984bda95_do_not_edit_manually.md!}
 

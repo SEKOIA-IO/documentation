@@ -34,7 +34,7 @@ Palo Alto Prisma Access is a cloud-delivered security platform that provides sec
 ## Step-by-Step Configuration Procedure
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Forward events through Palo Alto Strata Logging
 
@@ -72,7 +72,7 @@ Palo Alto Prima Access forwards all logs to the Strata Logging Service.
 
 {!_shared_content/operations_center/integrations/generated/ea265b9d-fb48-4e92-9c26-dcfbf937b630_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_ea265b9d-fb48-4e92-9c26-dcfbf937b630_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/ea265b9d-fb48-4e92-9c26-dcfbf937b630.md!}

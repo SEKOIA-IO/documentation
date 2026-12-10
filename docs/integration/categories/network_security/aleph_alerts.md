@@ -11,8 +11,9 @@ Aleph Alert immediately warns you of any data leak on the Deep & Dark Webs, whic
 - **Vendor**: Aleph Networks
 - **Supported environment**: SaaS
 
-!!! Warning
-	Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% endhint %}
 
 ## High-Level Architecture Diagram
 
@@ -40,7 +41,7 @@ Aleph Alert immediately warns you of any data leak on the Deep & Dark Webs, whic
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Instructions on the 3rd Party Solution
 
@@ -52,7 +53,7 @@ To configure Aleph Alerts to send daily generated results, you need to follow th
 
 {!_shared_content/operations_center/integrations/generated/ece8311e-0e93-4ca8-9aa0-4ef2e19618df_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_ece8311e-0e93-4ca8-9aa0-4ef2e19618df_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/ece8311e-0e93-4ca8-9aa0-4ef2e19618df.md!}

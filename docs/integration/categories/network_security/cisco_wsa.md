@@ -17,7 +17,7 @@ The Cisco Web Security Appliance is a security device that analyzes HTTP(S) traf
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![cisco_web_security_appliance_architecture](/assets/integration/cisco_web_security_appliance_architecture.png){: style="max-width:100%"}
+![cisco_web_security_appliance_architecture](../../assets/integration/cisco_web_security_appliance_architecture.png)
 
 ## Specification
 
@@ -41,8 +41,9 @@ The Cisco Web Security Appliance is a security device that analyzes HTTP(S) traf
 - **Supported type(s) of structure**: Plain text (W3C)
 - **Supported verbosity level**: Alert, Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -55,13 +56,13 @@ The Cisco Web Security Appliance is a security device that analyzes HTTP(S) traf
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/23b75d0c-2026-4d3e-b916-636c27ba4931_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_23b75d0c-2026-4d3e-b916-636c27ba4931_do_not_edit_manually.md!}
 

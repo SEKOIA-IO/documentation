@@ -59,13 +59,13 @@ Barracuda NextGen Firewall is a unified network‐security appliance that combin
 15. Click **OK**. 
 16. Click **Send Changes** and **Activate**.
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/fe9c462f-8907-4a4d-9a34-5ffff0a2c56f_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_fe9c462f-8907-4a4d-9a34-5ffff0a2c56f_do_not_edit_manually.md!}
 

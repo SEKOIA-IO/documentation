@@ -25,21 +25,23 @@ Fastly Next-Gen WAF is a web application firewall solution designed to protect o
 5. Click **Create API access token**.
 6. Record the token in a secure location for your use. Then, click **Continue** to finish creating the token.
 
-!!! Warning
-	This is the only time the token will be visible. Record the token and keep it secure.
+{% hint style="warning" %}
+This is the only time the token will be visible. Record the token and keep it secure.
+{% endhint %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/connector_configuration.md!}
+{% include "../../.gitbook/includes/integration-connector_configuration.md" %}
 
-!!! Note
-    For this procedure, you will need the `Intake key` created on the previous step, and `User's email`, `API token`, `Corporation name` and `Site name` from the Fastly WAF dashboard
+{% hint style="info" %}
+For this procedure, you will need the `Intake key` created on the previous step, and `User's email`, `API token`, `Corporation name` and `Site name` from the Fastly WAF dashboard
+{% endhint %}
 
 {!_shared_content/operations_center/integrations/generated/916c13a8-c109-49f0-94db-d6a2300f5580_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_916c13a8-c109-49f0-94db-d6a2300f5580_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/916c13a8-c109-49f0-94db-d6a2300f5580.md!}

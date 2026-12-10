@@ -14,8 +14,9 @@ Simplify network segmentation, accelerate threat response and maintain continuou
 - **Detection based on**: Alert, Telemetry
 - **Supported application or feature**: see section below
 
-!!! Warning
-    Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% endhint %}
 
 ## Akamai Guardicore event types supported
 Here is a list of all the Akamai Guardicore event types supported by this integration:
@@ -43,11 +44,11 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 - Log in to the Akamai Guardicore console
 - In the left panel, go to `System` > `INTEGRATION` >`Data Exporters`
 
-  ![Step 01](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 01.png){: style="max-width:100%"}
+  ![Step 01](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2001.png)
 
 - Click `+ Create Data Exporter`
 
-  ![Step 02](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 02.png){: style="max-width:100%"}
+  ![Step 02](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2002.png)
 
 - Select `Events syslog Exporter`
 - Type a name for the exporter configuration (e.g: `Sekoia.io Events exporter`)
@@ -57,21 +58,22 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
     - Select `TCP` as `Syslog protocol`
     - Enable `Use TLS`
 
-    ![Step 03](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 03.png){: style="max-width:100%"}
+    ![Step 03](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2003.png)
 
-!!! warning
-    The previous domain works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s Syslog-intake domain—for example:
+{% hint style="warning" %}
+The previous domain works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s Syslog-intake domain—for example:
 
-    intake.usa1.sekoia.io:10514
+intake.usa1.sekoia.io:10514
 
-    You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+{% endhint %}
 
 - In the `Exporting options` section:
     - Enable `Export incidents`
     - Disable `Export Agent Logs`
     - Enable `Audit Logs`
 
-    ![Step 04](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 04.png){: style="max-width:100%"}
+    ![Step 04](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2004.png)
 
 - In the `Message format` section:
     - Select `RFC5424` as `Message format`
@@ -85,18 +87,18 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
         - Replace `<YOUR_INTAKE_KEY_HERE>` with the intake key created with the intake
         - Click `OK`
 
-        ![Step 05 bis](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 05 bis.png){: style="max-width:100%"}
+        ![Step 05 bis](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2005%20bis.png)
 
     - Click `Test Connection`
     - Click `Save`
 
-    ![Step 05](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 05.png){: style="max-width:100%"}
+    ![Step 05](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2005.png)
 
 ### Set up the forwarding for Network logs
 
 - Click `+ Create Data Exporter`
 
-  ![Step 02](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 02.png){: style="max-width:100%"}
+  ![Step 02](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2002.png)
 
 - Select `Network Log syslog Exporter`
 - Type a name for the exporter configuration (e.g: `Sekoia.io Network Log exporter`)
@@ -106,14 +108,15 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
     - Select `TCP` as `Syslog protocol`
     - Enable `Use TLS`
 
-    ![Step 06](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 06.png){: style="max-width:100%"}
+    ![Step 06](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2006.png)
 
-!!! warning 
-    The previous domain works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s Syslog-intake domain—for example:
+{% hint style="warning" %}
+The previous domain works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s Syslog-intake domain—for example:
 
-    intake.usa1.sekoia.io:10514
+intake.usa1.sekoia.io:10514
 
-    You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+{% endhint %}
 
 - In the `Exporting options` section:
     - Click `+ Add`
@@ -123,7 +126,7 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
         - `Alerted`
         - `Allowed and Encrypted`
 
-    ![Step 07](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 07.png){: style="max-width:100%"}
+    ![Step 07](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2007.png)
 
 - In the `Message format` section:
     - Select `RFC5424` as `Message format`
@@ -137,17 +140,17 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
         - Replace `<YOUR_INTAKE_KEY_HERE>` with the intake key created with the intake
         - Click `OK`
 
-        ![Step 05 bis](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 05 bis.png){: style="max-width:100%"}
+        ![Step 05 bis](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2005%20bis.png)
 
     - Click `Test Connection`
     - Click `Save`
 
-    ![Step 05](/assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step 05.png){: style="max-width:100%"}
+    ![Step 05](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2005.png)
 
 
 {!_shared_content/operations_center/integrations/generated/f1eb2bd3-dd6d-4b41-b3be-80874d1bd2d5_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_f1eb2bd3-dd6d-4b41-b3be-80874d1bd2d5_do_not_edit_manually.md!}
 

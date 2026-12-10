@@ -12,7 +12,7 @@ AWS CloudTrail is a service that enables governance, compliance, and operational
 
 ## Configure
 
-{!_shared_content/operations_center/integrations/aws_create_s3_sqs_notification.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-aws_create_s3_sqs_notification.md" %}
 
 #### Send CloudTrail trail to an AWS S3 bucket
 
@@ -31,7 +31,7 @@ To configure your trail:
 
 Activate the logging on the trail through the switch button (On/Off) located at the top right corner of the trail page.
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Pull events
 #### Create your intake
@@ -43,14 +43,15 @@ Activate the logging on the trail through the switch button (On/Off) located at 
 3. Set up the intake configuration with the name of the SQS queue.
 
 
-!!!important
-    In the "intake configuration" settings, we recommend using the following configuration by default: chunk_size = `10000`, frequency = `10` and `tick the box` "delete_consumed_messages" that will delete [S3 notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html) of your Amazon Simple Queue Service to avoid duplicates.
+{% hint style="warning" %}
+In the "intake configuration" settings, we recommend using the following configuration by default: chunk_size = `10000`, frequency = `10` and `tick the box` "delete_consumed_messages" that will delete [S3 notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html) of your Amazon Simple Queue Service to avoid duplicates.
+{% endhint %}
 
 Start the playbook and enjoy your events.
 
 {!_shared_content/operations_center/integrations/generated/d3a813ac-f9b5-451c-a602-a5994544d9ed_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_d3a813ac-f9b5-451c-a602-a5994544d9ed_do_not_edit_manually.md!}
 

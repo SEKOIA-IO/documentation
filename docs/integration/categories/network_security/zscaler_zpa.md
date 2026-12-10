@@ -5,8 +5,9 @@ type: intake
 ## Overview
 The Zscaler Private Access (ZPA) service enables organizations to provide access to internal applications and services while ensuring the security of their networks. ZPA is an easier to deploy, more cost-effective, and more secure alternative to VPNs. Unlike VPNs, which require users to connect to your network to access your enterprise applications, ZPA allows you to give users policy-based secure access only to the internal apps they need to get their work done. With ZPA, application access does not require network access.
 
-!!! Warning
-    Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% endhint %}
 
 - **Vendor**: Zscaler
 - **Supported environment**: SaaS
@@ -45,21 +46,21 @@ You must have a Sekoia Forwarder instance running in your infrastructure. This f
 #### Configure the forwarding
 
 
-1. Go to `Configuration & Control` > `Private Infrastructure` > `Log Receivers` ![menu](/assets/integration/cloud_and_saas/zscaler/zpa_log_receivers_menu.png){: style="max-width:50%"}
-2. Click on `Add` to create a new log receiver ![Log Receiver](/assets/integration/cloud_and_saas/zscaler/zpa_add_new_log_receiver.png){: style="max-width:100%"}
-3. Give your new log receiver a Name and a description, then specify the `Port` and `Public address` of the sekoia forwarder inside your infrastructure ![configuration](/assets/integration/cloud_and_saas/zscaler/zpa_log_receiver_configuration.png)
-4. Choose the Log Type you want to forward and select the `json` Log Template. Keep the default Log format ![log stream](/assets/integration/cloud_and_saas/zscaler/zpa_log_format.png)
+1. Go to `Configuration & Control` > `Private Infrastructure` > `Log Receivers` ![menu](../../assets/integration/cloud_and_saas/zscaler/zpa_log_receivers_menu.png)
+2. Click on `Add` to create a new log receiver ![Log Receiver](../../assets/integration/cloud_and_saas/zscaler/zpa_add_new_log_receiver.png)
+3. Give your new log receiver a Name and a description, then specify the `Port` and `Public address` of the sekoia forwarder inside your infrastructure ![configuration](../../assets/integration/cloud_and_saas/zscaler/zpa_log_receiver_configuration.png)
+4. Choose the Log Type you want to forward and select the `json` Log Template. Keep the default Log format ![log stream](../../assets/integration/cloud_and_saas/zscaler/zpa_log_format.png)
 5. Save your log receiver, you will need to create a new receiver for each of the log type you want to forward, you have to make them point to the same forwarder/port
 
 
 #### Forward logs to Sekoia.io
 
-For more information on forwarding logs to Sekoia.io using the Sekoia Forwarder, see [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md)
+For more information on forwarding logs to Sekoia.io using the Sekoia Forwarder, see [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md)
 
 
 {!_shared_content/operations_center/integrations/generated/c3621017-d090-44c8-af7a-9408332a15d0.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_c3621017-d090-44c8-af7a-9408332a15d0_do_not_edit_manually.md!}
 

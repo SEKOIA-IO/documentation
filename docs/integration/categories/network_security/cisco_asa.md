@@ -20,7 +20,7 @@ The Cisco Secure Firewall (formerly Next-Generation Firewall) is a security prod
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![cisco_secure_firewall_architecture](/assets/integration/cisco_secure_firewall_architecture.png){: style="max-width:100%"}
+![cisco_secure_firewall_architecture](../../assets/integration/cisco_secure_firewall_architecture.png)
 
 ## Specification
 
@@ -44,8 +44,9 @@ The Cisco Secure Firewall (formerly Next-Generation Firewall) is a security prod
 - **Supported type(s) of structure**: Plain text
 - **Supported verbosity level**: Alert, Warning, Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -82,18 +83,19 @@ The Cisco Secure Firewall (formerly Next-Generation Firewall) is a security prod
   - The `syslog_ip` specifies the IP address of the syslog server.
   - The `tcp[/ port ]` or `udp[/ port ]` keyword specifies whether TCP or UDP is used to send syslog messages. The default is UDP on port 514.
 
-!!! Note
-  If you specify TCP, the ASA discovers when the syslog server fails and as a security protection, new connections through the ASA are blocked. If you specify UDP, the ASA continues to allow new connections whether or not the syslog server is operational. Valid port values for either protocol range from 1025 through 65535. The default UDP port is 514, and the default TCP port is 1470. For more information about Cisco ASA logging, please refer to your [Cisco documentation](https://www.cisco.com/c/en/us/td/docs/security/asa/asa-cli-reference/S/asa-command-ref-S.html).
+{% hint style="info" %}
+If you specify TCP, the ASA discovers when the syslog server fails and as a security protection, new connections through the ASA are blocked. If you specify UDP, the ASA continues to allow new connections whether or not the syslog server is operational. Valid port values for either protocol range from 1025 through 65535. The default UDP port is 514, and the default TCP port is 1470. For more information about Cisco ASA logging, please refer to your [Cisco documentation](https://www.cisco.com/c/en/us/td/docs/security/asa/asa-cli-reference/S/asa-command-ref-S.html).
+{% endhint %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/466aeca2-e112-4ccc-a109-c6d85b91bbcf_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_466aeca2-e112-4ccc-a109-c6d85b91bbcf_do_not_edit_manually.md!}
 

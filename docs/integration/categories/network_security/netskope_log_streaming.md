@@ -16,30 +16,31 @@ Netskope Log Streaming allows you to access all Netskope-generated logs directly
 
 ## Configure
 
-{!_shared_content/operations_center/integrations/aws_create_s3_sqs_notification.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-aws_create_s3_sqs_notification.md" %}
 
 
 ### Configure Netskope Log stream
 
 1. Navigate to **Settings > Tools > Log Streaming** to add names and properties for the streams you want to monitor.
 
-    ![step](/assets/integration/network_security/netskope/log_streaming_1.png){: style="max-width:100%"}
+    ![step](../../assets/integration/network_security/netskope/log_streaming_1.png)
 
 2. Click **Create Stream**. In **Name**, enter a human-readable name for the stream
 
-    ![step](/assets/integration/network_security/netskope/log_streaming_2.png){: style="max-width:100%"}
+    ![step](../../assets/integration/network_security/netskope/log_streaming_2.png)
 
 3. Select `Transaction Events` dataset
 4. Choose `GZIP`
 5. For the Amazon S3 destination field, fill in the fields
 
-    ![step](/assets/integration/network_security/netskope/log_streaming_3.png){: style="max-width:100%"}
+    ![step](../../assets/integration/network_security/netskope/log_streaming_3.png)
 
 6. Activate the stream upon saving
 
-!!! Note
-    Select Amazon S3 with SQS for optimum performance.
-    Stream activation takes about 60 minutes from creation.
+{% hint style="info" %}
+Select Amazon S3 with SQS for optimum performance.
+Stream activation takes about 60 minutes from creation.
+{% endhint %}
 
 
 ### Instruction on Sekoia
@@ -64,7 +65,7 @@ Start the playbook and enjoy your events.
 
 {!_shared_content/operations_center/integrations/generated/7b6d0592-9e0e-4db0-adf0-c9ab2d5c2162_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_7b6d0592-9e0e-4db0-adf0-c9ab2d5c2162_do_not_edit_manually.md!}
 

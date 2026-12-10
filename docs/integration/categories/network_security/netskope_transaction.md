@@ -4,8 +4,9 @@ type: intake
 
 ## Overview
 
-!!! Warning
-    This integration is deprecated in favor of [Netskope Log Streaming](netskope_log_streaming.md) and will be removed next.
+{% hint style="warning" %}
+This integration is deprecated in favor of [Netskope Log Streaming](netskope_log_streaming.md) and will be removed next.
+{% endhint %}
 
 [Netskope](https://www.netskope.com/) is a cybersecurity company that provides solutions to protect data in cloud apps and network security while applying zero trust principles.
 
@@ -23,8 +24,9 @@ type: intake
 ## Step-by-Step Configuration Procedure
 ### Instructions on the 3rd Party Solution
 
-!!! Important
-    The Netskope Event Streaming rely on [Google Pub/Sub lite](https://cloud.google.com/pubsub/lite/docs).
+{% hint style="warning" %}
+The Netskope Event Streaming rely on [Google Pub/Sub lite](https://cloud.google.com/pubsub/lite/docs).
+{% endhint %}
 
 #### Create and download JSON keys
 
@@ -75,13 +77,14 @@ Example of Subscription Endpoint: `projects/1023456728636/locations/europe-west3
     * Select the `application name` what you to fetch events from
     * Type the `Admin email`
  
-!!! Note
-    Please copy past the whole private key value during the procedure, including the beginning and ending separators.
+{% hint style="info" %}
+Please copy past the whole private key value during the procedure, including the beginning and ending separators.
+{% endhint %}
 
 
 {!_shared_content/operations_center/integrations/generated/a0716ffd-5f9e-4b97-add4-30f1870e3d03_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_a0716ffd-5f9e-4b97-add4-30f1870e3d03_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/a0716ffd-5f9e-4b97-add4-30f1870e3d03.md!}

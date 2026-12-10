@@ -77,7 +77,7 @@ Once configured, the connector polls the scan report as CSV from `<report_url>/<
 
 {!_shared_content/operations_center/integrations/generated/62e667fa-f143-42ef-bc52-3f2e86f0013c_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_62e667fa-f143-42ef-bc52-3f2e86f0013c_do_not_edit_manually.md!}
 
