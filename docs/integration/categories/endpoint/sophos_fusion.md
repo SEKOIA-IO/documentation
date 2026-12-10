@@ -94,7 +94,7 @@ When the Sophos console of a tenant shows the upgrade to Sophos Fusion:
 
 {!_shared_content/operations_center/integrations/generated/c4ebb6b1-bd6d-4e8b-a191-cca754c03a95.md!}
 
-## Related articles
+## Further Readings
 
 - [Migrating to Sophos Fusion APIs](https://developer.sophos.com/migrate-to-fusion/)
 - [Sophos Detections GraphQL API](https://developer.sophos.com/detections-graphql/)
