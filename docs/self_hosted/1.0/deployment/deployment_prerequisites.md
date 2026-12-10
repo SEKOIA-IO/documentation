@@ -34,13 +34,13 @@ The orchestration node stores the release files that the SHC deploys. Provide 50
 
 ## Compute node specification
 
-Every Kubernetes node, manager or worker, must meet the following minimum hardware requirements. `CheckServerSpec` applies the same checks to both roles.
+Every Kubernetes node, manager or worker, must use the same hardware configuration and meet the following minimum requirements. `CheckServerSpec` applies the same checks to both roles.
 
 | Resource | Minimum requirement | Enforced by `CheckServerSpec` |
 | :--- | :--- | :--- |
 | CPU | 44 vCPUs at 3.2 GHz minimum | 44 logical CPUs |
 | RAM | 128 GB | 120 GiB |
-| Dedicated storage disk | One unused SSD of 200 GB or more; 4 TB per worker node for deployments handling data | 200 GB |
+| Dedicated storage disk | One unused SSD of 200 GB or more per manager and worker node (4 TB per node for deployments handling customer data) | 200 GB |
 | System disk | 400 GB recommended, separate from the dedicated storage disk | Not checked |
 | Operating system | Debian 12 (Bookworm) or Debian 13 (Trixie), amd64 | Debian 12 or later |
 | Swap | Disabled, including after a reboot | No active swap device |
@@ -57,7 +57,7 @@ The `CheckServerSpec` command blocks the installation when a manager or worker n
 The system disk holds the operating system and the Kubernetes data under `/var`: container images, etcd, kubelet, and Ceph monitor data. Do not give `/var` a small separate partition. When `/var` fills up, Kubernetes reports `DiskPressure`, and the installation stops.
 
 !!! warning "SSD usage"
-    `CheckServerSpec` enforces a 200 GB dedicated-disk minimum to support ultra-tight deployments. Any deployment that handles customer data must provision 4 TB per worker node. How quickly that capacity is consumed depends on the customer's use of the platform. Do not use these disks for long-term event retention; event data requires dedicated S3-compatible storage (see [Storage](#storage) below).
+    `CheckServerSpec` enforces a 200 GB dedicated-disk minimum to support ultra-tight deployments. Any deployment that handles customer data must provision 4 TB per manager and worker node. How quickly that capacity is consumed depends on the customer's use of the platform. Do not use these disks for long-term event retention; event data requires dedicated S3-compatible storage (see [Storage](#storage) below).
 
 ### Dedicated storage disk
 
