@@ -363,6 +363,37 @@ def test_gitbook_includes_collision_is_caught_across_runs(docs):
     assert not (docs / "integration" / ".gitbook").exists()
 
 
+def test_gitbook_includes_collision_with_a_source_added_later(shared, docs):
+    run(docs, "--only", "integration", "--gitbook-includes", "--write")
+    (docs.parent / "_shared_content" / "integration-detection.md").write_text("other\n")
+    cm.REUSABLE.clear()
+    with pytest.raises(SystemExit):
+        run(docs, "--only", "integration", "--gitbook-includes", "--write")
+
+
+def test_relative_link_in_shared_content_is_reported(docs, capsys):
+    root = docs.parent / "_shared_content" / "integration"
+    root.mkdir(parents=True)
+    (root / "rel.md").write_text("See [guide](../guide.md), ![x](img.png) and [ok](/xdr/events.md)\n")
+    (docs / "integration" / "p.md").write_text("{!_shared_content/integration/rel.md!}\n")
+    run(docs, "--only", "integration", "--gitbook-includes")
+    err = capsys.readouterr().err
+    assert "relative link in shared content, use an absolute link: ../guide.md" in err
+    assert "img.png" in err and "events.md" not in err
+    assert cm.stats["relative links in shared content (use an absolute link in the source)"] == 2
+
+
+def test_since_is_refused_with_gitbook_includes(docs):
+    with pytest.raises(SystemExit):
+        run(docs, "--since", "HEAD", "--gitbook-includes")
+
+
+def test_includes_in_multiline_inline_code_are_kept(docs):
+    text = "Write `the line\n{!_shared_content/x.md!}\nin a page` to include.\n\n{!_shared_content/x.md!}"
+    out = cm.sub_outside_code(cm.INCLUDE_RE, lambda m: "DONE", text)
+    assert out == "Write `the line\n{!_shared_content/x.md!}\nin a page` to include.\n\nDONE"
+
+
 def test_gitbook_includes_keep_nested_generated_include(docs):
     root = docs.parent / "_shared_content"
     (root / "generated").mkdir(parents=True)

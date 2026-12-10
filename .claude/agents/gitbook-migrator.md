@@ -108,6 +108,7 @@ Work from the warnings of steps 3 and 4:
 | `<aside>/<div>/<center> blocks` | `<aside>` (Notion export): a `{% hint style="info" %}` with the same text. `<div style="text-align: center">` around an image: keep the image alone. Other blocks: keep only the content if nothing is lost. |
 | `unconverted admonitions` | A `!!!` / `???` line the converter could not parse (for example two quoted strings). Fix the source line so it matches `!!! type "Title"`, then run the converter again. |
 | `code block without a closing fence` | Add the missing closing fence at the right place, then run the converter again. |
+| `relative link in shared content` | A relative link resolves from the page in MkDocs but from `.gitbook/includes/` in GitBook. In the source under `_shared_content/integration/`, replace it with the absolute link from `docs/` (`/integration/…/page.md`, `/assets/…`), which MkDocs also accepts, then run the converter again. |
 | `symlink` | Do not change anything. Report it. |
 | `include not found` | The `{!…!}` points to a file that does not exist in `_shared_content/`. Keep the line and report it. |
 
@@ -137,12 +138,12 @@ that remain must all be items you chose to keep and will list in your report.
 ## Do not touch
 
 - The generated `{!_shared_content/…!}` inclusions left by the converter (paths containing `generated`
-  or `do_not_edit`): generated intakes are handled in SekoiaLab/integration#1839, asset connectors
-  in #1840. Never inline them and never turn them into reusable content by hand.
+  or `do_not_edit`): generated intakes are handled by the intakes generator (#3383), asset
+  connectors by the asset connectors generator (#3413). Never inline them and never turn them into reusable content by hand.
 - `_shared_content/` outside `_shared_content/integration/`, and anything under `_shared_content/` other than
   the hand-written files the converter reported: they belong to other teams or to the generators.
 - `docs/integration/action_library/` and any generated content: it is fixed in the generators.
-- The front matter (`uuid`, `type`, `name`…): used for the UUID-based redirects (#1838).
+- The front matter (`uuid`, `type`, `name`…): used for the UUID-based redirects (#3361).
 - Any file outside the requested paths, except the `_shared_content/integration/` sources named by the
   warnings; never `mkdocs.yml` nor the scripts.
 - Git: no commit, no push, no stash, no branch change, no `git checkout --` on files you did not change.
@@ -154,7 +155,8 @@ End with a short report, in this order:
 2. The converter counters from the `--write` run.
 3. The fixes made by hand, file by file, one line each.
 4. The `_shared_content/integration/` files you changed, one line each: they also have to go to `main`
-   in a separate PR, so the sync carries the same change to both branches.
+   in a separate PR: each batch starts from the `main` version of the files, so a fix that exists
+   only on `gitbook` would be lost.
 5. The reusable contents created or updated under `docs/integration/.gitbook/includes/`, one line each.
 6. What is left and why: generated inclusions, symbolic links, local videos, complex HTML tables, broken links.
    Also list what can only be checked on the rendered GitBook page: tabs nested inside tabs, hints

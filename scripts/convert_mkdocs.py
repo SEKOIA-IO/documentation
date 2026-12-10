@@ -79,6 +79,11 @@ FENCE_LANG_RE = re.compile(r'^\s*(?:`{3,}|~{3,})\s*\{?\s*\.?([\w+#-]+)')
 ANNOT_LIST_RE = re.compile(r'\s*1\.\s+\S')
 # Inline code `...` (or ``...``), left as is by convert_keys
 CODE_SPAN_RE = re.compile(r'(`+).*?\1')
+# Same, across the lines of a paragraph (a code span may contain line breaks)
+CODE_SPAN_ML_RE = re.compile(r'(`+).*?\1', re.S)
+# Relative link or image in shared content: in MkDocs it resolves from the including page,
+# in GitBook from .gitbook/includes/, so it cannot be kept (absolute links are converted)
+SHARED_REL_LINK_RE = re.compile(r'(?:\]\(<?|src=")(?![a-z][\w+.-]*:|/|#|<)([^)"\s>]+)', re.I)
 # Syntax not converted automatically, reported to be fixed by hand (outside code blocks)
 TO_REVIEW = {
     "HTML with style": re.compile(r'<[a-z][\w-]*\b[^>]*\bstyle=', re.I),
@@ -100,7 +105,7 @@ FENCE_TITLE_RE = re.compile(r'\s*\btitle="([^"]*)"')
 FENCE_LINENUMS_RE = re.compile(r'\s*\blinenums(?:="[^"]*")?')
 FENCE_HL_RE = re.compile(r'\s*\bhl_lines="[^"]*"')
 
-# Includes produced by the generators (intakes: SekoiaLab/integration#1839, asset connectors: #1840)
+# Includes produced by the generators (intakes generator: #3383, asset connectors generator: #3413)
 GENERATED_INCLUDE_RE = re.compile(r'generated|do_not_edit')
 
 stats = Counter()
@@ -240,27 +245,36 @@ def fence_attributes(line):
 
 
 def sub_outside_code(rx, repl, text):
-    """rx.sub(repl, text), except inside fenced code blocks and inline code."""
-    out, fence = [], None
+    """rx.sub(repl, text), except inside fenced code blocks and inline code.
+    Inline code is found paragraph by paragraph, since a code span may contain line breaks."""
+    out, fence, para = [], None, []
+
+    def flush():
+        if para:
+            chunk, parts, pos = "\n".join(para), [], 0
+            for m in CODE_SPAN_ML_RE.finditer(chunk):
+                parts += [rx.sub(repl, chunk[pos:m.start()]), m.group(0)]
+                pos = m.end()
+            parts.append(rx.sub(repl, chunk[pos:]))
+            out.append("".join(parts))
+            para.clear()
+
     for line in text.split("\n"):
         m_f = FENCE_RE.match(line)
         if m_f:
+            flush()
             mk = m_f.group(1)
             if fence is None:
                 fence = (mk[0], len(mk))
             elif mk[0] == fence[0] and len(mk) >= fence[1]:
                 fence = None
             out.append(line)
-            continue
-        if fence:
+        elif fence or not line.strip():
+            flush()
             out.append(line)
-            continue
-        parts, pos = [], 0
-        for m in CODE_SPAN_RE.finditer(line):
-            parts += [rx.sub(repl, line[pos:m.start()]), m.group(0)]
-            pos = m.end()
-        parts.append(rx.sub(repl, line[pos:]))
-        out.append("".join(parts))
+        else:
+            para.append(line)
+    flush()
     return "\n".join(out)
 
 
@@ -472,6 +486,13 @@ def gitbook_includes(text, path, docs_root, repo_root):
             page, CURRENT[0] = CURRENT[0], target.relative_to(docs_root).as_posix()
             content = (repo_root / src).read_text(encoding="utf-8").rstrip("\n")
             content = inline_includes(content, repo_root, depth=1, skip_generated=True)
+
+            def relative(m):
+                stats["relative links in shared content (use an absolute link in the source)"] += 1
+                print(f"  ! {src}: relative link in shared content, use an absolute link: {m.group(1)}",
+                      file=sys.stderr)
+                return m.group(0)
+            sub_outside_code(SHARED_REL_LINK_RE, relative, content)
             content = "\n".join(convert_blocks(content.split("\n")))
             REUSABLE[target] = convert_inline(content, target, docs_root) + "\n"
             CURRENT[0] = page
@@ -492,10 +513,10 @@ def gitbook_includes(text, path, docs_root, repo_root):
         return f'{{% include "{link}" %}}'
 
     def refresh(m):
-        srcs = shared_sources(repo_root).get(Path(m.group(1)).name, [])
-        src = srcs[0] if len(srcs) == 1 else None
-        if src and (path.parent / m.group(1)).resolve() == (includes_dir / reusable_name(src)).resolve():
-            generate(src)
+        name = Path(m.group(1)).name
+        srcs = shared_sources(repo_root).get(name, [])
+        if srcs and (path.parent / m.group(1)).resolve() == (includes_dir / name).resolve():
+            generate(srcs[0])  # with several sources, generate() stops on the collision
         return m.group(0)
 
     text = sub_outside_code(INCLUDE_RE, repl, text)
@@ -551,6 +572,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.inline_includes and args.gitbook_includes:
         ap.error("--inline-includes and --gitbook-includes are mutually exclusive")
+    if args.since and args.gitbook_includes:
+        # A change in _shared_content/ alone would select no page and leave the reusable contents stale
+        ap.error("--since is not supported with --gitbook-includes: run it on the folders (--only)")
+    shared_sources.cache_clear()
 
     docs_root = args.docs_root.absolute()
     WRITE[0] = args.write

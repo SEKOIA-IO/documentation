@@ -119,4 +119,4 @@ Any change to these pages must go through the Integrations team's generators.
 
 The Integrations team uses the same script on its scope:
 `python3 scripts/convert_mkdocs.py docs --only integration --exclude integration/action_library --gitbook-includes --report`
-(without `--inline-includes`: the generated includes of `docs/integration/` are handled in SekoiaLab/integration#1839 and #1840).
+(without `--inline-includes`: the generated includes of `docs/integration/` are handled by the intakes generator (#3383) and the asset connectors generator (#3413)).
