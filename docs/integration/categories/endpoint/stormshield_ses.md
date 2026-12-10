@@ -25,7 +25,7 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 2. Go to `Backoffice > Agent handlers`
 3. Select an Agent handler group or create a new one
 4. On the Agent handler group, in the `Syslog servers`, click `+ Add a server`
-   ![Agent handlers](/assets/integration/endpoint/stormshield/stormshield_ses_01.png){: style="max-width:100%"}
+   ![Agent handlers](../../assets/integration/endpoint/stormshield/stormshield_ses_01.png)
 5. In the syslog server configuration:
 
    1. Set the address of the syslog destination to `intake.sekoia.io`
@@ -35,7 +35,7 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
    5. Select `Non-Transparent-Framing` as transfer-type
    6. In the `Structured data` input, add `[SEKOIA@53288 intake_key="<YOUR_INTAKE_KEY>"]` with our intake key as replacement of the placeholder
    7. Save the configuration
-   ![Configuration](/assets/integration/endpoint/stormshield/stormshield_ses_02.png){: style="max-width:100%"}
+   ![Configuration](../../assets/integration/endpoint/stormshield/stormshield_ses_02.png)
 
 ## Troubleshooting
 
@@ -50,12 +50,12 @@ On the SES Agent handler machines:
 1. Download the `ISRG ROOT X1` certificate: <https://letsencrypt.org/certs/isrgrootx1.pem>
 2. Rename the downloaded certificate by suffixing it with the extension`.crt`
 3. Import the certificate in the trusted root certification authorities certificate store of the machine
-   ![Certificate store](/assets/integration/endpoint/stormshield/stormshield_ses_03.png){: style="max-width:100%"}
+   ![Certificate store](../../assets/integration/endpoint/stormshield/stormshield_ses_03.png)
 
 {!_shared_content/operations_center/integrations/generated/f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0_sample.md!}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0.md!}

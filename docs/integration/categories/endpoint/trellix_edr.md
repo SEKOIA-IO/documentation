@@ -30,7 +30,7 @@ This setup guide will show you how to forward your Trellix EDR events to Sekoia.
 {!_shared_content/operations_center/integrations/generated/954a6488-6394-4385-8427-621541e881d5_sample.md!}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_954a6488-6394-4385-8427-621541e881d5_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/954a6488-6394-4385-8427-621541e881d5.md!}

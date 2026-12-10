@@ -29,7 +29,7 @@ Keep aside the intake key.
 
 ### Setup the Syslog collector
 
-Check the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to install and set up the syslog collector.
+Check the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to install and set up the syslog collector.
 
 Once the setup has completed, write down the IP address and port. This information will be used in the next step.
 
@@ -66,7 +66,7 @@ Go to the [Events page](https://app.sekoia.io/operations/events) and wait for yo
 {!_shared_content/operations_center/integrations/generated/0de050fb-3f56-4c7a-a9b6-76bf5298a617_sample.md!}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_0de050fb-3f56-4c7a-a9b6-76bf5298a617_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/0de050fb-3f56-4c7a-a9b6-76bf5298a617.md!}

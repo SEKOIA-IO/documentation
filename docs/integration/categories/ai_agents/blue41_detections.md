@@ -31,11 +31,11 @@ Blue41 sends events directly to Sekoia over HTTPS. No collector or polling conne
 
 Allow time for a newly created intake to become available to the HTTPS collector before enabling delivery. During activation, the collector can temporarily reject the new key.
 
-See [Manage intakes](/xdr/features/collect/manage_intakes.md) for more information.
+See [Manage intakes](https://docs.sekoia.com/sekoia-solutions/defend/collect/intakes/manage-intakes) for more information.
 
 ### Enable delivery from Blue41
 
-For a deployment hosted by Blue41, send the Blue41 team the intake key through your agreed secure channel, along with your [Sekoia region](/getting_started/regions.md) if it is not FRA1. The Blue41 team configures delivery.
+For a deployment hosted by Blue41, send the Blue41 team the intake key through your agreed secure channel, along with your [Sekoia region](https://docs.sekoia.com/sekoia-solutions/settings/regions) if it is not FRA1. The Blue41 team configures delivery.
 
 For a self-hosted deployment, set these variables on the Blue41 platform:
 
@@ -51,7 +51,7 @@ Once delivery is enabled, new detections and audit records are forwarded automat
 
 Blue41 detections arrive as events. A Sekoia alert is raised only when an event matches a detection rule.
 
-The [Rules Catalog](/xdr/features/detect/rules_catalog.md) provides one built-in rule per Blue41 severity, because severity is set on a Sekoia rule rather than on the matched event:
+The [Rules Catalog](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules-catalog) provides one built-in rule per Blue41 severity, because severity is set on a Sekoia rule rather than on the matched event:
 
 | Blue41 severity | `event.severity` | Built-in rule |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ The rules match firing and no-data detections only. Resolves and audit records n
 ## Verify collection
 
 1. Trigger a detection in Blue41, or perform an audited action such as updating an alert rule.
-2. Open Sekoia's [events page](/xdr/features/investigate/events.md), search for `sekoiaio.intake.uuid:"<intake UUID>"` using the UUID of your Blue41 intake, and use a time range covering the activity.
+2. Open Sekoia's [events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events), search for `sekoiaio.intake.uuid:"<intake UUID>"` using the UUID of your Blue41 intake, and use a time range covering the activity.
 3. Verify the event timestamp, `event.action`, `rule.name` (detections) or `user.name` (audit records), and `event.url` against the activity in Blue41.
 4. For a firing or no-data detection, check that the matching rule raised one Sekoia alert.
 
@@ -126,7 +126,7 @@ The following samples use synthetic data.
 
 {!_shared_content/operations_center/integrations/generated/547aa49e-c29a-4dbf-992b-c5cc0db19f17_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_547aa49e-c29a-4dbf-992b-c5cc0db19f17_do_not_edit_manually.md!}
 
@@ -134,6 +134,6 @@ The following samples use synthetic data.
 
 ## Related articles
 
-- [Send events using HTTPS](/integration/ingestion_methods/https/overview.md)
-- [Sekoia regions](/getting_started/regions.md)
-- [Alert similarity](/xdr/features/investigate/alerts.md#alert-similarity)
+- [Send events using HTTPS](../../ingestion_methods/https/overview.md)
+- [Sekoia regions](https://docs.sekoia.com/sekoia-solutions/settings/regions)
+- [Alert similarity](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alerts#alert-similarity)

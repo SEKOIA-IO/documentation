@@ -37,7 +37,7 @@ It provides real-time monitoring and automated response capabilities, ensuring c
 
 {!_shared_content/operations_center/integrations/generated/4f9ea4fb-e8b8-4001-822a-4c7a547c31d6_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_4f9ea4fb-e8b8-4001-822a-4c7a547c31d6_do_not_edit_manually.md!}
 

@@ -37,7 +37,7 @@ Lookout Mobile Endpoint Security is a robust solution designed to protect device
 
 {!_shared_content/operations_center/integrations/generated/e6b9c357-7a55-4c9d-8898-ab6112dd52c3.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_e6b9c357-7a55-4c9d-8898-ab6112dd52c3_do_not_edit_manually.md!}
 

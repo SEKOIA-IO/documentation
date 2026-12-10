@@ -46,8 +46,9 @@ The following prerequisites are needed in order to setup efficient events handli
 2. Click on the burger menu and go to `Support and resources` > `Resources and tools` > `API client and keys`.
 3. In the `OAuth2 API Clients` tab, create an new OAuth2 API Client with the `Read` permission for the scopes `Event Stream` and `Detection`.
 
-!!! Info
-    To collect `Vertex`, add the `Threat Graph` scope with `Read` permission to the same OAuth2 API Client you are creating in step 3 above.
+{% hint style="info" %}
+To collect `Vertex`, add the `Threat Graph` scope with `Read` permission to the same OAuth2 API Client you are creating in step 3 above.
+{% endhint %}
 
 
 ### Create the intake
@@ -57,7 +58,7 @@ The following prerequisites are needed in order to setup efficient events handli
 
 {!_shared_content/operations_center/integrations/generated/22f2afd2-c858-443d-8e06-7b335e439c29_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_22f2afd2-c858-443d-8e06-7b335e439c29_do_not_edit_manually.md!}
 

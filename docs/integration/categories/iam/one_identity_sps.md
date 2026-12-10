@@ -30,19 +30,19 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 1. Log in to the One Identity Safeguard for Privileged Sessions console.
 2. Go to `Basic Settings` > `Management`.
 
-![Step 1](/assets/integration/iam/oneidentity_sps/Step 01.webp){: style="max-width:100%"}
+![Step 1](../../assets/integration/iam/oneidentity_sps/Step%2001.webp)
 
 3. Click the `Universal SIEM Forwarding` panel to expand it.
 
-![Step 2](/assets/integration/iam/oneidentity_sps/Step 02.webp){: style="max-width:100%"}
+![Step 2](../../assets/integration/iam/oneidentity_sps/Step%2002.webp)
 
 4. Select the `Enable` checkbox.
 
-![Step 3](/assets/integration/iam/oneidentity_sps/Step 03.webp){: style="max-width:100%"}
+![Step 3](../../assets/integration/iam/oneidentity_sps/Step%2003.webp)
 
 5. Click `+` to add a new SIEM destination.
 
-![Step 4](/assets/integration/iam/oneidentity_sps/Step 04.webp){: style="max-width:100%"}
+![Step 4](../../assets/integration/iam/oneidentity_sps/Step%2004.webp)
 
 6. Name the destination (e.g., `Sekoia.io`).
 7. In the `Address` field, enter the IP address or hostname of your internal log concentrator.
@@ -50,22 +50,25 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 9. Select `CEF` as the `Format`.
 10. Click `Commit` to apply the changes.
 
-![Step 5](/assets/integration/iam/oneidentity_sps/Step 05.webp){: style="max-width:100%"}
+![Step 5](../../assets/integration/iam/oneidentity_sps/Step%2005.webp)
 
-!!! warning "Forward raw CEF, without a syslog header"
-    The parser expects each message to start with `CEF:0|...`, exactly as shown in the [Raw Events Samples](#raw-events-samples) below. If your log concentrator (Sekoia.io forwarder, Rsyslog, Syslog-NG, etc.) prepends a syslog header (timestamp and hostname) before relaying to Sekoia.io, events will not be parsed.
+{% hint style="warning" %}
+**Forward raw CEF, without a syslog header**
 
-    Example of a payload that **will not** be parsed (note the leading timestamp and hostname):
+The parser expects each message to start with `CEF:0|...`, exactly as shown in the [Raw Events Samples](#raw-events-samples) below. If your log concentrator (Sekoia.io forwarder, Rsyslog, Syslog-NG, etc.) prepends a syslog header (timestamp and hostname) before relaying to Sekoia.io, events will not be parsed.
 
-    ```
-    2026-05-06T13:48:15+02:00 hostname.example.local CEF:0|OneIdentity|SPS|8.1.1|127084214|CommandChannelEvent|0|app=SSH ...
-    ```
+Example of a payload that **will not** be parsed (note the leading timestamp and hostname):
 
-    Configure your forwarder to strip the syslog header so that only the CEF payload (starting with `CEF:0|`) is sent to Sekoia.io. For example, with Rsyslog, use a template that outputs `$msg` only; with Syslog-NG, use `template("${MESSAGE}\n")` on the destination.
+```
+2026-05-06T13:48:15+02:00 hostname.example.local CEF:0|OneIdentity|SPS|8.1.1|127084214|CommandChannelEvent|0|app=SSH ...
+```
+
+Configure your forwarder to strip the syslog header so that only the CEF payload (starting with `CEF:0|`) is sent to Sekoia.io. For example, with Rsyslog, use a template that outputs `$msg` only; with Syslog-NG, use `template("${MESSAGE}\n")` on the destination.
+{% endhint %}
 
 {!_shared_content/operations_center/integrations/generated/94d4ef59-638c-4230-b38d-e4a1381db8ed_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_94d4ef59-638c-4230-b38d-e4a1381db8ed_do_not_edit_manually.md!}

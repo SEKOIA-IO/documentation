@@ -18,7 +18,7 @@ This setup guide describe how to forward events produced by **Microsoft Intune**
 
 To forward **Microsoft Intune** events from Microsoft to Sekoia.io you need to send your event to an **Azure Event Hub** where Sekoia.io will collect the events.
 <div style="text-align: center;">
-    <img width="100%" alt="image" src="/assets/integration/cloud_and_saas/event_hub/consume_azure_logs.png">
+    <img width="100%" alt="image" src="../../assets/integration/cloud_and_saas/event_hub/consume_azure_logs.png">
 </div>
 
 ### Prerequisite
@@ -29,7 +29,7 @@ To send **Microsoft Intune** logs to Sekoia.io, there are some prerequisites:
 - Be a Intune Service Administrator to perform the interconnection with **Azure Event Hub**
 - Be a Contributor on Azure to setup an **Event Hub**.
 
-{!_shared_content/operations_center/integrations/event_hub.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-event_hub.md" %}
 
 ### Send logs from Microsoft Intune to Azure Event Hub
 
@@ -48,7 +48,7 @@ When you have an **Event Hub** follow [this guide](https://learn.microsoft.com/e
 {!_shared_content/operations_center/integrations/generated/c20528c1-621e-4959-83ba-652eca2e8ed0_sample.md!}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_c20528c1-621e-4959-83ba-652eca2e8ed0_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/c20528c1-621e-4959-83ba-652eca2e8ed0.md!}

@@ -8,8 +8,9 @@ Sophos Fusion is the security operations platform of Sophos XDR and Sophos MDR, 
 
 This integration collects the detections of `Security Operations` through the Sophos Detections GraphQL API. It replaces the deprecated [Sophos Threat Analysis Center](../network_security/sophos_threat_analysis_center.md) integration for the tenants upgraded to Sophos Fusion.
 
-!!! Warning
-    Important note - This format is currently in beta. We highly value your feedback to improve its performance. Please report any detection that is not parsed correctly.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance. Please report any detection that is not parsed correctly.
+{% endhint %}
 
 - **Vendor**: Sophos
 - **Supported environment**: SaaS
@@ -42,21 +43,23 @@ In the Sophos console of the tenant:
 3. Type a name, select the role `Service Principal ReadOnly`, then click `Add`.
 4. In the `API Credential Summary`, copy the `Client ID` and the `Client Secret`. The secret is shown only once.
 
-!!! Note
-    - The credential must be created on the tenant itself: partner and organization credentials are not supported. If you manage several tenants, repeat this procedure on each tenant.
-    - No role is specific to Sophos Fusion. `Service Principal ReadOnly` is enough for this integration, the [Sophos EDR](sophos_edr.md) integration and the Sophos asset connectors.
+{% hint style="info" %}
+- The credential must be created on the tenant itself: partner and organization credentials are not supported. If you manage several tenants, repeat this procedure on each tenant.
+- No role is specific to Sophos Fusion. `Service Principal ReadOnly` is enough for this integration, the [Sophos EDR](sophos_edr.md) integration and the Sophos asset connectors.
+{% endhint %}
 
 ### Create the intake
 
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Sophos Fusion`.
 2. Set the intake account: type a name and paste the `client_id` and `client_secret` copied from the Sophos console.
 
-    !!! info
-        Keep the default values of the other settings:
+    {% hint style="info" %}
+    Keep the default values of the other settings:
 
-        - `api_host`: `https://api.central.sophos.com`
-        - `oauth2_authorization_url`: `https://id.sophos.com/api/v2/oauth2/token`
-        - `graphql_api_url`: `https://api.taegis.sophos.com`, used for all the Sophos data regions
+    - `api_host`: `https://api.central.sophos.com`
+    - `oauth2_authorization_url`: `https://id.sophos.com/api/v2/oauth2/token`
+    - `graphql_api_url`: `https://api.taegis.sophos.com`, used for all the Sophos data regions
+    {% endhint %}
 
 3. Set the intake configuration:
     - `frequency`: interval between two collections, in seconds. Default is `60`.
@@ -90,7 +93,7 @@ When the Sophos console of a tenant shows the upgrade to Sophos Fusion:
 
 {!_shared_content/operations_center/integrations/generated/c4ebb6b1-bd6d-4e8b-a191-cca754c03a95_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/integrations/generated/c4ebb6b1-bd6d-4e8b-a191-cca754c03a95.md!}
 

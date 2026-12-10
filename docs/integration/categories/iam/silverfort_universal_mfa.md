@@ -33,8 +33,9 @@ Silverfort Universal MFA is an identity security solution that provides Multi-Fa
 - **Supported type(s) of structure**: CEF (Common Event Format)
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -59,13 +60,13 @@ This setup guide will show you how to forward your Silverfort Universal MFA logs
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/be2dfa31-3def-4bc0-9250-65a8b3563848_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_be2dfa31-3def-4bc0-9250-65a8b3563848_do_not_edit_manually.md!}
 

@@ -40,11 +40,12 @@ PS Azure:\> az eventhubs namespace create --name company-eventhub --resource-gro
 PS Azure:\> az eventhubs eventhub create --resource-group company-resource-group --namespace-name company-eventhub --name windows-event --message-retention 3 --partition-count 4 --subscription uuid
 ```
 
-!!! info
-    Please replace the following:
+{% hint style="info" %}
+Please replace the following:
 
-    - `company-resource-group` with the name of your **resource group**.
-    - `uuid` with your **subscription ID** retrieved previously (see below).
+- `company-resource-group` with the name of your **resource group**.
+- `uuid` with your **subscription ID** retrieved previously (see below).
+{% endhint %}
 
 #### Create “Shared Access Policies”
 
@@ -72,9 +73,10 @@ PS Azure:\> az storage account create --name "sekoiaiocheckpoint" --resource-gro
 PS Azure:\> az storage container create --name "windows-event" --account-name "sekoiaiocheckpoint"
 ```
 
-!!! info
-    The container name, here `windows-event` should be the same as the Event Hub’s one.
-    You also need to replace `company-resource-group` with the name of your **resource group**.
+{% hint style="info" %}
+The container name, here `windows-event` should be the same as the Event Hub’s one.
+You also need to replace `company-resource-group` with the name of your **resource group**.
+{% endhint %}
 
 Finally, you have to retrieve the connection string from Azure Web Portal by going in **Storage Accounts**, then in the created storage (`sekoiaiocheckpoint`) and finally in the **Access Keys** section. After clicking on **Show keys**, you can copy the first of the two connection strings.
 
@@ -203,7 +205,7 @@ Finally, please send to Sekoia.io the following information:
 
 {!_shared_content/operations_center/integrations/generated/2815eaab-2425-4eff-8038-3f7d5a3b8b11_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_2815eaab-2425-4eff-8038-3f7d5a3b8b11_do_not_edit_manually.md!}
 

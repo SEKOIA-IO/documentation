@@ -32,7 +32,7 @@ Hodor sends events directly to Sekoia over HTTPS. No collector or polling connec
 
 Allow time for a newly created intake to become available to the HTTPS collector before enabling delivery. During activation, the collector can temporarily reject the new key. When testing a new custom format, its parser may also take time to become available to the ingestion workers.
 
-See [Manage intakes](/xdr/features/collect/manage_intakes.md) for more information.
+See [Manage intakes](https://docs.sekoia.com/sekoia-solutions/defend/collect/intakes/manage-intakes) for more information.
 
 ### Enable delivery from Hodor
 
@@ -40,7 +40,7 @@ External delivery is currently configured with assistance from the Hodor team. C
 
 - The Hodor workspace or workspaces whose activity you want to collect.
 - The Sekoia intake key, shared through your agreed secure channel.
-- The **HTTP Intake** URL for your [Sekoia region](/getting_started/regions.md), including its path when one is listed. For FRA1, the URL is `https://intake.sekoia.io`.
+- The **HTTP Intake** URL for your [Sekoia region](https://docs.sekoia.com/sekoia-solutions/settings/regions), including its path when one is listed. For FRA1, the URL is `https://intake.sekoia.io`.
 - The desired payload mode, described below.
 
 The Hodor team configures and enables the Sekoia destination and links the selected workspaces. Once active, new recorded tool calls are forwarded automatically. Historical activity is not backfilled automatically when a destination is enabled.
@@ -58,7 +58,7 @@ Payload mode is configured per destination. Hodor applies its internal visibilit
 ## Verify collection
 
 1. After the Hodor team confirms activation, perform a tool call through an agent in a linked workspace.
-2. Open Sekoia's [events page](/xdr/features/investigate/events.md), search for `sekoiaio.intake.uuid:"<intake UUID>"` using the UUID of your Hodor intake, and use a time range covering the call.
+2. Open Sekoia's [events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events), search for `sekoiaio.intake.uuid:"<intake UUID>"` using the UUID of your Hodor intake, and use a time range covering the call.
 3. Verify the event timestamp, `event.action`, `organization.id`, `hodor.agent.id`, and `event.outcome` against the call in Hodor. Optional identity and contract fields may be absent.
 4. Confirm that parsing succeeded and that request and response fields match the configured payload mode.
 
@@ -109,5 +109,5 @@ The following samples use synthetic data. They show the Hodor envelope received 
 
 ## Related articles
 
-- [Send events using HTTPS](/integration/ingestion_methods/https/overview.md)
-- [Sekoia regions](/getting_started/regions.md)
+- [Send events using HTTPS](../../ingestion_methods/https/overview.md)
+- [Sekoia regions](https://docs.sekoia.com/sekoia-solutions/settings/regions)

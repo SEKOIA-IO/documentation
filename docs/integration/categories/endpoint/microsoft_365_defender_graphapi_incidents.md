@@ -13,18 +13,20 @@ Microsoft Defender XDR (formerly Microsoft 365 Defender) is a unified pre- and p
 
 This setup guide describes how to forward events produced by `Microsoft Defender XDR Incidents (Graph API)` to Sekoia.io XDR.
 
-!!! warning
-    Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% endhint %}
 
 ## Microsoft Defender XDR event types supported
 Here is a list of all the Microsoft Defender XDR event types supported by this integration:
 
 * Incident
 
-!!! warning
-    This integration will **only** collect incidents.
-    If you need to collect Alert and Alert Evidence, please use [Microsoft Defender XDR (Graph API)](/integration/categories/endpoint/microsoft_365_defender_graphapi.md).
-    If you need to collect additional Defender XDR event types, please use [Microsoft Defender XDR (Microsoft 365 Defender)](/integration/categories/endpoint/microsoft_365_defender.md).
+{% hint style="warning" %}
+This integration will **only** collect incidents.
+If you need to collect Alert and Alert Evidence, please use [Microsoft Defender XDR (Graph API)](microsoft_365_defender_graphapi.md).
+If you need to collect additional Defender XDR event types, please use [Microsoft Defender XDR (Microsoft 365 Defender)](microsoft_365_defender.md).
+{% endhint %}
 
 ## Configure
 
@@ -59,8 +61,9 @@ Collect your Tenant ID from your [Azure Portal](https://portal.azure.com/#view/M
 8. In the `API permissions` page, click `Grant admin consent for TENANT_NAME`
 9. Click `Yes` in the `Grant admin consent confirmation` modal
 
-!!! note
-    If you also plan to collect Microsoft Defender XDR alerts with the `Microsoft Defender XDR (Graph API)` intake, you can add `SecurityAlert.Read.All` to the same application.
+{% hint style="info" %}
+If you also plan to collect Microsoft Defender XDR alerts with the `Microsoft Defender XDR (Graph API)` intake, you can add `SecurityAlert.Read.All` to the same application.
+{% endhint %}
 
 ### Create an intake
 
@@ -77,7 +80,7 @@ Go to your Sekoia.io [Intakes page](https://app.sekoia.io/operations/intakes), a
 
 {!_shared_content/operations_center/integrations/generated/11c536e0-9dce-40f0-832a-ecbd1582e007_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_11c536e0-9dce-40f0-832a-ecbd1582e007_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/11c536e0-9dce-40f0-832a-ecbd1582e007.md!}

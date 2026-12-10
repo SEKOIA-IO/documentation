@@ -16,26 +16,30 @@ type: intake
     - [Provisioning events](https://learn.microsoft.com/en-us/graph/api/provisioningobjectsummary-list)
     - [Audit logs](https://learn.microsoft.com/en-us/graph/api/directoryaudit-list)
     
-!!! Danger "Scalability"
-    This integration will collect the events through Microsoft Graph API, which is only recommended for small environments.
-    We can suggest using next numbers in order to decide which integration to use:
+{% hint style="danger" %}
+**Scalability**
 
-    1. Sign-ins per day: < 300,000
+This integration will collect the events through Microsoft Graph API, which is only recommended for small environments.
+We can suggest using next numbers in order to decide which integration to use:
 
-    2. Sign-ins per second (peak): < 10/sec
+1. Sign-ins per day: < 300,000
 
-    3. Audit logs per day: < 100,000
+2. Sign-ins per second (peak): < 10/sec
 
-    4. Total logs/day: < 500,000
+3. Audit logs per day: < 100,000
 
-    5. Total logs/day: 250,000 – 1,500,000
+4. Total logs/day: < 500,000
 
-    If your environment exceeds these numbers, we strongly recommend to use the Microsoft Entra ID / Azure AD integration (see [Microsoft Entra ID](entra_id.md))
+5. Total logs/day: 250,000 – 1,500,000
+
+If your environment exceeds these numbers, we strongly recommend to use the Microsoft Entra ID / Azure AD integration (see [Microsoft Entra ID](entra_id.md))
+{% endhint %}
 
 
-!!! warning
-	This integration will **only** collect `Interactive user sign-in events`, `Federated sign-in events`, `Provisioning events` and `Audit logs`. 
-	If you need to collect more event types, please use the [Microsoft Entra ID (Azure AD)](entra_id.md).
+{% hint style="warning" %}
+This integration will **only** collect `Interactive user sign-in events`, `Federated sign-in events`, `Provisioning events` and `Audit logs`. 
+If you need to collect more event types, please use the [Microsoft Entra ID (Azure AD)](entra_id.md).
+{% endhint %}
     
 
 ## Configure
@@ -46,19 +50,19 @@ To connect Microsoft Entra ID to Sekoia.io, you need to create an app registrati
 
 1. Sign in to the Azure portal and navigate to Microsoft Entra ID.
 
-    ![Azure portal Microsoft Entra ID section](/assets/integration/cloud_and_saas/entra_id/entra_id_application_1.png)
+    ![Azure portal Microsoft Entra ID section](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_1.png)
 
 2. Click **App registrations** in the left navigation pane, then click **New registration**.
 
-    ![App registrations page with New registration button highlighted](/assets/integration/cloud_and_saas/entra_id/entra_id_application_2.png)
+    ![App registrations page with New registration button highlighted](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_2.png)
 
 3. Enter a name for the application (e.g., `sekoia-logs-reader`) and click **Register**.
 
-    ![App registration form with name field](/assets/integration/cloud_and_saas/entra_id/entra_id_application_3.png)
+    ![App registration form with name field](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_3.png)
 
 4. Copy the **Application (client) ID** and **Directory (tenant) ID** to a safe location. You'll need these values to configure the connector in Sekoia.io.
 
-    ![App registration overview with client and tenant IDs](/assets/integration/cloud_and_saas/entra_id/entra_id_application_4.png)
+    ![App registration overview with client and tenant IDs](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_4.png)
 
 ### How to generate a client secret
 
@@ -68,20 +72,21 @@ After creating the app registration, you need to generate a client secret for au
 
 2. Click **New client secret** to generate a new secret.
 
-    ![New client secret button highlighted](/assets/integration/cloud_and_saas/entra_id/entra_id_application_5.png)
+    ![New client secret button highlighted](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_5.png)
 
 3. Enter a description for the secret (e.g., `sekoia-connector-secret`) and select an expiration period, then click **Add**.
 
-    ![Client secret creation form](/assets/integration/cloud_and_saas/entra_id/entra_id_application_6.png)
+    ![Client secret creation form](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_6.png)
 
 4. Copy the **Value** of the client secret to a safe location. You'll need this secret to configure the connector in Sekoia.io.
 
-    ![Client secret value display](/assets/integration/cloud_and_saas/entra_id/entra_id_application_7.png)
+    ![Client secret value display](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_7.png)
 
-!!! Warning
-    - The client secret value is only shown when you create it. If you lose it, you must create a new client secret.
-    - Store this secret securely and never share it publicly.
-    - Consider rotating client secrets regularly for security best practices.
+{% hint style="warning" %}
+- The client secret value is only shown when you create it. If you lose it, you must create a new client secret.
+- Store this secret securely and never share it publicly.
+- Consider rotating client secrets regularly for security best practices.
+{% endhint %}
 
 ### Required API permissions
 
@@ -106,16 +111,16 @@ To grant the required permissions to your app registration:
 
 2. Click **Add a permission** to add new permissions.
 
-    ![Add a permission button highlighted](/assets/integration/cloud_and_saas/entra_id/entra_id_application_8.png)
+    ![Add a permission button highlighted](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_8.png)
 
 3. Select **Microsoft Graph** as the API.
 
-    ![Microsoft Graph API selection](/assets/integration/cloud_and_saas/entra_id/entra_id_application_9.png)
+    ![Microsoft Graph API selection](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_9.png)
 
 4. Select **Application permissions** and search for the required permissions:
    - `AuditLog.Read.All`
 
-    ![Application permissions selection](/assets/integration/cloud_and_saas/entra_id/entra_id_application_10.png)
+    ![Application permissions selection](../../assets/integration/cloud_and_saas/entra_id/entra_id_application_10.png)
 
 5. Click **Add permissions** to add the selected permissions.
 
@@ -129,7 +134,7 @@ To grant the required permissions to your app registration:
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_a9b9f7be-a036-4e10-a407-53bc3b8308b4_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/a9b9f7be-a036-4e10-a407-53bc3b8308b4.md!}

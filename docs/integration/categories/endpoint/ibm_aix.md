@@ -17,7 +17,7 @@ AIX (Advanced Interactive eXecutive) is a series of proprietary Unix operating s
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![ibm_aix_architecture](/assets/integration/ibm_aix_architecture.png){: style="max-width:100%"}
+![ibm_aix_architecture](../../assets/integration/ibm_aix_architecture.png)
 
 ## Specification
 
@@ -41,8 +41,9 @@ AIX (Advanced Interactive eXecutive) is a series of proprietary Unix operating s
 - **Supported type(s) of structure**: Text Plain
 - **Supported verbosity level**: Informational / Alert
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -59,13 +60,13 @@ This setup guide will show you how to forward your IBM AIX logs to Sekoia.io by 
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/e8cb3372-41c8-409f-8e0e-ca4e6cecf7e6_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_e8cb3372-41c8-409f-8e0e-ca4e6cecf7e6_do_not_edit_manually.md!}
 

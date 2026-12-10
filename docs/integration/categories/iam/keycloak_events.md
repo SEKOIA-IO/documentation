@@ -38,25 +38,25 @@ This integration supports the following event types:
 1. Log in to the Keycloak Console as an administrator
 2. Go to `Realm settings`
 
-    ![Step - 01.png](/assets/integration/iam/keycloak_events/Step_01.png)
+    ![Step - 01.png](../../assets/integration/iam/keycloak_events/Step_01.png)
 
 3. Click `Events` tab
 
-    ![Step - 02.png](/assets/integration/iam/keycloak_events/Step_02.png)
+    ![Step - 02.png](../../assets/integration/iam/keycloak_events/Step_02.png)
 
 4. Select `jboss-logging` as `Event listeners`
 5. Click `Save`
 
-    ![Step - 03.png](/assets/integration/iam/keycloak_events/Step_03.png)
+    ![Step - 03.png](../../assets/integration/iam/keycloak_events/Step_03.png)
 
 6. Click `User events settings` Tab
 
-    ![Step - 04.png](/assets/integration/iam/keycloak_events/Step_04.png)
+    ![Step - 04.png](../../assets/integration/iam/keycloak_events/Step_04.png)
 
 7. Enable `save events`
 8. Click `Save`
 
-    ![Step - 03.png](/assets/integration/iam/keycloak_events/Step_03_1.png)
+    ![Step - 03.png](../../assets/integration/iam/keycloak_events/Step_03_1.png)
 
 
 See [Keycloak Documentation](https://www.keycloak.org/docs/latest/server_admin/index.html#configuring-auditing-to-track-events) for more information.
@@ -98,7 +98,7 @@ spi-events-listener-jboss-logging-success-level=info
 
 ### Forward events to Sekoia.io
 
-Please consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 Create a new configuration file in the `./extended_conf/` directory (create it if it does not exist):
 
@@ -131,8 +131,9 @@ ruleset(name="remoteKeycloak"){
 }
 ```
 
-!!! note
-    Please change `INTAKE_KEY` with your actual intake key, as well as the `PORT` number.
+{% hint style="info" %}
+Please change `INTAKE_KEY` with your actual intake key, as well as the `PORT` number.
+{% endhint %}
 
 Update the `docker-compose.yml` file of the Sekoia.io Forwarder to mount the extended conf:
 
@@ -145,7 +146,7 @@ volumes:
 
 {!_shared_content/operations_center/integrations/generated/cc1b212e-80c2-4dde-8446-2e194c6d4e80_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_cc1b212e-80c2-4dde-8446-2e194c6d4e80_do_not_edit_manually.md!}
 

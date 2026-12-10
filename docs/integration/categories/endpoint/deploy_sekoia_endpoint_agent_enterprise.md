@@ -6,9 +6,9 @@ This article explains how to deploy the Sekoia Endpoint Agent across a fleet of 
 
 Before deploying at scale:
 
-1. Create a dedicated intake in Sekoia. See [Install the Sekoia Endpoint Agent](/integration/categories/endpoint/install_sekoia_endpoint_agent.md#step-1-create-an-intake).
+1. Create a dedicated intake in Sekoia. See [Install the Sekoia Endpoint Agent](install_sekoia_endpoint_agent.md#step-1-create-an-intake).
 2. Retrieve your intake key from the intake configuration page.
-3. Verify that the required network streams are open on your endpoints. See [Sekoia Endpoint Agent](/integration/categories/endpoint/sekoiaio.md#prerequisites).
+3. Verify that the required network streams are open on your endpoints. See [Sekoia Endpoint Agent](sekoiaio.md#prerequisites).
 
 ## Deploy on macOS via Microsoft Intune
 
@@ -99,14 +99,17 @@ The agent requires Full Disk Access to collect security events from the OS. Crea
 </plist>
 ```
 
-!!! note "Verify the bundle ID and UUIDs before deploying"
-    Replace `io.sekoia.SekoiaEndpointAgent` with the actual bundle ID if it differs. To verify it, run:
+{% hint style="info" %}
+**Verify the bundle ID and UUIDs before deploying**
 
-    ```bash
-    codesign -dv --verbose=4 SekoiaEndpointAgent.app 2>&1 | grep Identifier
-    ```
+Replace `io.sekoia.SekoiaEndpointAgent` with the actual bundle ID if it differs. To verify it, run:
 
-    The `PayloadUUID` values in the payload above are examples. Generate unique UUIDs for your own deployment to avoid conflicts with other profiles in your Intune tenant.
+```bash
+codesign -dv --verbose=4 SekoiaEndpointAgent.app 2>&1 | grep Identifier
+```
+
+The `PayloadUUID` values in the payload above are examples. Generate unique UUIDs for your own deployment to avoid conflicts with other profiles in your Intune tenant.
+{% endhint %}
 
 Assign this profile to the target device group in Intune **before** deploying the application package.
 
@@ -138,8 +141,11 @@ Configure the script in Intune with the following settings:
 | Script frequency | Not configured (run once) |
 | Max number of times to retry if script fails | 3 |
 
-!!! warning "Execution order"
-    The PPPC profile must be applied on target devices before this script runs. Without Full Disk Access, the agent installs but cannot collect events.
+{% hint style="warning" %}
+**Execution order**
+
+The PPPC profile must be applied on target devices before this script runs. Without Full Disk Access, the agent installs but cannot collect events.
+{% endhint %}
 
 ## Deploy on Windows via Microsoft Intune
 
@@ -149,8 +155,11 @@ The agent ships as a self-contained `.exe` installer that supports silent, unatt
 
 Create a folder named `SekoiaAgentPackage` containing `agent-latest.exe` and the two following scripts.
 
-!!! note "ARM64 devices"
-    For Windows on ARM64 devices, package `agent-latest-arm64.exe` instead (agent 1.12.0 and newer). A fleet with both architectures needs one package per architecture, each assigned to the matching devices.
+{% hint style="info" %}
+**ARM64 devices**
+
+For Windows on ARM64 devices, package `agent-latest-arm64.exe` instead (agent 1.12.0 and newer). A fleet with both architectures needs one package per architecture, each assigned to the matching devices.
+{% endhint %}
 
 `install.ps1`:
 
@@ -230,8 +239,11 @@ if (-not $svc) {
 }
 ```
 
-!!! tip "Network share permissions"
-    Store `agent-latest.exe` on a network share accessible to all target machines (for example, `\\<fileserver>\NETLOGON\SekoiaAgent`). Grant Read access to **computer accounts**, not just user accounts, because startup scripts run before logon. For ARM64 machines, store `agent-latest-arm64.exe` next to it and point their script at it.
+{% hint style="success" %}
+**Network share permissions**
+
+Store `agent-latest.exe` on a network share accessible to all target machines (for example, `\\<fileserver>\NETLOGON\SekoiaAgent`). Grant Read access to **computer accounts**, not just user accounts, because startup scripts run before logon. For ARM64 machines, store `agent-latest-arm64.exe` next to it and point their script at it.
+{% endhint %}
 
 ### Option B: GPO scheduled task (recommended)
 
@@ -264,28 +276,32 @@ The service should show `Running` with `StartType` set to `Automatic`.
 
 ### Enable Host Hygiene collection
 
-!!! note "Reveal module required"
-    Host Hygiene telemetry collection is a feature of the Sekoia Reveal module. Contact your Sekoia account team to enable it.
+{% hint style="info" %}
+**Reveal module required**
+
+Host Hygiene telemetry collection is a feature of the Sekoia Reveal module. Contact your Sekoia account team to enable it.
+{% endhint %}
 
 To enable Host Hygiene collection at install time, append `--compliance-collector` to the installation command in the relevant script.
 
-=== "Windows"
-
-    ```powershell
-    .\agent-latest.exe install `
-      --intake-key "<YOUR_INTAKE_KEY>" `
-      --region "fra1" `
-      --compliance-collector
-    ```
-
-=== "macOS"
-
-    ```bash
-    sudo "$AGENT_BIN" install \
-      --intake-key "$INTAKE_KEY" \
-      --region "$REGION" \
-      --compliance-collector
-    ```
+{% tabs %}
+{% tab title="Windows" %}
+```powershell
+.\agent-latest.exe install `
+  --intake-key "<YOUR_INTAKE_KEY>" `
+  --region "fra1" `
+  --compliance-collector
+```
+{% endtab %}
+{% tab title="macOS" %}
+```bash
+sudo "$AGENT_BIN" install \
+  --intake-key "$INTAKE_KEY" \
+  --region "$REGION" \
+  --compliance-collector
+```
+{% endtab %}
+{% endtabs %}
 
 ## Troubleshoot enterprise deployment
 
@@ -301,16 +317,16 @@ To enable Host Hygiene collection at install time, append `--compliance-collecto
 - Check **Event Viewer > Windows Logs > Application** for PowerShell execution errors.
 - Verify the service exists: `Get-Service SEKOIAEndpointAgent`.
 - Run the installer interactively as SYSTEM using [PsExec](https://learn.microsoft.com/en-us/sysinternals/downloads/psexec): `psexec -s -i powershell.exe`.
-- Confirm outbound HTTPS (TCP 443) is allowed to the intake and API endpoints for your region. See [Sekoia Endpoint Agent](/integration/categories/endpoint/sekoiaio.md#prerequisites).
+- Confirm outbound HTTPS (TCP 443) is allowed to the intake and API endpoints for your region. See [Sekoia Endpoint Agent](sekoiaio.md#prerequisites).
 
-For general agent log paths and CLI reference, see [Troubleshoot the Sekoia Endpoint Agent](/integration/categories/endpoint/troubleshoot_sekoia_endpoint_agent.md).
+For general agent log paths and CLI reference, see [Troubleshoot the Sekoia Endpoint Agent](troubleshoot_sekoia_endpoint_agent.md).
 
 ## Related articles
 
-[Install the Sekoia Endpoint Agent](/integration/categories/endpoint/install_sekoia_endpoint_agent.md): How to create an intake, download, and install the agent on a single host.
+[Install the Sekoia Endpoint Agent](install_sekoia_endpoint_agent.md): How to create an intake, download, and install the agent on a single host.
 
-[Configure the Sekoia Endpoint Agent](/integration/categories/endpoint/configure_sekoia_endpoint_agent.md): How to set up log file collection, proxy, retention, and optional features.
+[Configure the Sekoia Endpoint Agent](configure_sekoia_endpoint_agent.md): How to set up log file collection, proxy, retention, and optional features.
 
-[Sekoia Endpoint Agent](/integration/categories/endpoint/sekoiaio.md): Overview of the agent, supported OS versions, prerequisites, and resource footprint.
+[Sekoia Endpoint Agent](sekoiaio.md): Overview of the agent, supported OS versions, prerequisites, and resource footprint.
 
-[Troubleshoot the Sekoia Endpoint Agent](/integration/categories/endpoint/troubleshoot_sekoia_endpoint_agent.md): How to read agent logs and resolve common errors.
+[Troubleshoot the Sekoia Endpoint Agent](troubleshoot_sekoia_endpoint_agent.md): How to read agent logs and resolve common errors.

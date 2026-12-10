@@ -19,50 +19,50 @@ type: intake
 2. On the left panel, click on the application switcher and click `Audit`
 
 
-    ![step2](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step02.png){: style="max-width:100%"}
+    ![step2](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step02.png)
 
 
 3. On the left panel, Click `SIEM integrations`
 
 
-    ![step3](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step03.png){: style="max-width:100%"}
+    ![step3](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step03.png)
 
 
 4. Click `Create SIEM integration`
 
 
-    ![step4](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step04.png){: style="max-width:100%"}
-    ![step5](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05.png){: style="max-width:100%"}
+    ![step4](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step04.png)
+    ![step5](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05.png)
 
 5. Click on the link on the first link to go on the CyberArk Identity Administration console
 6. On the left panel, go to `Apps & Widgets` > `Web Apps`
 7. Click `Add Web Apps`
 
-    ![step5c](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05c.png){: style="max-width:100%"}
+    ![step5c](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05c.png)
 
 8. In the popup, click on the tab `Custom`
 9. Look for `OAuth2 Server` and click `Add`
 
-    ![step5d](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05d.png){: style="max-width:100%"}
+    ![step5d](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05d.png)
    
 10. Click `Yes` in the new popup
 
-    ![step5e](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05e.png){: style="max-width:100%"}
+    ![step5e](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05e.png)
    
 11. Type an `Application ID`, a `Name`, and a `Category`
 
-    ![step5f](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05f.png){: style="max-width:100%"}
+    ![step5f](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05f.png)
    
 12. Go to the section `Scope`
 13. Click the `Add` button and type `isp.audit.events:read` in the new entry
 
-    ![step5g](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05g.png){: style="max-width:100%"}
+    ![step5g](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05g.png)
    
 14. Go to the section `Token`
 15. Select `jwtRS256` as token type
 16. Check `Client creds` as authentication method and uncheck other options
 
-    ![step5h](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05h.png){: style="max-width:100%"}
+    ![step5h](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05h.png)
    
 17. Go to the section `Advanced`
 18. Paste the following script
@@ -71,55 +71,55 @@ type: intake
         setClaim('aud', 'cyberark.isp.audit');
     ```
 
-    ![step5c](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05i.png){: style="max-width:100%"}
+    ![step5c](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05i.png)
    
 19. Click `Save`
 20. On the left panel, go to `Core Services` > `Users`
 21. On the right panel, Select `CyberArk Cloud Directory Users` then click `Add User`
 
-    ![step5c](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05j.png){: style="max-width:100%"}
+    ![step5c](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05j.png)
    
 22. In the section `Status`, check `Is service user` and `Is OAuth confidential client`
 23. Type a login name, a display name, and a password
 24. Click `Create User`
 
-    ![step5c](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05k.png){: style="max-width:100%"}
+    ![step5c](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05k.png)
    
 25. Click on the user and go to the section `Application Settings`
 26. Click `Add`
 
-    ![step5c](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05l.png){: style="max-width:100%"}
+    ![step5c](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05l.png)
    
 27. Select the Web application previous created
 
-    ![step5c](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05m.png){: style="max-width:100%"}
+    ![step5c](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05m.png)
    
 28. On the left panel, go to `Apps & Widgets` > `Web Apps`
 29. Click on the application previously created
 30. Go to the section `Permissions`
 31. Click `Add`
 
-    ![step5c](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05n.png){: style="max-width:100%"}
+    ![step5c](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05n.png)
    
 32. Look for the user previously created
 33. Check it and click `Add`
 
-    ![step5c](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05p.png){: style="max-width:100%"}
+    ![step5c](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05p.png)
    
 34. Check `Grant`, `View`, `Manage`, and `Delete` for the user
 35. Click `Save`
 
-    ![step5c](/assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05o.png){: style="max-width:100%"}
+    ![step5c](../../assets/operation_center/integration_catalog/cloud_and_saas/cyberark_audit/Step05o.png)
    
 36. On the `Create SIEM Page`, type the name and the description of the integration and click `Apply`
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/e129243d-0eeb-4b4c-a0f6-f15051b04a7e_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_e129243d-0eeb-4b4c-a0f6-f15051b04a7e_do_not_edit_manually.md!}
 

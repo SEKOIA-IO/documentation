@@ -49,7 +49,7 @@ Before configuring the integration, ensure that you have:
 
 {!_shared_content/operations_center/integrations/generated/bb71a257-e2cc-419c-b210-ab23cf731b3a_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_bb71a257-e2cc-419c-b210-ab23cf731b3a_do_not_edit_manually.md!}
 

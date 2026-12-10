@@ -17,7 +17,7 @@ type: intake
     - Threat events
     - ESET Inspect alerts
  
-  [![ESET & Sekoia solution brief](/assets/integration/sekoia-cta-eset-hero.png){: style="display: block; width: 100%; max-width: 100%; height: auto;"}](https://www.sekoia.com/eset-solution-brief){: style="width: 100%; max-width: 100%"}
+  [![ESET & Sekoia solution brief](../../assets/integration/sekoia-cta-eset-hero.png)](https://www.sekoia.com/eset-solution-brief)
 
 ## High-Level Architecture Diagram
 
@@ -25,7 +25,7 @@ type: intake
 
 - **Schema**
 
-![eset_protect_architecture](/assets/integration/eset_protect_architecture.png){: style="max-width:100%"}
+![eset_protect_architecture](../../assets/integration/eset_protect_architecture.png)
 
 ## Specification
 
@@ -52,8 +52,9 @@ type: intake
 - **Supported type(s) of structure**: JSON
 - **Supported verbosity level**: Alert, Informational
 
-!!! Note
-    This is a description of the log level based on the taxonomy of the [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424) for standardization purpose. Please adapt to the wording used by the editor.
+{% hint style="info" %}
+This is a description of the log level based on the taxonomy of the [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424) for standardization purpose. Please adapt to the wording used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -64,16 +65,17 @@ To enable Syslog server in ESET Protect on On-Prem :
 1. In admin console go to `More` > `Settings`.
 2. Open `Advanced Settings` tab.
 
-![Advanced Settings](/assets/instructions/eset_protect/enable_syslog_1.png)
+![Advanced Settings](../../assets/instructions/eset_protect/enable_syslog_1.png)
 
 3. Click on `Syslog server` > `Use Syslog server`.
 4. Then click on `Logging` > `Export logs to Syslog` and choose `JSON` format.
 5. Save configuration.
 
-![Syslog configuration](/assets/instructions/eset_protect/enable_syslog_2.png)
+![Syslog configuration](../../assets/instructions/eset_protect/enable_syslog_2.png)
 
-!!! warning
-    Important note - For ESET Protect Cloud, you will required a secured syslog forwarder. Please read our article [how to secure data collection to the syslog forwarder](/integration/ingestion_methods/syslog/secured_forwarding.md)
+{% hint style="warning" %}
+Important note - For ESET Protect Cloud, you will required a secured syslog forwarder. Please read our article [how to secure data collection to the syslog forwarder](../../ingestion_methods/syslog/secured_forwarding.md)
+{% endhint %}
 
 To enable Syslog server in ESET Protect on Cloud:
 
@@ -90,17 +92,17 @@ To enable Syslog server in ESET Protect on Cloud:
 11. Click `Apply settings`
 
 
-![Advanced Settings](/assets/instructions/eset_protect/cloud_syslog.png)
+![Advanced Settings](../../assets/instructions/eset_protect/cloud_syslog.png)
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/2ffff1fd-fed7-4a24-927a-d619f2bb584a_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_2ffff1fd-fed7-4a24-927a-d619f2bb584a_do_not_edit_manually.md!}
 

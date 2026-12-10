@@ -46,7 +46,7 @@ Please follow [this link](https://learn.microsoft.com/en-us/microsoft-365/securi
 
 To forward **Microsoft Defender XDR** events from Microsoft to Sekoia.io you need to send your event to an **Azure Event Hub** where Sekoia.io will collect the events.
 <div style="text-align: center;">
-    <img width="100%" alt="image" src="/assets/integration/cloud_and_saas/event_hub/consume_azure_logs.png">
+    <img width="100%" alt="image" src="../../assets/integration/cloud_and_saas/event_hub/consume_azure_logs.png">
 </div>
 
 ### Prerequisite
@@ -55,7 +55,7 @@ You must have the following rights to perform the installation:
 - Global Administrator or Security Administrator rights on **Microsoft Defender XDR**
 - Contributor write on **Azure**
 
-{!_shared_content/operations_center/integrations/event_hub.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-event_hub.md" %}
 
 ### Send logs from Defender XDR to Azure Event Hub
 
@@ -71,17 +71,18 @@ When you have an **Event Hub** follow this guide to send your events from **Micr
 (e.g. `/subscriptions/XXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXX/resourceGroups/resourcegroupname/providers/Microsoft.EventHub/namespaces/namespacename`).
     If you don't see it, you can go on the JSON View
     <div style="text-align: center;">
-        <img width="100%" alt="image" src="/assets/integration/cloud_and_saas/event_hub/json_view.png">
+        <img width="100%" alt="image" src="../../assets/integration/cloud_and_saas/event_hub/json_view.png">
     </div>
     And the resource ID will appear on the first line :
     <div style="text-align: center;">
-        <img width="100%" alt="image" src="/assets/integration/cloud_and_saas/event_hub/content_json_view.png">
+        <img width="100%" alt="image" src="../../assets/integration/cloud_and_saas/event_hub/content_json_view.png">
     </div>
 8. Go to the supported **Microsoft Defender XDR** event types in event streaming API to review the support status of event types in the Microsoft 365 Streaming API.
 9. Choose the events you want to stream and click Save.
 
-!!! Disclaimer
-    Be sure to size your eventhub resources accordingly to the number of EPS you have (number of eventhubs, throughput, partitions...) See the Related articles section in order to estimate the number of event per second **Microsoft Defender xDR** can be on your instance.
+{% hint style="warning" %}
+Be sure to size your eventhub resources accordingly to the number of EPS you have (number of eventhubs, throughput, partitions...) See the Related articles section in order to estimate the number of event per second **Microsoft Defender xDR** can be on your instance.
+{% endhint %}
 
 ### Create your intake
 
@@ -91,14 +92,14 @@ When you have an **Event Hub** follow this guide to send your events from **Micr
 
 ### Validate the collection end to end
 
-{!_shared_content/operations_center/integrations/event_hub_validation.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-event_hub_validation.md" %}
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
 {!_shared_content/operations_center/integrations/generated/05e6f36d-cee0-4f06-b575-9e43af779f9f_sample.md!}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_05e6f36d-cee0-4f06-b575-9e43af779f9f_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/05e6f36d-cee0-4f06-b575-9e43af779f9f.md!}

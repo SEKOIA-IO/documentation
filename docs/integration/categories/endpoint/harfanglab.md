@@ -12,7 +12,7 @@ This setup guide shows how to forward events produced by HarfangLab EDR to Sekoi
 - **Detection based on**: Telemetry / Alert
 - **Supported application or feature**: Authentication, Driver, Network, Process, Web
 
-[![HarfangLab & Sekoia solution brief](/assets/integration/sekoia-cta-harfanglab-hero.png){: style="display: block; width: 100%; max-width: 100%; height: auto;"}](https://0h3wgygmjl.flowdrivecdn.com/rp2fjTtMXwOnCaPE4Y7uQ){: style="width: 100%; max-width: 100%"}
+[![HarfangLab & Sekoia solution brief](../../assets/integration/sekoia-cta-harfanglab-hero.png)](https://0h3wgygmjl.flowdrivecdn.com/rp2fjTtMXwOnCaPE4Y7uQ)
 
 ## Configure
 
@@ -31,9 +31,10 @@ Create a new HarfangLab intake on Sekoia.io.
 1. Navigate to `Administration` > `Configuration`, and switch to the `Connectors` tab.
 
 2. In the `Syslog connector` panel, select the logs you want to export:
-![HarfangLab Log categories](/assets/integration/endpoint/harfanglab/harfanglab-log-categories.png)
-!!! warning
-    Please note that Authentication dataset is not to be activated in the forwarding, as the events are duplicates of Eventlog events.
+![HarfangLab Log categories](../../assets/integration/endpoint/harfanglab/harfanglab-log-categories.png)
+{% hint style="warning" %}
+Please note that Authentication dataset is not to be activated in the forwarding, as the events are duplicates of Eventlog events.
+{% endhint %}
 
 3. Configure the Syslog information with the following details and by replacing `YOUR_INTAKE_KEY` with the Intake key previously generated in Sekoia.io:
     - Host: `intake.sekoia.io`
@@ -46,14 +47,15 @@ Create a new HarfangLab intake on Sekoia.io.
 
 4. Finally select the `Protocol` option: `TCP/SSL`, leave the other options to default.
 
-!!! warning
-    Do not insert spaces in `App name` or `Source host`. These fields are part of the Syslog header and spaces will break the format.
+{% hint style="warning" %}
+Do not insert spaces in `App name` or `Source host`. These fields are part of the Syslog header and spaces will break the format.
+{% endhint %}
 
-![HarfangLab Configuration](/assets/integration/endpoint/harfanglab/harfanglab_edr.png){: style="max-width:60%"}
+![HarfangLab Configuration](../../assets/integration/endpoint/harfanglab/harfanglab_edr.png)
 
 {!_shared_content/operations_center/integrations/generated/3c7057d3-4689-4fae-8033-6f1f887a70f2_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_3c7057d3-4689-4fae-8033-6f1f887a70f2_do_not_edit_manually.md!}
 

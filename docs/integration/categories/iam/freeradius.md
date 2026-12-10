@@ -19,7 +19,7 @@ In this documentation, you will learn how to collect and send FreeRADIUS logs to
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![freeradius_architecture](/assets/integration/freeradius_architecture.png){: style="max-width:100%"}
+![freeradius_architecture](../../assets/integration/freeradius_architecture.png)
 
 ## Specification
 
@@ -43,8 +43,9 @@ In this documentation, you will learn how to collect and send FreeRADIUS logs to
 - **Supported type(s) of structure**: Plain Text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -111,13 +112,13 @@ This setup guide will lead you into forwarding FreeRADIUS's logs to Sekoia.io by
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/aeb7d407-db57-44b2-90b6-7df6738d5d7f_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_aeb7d407-db57-44b2-90b6-7df6738d5d7f_do_not_edit_manually.md!}
 

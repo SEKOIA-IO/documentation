@@ -44,14 +44,15 @@ Go to the [intake page](https://app.sekoia.io/intakes/new) and create a new inta
 Type the name of the intake, select the entity and click `Next`.
 Select or create an account with the [AWS Access Key](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html), the secret key, and the region name. Set up the configuration with the name of the SQS queue (Keep the last part from the arn of the `subscription endpoint`).
 
-!!!important
-    In the configuration settings of your OCSF intake, we recommend using the following configuration by default: chunk_size = `10000` and frequency = `10`.
+{% hint style="warning" %}
+In the configuration settings of your OCSF intake, we recommend using the following configuration by default: chunk_size = `10000` and frequency = `10`.
+{% endhint %}
 
 [Start the intake](https://docs.sekoia.com/xdr/features/collect/intakes/#startstop-a-pull-intake) and enjoy your events.
 
 {!_shared_content/operations_center/integrations/generated/a9c959ac-78ec-47a4-924e-8156a77cebf5_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_a9c959ac-78ec-47a4-924e-8156a77cebf5_do_not_edit_manually.md!}
 
