@@ -101,8 +101,8 @@ Any change to these pages must go through the Integrations team's generators.
   option): the converted file is written to the section's `.gitbook/includes/`, which GitBook reads as
   reusable content. Generated includes (`generated`, `do_not_edit`) are left as is, nested ones too.
   `{!...!}` inside code blocks and inline code is never replaced.
-- `src="/assets/..."` in HTML tags (`<img>`, `<video>`): made relative like Markdown images. Images
-  are copied into the section (`docs/integration/assets/`), to be committed with the pages.
+- `src="/assets/..."` in HTML tags (`<img>`, `<video>`): made relative like Markdown images. With
+  `--write`, images are copied into the section (`docs/integration/assets/`), to be committed with the pages.
 - Relative links to a missing `.md` page are reported, never changed.
 - Line endings (LF/CRLF) are preserved.
 - The rest (HTML with style, `<br>`, `<table>`, `<iframe>`/`<video>`) is not converted:

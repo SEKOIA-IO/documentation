@@ -124,6 +124,23 @@ def test_html_src_is_made_relative_and_relative_links_are_checked(docs, capsys):
     assert "relative link target not found: ../missing.md" in capsys.readouterr().err
 
 
+def test_protocol_relative_src_is_left_alone(docs, capsys):
+    text = '<script src="//cdn.example.com/x.js"></script>'
+    assert cm.convert_inline(text, docs / "integration" / "p.md", docs) == text
+    assert "not found" not in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("copy", [False, True])
+def test_section_images_are_copied_only_on_write(tmp_path, monkeypatch, copy):
+    import section_links as SL
+    monkeypatch.setattr(SL, "section_of", lambda rel: {"dir": "integration"} if rel.startswith("integration/") else None)
+    (tmp_path / "assets" / "img").mkdir(parents=True)
+    (tmp_path / "assets" / "img" / "a.png").write_bytes(b"png")
+    link = SL.link_for("assets/img/a.png", "integration/categories/p.md", tmp_path, copy=copy)
+    assert link == "../assets/img/a.png"
+    assert (tmp_path / "integration" / "assets" / "img" / "a.png").exists() is copy
+
+
 def test_conversion_is_idempotent():
     once = blocks('!!! tip\n    a\n\n=== "T"\n    b')
     assert blocks(once) == once

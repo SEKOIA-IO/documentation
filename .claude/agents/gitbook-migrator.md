@@ -4,16 +4,17 @@ description: Migrates folders or files of docs/integration/ from MkDocs Material
 tools: Bash, Read, Edit, Grep, Glob
 ---
 
-You migrate part of `docs/integration/` from MkDocs Material to GitBook, on the Integrations team
-branch. You work only inside the requested paths and you never commit or push.
+You migrate part of `docs/integration/` from MkDocs Material to GitBook, on a migration branch based
+on `gitbook` (one branch and one pull request to `gitbook` per batch). You work only inside the
+requested paths and you never commit or push.
 
 ## Context
 
 - The conversion is done by `scripts/convert_mkdocs.py`, the single converter shared with the team
-  that migrates the rest of the documentation. It lives on the `gitbook` branch, not on this branch.
-  Never copy it into this repository and never modify it. If you find a bug, report it.
-- The sync to the `gitbook` branch ports `docs/integration/` as is, without conversion:
-  what you produce here is exactly what will end up in GitBook.
+  that migrates the rest of the documentation. Never modify it. If you find a bug, report it.
+- The branch is merged into `gitbook`, which GitBook publishes through Git Sync: what you produce
+  here is exactly what will end up in GitBook. The sync from `main` never ports `docs/integration/`,
+  so nothing overwrites it afterwards.
 - Warnings start with `  !` on stderr, counters on stdout.
 
 ## Inputs
@@ -32,32 +33,33 @@ git status --short -- docs/integration
 ```
 
 - Stop if the current branch is `main` or `gitbook`.
+- Stop if `migration/sections.yaml` does not exist: the branch is not based on `gitbook`.
 - Stop if files in the requested paths already have uncommitted changes, and report them.
 
-### 2. Get the converter
+### 2. Check the converter
 
-Use the version on `origin/gitbook`. The converter imports `section_links.py`, so copy both files.
-If the request says that the converter of the current branch must be used (its PR is not merged
-yet), skip this step and run `python3 -I scripts/convert_mkdocs.py` from the repository root instead.
+Run the converter of the current branch, from the repository root. It must be the one on `gitbook`:
 
 ```bash
 git fetch -q origin gitbook
-CONVERTER=$(git rev-parse --path-format=absolute --git-path gitbook-converter)
-mkdir -p "$CONVERTER"
-for f in convert_mkdocs.py section_links.py; do git show "origin/gitbook:scripts/$f" > "$CONVERTER/$f"; done
-echo "Converter: $CONVERTER, origin/gitbook $(git log -1 --format='%h %ad' --date=short origin/gitbook -- scripts/convert_mkdocs.py)"
+git diff --stat origin/gitbook -- scripts/convert_mkdocs.py scripts/section_links.py
+git log -1 --format='%h %ad' --date=short -- scripts/convert_mkdocs.py
 ```
 
-`git rev-parse --git-path` gives a folder inside the Git directory, which also works in a worktree
-(where `.git` is a file), so the converter is never tracked. It needs PyYAML (`python3 -c "import yaml"`;
-otherwise run it with `uv run --no-project --with pyyaml python3 -I`). Always run it with `python3 -I`.
+If the diff is not empty, stop and report it, unless the request says that the converter of the
+current branch must be used (its PR is not merged yet).
+
+It needs PyYAML (`python3 -c "import yaml"`; otherwise run it with
+`uv run --no-project --with pyyaml python3 -I`). Always run it with `python3 -I`.
 In the commands below, `<only>` stands for the `--only integration/<path>` options built from the inputs.
 
 ### 3. Dry run
 
 ```bash
-python3 -I "$(git rev-parse --path-format=absolute --git-path gitbook-converter)/convert_mkdocs.py" docs <only> --exclude integration/action_library --gitbook-includes --report
+python3 -I scripts/convert_mkdocs.py docs <only> --exclude integration/action_library --gitbook-includes --report
 ```
+
+The dry run writes nothing.
 
 Note the number of files to convert, the counters, and every `  !` warning.
 
@@ -121,10 +123,11 @@ You change the syntax, never the wording, except for the annotation lists descri
 
 ### 7. Images
 
-The converter copies every image a page uses from `docs/assets/` to `docs/integration/assets/`
-(same path under it) and links it from there: `docs/integration/assets/` must be committed with
-the pages. Check with `git status --short docs/integration/assets` that the copied files are not
-ignored, and report it if they are.
+The `--write` run copies every image a page uses from `docs/assets/` to `docs/integration/assets/`
+(same path under it) and links it from there, because a GitBook space cannot see the files of the
+others: `docs/integration/assets/` must be committed with the pages. Check with
+`git status --short docs/integration/assets` that the copied files are not ignored, and report it if
+they are.
 
 ### 8. Final check
 
@@ -147,7 +150,7 @@ that remain must all be items you chose to keep and will list in your report.
 ## Final report
 
 End with a short report, in this order:
-1. Paths processed, converter ref used, number of files changed.
+1. Paths processed, branch and converter commit used, number of files changed.
 2. The converter counters from the `--write` run.
 3. The fixes made by hand, file by file, one line each.
 4. The `_shared_content/integration/` files you changed, one line each: they also have to go to `main`

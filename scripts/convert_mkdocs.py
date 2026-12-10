@@ -90,7 +90,7 @@ TO_REVIEW = {
     "<aside>/<div>/<center> blocks": re.compile(r'<(?:aside|div|center)\b', re.I),
 }
 # src="/assets/..." in HTML tags (<img>, <video>, <source>): made relative like Markdown images
-SRC_RE = re.compile(r'(src=")(/[^"]+)(")')
+SRC_RE = re.compile(r'(src=")(/(?!/)[^"]+)(")')  # not protocol-relative URLs (src="//host/...")
 # {% include "../.gitbook/includes/x.md" %} already written by a previous run
 GB_INCLUDE_RE = re.compile(r'\{%\s*include\s+"([^"]*\.gitbook/includes/[^"]+)"\s*%\}')
 # Relative links to a .md page: checked, never changed
@@ -106,6 +106,7 @@ GENERATED_INCLUDE_RE = re.compile(r'generated|do_not_edit')
 stats = Counter()
 REUSABLE = {}  # reusable content to write (path -> text), --gitbook-includes option
 CURRENT = [""]  # current file, for messages
+WRITE = [False]  # --write: images are copied into the section only then, a dry run writes nothing
 ANNOTATED = set()  # files already reported for code annotations
 
 
@@ -351,7 +352,7 @@ def convert_inline(text, path, docs_root):
             return None
         if sectioned:
             rel = SL.link_for(abs_target.relative_to(docs_root).as_posix(),
-                              path.relative_to(docs_root).as_posix(), docs_root)
+                              path.relative_to(docs_root).as_posix(), docs_root, copy=WRITE[0])
         else:
             rel = os.path.relpath(abs_target, path.parent).replace(os.sep, "/")
         stats["absolute links -> relative"] += 1
@@ -398,7 +399,7 @@ def rebase_included(content):
             if not Path(moved).exists():
                 return m.group(0)
             new_rel = moved[len("docs/"):]
-        return m.group(1) + SL.link_for(new_rel, cur, docs_root) + m.group(3)
+        return m.group(1) + SL.link_for(new_rel, cur, docs_root, copy=WRITE[0]) + m.group(3)
     return REL_RE.sub(fix, content)
 
 
@@ -552,6 +553,7 @@ def main(argv=None):
         ap.error("--inline-includes and --gitbook-includes are mutually exclusive")
 
     docs_root = args.docs_root.absolute()
+    WRITE[0] = args.write
     files = changed_files(args.since, args.docs_root) if args.since else sorted(docs_root.rglob("*.md"))
     if args.since and args.inline_includes:
         # Pages whose included content changed in _shared_content since REF

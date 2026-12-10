@@ -166,12 +166,13 @@ def url_of(target_rel):
     return f"{config()['site_url'].rstrip('/')}/{sec['url']}/{inner}".rstrip("/")
 
 
-def link_for(target_rel, from_rel, docs_root, copy_from=None):
-    """target_rel, from_rel: paths relative to docs/ (current locations)."""
+def link_for(target_rel, from_rel, docs_root, copy_from=None, copy=True):
+    """target_rel, from_rel: paths relative to docs/ (current locations).
+    copy=False (dry run): the link to the section's copy of an image is returned, nothing is copied."""
     here = section_of(from_rel)
     if here and target_rel.startswith("assets/"):
         dest = f"{here['dir']}/{target_rel}"
-        if not (docs_root / dest).exists():
+        if copy and not (docs_root / dest).exists():
             for src_root in (copy_from, docs_root):
                 if src_root and (src_root / target_rel).exists():
                     (docs_root / dest).parent.mkdir(parents=True, exist_ok=True)
