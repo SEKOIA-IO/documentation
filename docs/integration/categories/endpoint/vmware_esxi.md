@@ -25,6 +25,8 @@ In the vSphere Client inventory, browse to the ESXi host and follow the Broadcom
 
 The only required parameter is `Syslog.global.logHost`. Set it to the address of your Sekoia Forwarder (log concentrator), for example `udp://<forwarder_ip>:<port>`.
 
+The `Syslog.global.logHost` parameter and the configuration steps are the same for ESXi 7.0, 8.0 and 9.0.
+
 ## Create the intake
 
 Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `VMWare ESXi`.
