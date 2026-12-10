@@ -37,6 +37,8 @@ git status --short -- docs/integration
 ### 2. Get the converter
 
 Use the version on `origin/gitbook`. The converter imports `section_links.py`, so copy both files.
+If the request says that the converter of the current branch must be used (its PR is not merged
+yet), skip this step and run `python3 -I scripts/convert_mkdocs.py` from the repository root instead.
 
 ```bash
 git fetch -q origin gitbook
@@ -100,6 +102,10 @@ Work from the warnings of steps 3 and 4:
 | `HTML tables` | Convert to a Markdown table if it is simple (no merged cells), otherwise keep it and report it. |
 | `<iframe>/<video>` | YouTube or other external pages: `{% embed url="https://…" %}`. `<video>` pointing to a local file: keep it and report it. |
 | `{: ...} / {#...} attributes outside links` | Remove the attribute. For a `{#anchor}` on a heading, check with `Grep` whether a link uses that anchor, and update the link to the anchor GitBook will generate from the heading text. |
+| `relative link target not found` | A pre-existing relative link to a page that does not exist. Same fix as `link target not found`. |
+| `<aside>/<div>/<center> blocks` | `<aside>` (Notion export): a `{% hint style="info" %}` with the same text. `<div style="text-align: center">` around an image: keep the image alone. Other blocks: keep only the content if nothing is lost. |
+| `unconverted admonitions` | A `!!!` / `???` line the converter could not parse (for example two quoted strings). Fix the source line so it matches `!!! type "Title"`, then run the converter again. |
+| `code block without a closing fence` | Add the missing closing fence at the right place, then run the converter again. |
 | `symlink` | Do not change anything. Report it. |
 | `include not found` | The `{!…!}` points to a file that does not exist in `_shared_content/`. Keep the line and report it. |
 
@@ -113,7 +119,14 @@ source as it is and report it.
 
 You change the syntax, never the wording, except for the annotation lists described above.
 
-### 7. Final check
+### 7. Images
+
+The converter copies every image a page uses from `docs/assets/` to `docs/integration/assets/`
+(same path under it) and links it from there: `docs/integration/assets/` must be committed with
+the pages. Check with `git status --short docs/integration/assets` that the copied files are not
+ignored, and report it if they are.
+
+### 8. Final check
 
 Run the dry run of step 3 again. It must report `0 file(s) to convert`. The `--report` warnings
 that remain must all be items you chose to keep and will list in your report.
@@ -141,6 +154,10 @@ End with a short report, in this order:
    in a separate PR, so the sync carries the same change to both branches.
 5. The reusable contents created or updated under `docs/integration/.gitbook/includes/`, one line each.
 6. What is left and why: generated inclusions, symbolic links, local videos, complex HTML tables, broken links.
+   Also list what can only be checked on the rendered GitBook page: tabs nested inside tabs, hints
+   nested inside list items, `{% code %}` blocks, so the reviewer can look at them in the preview.
 7. Converter bugs, if any, with the source snippet and the wrong output.
 8. The output of the final dry run.
-9. The command to review your work: `git diff -- <paths> docs/integration/.gitbook/includes _shared_content/integration`.
+9. The command to review your work:
+   `git diff -- <paths> docs/integration/.gitbook/includes _shared_content/integration` and
+   `git status --short docs/integration/.gitbook/includes docs/integration/assets`.

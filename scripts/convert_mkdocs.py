@@ -40,6 +40,7 @@ import sys
 from urllib.parse import quote, unquote
 
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -54,9 +55,9 @@ HINT_STYLE = {
     "warn": "warning", "disclaimer": "warning",
     "danger": "danger", "error": "danger", "failure": "danger", "bug": "danger",
 }
-# Modifiers "inline" / "inline end" (side placement) have no GitBook equivalent: ignored
+# The words after the type (extra CSS classes, "inline", "inline end") have no GitBook equivalent: ignored
 ADMON_RE = re.compile(r'^(?P<ind>[ \t]*)(?P<mark>!!!|\?\?\?\+?)\s*(?P<type>[\w-]+)?'
-                      r'(?:\s+inline(?:\s+end)?)?\s*(?:"(?P<title>[^"]*)")?\s*$')
+                      r'(?:\s+[\w-]+)*\s*(?:"(?P<title>[^"]*)")?\s*$')
 TAB_RE = re.compile(r'^(?P<ind>[ \t]*)===\+?\s+"(?P<title>[^"]*)"\s*$')
 FENCE_RE = re.compile(r'^\s*(`{3,}|~{3,})')
 ATTR_RE = re.compile(r'(\]\([^)]*\))\{[^}\n]*\}')
@@ -69,8 +70,12 @@ MARKED_RE = re.compile(r'<!-- include:(?P<p>[^ ]+) -->\n.*?\n<!-- endinclude:(?P
 KEYS_RE = re.compile(r'\+\+([A-Za-z0-9]+(?:\+[A-Za-z0-9]+)*)\+\+')
 # Code annotations (content.code.annotate): "# (1)" or "// (1)!" marker at the end of a line,
 # removed only if the block is followed by its annotation list ("1. ..."), so that
-# ordinary code such as "count // (2)" is left alone
+# ordinary code such as "count // (2)" is left alone. In Python, "//" is floor division, never a
+# comment: only "#" markers are removed there.
 ANNOT_RE = re.compile(r'\s*(?:#|//)\s*\(\d+\)!?\s*$')
+HASH_ANNOT_RE = re.compile(r'\s*#\s*\(\d+\)!?\s*$')
+HASH_ONLY_LANGS = {"python", "py", "python3", "py3", "pycon", "pyi"}
+FENCE_LANG_RE = re.compile(r'^\s*(?:`{3,}|~{3,})\s*\{?\s*\.?([\w+#-]+)')
 ANNOT_LIST_RE = re.compile(r'\s*1\.\s+\S')
 # Inline code `...` (or ``...``), left as is by convert_keys
 CODE_SPAN_RE = re.compile(r'(`+).*?\1')
@@ -82,7 +87,14 @@ TO_REVIEW = {
     "<iframe>/<video>": re.compile(r'<(?:iframe|video)\b', re.I),
     "{: ...} / {#...} attributes outside links": re.compile(r'\{:[^}\n]*\}|\{\s*[#.][\w-][^}\n%]*\}\s*$'),
     "unconverted admonitions": re.compile(r'^\s*(?:!!!|\?\?\?)'),
+    "<aside>/<div>/<center> blocks": re.compile(r'<(?:aside|div|center)\b', re.I),
 }
+# src="/assets/..." in HTML tags (<img>, <video>, <source>): made relative like Markdown images
+SRC_RE = re.compile(r'(src=")(/[^"]+)(")')
+# {% include "../.gitbook/includes/x.md" %} already written by a previous run
+GB_INCLUDE_RE = re.compile(r'\{%\s*include\s+"([^"]*\.gitbook/includes/[^"]+)"\s*%\}')
+# Relative links to a .md page: checked, never changed
+REL_MD_RE = re.compile(r'\]\((?!https?://|mailto:|/|#)([^)\s#]+\.md)(?:#[^)\s]*)?\)')
 # Fence attributes (pymdownx.highlight): ```py title="x" linenums="1" hl_lines="2 3"
 FENCE_TITLE_RE = re.compile(r'\s*\btitle="([^"]*)"')
 FENCE_LINENUMS_RE = re.compile(r'\s*\blinenums(?:="[^"]*")?')
@@ -93,7 +105,6 @@ GENERATED_INCLUDE_RE = re.compile(r'generated|do_not_edit')
 
 stats = Counter()
 REUSABLE = {}  # reusable content to write (path -> text), --gitbook-includes option
-SOURCES = {}  # reusable content path -> its source under _shared_content, to catch name collisions
 CURRENT = [""]  # current file, for messages
 ANNOTATED = set()  # files already reported for code annotations
 
@@ -103,7 +114,8 @@ def indent_width(s):
 
 
 def take_block(lines, i, base):
-    """Collects the indented lines (body of an admonition or a tab)."""
+    """Collects the indented lines (body of an admonition or a tab), dedented by the body's own
+    indentation (4 spaces as a rule, but a body indented by 8 must not become a code block)."""
     body = []
     while i < len(lines):
         line = lines[i]
@@ -112,14 +124,17 @@ def take_block(lines, i, base):
             i += 1
             continue
         if indent_width(line) > base:
-            body.append(line.expandtabs(4)[base + 4:] if indent_width(line) >= base + 4 else line.lstrip())
+            body.append(line.expandtabs(4))
             i += 1
             continue
         break
     while body and body[-1] == "":
         body.pop()
         i -= 1
-    return body, i
+    while body and body[0] == "":
+        body.pop(0)
+    strip = min((indent_width(b) for b in body if b), default=0)
+    return [b[strip:] if b else "" for b in body], i
 
 
 def convert_blocks(lines):
@@ -133,6 +148,8 @@ def convert_blocks(lines):
                 fence = (mk[0], len(mk))
                 closing = closing_fence_index(lines, i, fence)
                 annotated = has_annotation_list(lines, closing)
+                lang = FENCE_LANG_RE.match(line)
+                annot_re = HASH_ANNOT_RE if lang and lang.group(1).lower() in HASH_ONLY_LANGS else ANNOT_RE
                 line = re.sub(r'\s*\{\s*\.annotate\s*\}', '', line)
                 line, code_open = fence_attributes(line)
                 if code_open and closing is None:
@@ -153,7 +170,7 @@ def convert_blocks(lines):
             i += 1
             continue
         if fence:
-            out.append(strip_annotation(line) if annotated else line)
+            out.append(strip_annotation(line, annot_re) if annotated else line)
             i += 1
             continue
 
@@ -266,9 +283,9 @@ def has_annotation_list(lines, closing_fence_index):
     return next_text_index < len(lines) and bool(ANNOT_LIST_RE.match(lines[next_text_index]))
 
 
-def strip_annotation(line):
+def strip_annotation(line, annot_re=ANNOT_RE):
     """Removes a code annotation marker; the annotation list below the block is kept."""
-    new = ANNOT_RE.sub("", line)
+    new = annot_re.sub("", line)
     if new != line:
         stats["code annotations removed (review the list below the block)"] += 1
         if CURRENT[0] not in ANNOTATED:
@@ -319,8 +336,9 @@ def convert_inline(text, path, docs_root):
 
     sectioned = SL.config() and docs_root == Path("docs").absolute()
 
-    def link(m):
-        target = unquote(m.group(2))
+    def resolve(target):
+        """Site-absolute path (/xdr/page.md, /assets/x.png) -> link relative to the page, or None."""
+        target = unquote(target)
         abs_target = docs_root / target.lstrip("/")
         if not abs_target.exists() and not Path(target).suffix:
             abs_target = docs_root / (target.strip("/") + ".md")
@@ -330,15 +348,29 @@ def convert_inline(text, path, docs_root):
         if not abs_target.exists():
             stats["absolute links to a missing target (left as is)"] += 1
             print(f"  ! link target not found: {path}: {target}", file=sys.stderr)
-            return m.group(0)
+            return None
         if sectioned:
-            rel = quote(SL.link_for(abs_target.relative_to(docs_root).as_posix(),
-                                    path.relative_to(docs_root).as_posix(), docs_root), safe="/:#")
+            rel = SL.link_for(abs_target.relative_to(docs_root).as_posix(),
+                              path.relative_to(docs_root).as_posix(), docs_root)
         else:
-            rel = quote(os.path.relpath(abs_target, path.parent).replace(os.sep, "/"))
+            rel = os.path.relpath(abs_target, path.parent).replace(os.sep, "/")
         stats["absolute links -> relative"] += 1
-        return f"{m.group(1)}{rel}{m.group(3) or ''}{m.group(4)}"
-    return LINK_RE.sub(link, text)
+        return quote(rel, safe="/:#")
+
+    def link(m):
+        rel = resolve(m.group(2))
+        return m.group(0) if rel is None else f"{m.group(1)}{rel}{m.group(3) or ''}{m.group(4)}"
+
+    def src(m):
+        rel = resolve(m.group(2))
+        return m.group(0) if rel is None else f"{m.group(1)}{rel}{m.group(3)}"
+
+    text = SRC_RE.sub(src, LINK_RE.sub(link, text))
+    for m in REL_MD_RE.finditer(text):
+        if not Path(os.path.normpath(path.parent / unquote(m.group(1)))).exists():
+            stats["relative links to a missing target (left as is)"] += 1
+            print(f"  ! {CURRENT[0]}: relative link target not found: {m.group(1)}", file=sys.stderr)
+    return text
 
 
 REL_RE = re.compile(r'(\]\(<?|src=")([^/<)"\s#:?][^)"\s#?>]*)((?:#[^)"\s>]*)?>?[)"])')
@@ -401,6 +433,20 @@ def inline_includes(text, repo_root, depth=0, skip_generated=False):
     return sub_outside_code(INCLUDE_RE, repl, text)
 
 
+@lru_cache(maxsize=None)
+def shared_sources(repo_root):
+    """reusable content name -> source paths under _shared_content (hand-written files only).
+
+    Built from the whole tree, not from the files met by the current run, so that two sources that
+    would share a reusable content are caught whatever the folders converted in each run."""
+    index = {}
+    for src in sorted((repo_root / "_shared_content").rglob("*.md")):
+        rel = src.relative_to(repo_root).as_posix()
+        if not GENERATED_INCLUDE_RE.search(rel):
+            index.setdefault(reusable_name(rel), []).append(rel)
+    return index
+
+
 def gitbook_includes(text, path, docs_root, repo_root):
     """{!_shared_content/a/x.md!} -> {% include "<relative>/.gitbook/includes/a-x.md" %}.
 
@@ -409,10 +455,26 @@ def gitbook_includes(text, path, docs_root, repo_root):
     Its name is built from its whole path under _shared_content/, so that files with the same name in
     different folders (ioccollections.md, misp.md...) never share a reusable content.
     A nested include is copied into the reusable content. Generated includes are left as is.
+    The reusable contents already referenced by a converted page are regenerated from their source
+    too, so a change in _shared_content/ reaches .gitbook/includes/ on the next run.
     """
     rel = path.relative_to(docs_root)
     section = docs_root / rel.parts[0] if len(rel.parts) > 1 else docs_root
     includes_dir = section / ".gitbook" / "includes"
+
+    def generate(src):
+        target = includes_dir / reusable_name(src)
+        others = [o for o in shared_sources(repo_root).get(target.name, []) if o != src]
+        if others:
+            raise SystemExit(f"{src} and {others[0]} would share {target}: rename one of them")
+        if target not in REUSABLE:
+            page, CURRENT[0] = CURRENT[0], target.relative_to(docs_root).as_posix()
+            content = (repo_root / src).read_text(encoding="utf-8").rstrip("\n")
+            content = inline_includes(content, repo_root, depth=1, skip_generated=True)
+            content = "\n".join(convert_blocks(content.split("\n")))
+            REUSABLE[target] = convert_inline(content, target, docs_root) + "\n"
+            CURRENT[0] = page
+        return target
 
     def repl(m):
         src = m.group(1)
@@ -423,20 +485,20 @@ def gitbook_includes(text, path, docs_root, repo_root):
             stats["includes not found"] += 1
             print(f"  ! {CURRENT[0]}: include not found: {src}", file=sys.stderr)
             return m.group(0)
-        target = includes_dir / reusable_name(src)
-        if SOURCES.setdefault(target, src) != src:
-            raise SystemExit(f"{src} and {SOURCES[target]} would share {target}: rename one of them")
-        if target not in REUSABLE:
-            page, CURRENT[0] = CURRENT[0], target.relative_to(docs_root).as_posix()
-            content = (repo_root / src).read_text(encoding="utf-8").rstrip("\n")
-            content = inline_includes(content, repo_root, depth=1, skip_generated=True)
-            content = "\n".join(convert_blocks(content.split("\n")))
-            REUSABLE[target] = convert_inline(content, target, docs_root) + "\n"
-            CURRENT[0] = page
+        target = generate(src)
         stats["includes -> GitBook reusable content {% include %}"] += 1
         link = os.path.relpath(target, path.parent).replace(os.sep, "/")
         return f'{{% include "{link}" %}}'
-    return sub_outside_code(INCLUDE_RE, repl, text)
+
+    def refresh(m):
+        srcs = shared_sources(repo_root).get(Path(m.group(1)).name, [])
+        src = srcs[0] if len(srcs) == 1 else None
+        if src and (path.parent / m.group(1)).resolve() == (includes_dir / reusable_name(src)).resolve():
+            generate(src)
+        return m.group(0)
+
+    text = sub_outside_code(INCLUDE_RE, repl, text)
+    return sub_outside_code(GB_INCLUDE_RE, refresh, text)
 
 
 def reusable_name(src):

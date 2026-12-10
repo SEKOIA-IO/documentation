@@ -14,7 +14,6 @@ def reset_state():
     cm.stats.clear()
     cm.ANNOTATED.clear()
     cm.REUSABLE.clear()
-    cm.SOURCES.clear()
     cm.CURRENT[0] = "test.md"
 
 
@@ -35,6 +34,21 @@ def test_admonition_with_title():
     assert blocks('!!! warning "Careful"\n    Body text.') == (
         '{% hint style="warning" %}\n**Careful**\n\nBody text.\n{% endhint %}'
     )
+
+
+def test_body_indented_by_more_than_four_is_not_a_code_block():
+    assert blocks("!!! warning\n        Eight spaces\n        - item") == (
+        '{% hint style="warning" %}\nEight spaces\n- item\n{% endhint %}'
+    )
+
+
+def test_leading_blank_lines_of_a_body_are_dropped():
+    assert blocks('!!! note "T"\n\n    x') == '{% hint style="info" %}\n**T**\n\nx\n{% endhint %}'
+    assert blocks("!!! note\n\n    x") == '{% hint style="info" %}\nx\n{% endhint %}'
+
+
+def test_multi_word_admonition_line():
+    assert blocks("!!! Alternative Log Collection Method\n    x") == '{% hint style="info" %}\nx\n{% endhint %}'
 
 
 def test_collapsible():
@@ -99,6 +113,17 @@ def test_absolute_link_and_attribute(docs):
     assert out == "[E](../../xdr/events.md#a) [Go](https://x.io)"
 
 
+def test_html_src_is_made_relative_and_relative_links_are_checked(docs, capsys):
+    (docs / "assets").mkdir()
+    (docs / "assets" / "a.png").write_bytes(b"")
+    page = docs / "integration" / "categories" / "page.md"
+    out = cm.convert_inline('<img src="/assets/a.png"> [ok](../../xdr/events.md) [ko](../missing.md)', page, docs)
+    assert out.startswith('<img src="../../assets/a.png">')
+    assert "[ko](../missing.md)" in out
+    assert cm.stats["relative links to a missing target (left as is)"] == 1
+    assert "relative link target not found: ../missing.md" in capsys.readouterr().err
+
+
 def test_conversion_is_idempotent():
     once = blocks('!!! tip\n    a\n\n=== "T"\n    b')
     assert blocks(once) == once
@@ -127,8 +152,8 @@ def test_keys_are_kept_inside_inline_code():
 
 
 def test_code_annotations_are_removed():
-    text = "```python { .annotate }\nprint(x) # (1)\ny = 2  // (2)!\nz = f(1)  # keep (1) here\n```\n\n1. Prints x"
-    assert blocks(text) == "```python\nprint(x)\ny = 2\nz = f(1)  # keep (1) here\n```\n\n1. Prints x"
+    text = "``` { .annotate }\nprint(x) # (1)\ny = 2  // (2)!\nz = f(1)  # keep (1) here\n```\n\n1. Prints x"
+    assert blocks(text) == "```\nprint(x)\ny = 2\nz = f(1)  # keep (1) here\n```\n\n1. Prints x"
     assert cm.stats["code annotations removed (review the list below the block)"] == 2
 
 
@@ -136,6 +161,17 @@ def test_annotation_markers_are_kept_without_annotation_list():
     text = "```python\nhalf = count // (2)\nn = f(x)  # (1)\n```\n\nSome paragraph."
     assert blocks(text) == text
     assert not cm.stats
+
+
+@pytest.mark.parametrize("after", ["1. Divide by two", "1. Run the script\n2. Check the output"])
+def test_python_floor_division_is_kept_before_a_numbered_list(after):
+    text = f"```python\nhalf = count // (2)\nn = f(x)  # (1)\n```\n\n{after}"
+    assert blocks(text) == f"```python\nhalf = count // (2)\nn = f(x)\n```\n\n{after}"
+
+
+def test_slash_annotations_are_removed_in_other_languages():
+    text = "```js\nlet a = 1;  // (1)\n```\n\n1. Sets a"
+    assert blocks(text) == "```js\nlet a = 1;\n```\n\n1. Sets a"
 
 
 def test_annotation_list_is_detected_after_blank_lines_and_in_admonition():
@@ -155,6 +191,11 @@ def test_report_line_numbers_follow_the_file_on_disk(docs, capsys):
     assert "integration/p.md:7: to fix by hand (<br> tags)" in capsys.readouterr().err
     run(docs, "--only", "integration", "--report", "--write")
     assert "integration/p.md:9: to fix by hand (<br> tags)" in capsys.readouterr().err
+
+
+def test_other_html_blocks_are_reported():
+    cm.report_to_review("<aside>\ni\n</aside>\n<center>x</center>")
+    assert cm.stats["to fix by hand: <aside>/<div>/<center> blocks"] == 2
 
 
 def test_report_to_review(capsys):
@@ -285,6 +326,26 @@ def test_gitbook_includes_collision_writes_nothing(docs):
     assert not (docs / "integration" / ".gitbook").exists()
 
 
+def test_gitbook_includes_collision_is_caught_across_runs(docs):
+    root = docs.parent / "_shared_content"
+    (root / "a-b").mkdir(parents=True)
+    (root / "a").mkdir(parents=True)
+    (root / "a-b" / "x.md").write_text("one\n")
+    (root / "a" / "b-x.md").write_text("two\n")
+    (docs / "integration" / "one").mkdir()
+    (docs / "integration" / "two").mkdir()
+    (docs / "integration" / "one" / "p1.md").write_text("{!_shared_content/a-b/x.md!}\n")
+    p2 = docs / "integration" / "two" / "p2.md"
+    p2.write_text("{!_shared_content/a/b-x.md!}\n")
+    with pytest.raises(SystemExit):
+        run(docs, "--only", "integration/one", "--gitbook-includes", "--write")
+    cm.REUSABLE.clear()
+    with pytest.raises(SystemExit):
+        run(docs, "--only", "integration/two", "--gitbook-includes", "--write")
+    assert p2.read_text() == "{!_shared_content/a/b-x.md!}\n"
+    assert not (docs / "integration" / ".gitbook").exists()
+
+
 def test_gitbook_includes_keep_nested_generated_include(docs):
     root = docs.parent / "_shared_content"
     (root / "generated").mkdir(parents=True)
@@ -295,6 +356,17 @@ def test_gitbook_includes_keep_nested_generated_include(docs):
     assert (docs / "integration" / ".gitbook" / "includes" / "outer.md").read_text() == (
         "Outer\n\n{!_shared_content/generated/g.md!}\n"
     )
+
+
+def test_gitbook_includes_are_refreshed_from_source_after_conversion(shared, docs, capsys):
+    run(docs, "--only", "integration", "--gitbook-includes", "--write")
+    src = docs.parent / "_shared_content" / "integration" / "detection.md"
+    src.write_text("## Detection changed\n")
+    cm.REUSABLE.clear()
+    run(docs, "--only", "integration", "--gitbook-includes", "--write")
+    assert "2 file(s) converted" in capsys.readouterr().out  # detection + outer, which embeds it
+    include = docs / "integration" / ".gitbook" / "includes" / "integration-detection.md"
+    assert include.read_text() == "## Detection changed\n"
 
 
 def test_gitbook_includes_dry_run_writes_nothing(shared, docs, capsys):
