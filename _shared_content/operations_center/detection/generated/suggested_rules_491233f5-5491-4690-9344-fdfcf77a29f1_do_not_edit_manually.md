@@ -9,6 +9,30 @@ The following Sekoia.io built-in rules match the intake **AUBE**. This documenta
     
     - **Effort:** master
 
+??? abstract "AUBE Confirmed Anomaly - Critical"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is critical.
+    
+    - **Effort:** master
+
+??? abstract "AUBE Confirmed Anomaly - High"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is high.
+    
+    - **Effort:** master
+
+??? abstract "AUBE Confirmed Anomaly - Low"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is low. The rule also covers periods whose commands are only informational or are not in the AUBE severity map (aube.severity info or none).
+    
+    - **Effort:** master
+
+??? abstract "AUBE Confirmed Anomaly - Medium"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is medium.
+    
+    - **Effort:** master
+
 ??? abstract "AccCheckConsole Executing Dll"
     
     Detects suspicious LOLBIN AccCheckConsole execution with parameters as used to load an arbitrary DLL.

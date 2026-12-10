@@ -1,4 +1,4 @@
-Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-12-01_](rules_changelog.md)).
+Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-12-10_](rules_changelog.md)).
 ## Reconnaissance
 **Gather Victim Identity Information**
 
@@ -1003,6 +1003,30 @@ Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-
 ## Initial Access
 **Valid Accounts**
 
+??? abstract "AUBE Confirmed Anomaly - Critical"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is critical.
+    
+    - **Effort:** master
+    
+??? abstract "AUBE Confirmed Anomaly - High"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is high.
+    
+    - **Effort:** master
+    
+??? abstract "AUBE Confirmed Anomaly - Low"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is low. The rule also covers periods whose commands are only informational or are not in the AUBE severity map (aube.severity info or none).
+    
+    - **Effort:** master
+    
+??? abstract "AUBE Confirmed Anomaly - Medium"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is medium.
+    
+    - **Effort:** master
+    
 ??? abstract "Account Added To A Security Enabled Group"
     
     Detection in order to investigate who has added a specific Domain User in Domain Admins or Group Policy Creator Owners (Security event 4728)
@@ -2457,6 +2481,7 @@ Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-
     
         - 04/04/2024 - major - Rule's pattern field changed
         - 25/11/2024 - minor - improve filter to avoid false positives.
+        - 30/11/2026 - minor - Adding similarity strategy.
             
 ??? abstract "Aspnet Compiler"
     
@@ -5449,6 +5474,24 @@ Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-
     
         - 18/03/2026 - minor - Update rule type to integration
             
+??? abstract "Blue41 Detection Critical Severity"
+    
+    Blue41 raised a critical severity detection on an AI agent, such as sensitive data in a tool response or a guardrail violation.
+    
+    - **Effort:** master
+    
+??? abstract "Blue41 Detection Error Severity"
+    
+    Blue41 raised an error severity detection on an AI agent, such as sensitive data in a tool response or a guardrail violation.
+    
+    - **Effort:** master
+    
+??? abstract "Blue41 Detection Warning Severity"
+    
+    Blue41 raised a warning severity detection on an AI agent, such as sensitive data in a tool response or a guardrail violation.
+    
+    - **Effort:** master
+    
 ??? abstract "Check Point Harmony Mobile Application Forbidden"
     
     Detects when someone attempts to access/use a forbidden application.
@@ -6767,6 +6810,30 @@ Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-
             
 **Valid Accounts**
 
+??? abstract "AUBE Confirmed Anomaly - Critical"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is critical.
+    
+    - **Effort:** master
+    
+??? abstract "AUBE Confirmed Anomaly - High"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is high.
+    
+    - **Effort:** master
+    
+??? abstract "AUBE Confirmed Anomaly - Low"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is low. The rule also covers periods whose commands are only informational or are not in the AUBE severity map (aube.severity info or none).
+    
+    - **Effort:** master
+    
+??? abstract "AUBE Confirmed Anomaly - Medium"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is medium.
+    
+    - **Effort:** master
+    
 ??? abstract "Account Added To A Security Enabled Group"
     
     Detection in order to investigate who has added a specific Domain User in Domain Admins or Group Policy Creator Owners (Security event 4728)
@@ -8793,6 +8860,30 @@ Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-
     
 **Valid Accounts**
 
+??? abstract "AUBE Confirmed Anomaly - Critical"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is critical.
+    
+    - **Effort:** master
+    
+??? abstract "AUBE Confirmed Anomaly - High"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is high.
+    
+    - **Effort:** master
+    
+??? abstract "AUBE Confirmed Anomaly - Low"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is low. The rule also covers periods whose commands are only informational or are not in the AUBE severity map (aube.severity info or none).
+    
+    - **Effort:** master
+    
+??? abstract "AUBE Confirmed Anomaly - Medium"
+    
+    An analyst confirmed in AUBE Portal that a unit period AUBE Core flagged as singular on a server is an operational deviation (Confirmed Operational Deviation). The highest severity among the period's commands, in the AUBE severity map (aubecore/CS.txt), is medium.
+    
+    - **Effort:** master
+    
 ??? abstract "Account Added To A Security Enabled Group"
     
     Detection in order to investigate who has added a specific Domain User in Domain Admins or Group Policy Creator Owners (Security event 4728)
@@ -12350,6 +12441,12 @@ Rules catalog includes **1129 built-in detection rules** ([_last update on 2026-
     Detects abusing Azure Browser SSO by requesting OAuth 2.0 refresh tokens for an Azure-AD-authenticated Windows user (i.e. the machine is joined to Azure AD and a user logs in with their Azure AD account) wanting to perform SSO authentication in the browser. An attacker can use this to authenticate to Azure AD in a browser as that user. This technique leverages the COM object (CoCreateInstance), which loads the DLL "C:\Windows\System32\MicrosoftAccountTokenProvider.dll", to get an authentication token. Monitoring the load of this DLL can detect an attacker abusing this technique. More details on this technique are available in the article in the source section. The prerequisite is to log for Loaded DLLs, it can be done using the Sysmon Event ID 7 (DLL image loaded by process). 
     
     - **Effort:** master
+    
+??? abstract "Microsoft Entra ID Generic Roadtx Machine Joining"
+    
+    Find roadtx joining machines to Entra ID with a default user agent.
+    
+    - **Effort:** intermediate
     
 ??? abstract "Potential RDP Connection To Non-Domain Host"
     
