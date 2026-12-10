@@ -32,3 +32,8 @@
 ## Deploy and validate <a href="#deploy-validate" id="deploy-validate"></a>
 
 * [Deploy and validate Sekoia Self-Hosted in your environment](deploy-validate/deploy-and-validate-self-hosted-restricted-environment.md)
+* [Asset connector blocks preview](asset-connector-preview/README.md)
+  * [Device asset connectors](asset-connector-preview/device.md)
+  * [User asset connectors](asset-connector-preview/user.md)
+  * [Software asset connectors](asset-connector-preview/software.md)
+  * [Vulnerability asset connectors](asset-connector-preview/vulnerability.md)
