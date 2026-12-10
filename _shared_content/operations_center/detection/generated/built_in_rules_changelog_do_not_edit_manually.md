@@ -1,7 +1,12 @@
-Changelog _last update on 2026-12-01_
+Changelog _last update on 2026-12-10_
 
 ## Changelog
 
+### Alternate PowerShell Hosts Pipe
+  - 30/11/2026 - minor - Adding similarity strategy.
+  - 25/11/2024 - minor - improve filter to avoid false positives.
+  - 04/04/2024 - major - Rule's pattern field changed
+    
 ### RDP Session Discovery
   - 27/11/2026 - minor - Adding similarity strategy.
     
@@ -1170,10 +1175,6 @@ Changelog _last update on 2026-12-01_
   - 27/11/2024 - minor - Adding new filters to reduce false positives.
   - 22/11/2024 - major - Adding new elements for detection and filters.
   - 30/05/2023 - minor - Adding the Intellij IDEA to filter list
-    
-### Alternate PowerShell Hosts Pipe
-  - 25/11/2024 - minor - improve filter to avoid false positives.
-  - 04/04/2024 - major - Rule's pattern field changed
     
 ### ZIP LNK Infection Chain
   - 18/11/2024 - minor - Filter modified to avoid some false positives.

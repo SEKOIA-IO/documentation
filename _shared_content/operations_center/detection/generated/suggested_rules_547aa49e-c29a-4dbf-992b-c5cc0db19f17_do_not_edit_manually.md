@@ -39,6 +39,24 @@ The following Sekoia.io built-in rules match the intake **Blue41 Detections and 
     
     - **Effort:** intermediate
 
+??? abstract "Blue41 Detection Critical Severity"
+    
+    Blue41 raised a critical severity detection on an AI agent, such as sensitive data in a tool response or a guardrail violation.
+    
+    - **Effort:** master
+
+??? abstract "Blue41 Detection Error Severity"
+    
+    Blue41 raised an error severity detection on an AI agent, such as sensitive data in a tool response or a guardrail violation.
+    
+    - **Effort:** master
+
+??? abstract "Blue41 Detection Warning Severity"
+    
+    Blue41 raised a warning severity detection on an AI agent, such as sensitive data in a tool response or a guardrail violation.
+    
+    - **Effort:** master
+
 ??? abstract "Burp Suite Tool Detected"
     
     Burp Suite is a cybersecurity tool. When used as a proxy service, its purpose is to intercept packets and modify them to send them to the server. Burp Collaborator is a network service that Burp Suite uses to help discover many kinds of vulnerabilities (vulnerabilities scanner).
