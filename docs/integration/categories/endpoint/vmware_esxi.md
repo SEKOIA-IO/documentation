@@ -21,9 +21,9 @@ An internal log concentrator is required to collect and forward events to Sekoia
 
 ### Enable Syslog forwarding
 
-Browse to the host thank to the vSphere Client inventory and follow [this guide](https://knowledge.broadcom.com/external/article/318939/configuring-syslog-on-esxi.html) to enable the log forwarding to the log concentrator.
+In the vSphere Client inventory, browse to the ESXi host and follow the Broadcom guide [Configure Syslog on ESX Hosts](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/esx-installation-and-setup/setting-up-esxi/configuring-system-logging/configure-syslog-on--hosts%281%29.html) (vSphere 9.0) to enable log forwarding.
 
-For syslog forwarding, the only parameter required is [loghost](https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.esxi.upgrade.doc/GUID-8981F5FA-BB2A-47FB-A59A-7FC5C523CFDE.html) that set the location of the syslog server.
+The only required parameter is `Syslog.global.logHost`. Set it to the address of your Sekoia Forwarder (log concentrator), for example `udp://<forwarder_ip>:<port>`.
 
 ## Create the intake
 
