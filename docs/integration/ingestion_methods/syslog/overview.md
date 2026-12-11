@@ -10,4 +10,4 @@ Before processing, you have to:
 - Add an Intake to the relevant Entity
 - Keep trace of the automatically generated Intake key
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}

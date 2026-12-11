@@ -28,26 +28,26 @@ After receiving the IDs to connect to the Linux server, the main activities are 
 
 2. Install the relevant packages using your package manager
 
-    === "Debian, Ubuntu"
-
-        ```bash
-        sudo apt update
-        sudo apt install -y rsyslog rsyslog-gnutls wget
-        ```
-
-    === "Fedora, Red Hat, CentOS (yum)"
-
-        ```bash
-        sudo yum update
-        sudo yum install -y rsyslog rsyslog-gnutls wget
-        ```
-
-    === "Fedora, Red Hat, CentOS (dnf)"
-
-	    ```bash
-        sudo dnf update
-        sudo dnf install -y rsyslog rsyslog-gnutls wget
-	    ```
+    {% tabs %}
+    {% tab title="Debian, Ubuntu" %}
+    ```bash
+    sudo apt update
+    sudo apt install -y rsyslog rsyslog-gnutls wget
+    ```
+    {% endtab %}
+    {% tab title="Fedora, Red Hat, CentOS (yum)" %}
+    ```bash
+    sudo yum update
+    sudo yum install -y rsyslog rsyslog-gnutls wget
+    ```
+    {% endtab %}
+    {% tab title="Fedora, Red Hat, CentOS (dnf)" %}
+    ```bash
+    sudo dnf update
+    sudo dnf install -y rsyslog rsyslog-gnutls wget
+    ```
+    {% endtab %}
+    {% endtabs %}
 
 3. Modify the `/etc/rsyslog.conf` main configuration file
 
@@ -57,10 +57,11 @@ After receiving the IDs to connect to the Linux server, the main activities are 
     * We allow syslog messages from `UDP 514` and `TCP 514` so that our rsyslog acts as a concentrator
     * We specify the maximum supported message size to 20K with the command `$MaxMessageSize 20k` since by default it is 8K and some messages (especially Windows) are longer
 
-    !!!note
-        It is not recommended to change the default `$WorkDirectory` and the Rules which will depend of your distribution.
-        In this example, the rule defined writes all syslog messages except those related to authentication in `/var/log/syslog`.
-        Be sure a logrotate is applied to the files defined in rules for files rotation!
+    {% hint style="info" %}
+    It is not recommended to change the default `$WorkDirectory` and the Rules which will depend of your distribution.
+    In this example, the rule defined writes all syslog messages except those related to authentication in `/var/log/syslog`.
+    Be sure a logrotate is applied to the files defined in rules for files rotation!
+    {% endhint %}
 
 	```bash
 	# /etc/rsyslog.conf configuration file for Rsyslog
@@ -108,8 +109,9 @@ After receiving the IDs to connect to the Linux server, the main activities are 
     rsyslogd -N1
     ```
 
-    !!!note
-        Rsyslogd may not be in your distribution PATH. It is usually found in `/sbin/rsyslogd`
+    {% hint style="info" %}
+    Rsyslogd may not be in your distribution PATH. It is usually found in `/sbin/rsyslogd`
+    {% endhint %}
 
 5. Restart Rsyslog service and check its status
 
@@ -200,8 +202,9 @@ To receive and process Windows logs, you have to follow these steps:
 	sudo tcpdump -i <change_with_interface_name> -c10 -nn src <IP_OF_THE_SOURCE> -vv
 	```
 
-	!!!tip
-		Use `ip addr` command to find the relevant information to replace `<change_with_interface_name>`.
+	{% hint style="success" %}
+	Use `ip addr` command to find the relevant information to replace `<change_with_interface_name>`.
+	{% endhint %}
 
 
 2. Ensure syslog events are correctly handled by the Rsyslog server
@@ -212,8 +215,9 @@ To receive and process Windows logs, you have to follow these steps:
 	sudo tail -f /var/log/syslog | grep -i "Hostname"
 	```
 
-    !!!note
-        Depending of the rules set in `/etc/rsyslog.conf`, adapt the path `/var/log/syslog` with the path where the syslog messages are stored - For instance `/var/log/messages`
+    {% hint style="info" %}
+    Depending of the rules set in `/etc/rsyslog.conf`, adapt the path `/var/log/syslog` with the path where the syslog messages are stored - For instance `/var/log/messages`
+    {% endhint %}
 
 3. Identify syslog headers that will be used later
 
@@ -241,8 +245,9 @@ To receive and process Windows logs, you have to follow these steps:
 
         We can use these information to catch our events.
 
-        !!!important
-            If `Microsoft-Windows-Sysmon` is used, only Sysmon events will be caught. To get the other Windows event logs, only `Microsoft-Windows` should be used.
+        {% hint style="warning" %}
+        If `Microsoft-Windows-Sysmon` is used, only Sysmon events will be caught. To get the other Windows event logs, only `Microsoft-Windows` should be used.
+        {% endhint %}
 
     **Method 2: Create a configuration file to view raw syslog messages**
 
@@ -299,8 +304,9 @@ To receive and process Windows logs, you have to follow these steps:
 		<%pri%>1 %timestamp:::date-rfc3339% %hostname% %app-name% %procid% LOG [SEKOIA@53288 intake_key=\"DO_NOT_CHANGE\"]
 		```
 
-		!!!note
-			More information about the syslog properties can be found [here](https://www.rsyslog.com/doc/master/configuration/properties.html).
+		{% hint style="info" %}
+		More information about the syslog properties can be found [here](https://www.rsyslog.com/doc/master/configuration/properties.html).
+		{% endhint %}
 
 	6. Find unique information to isolate this particular technology
 
@@ -445,8 +451,9 @@ Follow these steps to forward logs using RELP Protocol:
 	}
 	```
 
-!!!note
-    If selinux is enabled and set to enforcing, port 11514 needs to be added to 'syslog_tls_port_t'. Run `sudo semanage port -a -t syslog_tls_port_t -p tcp 11514`
+{% hint style="info" %}
+If selinux is enabled and set to enforcing, port 11514 needs to be added to 'syslog_tls_port_t'. Run `sudo semanage port -a -t syslog_tls_port_t -p tcp 11514`
+{% endhint %}
 
 
 ## Troubleshooting
@@ -541,8 +548,9 @@ Run the following command to confirm it and get information about the error:
 rsyslogd -N1
 ```
 
-!!!note
-    Rsyslogd may not be in your distribution PATH. It is usually found in `/sbin/rsyslogd`
+{% hint style="info" %}
+Rsyslogd may not be in your distribution PATH. It is usually found in `/sbin/rsyslogd`
+{% endhint %}
 
 
 If the Rsyslog service starts, the logs are correctly received and the `/etc/rsyslog.conf` file is correctly configured, but **no logs are received**, then it is highly possible that the `if` condition is **not correct**.
@@ -597,8 +605,9 @@ In order to help users setting up this concentrator, the following bash script w
 
 It will automatically configure you Rsyslog server to collect and forward Windows Event logs.
 
-!!!note
-	`sudo` must be installed and set up for the current user.
+{% hint style="info" %}
+`sudo` must be installed and set up for the current user.
+{% endhint %}
 
 1. Sekoia.io SOC Platform with a Defend Plan, add a Windows Intake to the relevant Entity and copy the `Intake Key`.
 	It is possible to copy and paste this configuration locally then upload it with SCP command, or simple copy and paste it from the web to your remote server.

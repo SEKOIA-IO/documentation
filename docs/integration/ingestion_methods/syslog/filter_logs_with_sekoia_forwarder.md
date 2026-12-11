@@ -4,15 +4,21 @@ The Sekoia Forwarder is a Docker image that runs Rsyslog internally to collect a
 
 This is an advanced technique intended for users who need to reduce volume at the forwarder host level and cannot use source-level filtering or platform-level optimization rules for their use case.
 
-!!! warning "Platform-level optimization rules are simpler for most cases"
-    If your goal is to reduce the number of events stored and processed by Sekoia, [platform-level optimization rules](/xdr/features/collect/create_optimization_rule.md) achieve this without touching the Forwarder configuration. Use the `/extended_conf/` approach only when you also need to reduce network bandwidth or when platform-level filtering is not sufficient.
+{% hint style="warning" %}
+**Platform-level optimization rules are simpler for most cases**
 
-!!! warning "Dropped events are unrecoverable"
-    Events discarded in the Forwarder never reach Sekoia. They cannot be recovered. Test your filter carefully on a non-production intake before applying it to a live pipeline.
+If your goal is to reduce the number of events stored and processed by Sekoia, [platform-level optimization rules](https://docs.sekoia.com/defend/collect/optimization-rules/create-optimization-rule) achieve this without touching the Forwarder configuration. Use the `/extended_conf/` approach only when you also need to reduce network bandwidth or when platform-level filtering is not sufficient.
+{% endhint %}
+
+{% hint style="warning" %}
+**Dropped events are unrecoverable**
+
+Events discarded in the Forwarder never reach Sekoia. They cannot be recovered. Test your filter carefully on a non-production intake before applying it to a live pipeline.
+{% endhint %}
 
 ## Prerequisites
 
-- The Sekoia Forwarder deployed and running as a Docker container. See [Sekoia Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md).
+- The Sekoia Forwarder deployed and running as a Docker container. See [Sekoia Forwarder](sekoiaio_forwarder.md).
 - Access to the host running the Forwarder Docker container.
 - Familiarity with the intake name and the event structure of the log source you want to filter.
 
@@ -39,8 +45,11 @@ mkdir extended_conf
 
 Any `.conf` file you place in this directory is loaded by Rsyslog when the container starts.
 
-!!! note "Remove the intake from intake.yml when using /extended_conf/ for that intake"
-    If you provide a custom Rsyslog configuration for an intake via `/extended_conf/`, remove that intake from `intake.yml` to avoid a configuration conflict. Two configurations targeting the same intake port will cause an error at startup.
+{% hint style="info" %}
+**Remove the intake from intake.yml when using /extended_conf/ for that intake**
+
+If you provide a custom Rsyslog configuration for an intake via `/extended_conf/`, remove that intake from `intake.yml` to avoid a configuration conflict. Two configurations targeting the same intake port will cause an error at startup.
+{% endhint %}
 
 ## Create a filter file
 
@@ -116,8 +125,8 @@ After restarting:
 
 ## Related articles
 
-- [Sekoia Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md): How to deploy and configure the Sekoia Forwarder Docker image.
-- [Log volume reduction strategies](/xdr/usecases/playbook/log_volume_reduction_strategies.md): How to choose the right filtering level for your situation.
-- [Filter logs with Rsyslog](/integration/ingestion_methods/syslog/filter_logs_with_rsyslog.md): How to add filters to a standalone Rsyslog instance.
-- [Create an optimization rule](/xdr/features/collect/create_optimization_rule.md): How to filter events at the platform level without touching the Forwarder configuration.
-- [Investigate overusage](/xdr/usecases/playbook/investigate_overusage.md): How to identify which sources and event types are driving unexpected volume.
+- [Sekoia Forwarder](sekoiaio_forwarder.md): How to deploy and configure the Sekoia Forwarder Docker image.
+- [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies): How to choose the right filtering level for your situation.
+- [Filter logs with Rsyslog](filter_logs_with_rsyslog.md): How to add filters to a standalone Rsyslog instance.
+- [Create an optimization rule](https://docs.sekoia.com/defend/collect/optimization-rules/create-optimization-rule): How to filter events at the platform level without touching the Forwarder configuration.
+- [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage): How to identify which sources and event types are driving unexpected volume.

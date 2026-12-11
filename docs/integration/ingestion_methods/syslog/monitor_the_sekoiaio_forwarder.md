@@ -6,13 +6,13 @@ The Sekoia.io Forwarder can send health metrics to a dedicated Sekoia intake. Th
 
 Before you start, make sure that:
 
-- The Sekoia.io Forwarder is deployed. See [Configure the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md).
+- The Sekoia.io Forwarder is deployed. See [Configure the Sekoia.io Forwarder](sekoiaio_forwarder.md).
 - You can create an intake in your Sekoia community.
 - You have access to the forwarder's `intakes.yaml` file.
 
 ## Create the monitoring intake
 
-Create a `Sekoia.io forwarder logs` intake in your community and copy its intake key. For details about the intake format, see [Sekoia.io forwarder logs](/integration/categories/applicative/sekoiaio_forwarder_logs.md).
+Create a `Sekoia.io forwarder logs` intake in your community and copy its intake key. For details about the intake format, see [Sekoia.io forwarder logs](../../categories/applicative/sekoiaio_forwarder_logs.md).
 
 ## Enable metrics
 
@@ -66,6 +66,6 @@ The forwarder sends its health metrics to the dedicated intake, where you can us
 
 ## Related articles
 
-- [Configure the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md): How to deploy the forwarder and configure its intake mappings.
-- [Sekoia.io forwarder logs](/integration/categories/applicative/sekoiaio_forwarder_logs.md): Overview of the forwarder health intake.
-- [Troubleshoot the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/troubleshoot_the_sekoiaio_forwarder.md): How to investigate missing events and connectivity issues.
+- [Configure the Sekoia.io Forwarder](sekoiaio_forwarder.md): How to deploy the forwarder and configure its intake mappings.
+- [Sekoia.io forwarder logs](../../categories/applicative/sekoiaio_forwarder_logs.md): Overview of the forwarder health intake.
+- [Troubleshoot the Sekoia.io Forwarder](troubleshoot_the_sekoiaio_forwarder.md): How to investigate missing events and connectivity issues.

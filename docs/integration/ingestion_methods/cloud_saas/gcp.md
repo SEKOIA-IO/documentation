@@ -2,4 +2,4 @@
 
 When utilizing an Google integration with Sekoia.io, the initial step involves centralizing your logs using Pub/Sub order to pull events. The following page will guide you through the process of setting up these prerequisites
 
-{!_shared_content/operations_center/integrations/google_cloud.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-google_cloud.md" %}

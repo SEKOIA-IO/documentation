@@ -28,36 +28,36 @@ After receiving the IDs to connect to the Linux server, the main activities are 
 
 2. Install the relevant packages using your package manager
 
-    === "Debian, Ubuntu"
+    {% tabs %}
+    {% tab title="Debian, Ubuntu" %}
+    ```bash
+    sudo apt update
+    sudo apt install -y syslog-ng syslog-ng-mod-tls openssl wget
+    ```
+    {% endtab %}
+    {% tab title="Alpine Linux" %}
+    ```bash
+    sudo apk update
+    sudo apk add syslog-ng syslog-ng-scl openssl wget
+    ```
 
-        ```bash
-        sudo apt update
-        sudo apt install -y syslog-ng syslog-ng-mod-tls openssl wget
-        ```
-
-    === "Alpine Linux"
-
-        ```bash
-        sudo apk update
-        sudo apk add syslog-ng syslog-ng-scl openssl wget
-        ```
-
-        !!!note
-            On Alpine, TLS support is built into the main `syslog-ng` package (no separate TLS module). Alpine uses OpenRC instead of systemd, so manage the service with `rc-update add syslog-ng` and `rc-service syslog-ng restart` instead of the `systemctl` commands shown later.
-
-    === "Fedora, Red Hat, CentOS (yum)"
-
-        ```bash
-        sudo yum update
-        sudo yum install -y syslog-ng openssl wget
-        ```
-
-    === "Fedora, Red Hat, CentOS (dnf)"
-
-        ```bash
-        sudo dnf update
-        sudo dnf install -y syslog-ng openssl wget
-        ```
+    {% hint style="info" %}
+    On Alpine, TLS support is built into the main `syslog-ng` package (no separate TLS module). Alpine uses OpenRC instead of systemd, so manage the service with `rc-update add syslog-ng` and `rc-service syslog-ng restart` instead of the `systemctl` commands shown later.
+    {% endhint %}
+    {% endtab %}
+    {% tab title="Fedora, Red Hat, CentOS (yum)" %}
+    ```bash
+    sudo yum update
+    sudo yum install -y syslog-ng openssl wget
+    ```
+    {% endtab %}
+    {% tab title="Fedora, Red Hat, CentOS (dnf)" %}
+    ```bash
+    sudo dnf update
+    sudo dnf install -y syslog-ng openssl wget
+    ```
+    {% endtab %}
+    {% endtabs %}
 
 3. Add the Sekoia.io certification authority (CA) to the trusted store used by syslog-ng
 
@@ -82,12 +82,14 @@ After receiving the IDs to connect to the Linux server, the main activities are 
     * We define a destination `d_sekoia_io` that pushes events to Sekoia.io over TLS on `TCP 10514`
     * We include all `*.conf` files from `/etc/syslog-ng/conf.d/` to keep per-technology configuration in dedicated files
 
-    !!!note
-        It is recommended to keep distribution defaults for local logging rules in `/etc/syslog-ng/syslog-ng.conf`.
-        Be sure a logrotate is applied to the files defined in the local logging rules!
+    {% hint style="info" %}
+    It is recommended to keep distribution defaults for local logging rules in `/etc/syslog-ng/syslog-ng.conf`.
+    Be sure a logrotate is applied to the files defined in the local logging rules!
+    {% endhint %}
 
-    !!!note
-        The `@version` directive must match the major version of syslog-ng installed on your server. Run `syslog-ng --version` to find it (for example `3.38` on Debian 12, `4.x` on Ubuntu 24.04). The example below uses `3.38`; replace it with your version if needed.
+    {% hint style="info" %}
+    The `@version` directive must match the major version of syslog-ng installed on your server. Run `syslog-ng --version` to find it (for example `3.38` on Debian 12, `4.x` on Ubuntu 24.04). The example below uses `3.38`; replace it with your version if needed.
+    {% endhint %}
 
     ```
     @version: 3.38
@@ -154,8 +156,9 @@ After receiving the IDs to connect to the Linux server, the main activities are 
     syslog-ng --syntax-only
     ```
 
-    !!!note
-        You may also use `syslog-ng -s` as a shorter equivalent.
+    {% hint style="info" %}
+    You may also use `syslog-ng -s` as a shorter equivalent.
+    {% endhint %}
 
 6. Restart the syslog-ng service and check its status
 
@@ -233,8 +236,9 @@ To receive and process Windows logs, you have to follow these steps:
     sudo tcpdump -i <change_with_interface_name> -c10 -nn src <IP_OF_THE_SOURCE> -vv
     ```
 
-    !!!tip
-        Use `ip addr` command to find the relevant information to replace `<change_with_interface_name>`.
+    {% hint style="success" %}
+    Use `ip addr` command to find the relevant information to replace `<change_with_interface_name>`.
+    {% endhint %}
 
 2. Ensure syslog events are correctly handled by the syslog-ng server
 
@@ -244,8 +248,9 @@ To receive and process Windows logs, you have to follow these steps:
     sudo tail -f /var/log/syslog | grep -i "Hostname"
     ```
 
-    !!!note
-        Depending on the rules set in `/etc/syslog-ng/syslog-ng.conf`, adapt the path `/var/log/syslog` with the path where the syslog messages are stored - For instance `/var/log/messages`.
+    {% hint style="info" %}
+    Depending on the rules set in `/etc/syslog-ng/syslog-ng.conf`, adapt the path `/var/log/syslog` with the path where the syslog messages are stored - For instance `/var/log/messages`.
+    {% endhint %}
 
 3. Identify syslog headers that will be used later
 
@@ -272,8 +277,9 @@ To receive and process Windows logs, you have to follow these steps:
 
         We can use this information to catch our events.
 
-        !!!important
-            If `Microsoft-Windows-Sysmon` is used, only Sysmon events will be caught. To get the other Windows event logs, only `Microsoft-Windows` should be used.
+        {% hint style="warning" %}
+        If `Microsoft-Windows-Sysmon` is used, only Sysmon events will be caught. To get the other Windows event logs, only `Microsoft-Windows` should be used.
+        {% endhint %}
 
     **Method 2**: Create a configuration file to view raw syslog messages
 
@@ -340,8 +346,9 @@ To receive and process Windows logs, you have to follow these steps:
         <${PRI}>1 ${ISODATE} ${HOST} ${PROGRAM} ${PID} LOG [SEKOIA@53288 intake_key=\"DO_NOT_CHANGE\"]
         ```
 
-        !!!note
-            More information about syslog-ng macros can be found in the [syslog-ng macros reference](https://www.syslog-ng.com/technical-documents/doc/syslog-ng-open-source-edition/3.38/administration-guide/macros).
+        {% hint style="info" %}
+        More information about syslog-ng macros can be found in the [syslog-ng macros reference](https://www.syslog-ng.com/technical-documents/doc/syslog-ng-open-source-edition/3.38/administration-guide/macros).
+        {% endhint %}
 
     6. Find unique information to isolate this particular technology
 
@@ -485,8 +492,9 @@ Follow these steps to forward logs reliably to Sekoia.io:
     sudo systemctl restart syslog-ng.service
     ```
 
-!!!note
-    With `reliable(yes)`, throughput is lower than with `reliable(no)` because every message hits the disk before being acknowledged. If your throughput requirements are very high and a small amount of in-memory loss is acceptable on a hard crash, set `reliable(no)`.
+{% hint style="info" %}
+With `reliable(yes)`, throughput is lower than with `reliable(no)` because every message hits the disk before being acknowledged. If your throughput requirements are very high and a small amount of in-memory loss is acceptable on a hard crash, set `reliable(no)`.
+{% endhint %}
 
 ## syslog-ng and Red Hat Enterprise Linux
 
@@ -691,8 +699,9 @@ In order to help users setting up this concentrator, the following bash script w
 
 It will automatically configure your syslog-ng server to collect and forward Windows Event logs.
 
-!!!note
-    `sudo` must be installed and set up for the current user.
+{% hint style="info" %}
+`sudo` must be installed and set up for the current user.
+{% endhint %}
 
 1. From the Sekoia.io SOC Platform with a Defend Plan, add a Windows Intake to the relevant Entity and copy the `Intake Key`.
     It is possible to copy and paste this configuration locally then upload it with SCP command, or simply copy and paste it from the web to your remote server.
