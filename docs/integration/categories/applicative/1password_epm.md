@@ -1,6 +1,8 @@
+---
 uuid: 09754cc4-e247-4712-9a76-25529ba11b8b
 name: 1Password EPM
 type: intake
+---
 
 ## Overview
 
@@ -21,21 +23,21 @@ type: intake
 1. Log in the 1Password console
 2. On the right panel, click `Integrations`
 
-    ![step_1.png](/assets/operation_center/integration_catalog/cloud_and_saas/1password/01_integration.png)
+    ![step_1.png](../../assets/operation_center/integration_catalog/cloud_and_saas/1password/01_integration.png)
 
 3. In the Events Reporting, Click the `Other`
 
-    ![step_2.png](/assets/operation_center/integration_catalog/cloud_and_saas/1password/02_events_reporting.png)
+    ![step_2.png](../../assets/operation_center/integration_catalog/cloud_and_saas/1password/02_events_reporting.png)
 
 4. Type a name for the Integration and click `Add Integration`
 
-    ![step_3.png](/assets/operation_center/integration_catalog/cloud_and_saas/1password/03_create_token.png)
+    ![step_3.png](../../assets/operation_center/integration_catalog/cloud_and_saas/1password/03_create_token.png)
 
 5. Type a name for the token, select the expiration period
 6. Select `Audit events`, `Item usage events` and `Sign-in attempts` as events to report
 7. Click `Issue token`
 
-    ![step_4.png](/assets/operation_center/integration_catalog/cloud_and_saas/1password/04_issue_token.png)
+    ![step_4.png](../../assets/operation_center/integration_catalog/cloud_and_saas/1password/04_issue_token.png)
 
 ### Create your intake
 
@@ -56,10 +58,10 @@ Go to your Sekoia.io [Intakes page](https://app.sekoia.io/operations/intakes), a
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/09754cc4-e247-4712-9a76-25529ba11b8b_sample.md!}
+{% include "../../.gitbook/includes/intakes/09754cc4-e247-4712-9a76-25529ba11b8b_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_09754cc4-e247-4712-9a76-25529ba11b8b_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_09754cc4-e247-4712-9a76-25529ba11b8b.md" %}
 
-{!_shared_content/operations_center/integrations/generated/09754cc4-e247-4712-9a76-25529ba11b8b.md!}
+{% include "../../.gitbook/includes/intakes/09754cc4-e247-4712-9a76-25529ba11b8b.md" %}

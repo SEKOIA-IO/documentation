@@ -1,6 +1,8 @@
+---
 uuid: c2faea65-1eb3-4f3f-b895-c8769a749d45
 name: Fastly WAF Audit logs
 type: intake
+---
 
 
 ## Overview
@@ -24,8 +26,9 @@ Fastly WAF audit logs tracks activities related to your corp and your sites like
 5. Click **Create API access token**.
 6. Record the token in a secure location for your use. Then, click **Continue** to finish creating the token.
 
-!!! Warning
-	This is the only time the token will be visible. Record the token and keep it secure.
+{% hint style="warning" %}
+This is the only time the token will be visible. Record the token and keep it secure.
+{% endhint %}
 
 ### Sekoia.io configuration procedure
 
@@ -38,11 +41,11 @@ Fastly WAF audit logs tracks activities related to your corp and your sites like
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/c2faea65-1eb3-4f3f-b895-c8769a749d45_sample.md!}
+{% include "../../.gitbook/includes/intakes/c2faea65-1eb3-4f3f-b895-c8769a749d45_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c2faea65-1eb3-4f3f-b895-c8769a749d45_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/c2faea65-1eb3-4f3f-b895-c8769a749d45.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c2faea65-1eb3-4f3f-b895-c8769a749d45.md" %}
+{% include "../../.gitbook/includes/intakes/c2faea65-1eb3-4f3f-b895-c8769a749d45.md" %}
 
