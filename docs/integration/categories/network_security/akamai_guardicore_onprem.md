@@ -141,13 +141,13 @@ This setup guide will show you how to forward your Akamai Guardicore events to S
     ![Step 05 on-premises](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2005%20onprem.png)
 
 
-{!_shared_content/operations_center/integrations/generated/042ca68e-dbdd-4646-8d9d-01ca28882c3f_sample.md!}
+{% include "../../.gitbook/includes/intakes/042ca68e-dbdd-4646-8d9d-01ca28882c3f_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_042ca68e-dbdd-4646-8d9d-01ca28882c3f_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_042ca68e-dbdd-4646-8d9d-01ca28882c3f.md" %}
 
-{!_shared_content/operations_center/integrations/generated/042ca68e-dbdd-4646-8d9d-01ca28882c3f.md!}
+{% include "../../.gitbook/includes/intakes/042ca68e-dbdd-4646-8d9d-01ca28882c3f.md" %}
 
 ## Troubleshooting
 

@@ -42,11 +42,11 @@ Facility informs the syslog server of the log message's source. It is defined by
 Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 
-{!_shared_content/operations_center/integrations/generated/325369ba-8515-45b4-b750-5db882ea1266_sample.md!}
+{% include "../../.gitbook/includes/intakes/325369ba-8515-45b4-b750-5db882ea1266_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_325369ba-8515-45b4-b750-5db882ea1266_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/325369ba-8515-45b4-b750-5db882ea1266.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_325369ba-8515-45b4-b750-5db882ea1266.md" %}
+{% include "../../.gitbook/includes/intakes/325369ba-8515-45b4-b750-5db882ea1266.md" %}
 

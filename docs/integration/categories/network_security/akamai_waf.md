@@ -53,13 +53,13 @@ Akamai Web Application Firewall (WAF) is a cloud-based security solution designe
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
 
-{!_shared_content/operations_center/integrations/generated/4c4f3256-c3c7-415f-9515-75261514f861_sample.md!}
+{% include "../../.gitbook/includes/intakes/4c4f3256-c3c7-415f-9515-75261514f861_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_4c4f3256-c3c7-415f-9515-75261514f861_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_4c4f3256-c3c7-415f-9515-75261514f861.md" %}
 
-{!_shared_content/operations_center/integrations/generated/4c4f3256-c3c7-415f-9515-75261514f861.md!}
+{% include "../../.gitbook/includes/intakes/4c4f3256-c3c7-415f-9515-75261514f861.md" %}
 
 ### Related articles
 - [Create EdgeGrid authentication credentials](https://techdocs.akamai.com/developer/docs/set-up-authentication-credentials)

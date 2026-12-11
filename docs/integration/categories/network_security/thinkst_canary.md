@@ -44,9 +44,9 @@ Thinkst Canary is a deceptive honeypot device that mimics various systems to lur
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
 
-{!_shared_content/operations_center/integrations/generated/89346697-b64b-45d4-a456-72fd8a2be5d8_sample.md!}
+{% include "../../.gitbook/includes/intakes/89346697-b64b-45d4-a456-72fd8a2be5d8_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_89346697-b64b-45d4-a456-72fd8a2be5d8_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/89346697-b64b-45d4-a456-72fd8a2be5d8.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_89346697-b64b-45d4-a456-72fd8a2be5d8.md" %}
+{% include "../../.gitbook/includes/intakes/89346697-b64b-45d4-a456-72fd8a2be5d8.md" %}

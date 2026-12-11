@@ -84,12 +84,12 @@ Please copy past the whole private key value during the procedure, including the
 {% endhint %}
 
 
-{!_shared_content/operations_center/integrations/generated/a0716ffd-5f9e-4b97-add4-30f1870e3d03_sample.md!}
+{% include "../../.gitbook/includes/intakes/a0716ffd-5f9e-4b97-add4-30f1870e3d03_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a0716ffd-5f9e-4b97-add4-30f1870e3d03_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/a0716ffd-5f9e-4b97-add4-30f1870e3d03.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a0716ffd-5f9e-4b97-add4-30f1870e3d03.md" %}
+{% include "../../.gitbook/includes/intakes/a0716ffd-5f9e-4b97-add4-30f1870e3d03.md" %}
 
 ## Related articles
 

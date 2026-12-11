@@ -47,9 +47,9 @@ Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_f
 
 Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the `Forcepoint Forcepoint Management Server` format.
 
-{!_shared_content/operations_center/integrations/generated/b02a2580-3457-49fd-9991-bae9d2fe7768_sample.md!}
+{% include "../../.gitbook/includes/intakes/b02a2580-3457-49fd-9991-bae9d2fe7768_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/integrations/generated/b02a2580-3457-49fd-9991-bae9d2fe7768.md!}
+{% include "../../.gitbook/includes/intakes/b02a2580-3457-49fd-9991-bae9d2fe7768.md" %}

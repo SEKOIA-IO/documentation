@@ -55,7 +55,7 @@ Seckiot Citadelle is an integrated cybersecurity platform designed for industria
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ec7fd978-5526-42c8-acd5-e1b4aa752a73.md!}
+{% include "../../.gitbook/includes/intakes/ec7fd978-5526-42c8-acd5-e1b4aa752a73.md" %}
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
-{!_shared_content/operations_center/detection/generated/suggested_rules_ec7fd978-5526-42c8-acd5-e1b4aa752a73_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/ec7fd978-5526-42c8-acd5-e1b4aa752a73.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ec7fd978-5526-42c8-acd5-e1b4aa752a73.md" %}
+{% include "../../.gitbook/includes/intakes/ec7fd978-5526-42c8-acd5-e1b4aa752a73.md" %}

@@ -82,13 +82,13 @@ This setup guide will show you how to forward your FortiProxy logs to Sekoia.io 
 
 {% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/270777d7-0c5a-42fb-b901-b7fadfb0ba48_sample.md!}
+{% include "../../.gitbook/includes/intakes/270777d7-0c5a-42fb-b901-b7fadfb0ba48_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_270777d7-0c5a-42fb-b901-b7fadfb0ba48_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_270777d7-0c5a-42fb-b901-b7fadfb0ba48.md" %}
 
-{!_shared_content/operations_center/integrations/generated/270777d7-0c5a-42fb-b901-b7fadfb0ba48.md!}
+{% include "../../.gitbook/includes/intakes/270777d7-0c5a-42fb-b901-b7fadfb0ba48.md" %}
 
 ## Related articles
 

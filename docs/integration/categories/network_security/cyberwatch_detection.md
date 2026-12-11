@@ -79,13 +79,13 @@ This setup guide will show you how to forward your Cyberwatch logs to Sekoia.io 
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c6a43439-7b9d-4678-804b-ebda6756db60_sample.md!}
+{% include "../../.gitbook/includes/intakes/c6a43439-7b9d-4678-804b-ebda6756db60_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c6a43439-7b9d-4678-804b-ebda6756db60_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c6a43439-7b9d-4678-804b-ebda6756db60.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c6a43439-7b9d-4678-804b-ebda6756db60.md!}
+{% include "../../.gitbook/includes/intakes/c6a43439-7b9d-4678-804b-ebda6756db60.md" %}
 
 ## Related articles
 

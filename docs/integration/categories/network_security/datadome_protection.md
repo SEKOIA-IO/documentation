@@ -46,12 +46,12 @@ You can find your region’s domain here: [https://docs.sekoia.com/getting_start
   <source src="../../assets/integration/cloud_and_saas/datadome/datadome_protection.webm" type="video/webm">
 </video>
 
-{!_shared_content/operations_center/integrations/generated/acd3374a-9738-4650-9d20-bd0a22daac40_sample.md!}
+{% include "../../.gitbook/includes/intakes/acd3374a-9738-4650-9d20-bd0a22daac40_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_acd3374a-9738-4650-9d20-bd0a22daac40_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/acd3374a-9738-4650-9d20-bd0a22daac40.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_acd3374a-9738-4650-9d20-bd0a22daac40.md" %}
+{% include "../../.gitbook/includes/intakes/acd3374a-9738-4650-9d20-bd0a22daac40.md" %}
 
 ## Related articles
 

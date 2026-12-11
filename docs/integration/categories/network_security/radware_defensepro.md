@@ -81,13 +81,13 @@ There are two ways to configure syslog on Radware DefensePro: through the Web UI
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/47c9021d-4add-435a-a9db-68e8dc053b6b_sample.md!}
+{% include "../../.gitbook/includes/intakes/47c9021d-4add-435a-a9db-68e8dc053b6b_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_47c9021d-4add-435a-a9db-68e8dc053b6b_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_47c9021d-4add-435a-a9db-68e8dc053b6b.md" %}
 
-{!_shared_content/operations_center/integrations/generated/47c9021d-4add-435a-a9db-68e8dc053b6b.md!}
+{% include "../../.gitbook/includes/intakes/47c9021d-4add-435a-a9db-68e8dc053b6b.md" %}
 
 ## Related articles
 

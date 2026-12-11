@@ -42,13 +42,13 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 Please consult the [Rsyslog Transport](../../ingestion_methods/syslog/overview.md) documentation or [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 
-{!_shared_content/operations_center/integrations/generated/d719e8b5-85a1-4dad-bf71-46155af56570_sample.md!}
+{% include "../../.gitbook/includes/intakes/d719e8b5-85a1-4dad-bf71-46155af56570_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_d719e8b5-85a1-4dad-bf71-46155af56570_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/d719e8b5-85a1-4dad-bf71-46155af56570.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_d719e8b5-85a1-4dad-bf71-46155af56570.md" %}
+{% include "../../.gitbook/includes/intakes/d719e8b5-85a1-4dad-bf71-46155af56570.md" %}
 
 ## Related articles
 - [Watchguard Firebox Rsyslog Integration Overview](https://www.watchguard.com/help/docs/help-center/en-US/Content/Integration-Guides/General/ubuntu_rsyslog.html)

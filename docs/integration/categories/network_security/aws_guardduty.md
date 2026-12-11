@@ -40,13 +40,13 @@ You have to:
 3. Set up the intake configuration with the name of the SQS queue.
 
 
-{!_shared_content/operations_center/integrations/generated/3e060900-4004-4754-a597-d2944a601930_sample.md!}
+{% include "../../.gitbook/includes/intakes/3e060900-4004-4754-a597-d2944a601930_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_3e060900-4004-4754-a597-d2944a601930_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_3e060900-4004-4754-a597-d2944a601930.md" %}
 
-{!_shared_content/operations_center/integrations/generated/3e060900-4004-4754-a597-d2944a601930.md!}
+{% include "../../.gitbook/includes/intakes/3e060900-4004-4754-a597-d2944a601930.md" %}
 
 ## Related articles
 - [AWS GuardDuty Overview](https://aws.amazon.com/guardduty/)

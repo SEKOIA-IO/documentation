@@ -50,10 +50,10 @@ Once the configuration has propagated (about 2 minutes later), navigate to the [
 
 ![NeroSwarm Incoming events](../../assets/operation_center/integration_catalog/cloud_and_saas/neroswarm_honeypot/neroswarm_step04.png)
 
-{!_shared_content/operations_center/integrations/generated/daa275af-af18-42e5-9c8d-e3191c4ac7fa_sample.md!}
+{% include "../../.gitbook/includes/intakes/daa275af-af18-42e5-9c8d-e3191c4ac7fa_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_daa275af-af18-42e5-9c8d-e3191c4ac7fa_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_daa275af-af18-42e5-9c8d-e3191c4ac7fa.md" %}
 
-{!_shared_content/operations_center/integrations/generated/daa275af-af18-42e5-9c8d-e3191c4ac7fa.md!}
+{% include "../../.gitbook/includes/intakes/daa275af-af18-42e5-9c8d-e3191c4ac7fa.md" %}

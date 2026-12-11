@@ -72,9 +72,9 @@ Palo Alto Prima Access forwards all logs to the Strata Logging Service.
 
 8. Click `Save`
 
-{!_shared_content/operations_center/integrations/generated/ea265b9d-fb48-4e92-9c26-dcfbf937b630_sample.md!}
+{% include "../../.gitbook/includes/intakes/ea265b9d-fb48-4e92-9c26-dcfbf937b630_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ea265b9d-fb48-4e92-9c26-dcfbf937b630_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/ea265b9d-fb48-4e92-9c26-dcfbf937b630.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ea265b9d-fb48-4e92-9c26-dcfbf937b630.md" %}
+{% include "../../.gitbook/includes/intakes/ea265b9d-fb48-4e92-9c26-dcfbf937b630.md" %}

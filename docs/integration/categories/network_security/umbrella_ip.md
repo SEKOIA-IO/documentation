@@ -35,13 +35,13 @@ Once created:
 Refer to the **AWS Authentication Setup** section above for instructions on configuring either OIDC (recommended) or static access keys.
 {% endhint %}
 
-{!_shared_content/operations_center/integrations/generated/5cf6cc3b-50ca-48f5-a3ea-b9be92914fa2_sample.md!}
+{% include "../../.gitbook/includes/intakes/5cf6cc3b-50ca-48f5-a3ea-b9be92914fa2_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_5cf6cc3b-50ca-48f5-a3ea-b9be92914fa2_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_5cf6cc3b-50ca-48f5-a3ea-b9be92914fa2.md" %}
 
-{!_shared_content/operations_center/integrations/generated/5cf6cc3b-50ca-48f5-a3ea-b9be92914fa2.md!}
+{% include "../../.gitbook/includes/intakes/5cf6cc3b-50ca-48f5-a3ea-b9be92914fa2.md" %}
 
 ## Related articles
 - [CISCO Umbrella User Guide - Manage your logs](https://docs.umbrella.com/deployment-umbrella/docs/setting-up-an-amazon-s3-bucket)

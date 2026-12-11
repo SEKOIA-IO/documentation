@@ -111,10 +111,10 @@ Do not forget to activate the Log Connector in the list (`Configuration > Log co
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Olfeo SAAS`.
 2. Set up the intake configuration. 
 
-{!_shared_content/operations_center/integrations/generated/ce4ab9ba-4ed7-420d-af30-f144229f37ee_sample.md!}
+{% include "../../.gitbook/includes/intakes/ce4ab9ba-4ed7-420d-af30-f144229f37ee_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ce4ab9ba-4ed7-420d-af30-f144229f37ee_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ce4ab9ba-4ed7-420d-af30-f144229f37ee.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ce4ab9ba-4ed7-420d-af30-f144229f37ee.md!}
+{% include "../../.gitbook/includes/intakes/ce4ab9ba-4ed7-420d-af30-f144229f37ee.md" %}

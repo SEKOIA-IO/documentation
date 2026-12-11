@@ -54,13 +54,13 @@ To turn on standard logging for a CloudFront distribution, follow these steps:
 
 
 
-{!_shared_content/operations_center/integrations/generated/fc99c983-3e6c-448c-97e6-7e0948e12415_sample.md!}
+{% include "../../.gitbook/includes/intakes/fc99c983-3e6c-448c-97e6-7e0948e12415_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_fc99c983-3e6c-448c-97e6-7e0948e12415_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_fc99c983-3e6c-448c-97e6-7e0948e12415.md" %}
 
-{!_shared_content/operations_center/integrations/generated/fc99c983-3e6c-448c-97e6-7e0948e12415.md!}
+{% include "../../.gitbook/includes/intakes/fc99c983-3e6c-448c-97e6-7e0948e12415.md" %}
 
 ## Related articles
 - [AWS CloudFront configuration doc](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html)

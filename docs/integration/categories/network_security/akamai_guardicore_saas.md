@@ -150,13 +150,13 @@ You can find your region’s domain here: [https://docs.sekoia.com/getting_start
     ![Step 05](../../assets/operation_center/integration_catalog/network_security/akamai_guardicore/Step%2005.png)
 
 
-{!_shared_content/operations_center/integrations/generated/f1eb2bd3-dd6d-4b41-b3be-80874d1bd2d5_sample.md!}
+{% include "../../.gitbook/includes/intakes/f1eb2bd3-dd6d-4b41-b3be-80874d1bd2d5_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_f1eb2bd3-dd6d-4b41-b3be-80874d1bd2d5_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_f1eb2bd3-dd6d-4b41-b3be-80874d1bd2d5.md" %}
 
-{!_shared_content/operations_center/integrations/generated/f1eb2bd3-dd6d-4b41-b3be-80874d1bd2d5.md!}
+{% include "../../.gitbook/includes/intakes/f1eb2bd3-dd6d-4b41-b3be-80874d1bd2d5.md" %}
 
 ## Troubleshooting
 

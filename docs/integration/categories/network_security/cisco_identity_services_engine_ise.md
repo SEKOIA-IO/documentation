@@ -67,13 +67,13 @@ This setup guide will show you how to provide an integration between Cisco Ident
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/8a9894f8-d7bc-4c06-b96a-8808b3c6cade_sample.md!}
+{% include "../../.gitbook/includes/intakes/8a9894f8-d7bc-4c06-b96a-8808b3c6cade_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_8a9894f8-d7bc-4c06-b96a-8808b3c6cade_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_8a9894f8-d7bc-4c06-b96a-8808b3c6cade.md" %}
 
-{!_shared_content/operations_center/integrations/generated/8a9894f8-d7bc-4c06-b96a-8808b3c6cade.md!}
+{% include "../../.gitbook/includes/intakes/8a9894f8-d7bc-4c06-b96a-8808b3c6cade.md" %}
 
 ## Related articles
 

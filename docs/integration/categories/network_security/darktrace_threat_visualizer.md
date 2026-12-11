@@ -101,8 +101,8 @@ control the source of alerts sent by the Unified View for this configuration.
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 
-{!_shared_content/operations_center/integrations/generated/98fa7079-41ae-4033-a93f-bbd70d114188_sample.md!}
+{% include "../../.gitbook/includes/intakes/98fa7079-41ae-4033-a93f-bbd70d114188_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/integrations/generated/98fa7079-41ae-4033-a93f-bbd70d114188.md!}
+{% include "../../.gitbook/includes/intakes/98fa7079-41ae-4033-a93f-bbd70d114188.md" %}

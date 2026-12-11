@@ -58,10 +58,10 @@ This is a description of the log level based on the taxonomy of the [RFC5424](ht
   4. **Create a Link**:
     - Link the previously created Sink and Reporter.
 
-{!_shared_content/operations_center/integrations/generated/23813540-b658-48dd-b030-e9b92168bbf4_sample.md!}
+{% include "../../.gitbook/includes/intakes/23813540-b658-48dd-b030-e9b92168bbf4_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_23813540-b658-48dd-b030-e9b92168bbf4_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_23813540-b658-48dd-b030-e9b92168bbf4.md" %}
 
-{!_shared_content/operations_center/integrations/generated/23813540-b658-48dd-b030-e9b92168bbf4.md!}
+{% include "../../.gitbook/includes/intakes/23813540-b658-48dd-b030-e9b92168bbf4.md" %}

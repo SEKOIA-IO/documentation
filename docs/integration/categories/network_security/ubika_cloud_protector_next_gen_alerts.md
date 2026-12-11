@@ -26,9 +26,9 @@ Ubika Cloud Protector Next Generation Alerts offers cutting-edge security for cl
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/e04c988c-cbb7-4b6a-8025-7b80a301ac28_sample.md!}
+{% include "../../.gitbook/includes/intakes/e04c988c-cbb7-4b6a-8025-7b80a301ac28_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_e04c988c-cbb7-4b6a-8025-7b80a301ac28_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/e04c988c-cbb7-4b6a-8025-7b80a301ac28.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_e04c988c-cbb7-4b6a-8025-7b80a301ac28.md" %}
+{% include "../../.gitbook/includes/intakes/e04c988c-cbb7-4b6a-8025-7b80a301ac28.md" %}

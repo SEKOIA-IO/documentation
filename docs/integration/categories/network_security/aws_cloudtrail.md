@@ -51,13 +51,13 @@ In the "intake configuration" settings, we recommend using the following configu
 
 Start the playbook and enjoy your events.
 
-{!_shared_content/operations_center/integrations/generated/d3a813ac-f9b5-451c-a602-a5994544d9ed_sample.md!}
+{% include "../../.gitbook/includes/intakes/d3a813ac-f9b5-451c-a602-a5994544d9ed_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_d3a813ac-f9b5-451c-a602-a5994544d9ed_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_d3a813ac-f9b5-451c-a602-a5994544d9ed.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d3a813ac-f9b5-451c-a602-a5994544d9ed.md!}
+{% include "../../.gitbook/includes/intakes/d3a813ac-f9b5-451c-a602-a5994544d9ed.md" %}
 
 ## Related articles
 

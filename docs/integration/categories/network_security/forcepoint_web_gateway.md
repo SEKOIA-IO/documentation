@@ -83,11 +83,11 @@ In this guide, you will configure the gateway to forward events to syslog. This 
 
 ## Detection section
 
-{!_shared_content/operations_center/integrations/generated/f0f95532-9928-4cde-a399-ddd992d48472.md!}
+{% include "../../.gitbook/includes/intakes/f0f95532-9928-4cde-a399-ddd992d48472.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_f0f95532-9928-4cde-a399-ddd992d48472_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_f0f95532-9928-4cde-a399-ddd992d48472.md" %}
 
 ## Related articles
 

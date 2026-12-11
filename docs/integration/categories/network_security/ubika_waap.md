@@ -42,11 +42,11 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/6dbdd199-77ae-4705-a5de-5c2722fa020e_sample.md!}
+{% include "../../.gitbook/includes/intakes/6dbdd199-77ae-4705-a5de-5c2722fa020e_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_6dbdd199-77ae-4705-a5de-5c2722fa020e_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/6dbdd199-77ae-4705-a5de-5c2722fa020e.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_6dbdd199-77ae-4705-a5de-5c2722fa020e.md" %}
+{% include "../../.gitbook/includes/intakes/6dbdd199-77ae-4705-a5de-5c2722fa020e.md" %}
 

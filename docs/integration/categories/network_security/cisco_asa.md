@@ -95,13 +95,13 @@ If you specify TCP, the ASA discovers when the syslog server fails and as a secu
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/466aeca2-e112-4ccc-a109-c6d85b91bbcf_sample.md!}
+{% include "../../.gitbook/includes/intakes/466aeca2-e112-4ccc-a109-c6d85b91bbcf_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_466aeca2-e112-4ccc-a109-c6d85b91bbcf_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_466aeca2-e112-4ccc-a109-c6d85b91bbcf.md" %}
 
-{!_shared_content/operations_center/integrations/generated/466aeca2-e112-4ccc-a109-c6d85b91bbcf.md!}
+{% include "../../.gitbook/includes/intakes/466aeca2-e112-4ccc-a109-c6d85b91bbcf.md" %}
 
 ## Related articles
 

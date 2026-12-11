@@ -65,13 +65,13 @@ Barracuda NextGen Firewall is a unified network‐security appliance that combin
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/fe9c462f-8907-4a4d-9a34-5ffff0a2c56f_sample.md!}
+{% include "../../.gitbook/includes/intakes/fe9c462f-8907-4a4d-9a34-5ffff0a2c56f_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_fe9c462f-8907-4a4d-9a34-5ffff0a2c56f_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_fe9c462f-8907-4a4d-9a34-5ffff0a2c56f.md" %}
 
-{!_shared_content/operations_center/integrations/generated/fe9c462f-8907-4a4d-9a34-5ffff0a2c56f.md!}
+{% include "../../.gitbook/includes/intakes/fe9c462f-8907-4a4d-9a34-5ffff0a2c56f.md" %}
 
 ## Related articles
 - [How to configure audit and reporting](https://campus.barracuda.com/product/cloudgenfirewall/doc/170820911/how-to-configure-audit-and-reporting)

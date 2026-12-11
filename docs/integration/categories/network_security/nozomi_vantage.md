@@ -36,13 +36,13 @@ More details you can find in the Nozomi documentation: [Generate an API key](htt
 
 Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the `Nozomi Vantage`
 
-{!_shared_content/operations_center/integrations/generated/b21d2080-03e4-4d8c-a175-83691c1e071c_sample.md!}
+{% include "../../.gitbook/includes/intakes/b21d2080-03e4-4d8c-a175-83691c1e071c_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_b21d2080-03e4-4d8c-a175-83691c1e071c_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_b21d2080-03e4-4d8c-a175-83691c1e071c.md" %}
 
-{!_shared_content/operations_center/integrations/generated/b21d2080-03e4-4d8c-a175-83691c1e071c.md!}
+{% include "../../.gitbook/includes/intakes/b21d2080-03e4-4d8c-a175-83691c1e071c.md" %}
 
 ### Related articles
 - [Generate an API key](https://technicaldocs.nozominetworks.com/products/vantage/topics/administration/teams/t_vantage_admin_teams_api-keys_generate-1.html)

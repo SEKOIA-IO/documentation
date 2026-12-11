@@ -67,12 +67,12 @@ Alerts:
 By default the connector collects all the event types (`page`, `application`, `incident`, `audit`, `infrastructure`, `network`) and all the alert types (`dlp`, `watchlist`, `ctep`, `compromisedcredential`, `malsite`, `malware`, `policy`, `remediation`, `quarantine`, `securityassessment`, `uba`). Security-check alerts (`malware`, `malsite`, `dlp`) — raised by Netskope's sandbox analysis on suspicious browsing or malware downloads — are part of this default collection. Enable `Security check only` to restrict the connector to those three alert types.
 {% endhint %}
 
-{!_shared_content/operations_center/integrations/generated/de9ca004-991e-4f5c-89c5-e075f3fb3216_sample.md!}
+{% include "../../.gitbook/includes/intakes/de9ca004-991e-4f5c-89c5-e075f3fb3216_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_de9ca004-991e-4f5c-89c5-e075f3fb3216_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/de9ca004-991e-4f5c-89c5-e075f3fb3216.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_de9ca004-991e-4f5c-89c5-e075f3fb3216.md" %}
+{% include "../../.gitbook/includes/intakes/de9ca004-991e-4f5c-89c5-e075f3fb3216.md" %}
 
 ## Related articles
 

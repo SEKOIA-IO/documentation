@@ -71,13 +71,13 @@ Download the generated API key file and open it in an editor to view and use the
 2. Set the intake account configuration with the account, the keyId and the secret of your API Key.
 
 
-{!_shared_content/operations_center/integrations/generated/5803f97d-b324-4452-b861-0253b15de650_sample.md!}
+{% include "../../.gitbook/includes/intakes/5803f97d-b324-4452-b861-0253b15de650_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_5803f97d-b324-4452-b861-0253b15de650_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/5803f97d-b324-4452-b861-0253b15de650.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_5803f97d-b324-4452-b861-0253b15de650.md" %}
+{% include "../../.gitbook/includes/intakes/5803f97d-b324-4452-b861-0253b15de650.md" %}
 
 ## Related articles
 

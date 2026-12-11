@@ -88,13 +88,13 @@ If you have enabled log encryption in Imperva (by uploading your public key), yo
 
 {% include "../../.gitbook/includes/integration-connector_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d9f337a4-1303-47d4-b15f-1f83807ff3cc_sample.md!}
+{% include "../../.gitbook/includes/intakes/d9f337a4-1303-47d4-b15f-1f83807ff3cc_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_d9f337a4-1303-47d4-b15f-1f83807ff3cc_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/d9f337a4-1303-47d4-b15f-1f83807ff3cc.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_d9f337a4-1303-47d4-b15f-1f83807ff3cc.md" %}
+{% include "../../.gitbook/includes/intakes/d9f337a4-1303-47d4-b15f-1f83807ff3cc.md" %}
 
 ## Related articles
 

@@ -43,13 +43,13 @@ To forward events produced by AWS WAF to S3, you have to:
     - The **AWS Access Key** and **Secret Access Key** (for static credentials)
 3. Set up the intake configuration with the name of the SQS queue.
 
-{!_shared_content/operations_center/integrations/generated/46e45417-187b-45bb-bf81-30df7b1963a0_sample.md!}
+{% include "../../.gitbook/includes/intakes/46e45417-187b-45bb-bf81-30df7b1963a0_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_46e45417-187b-45bb-bf81-30df7b1963a0_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_46e45417-187b-45bb-bf81-30df7b1963a0.md" %}
 
-{!_shared_content/operations_center/integrations/generated/46e45417-187b-45bb-bf81-30df7b1963a0.md!}
+{% include "../../.gitbook/includes/intakes/46e45417-187b-45bb-bf81-30df7b1963a0.md" %}
 
 ## Related articles
 - [AWS WAF Overview](https://aws.amazon.com/waf/)

@@ -63,13 +63,13 @@ When configuring the connector, provide the following information:
 - **Client Secret**: the OAuth2 client secret created above
 - **Organization ID**: your Upwind organization ID
 
-{!_shared_content/operations_center/integrations/generated/1a3734fa-0919-4c38-877c-e8320eb3ec6b_sample.md!}
+{% include "../../.gitbook/includes/intakes/1a3734fa-0919-4c38-877c-e8320eb3ec6b_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_1a3734fa-0919-4c38-877c-e8320eb3ec6b_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_1a3734fa-0919-4c38-877c-e8320eb3ec6b.md" %}
 
-{!_shared_content/operations_center/integrations/generated/1a3734fa-0919-4c38-877c-e8320eb3ec6b.md!}
+{% include "../../.gitbook/includes/intakes/1a3734fa-0919-4c38-877c-e8320eb3ec6b.md" %}
 
 ### Related articles
 

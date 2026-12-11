@@ -75,13 +75,13 @@ See [GCenter documentation](https://docs.gatewatcher.com/en/gcenter/2.5.4/V0/08_
 
 {% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2f28e4f9-a4f3-40a6-9909-b69f3df32535_sample.md!}
+{% include "../../.gitbook/includes/intakes/2f28e4f9-a4f3-40a6-9909-b69f3df32535_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_2f28e4f9-a4f3-40a6-9909-b69f3df32535_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_2f28e4f9-a4f3-40a6-9909-b69f3df32535.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2f28e4f9-a4f3-40a6-9909-b69f3df32535.md!}
+{% include "../../.gitbook/includes/intakes/2f28e4f9-a4f3-40a6-9909-b69f3df32535.md" %}
 
 ## Related articles
 
