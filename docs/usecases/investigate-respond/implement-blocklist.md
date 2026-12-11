@@ -23,12 +23,12 @@ Sekoia provides the list; the receiving equipment enforces the blocking policy.
 * You have a Sekoia Defend or Sekoia Intelligence subscription with access to IOC Collections.
 * You have the **View IOC collections** and **Manage IOC collections** permissions in the community where you create the blocklist.
 * The equipment must be able to reach the Sekoia API over HTTPS, authenticate, and periodically refresh an external list.
-* [Create an API key](https://docs.sekoia.com/getting-started/admin/manage_api_keys) for the equipment with the **View IOC collections** permission in the collection's community. The **Guest** role or a custom role containing that permission can be used.
+* [Create an API key](https://docs.sekoia.com/getting-started/admin/manage-api-keys) for the equipment with the **View IOC collections** permission in the collection's community. The **Guest** role or a custom role containing that permission can be used.
 * Check which observable types and text formats the equipment supports.
 
 ## Create your blocklist
 
-1. [Create an IOC Collection](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections#create-an-ioc-collection).
+1. [Create an IOC Collection](https://docs.sekoia.com/intelligence/consume/ioccollections#create-an-ioc-collection).
 2. Return to the **IOC Collections** page.
 3. Click the three dots next to the collection and select **Copy Feed ID**. You will use this ID in the equipment's retrieval URL.
 
@@ -43,7 +43,7 @@ Add indicators through the interface using one of these methods:
 
 For each indicator, set a **Description** to explain the blocking reason and review its **Valid From** and **Valid Until** dates. With text import, the properties you enter apply to all imported values. File import can provide a different description for each indicator.
 
-Follow [Import IOCs inside a collection](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections#import-iocs-inside-a-collection) for detailed instructions.
+Follow [Import IOCs inside a collection](https://docs.sekoia.com/intelligence/consume/ioccollections#import-iocs-inside-a-collection) for detailed instructions.
 
 ## Connect your firewall or proxy
 
@@ -51,7 +51,7 @@ Basic authentication is supported: use `username` as the username and the **API 
 
 ### Choose your regional API URL
 
-Use the API base URL for the region where your community is hosted. See [Find your base URL](https://docs.sekoia.com/api-documentation/quickstart#step-1-find-your-base-url) for the full regional table and how to identify your region.
+Use the API base URL for the region where your community is hosted. See [Find your base URL](https://docs.sekoia.com/api#step-1-find-your-base-url) for the full regional table and how to identify your region.
 
 In the examples below, replace `BASE_URL` with that regional API base URL, without a trailing slash. For example:
 
@@ -87,7 +87,7 @@ Example response:
 
 The comment comes from the **indicator's description**. Missing descriptions produce an empty comment, and description line breaks are replaced with spaces. This template does not populate descriptions automatically.
 
-Check your equipment's support for inline comments and how it displays them before choosing this format. Custom exports group multiple observable values from the same indicator on one line, separated by commas; the receiving equipment must accept that structure. See [Custom export templates](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections#export-an-ioc-collection-with-a-custom-format) for details.
+Check your equipment's support for inline comments and how it displays them before choosing this format. Custom exports group multiple observable values from the same indicator on one line, separated by commas; the receiving equipment must accept that structure. See [Custom export templates](https://docs.sekoia.com/intelligence/consume/ioccollections#export-an-ioc-collection-with-a-custom-format) for details.
 
 ### Filters, limits, and refresh
 
@@ -114,7 +114,7 @@ Use your vendor's instructions to configure retrieval, authentication, and polic
 
 ## Maintain your blocklist
 
-Add indicators through the interface or file import as needed. You can [edit an indicator](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections#edit-an-indicator) to update its description or validity dates, or [revoke it](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections#revoke-an-indicator) when it should no longer be blocked.
+Add indicators through the interface or file import as needed. You can [edit an indicator](https://docs.sekoia.com/intelligence/consume/ioccollections#edit-an-indicator) to update its description or validity dates, or [revoke it](https://docs.sekoia.com/intelligence/consume/ioccollections#revoke-an-indicator) when it should no longer be blocked.
 
 With the filters above, expired and revoked indicators are excluded from subsequent responses. Changes take effect on the equipment after a successful refresh, according to its policy and caching behavior.
 
@@ -155,6 +155,6 @@ Your firewall or proxy retrieves the IOC Collection as a blocklist and enforces 
 
 ## Related articles
 
-* [IOC Collections](https://docs.sekoia.com/sekoia-solutions/cti/consume/ioccollections): Create collections, import and manage indicators, and configure custom export templates.
-* [Manage API keys](https://docs.sekoia.com/getting-started/manage_api_keys): Create and manage credentials for your equipment and playbook accounts.
-* [Playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate): Learn how playbooks automate workflows in Sekoia.
+* [IOC Collections](https://docs.sekoia.com/intelligence/consume/ioccollections): Create collections, import and manage indicators, and configure custom export templates.
+* [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): Create and manage credentials for your equipment and playbook accounts.
+* [Playbooks](https://docs.sekoia.com/defend/automate): Learn how playbooks automate workflows in Sekoia.

@@ -16,7 +16,7 @@ On Sekoia.io CTI, create an API KEY with the following permission:
 
 * `View intelligence` (`8d9901dc-0508-4472-b3c1-5ad5efc96032`): Read objects from InThreat
 
-[More information on API KEY creation](https://docs.sekoia.com/getting-started/manage_api_keys)
+[More information on API KEY creation](https://docs.sekoia.com/getting-started/admin/manage-api-keys)
 
 ## Install
 

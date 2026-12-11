@@ -54,4 +54,4 @@ Events ingested before the migration date become available in ExaLog progressive
 * [ExaLog storage engine](exalog-storage-engine.md): Learn about ExaLog's capabilities, benefits, and how it differs from the legacy Hot/Cold model.
 * [Data storage and retention](data-storage-retention.md): Overview of both the legacy Hot/Cold model and ExaLog, with guidance on which applies to your workspace.
 * [Restore data from cold storage](restore-data-cold-storage.md): How to rehydrate archived events from cold storage on legacy workspaces.
-* [Events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events): How to search and filter events in the Sekoia.io investigation interface.
+* [Events page](https://docs.sekoia.com/defend/investigate/events): How to search and filter events in the Sekoia.io investigation interface.

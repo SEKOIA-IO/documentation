@@ -3,7 +3,7 @@
 {% hint style="info" %}
 **Defend plan availability**
 
-IOC collections are available with Defend Advanced and Defend Prime. See the [Defend plan comparison](https://docs.sekoia.com/getting-started/understand_your_subscription#defend-plan-comparison) for the limits.
+IOC collections are available with Defend Advanced and Defend Prime. See the [Defend plan comparison](https://docs.sekoia.com/getting-started/subscription/understand-your-subscription#defend-plan-comparison) for the limits.
 {% endhint %}
 
 ## IOC Collections
@@ -120,7 +120,7 @@ Revoking an indicator cannot be undone.
 
 You can retrieve an IOC Collection through the collections API and customize each output line for an external tool, such as a firewall or proxy. This changes the response for that request only; it does not modify the collection.
 
-Choose the [API base URL for your region](../../../../developer/quickstart.md#step-1-find-your-base-url). In the example below, replace `BASE_URL` with that value, without a trailing slash: `https://api.sekoia.io` for FRA1, or `https://app.fra2.sekoia.io/api` for FRA2. Use the corresponding table entry for other regions.
+Choose the [API base URL for your region](https://docs.sekoia.com/api#step-1-find-your-base-url). In the example below, replace `BASE_URL` with that value, without a trailing slash: `https://api.sekoia.io` for FRA1, or `https://app.fra2.sekoia.io/api` for FRA2. Use the corresponding table entry for other regions.
 
 Use the collection's Feed ID in the `/v2/inthreat/collections/{feed_id}/objects` path after this base URL and add both query parameters:
 
@@ -135,7 +135,7 @@ For example, `$observables # $description` exports the observable values followe
 BASE_URL/v2/inthreat/collections/YOUR-IOC-COLLECTION-FEED-ID/objects?format=custom&template=%24observables%20%23%20%24description&limit=10000&skip_expired=true&include_revoked=false
 ```
 
-Authenticate using an API key with the **View IOC collections** permission. See the [blocklist integration guide](https://docs.sekoia.com/usecases/investigate-respond/implement_blocklist#connect-your-firewall-or-proxy) for equipment authentication and configuration.
+Authenticate using an API key with the **View IOC collections** permission. See the [blocklist integration guide](https://docs.sekoia.com/use-cases/investigate-respond/implement-blocklist#connect-your-firewall-or-proxy) for equipment authentication and configuration.
 
 Example response:
 
@@ -158,9 +158,9 @@ Choose a template and observable types that your receiving tool accepts.
 
 ### Related articles
 
-* [Implement a blocklist](https://docs.sekoia.com/usecases/investigate-respond/implement_blocklist): Connect an IOC Collection to a firewall or proxy and maintain its indicators.
+* [Implement a blocklist](https://docs.sekoia.com/use-cases/investigate-respond/implement-blocklist): Connect an IOC Collection to a firewall or proxy and maintain its indicators.
 * [Manage feeds](../../intelligence/consume/feeds/manage-feeds.md): Consume CTI feeds and override their custom export templates for an API request.
-* [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage_api_keys): Create and manage the credentials used to access collections through the API.
+* [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): Create and manage the credentials used to access collections through the API.
 
 #### Telemetry Reports
 

@@ -115,4 +115,4 @@ This limit does not apply to a community whose first asset is less than 90 days 
 * [Create an asset connector](../asset-connectors/reveal-asset-connectors-create.md): How to configure a connector that enriches assets from an external system.
 * [Map asset connector data to asset categories](../asset-connectors/reveal-asset-connector-category-mapping.md): Reference for the categories and properties assigned by asset connectors.
 * [Assets](../../defend/collect/assets.md): Overview of asset types, categories, criticality, and asset properties.
-* [Assets FAQ](https://docs.sekoia.com/faq-and-troubleshooting/Assets_qa): Reference for frequently asked questions about discovered assets.
+* [Assets FAQ](https://docs.sekoia.com/faq/detection/assets-qa): Reference for frequently asked questions about discovered assets.

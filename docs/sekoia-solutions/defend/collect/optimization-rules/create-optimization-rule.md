@@ -6,7 +6,7 @@ You can create optimization rules via the Sekoia.io API to automate the filterin
 **Prioritize filtering at the source**
 
 Use optimization rules as a last resort for managing log volume. Sekoia.io recommends implementing filters as close to the data source as possible (e.g., at the device or forwarder level) before applying platform-level rules. 
-For a detailed hierarchy of filtering methods, see the [Log volume reduction strategies](https://docs.sekoia.com/usecases/log_volume_reduction_strategies) guide.
+For a detailed hierarchy of filtering methods, see the [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies) guide.
 {% endhint %}
     
 
@@ -100,7 +100,7 @@ Once created, the rule is applied to matching incoming events immediately. You c
 
 ## Manage existing rules
 
-Use the base path `/v1/sic/conf/intakes/optimization_rules` with the following requests. See the [API documentation](https://docs.sekoia.com/api-documentation/api#/configuration/intakes) for details.
+Use the base path `/v1/sic/conf/intakes/optimization_rules` with the following requests. See the [API documentation](https://docs.sekoia.com/api/configuration/intakes) for details.
 
 | Action | Request |
 |---|---|
@@ -123,4 +123,4 @@ New rules are enabled by default. Creating the replacement first can leave both 
 ## See also
 * [Optimization rules overview](optimization-rules-overview.md)
 * [Optimization rules technical reference](optimization-rules-reference.md) to learn more about filter operators, action bitmask values and more. 
-* [Investigate fair use overusage](https://docs.sekoia.com/usecases/investigate_overusage) to align your rules on your usage.
+* [Investigate fair use overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage) to align your rules on your usage.

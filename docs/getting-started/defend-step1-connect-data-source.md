@@ -73,7 +73,7 @@ To copy the intake key:
 1. Click **...** on the intake card.
 2. Select **Copy intake key**.
 
-Deploy the intake key on your data source following the technology-specific setup guide available in the [integration catalog](https://docs.sekoia.com/integrations/categories).
+Deploy the intake key on your data source following the technology-specific setup guide available in the [integration catalog](https://docs.sekoia.com/integrations/categories/index).
 
 ## What to expect after creating an intake
 
@@ -84,5 +84,5 @@ For **pull intakes**, the intake is inactive by default. To start data collectio
 ## Related links
 
 * [Step 2: Verify event reception](defend-step2-verify-event-reception.md): Confirm that logs are arriving and being parsed correctly.
-* [Integration catalog](https://docs.sekoia.com/integrations/categories): Technology-specific setup guides for each supported data source.
+* [Integration catalog](https://docs.sekoia.com/integrations/categories/index): Technology-specific setup guides for each supported data source.
 * [Notification system overview](admin/notifications/notification-system-overview.md): How to set up alerts when an intake stops receiving data.

@@ -70,8 +70,8 @@ Review how each source formats hostnames and usernames. Normalizing identifier f
 
 ## Related links
 
-- [Getting started with Reveal](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_getting_started)
-- [Reveal feature enablement matrix](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_feature_enablement)
-- [Asset context panel - Reveal capabilities](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_asset_context_panel)
-- [Attack Path Visualization](https://docs.sekoia.com/sekoia-solutions/reveal/attack_path_visualization)
-- [Points of Interest](https://docs.sekoia.com/sekoia-solutions/reveal/points_of_interest)
+- [Getting started with Reveal](https://docs.sekoia.com/reveal/get-started-with-reveal/reveal-getting-started)
+- [Reveal feature enablement matrix](https://docs.sekoia.com/reveal/get-started-with-reveal/reveal-feature-enablement)
+- [Asset context panel - Reveal capabilities](https://docs.sekoia.com/reveal/investigate-assets/reveal-asset-context-panel)
+- [Attack Path Visualization](https://docs.sekoia.com/reveal/investigate-assets/attack-path-visualization)
+- [Points of Interest](https://docs.sekoia.com/reveal/investigate-assets/points-of-interest)

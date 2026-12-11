@@ -132,7 +132,7 @@ See: [Verify event reception](../defend-step2-verify-event-reception.md) for the
 2. In the **Events** section, filter by **Warning** or **Invalid** to view the parsing error messages.
 3. Check the **Raw event** tab for the affected events to verify that the log format matches what the intake expects. If the format is different from what Sekoia expects (for example, an unknown header or unexpected structure), the log is considered malformed.
 4. If the format is malformed, review your entire ingestion chain and the configuration of the third-party application sending the log.
-5. If the format is correct but Sekoia does not extract fields relevant to detection, cross-reference the issue with the technology-specific setup guide in the [integration catalog](https://docs.sekoia.com/integrations/categories) and open a support ticket with a copy of the raw event if the issue is not covered.
+5. If the format is correct but Sekoia does not extract fields relevant to detection, cross-reference the issue with the technology-specific setup guide in the [integration catalog](https://docs.sekoia.com/integrations/categories/index) and open a support ticket with a copy of the raw event if the issue is not covered.
 
 {% hint style="success" %}
 **Checking log format**

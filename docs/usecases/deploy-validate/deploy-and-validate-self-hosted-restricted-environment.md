@@ -28,18 +28,18 @@ Both paths use the same preflight checks, installation stages, and post-deployme
 
 - You have access to the Sekoia Self-Hosted 1.0 release archive and its SHA-256 checksum.
 - You have an orchestration node with Docker installed.
-- You have provisioned the nodes and external services listed in [Technical requirements](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_prerequisites).
-- Your firewall rules allow the required node-to-node and platform flows described in [Network requirements](https://docs.sekoia.com/self-hosted/1.0/deployment/network_requirements).
+- You have provisioned the nodes and external services listed in [Technical requirements](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-prerequisites).
+- Your firewall rules allow the required node-to-node and platform flows described in [Network requirements](https://docs.sekoia.com/self-hosted/v1.0/deployment/network-requirements).
 - For an air-gapped deployment, you have prepared local OCI and code registries.
 - You have a platform certificate and private key in PEM format.
-- You have prepared a `config.yml` manifest using [Configure the deployment](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_configuration).
+- You have prepared a `config.yml` manifest using [Configure the deployment](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-configuration).
 - For an air-gapped deployment, you have a secure method to transfer the release archive and checksum into the environment.
 - For a connected deployment, you have the delivery credentials provided by Sekoia.
 
 {% hint style="warning" %}
 **Check the functional scope**
 
-Sekoia Self-Hosted 1.0 does not include the AI features or the Intelligence module. The CTI database can be imported and used by Defend detections, but the Intelligence interface is not available. Elevate, AI Cases, and the AI Assistant are also unavailable. Check the [release notes](https://docs.sekoia.com/self-hosted/1.0/release_notes) before planning your deployment.
+Sekoia Self-Hosted 1.0 does not include the AI features or the Intelligence module. The CTI database can be imported and used by Defend detections, but the Intelligence interface is not available. Elevate, AI Cases, and the AI Assistant are also unavailable. Check the [release notes](https://docs.sekoia.com/self-hosted/v1.0/release-notes) before planning your deployment.
 {% endhint %}
 
 {% hint style="info" %}
@@ -66,7 +66,7 @@ The archive itself is checked with SHA-256. The release also contains signed con
 A checksum mismatch indicates a corrupted or incomplete download. Download the archive again and verify it before you transfer or extract it.
 {% endhint %}
 
-For the supported download commands and credential-handling examples, see [Deploy the platform](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_guide#step-1-download-and-verify-the-release-archive).
+For the supported download commands and credential-handling examples, see [Deploy the platform](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-guide#step-1-download-and-verify-the-release-archive).
 
 ## Make the release available to the orchestration node
 
@@ -81,7 +81,7 @@ After the archive is available on the orchestration node:
 2. Confirm that the orchestration node has enough free space for both the archive and the extracted files.
 3. Extract the archive into the directory used by your deployment.
 
-The extracted release content includes the platform files and security content bundles. In air-gapped mode, download the CTI archive or collections separately and transfer them to the orchestration node before importing the CTI database. See [Import the CTI database](https://docs.sekoia.com/self-hosted/1.0/operations/import_cti_database#prepare-the-cti-export-in-air-gapped-mode).
+The extracted release content includes the platform files and security content bundles. In air-gapped mode, download the CTI archive or collections separately and transfer them to the orchestration node before importing the CTI database. See [Import the CTI database](https://docs.sekoia.com/self-hosted/v1.0/operations/import-cti-database#prepare-the-cti-export-in-air-gapped-mode).
 
 Use the following command after replacing the release directory with your own path:
 
@@ -89,11 +89,11 @@ Use the following command after replacing the release directory with your own pa
 tar -xvf "sekoia-self-hosted-$SH_VERSION.tar.gz" -C "$SEKOIA_LOCAL_DIR"
 ```
 
-Keep the directory layout expected by the SHC unless you also change the corresponding paths in `config.yml`. See [Deploy the platform](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_guide#step-2-transfer-and-extract-the-archive) for the archive layout.
+Keep the directory layout expected by the SHC unless you also change the corresponding paths in `config.yml`. See [Deploy the platform](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-guide#step-2-transfer-and-extract-the-archive) for the archive layout.
 
 ## Configure offline delivery
 
-This section applies to restricted and air-gapped deployments. For a connected private or cloud deployment, keep `global.version.fetch.offline` set to `false` and follow the connected-mode procedure in [Configure the deployment](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_configuration#release-download-and-security-content).
+This section applies to restricted and air-gapped deployments. For a connected private or cloud deployment, keep `global.version.fetch.offline` set to `false` and follow the connected-mode procedure in [Configure the deployment](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-configuration#release-download-and-security-content).
 
 For an air-gapped deployment, tell the SHC to use the files already present on the orchestration node instead of requesting them from the Sekoia delivery bucket.
 
@@ -115,7 +115,7 @@ global:
 
 In air-gapped mode, release and security content download modules use the extracted files. Registry operations still point to the local registries that you define in the manifest.
 
-For the complete configuration reference, see [Configure the deployment](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_configuration).
+For the complete configuration reference, see [Configure the deployment](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-configuration).
 
 ## Load the SHC image
 
@@ -126,7 +126,7 @@ The SHC image is included in the release archive. Load it on the orchestration n
 3. Confirm that the image is available locally.
 4. Use the release execution script supplied with the archive.
 
-The exact image filename is release-specific. Use the filename and execution instructions in [Deploy the platform](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_guide#step-3-load-the-self-hosted-controller-shc-docker-image).
+The exact image filename is release-specific. Use the filename and execution instructions in [Deploy the platform](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-guide#step-3-load-the-self-hosted-controller-shc-docker-image).
 
 ## Validate the environment before installation
 
@@ -153,7 +153,7 @@ From the orchestration node, run the checks that apply to your deployment:
 
 Correct every blocking error before you continue. `CheckLocalConfig` reports missing fields, invalid formats, and unsupported keys without displaying rejected secret values.
 
-For more detail about the execution plan and idempotent modules, see [The deployment process](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_process).
+For more detail about the execution plan and idempotent modules, see [The deployment process](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-process).
 
 ## Install the platform
 
@@ -213,7 +213,7 @@ Run the complete diagnostic set against the platform's Prometheus metrics.
 
 Every check must report `OK`. A `CRIT` or `WARN` result identifies the affected service or platform area and provides likely causes and remediation actions.
 
-For targeted health checks and result interpretation, see [Run platform diagnostics](https://docs.sekoia.com/self-hosted/1.0/monitoring/run_diagnostics).
+For targeted health checks and result interpretation, see [Run platform diagnostics](https://docs.sekoia.com/self-hosted/v1.0/monitoring-and-troubleshooting/run-diagnostics).
 
 ## Access the platform
 
@@ -221,7 +221,7 @@ After the validation checks pass, retrieve the platform access information and c
 
 1. Run `PlatformAccess` from the orchestration node if you need to display the generated credentials again.
 2. Open the URL configured in `global.host`.
-3. Follow [Set up the first administrator account](https://docs.sekoia.com/self-hosted/1.0/operations/first_login).
+3. Follow [Set up the first administrator account](https://docs.sekoia.com/self-hosted/v1.0/operations/first-login).
 4. Store generated credentials in an approved secrets store.
 5. Remove credentials from shared logs before you provide logs to another team.
 
@@ -232,11 +232,11 @@ Sekoia Self-Hosted is installed in your environment, with the deployment mode co
 ## Related articles
 
 - [Sekoia Self-Hosted](https://docs.sekoia.com/self-hosted): Overview of the deployment model and intended environments.
-- [Sekoia Self-Hosted 1.0](https://docs.sekoia.com/self-hosted/1.0): Quick-start path and release documentation.
-- [Technical requirements](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_prerequisites): Reference for infrastructure, hardware, storage, and software requirements.
-- [Network requirements](https://docs.sekoia.com/self-hosted/1.0/deployment/network_requirements): Reference for required network flows.
-- [Configure the deployment](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_configuration): How to prepare `config.yml`.
-- [Deploy the platform](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_guide): Complete installation procedure for Sekoia Self-Hosted 1.0.
-- [The deployment process](https://docs.sekoia.com/self-hosted/1.0/deployment/deployment_process): Overview of SHC execution modes, modules, and installation stages.
-- [Run platform diagnostics](https://docs.sekoia.com/self-hosted/1.0/monitoring/run_diagnostics): How to run and interpret platform health checks.
-- [Debug your deployment](https://docs.sekoia.com/self-hosted/1.0/troubleshooting/debug_tool): Reference for configuration, cluster, database, and resource diagnostics.
+- [Sekoia Self-Hosted 1.0](https://docs.sekoia.com/self-hosted/v1.0/overview): Quick-start path and release documentation.
+- [Technical requirements](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-prerequisites): Reference for infrastructure, hardware, storage, and software requirements.
+- [Network requirements](https://docs.sekoia.com/self-hosted/v1.0/deployment/network-requirements): Reference for required network flows.
+- [Configure the deployment](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-configuration): How to prepare `config.yml`.
+- [Deploy the platform](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-guide): Complete installation procedure for Sekoia Self-Hosted 1.0.
+- [The deployment process](https://docs.sekoia.com/self-hosted/v1.0/deployment/deployment-process): Overview of SHC execution modes, modules, and installation stages.
+- [Run platform diagnostics](https://docs.sekoia.com/self-hosted/v1.0/monitoring-and-troubleshooting/run-diagnostics): How to run and interpret platform health checks.
+- [Debug your deployment](https://docs.sekoia.com/self-hosted/v1.0/monitoring-and-troubleshooting/debug-tool): Reference for configuration, cluster, database, and resource diagnostics.

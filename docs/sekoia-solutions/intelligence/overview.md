@@ -26,7 +26,7 @@ The workflow connects Flare and Sekoia as follows:
 
 Digital Risk focuses on organization-specific exposure monitoring. CTI provides broader context about threat actors, malware, campaigns, infrastructure, and indicators. You can use both capabilities together during detection and investigation.
 
-To configure the workflow, see [Step 3: Monitor external exposure](https://docs.sekoia.com/getting-started/intelligence_step3_monitor_external_exposure). For the normalized fields and event coverage, see [Sekoia Digital Risk](monitor/digital-risk.md).
+To configure the workflow, see [Step 3: Monitor external exposure](https://docs.sekoia.com/getting-started/quick-starts/intelligence/intelligence-step3-monitor-external-exposure). For the normalized fields and event coverage, see [Sekoia Digital Risk](monitor/digital-risk.md).
 
 ## Intelligence Center features
 
@@ -52,7 +52,7 @@ Use dashboards and widgets to track threat activity, research output, and change
 
 ## Related articles
 
-[Quick start: Intelligence](https://docs.sekoia.com/getting-started/quick_start_intelligence): Explore the CTI knowledge base, investigate reports, disseminate intelligence, and configure Digital Risk monitoring.
+[Quick start: Intelligence](https://docs.sekoia.com/getting-started/quick-starts/intelligence/quick-start-intelligence): Explore the CTI knowledge base, investigate reports, disseminate intelligence, and configure Digital Risk monitoring.
 
 [Flare Events](https://docs.sekoia.com/integrations/action_library/overview): Reference for the Flare integration, supported events, collection model, normalized fields, and detection coverage.
 

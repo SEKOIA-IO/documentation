@@ -49,15 +49,15 @@ Deploy Sekoia in infrastructure that you control and validate the platform befor
 
 Use cases explain how to reach an outcome. The product sections contain the configuration steps, field references, permissions, and troubleshooting information behind each workflow.
 
-* [Alerts overview](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alerts): Investigate alerts, events, and cases.
-* [Automate](https://docs.sekoia.com/sekoia-solutions/defend/automate): Build and run playbooks.
-* [IOC Collections](https://docs.sekoia.com/sekoia-solutions/intelligence/consume/ioccollections): Create collections, import indicators, and expose feeds.
-* [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Understand Elevate investigations, runbooks, findings, and verdicts.
+* [Alerts overview](https://docs.sekoia.com/defend/investigate/alerts): Investigate alerts, events, and cases.
+* [Automate](https://docs.sekoia.com/defend/automate): Build and run playbooks.
+* [IOC Collections](https://docs.sekoia.com/intelligence/consume/ioccollections): Create collections, import indicators, and expose feeds.
+* [Sekoia Elevate](https://docs.sekoia.com/elevate/overview): Understand Elevate investigations, runbooks, findings, and verdicts.
 * [Sekoia Self-Hosted](https://docs.sekoia.com/self-hosted): Overview of the self-hosted deployment model.
 
 ## Related articles
 
-* [Alerts overview](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alerts): Overview of investigation workflows.
-* [Automate](https://docs.sekoia.com/sekoia-solutions/defend/automate): Overview of playbook automation.
-* [IOC Collections](https://docs.sekoia.com/sekoia-solutions/intelligence/consume/ioccollections): Reference for managing indicators and feeds.
+* [Alerts overview](https://docs.sekoia.com/defend/investigate/alerts): Overview of investigation workflows.
+* [Automate](https://docs.sekoia.com/defend/automate): Overview of playbook automation.
+* [IOC Collections](https://docs.sekoia.com/intelligence/consume/ioccollections): Reference for managing indicators and feeds.
 * [Sekoia Self-Hosted](https://docs.sekoia.com/self-hosted): Overview of the self-hosted deployment model.

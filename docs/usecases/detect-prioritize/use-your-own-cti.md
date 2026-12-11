@@ -1,6 +1,6 @@
 # Detect threats with your own CTI
 
-[IOC Collections](https://docs.sekoia.com/sekoia-solutions/intelligence/consume/ioccollections) can be used to use your own CTI inside Sekoia's XDR.
+[IOC Collections](https://docs.sekoia.com/intelligence/consume/ioccollections) can be used to use your own CTI inside Sekoia's XDR.
 
 This section will show how to programmatically add your CTI inside the platform and how to take profit of it.
 
@@ -21,7 +21,7 @@ Use an IOC Collection as the bridge between your intelligence and your detection
 
 ## Detect threats using your CTI
 
-By creating custom CTI rules for your IOC collections it is possible to detect threats based on your own indicators. To setup this kind of rules follow [the dedicated section in the IOC Collections documentation](https://docs.sekoia.com/sekoia-solutions/defend/detect/ioccollections#detect-threats-using-ioc-collections).
+By creating custom CTI rules for your IOC collections it is possible to detect threats based on your own indicators. To setup this kind of rules follow [the dedicated section in the IOC Collections documentation](https://docs.sekoia.com/defend/detect/ioccollections#detect-threats-using-ioc-collections).
 
 ## Push CTI
 
@@ -36,7 +36,7 @@ In order to install them the command `pip install requests websockets` can be us
 
 ### Create an IOC collection
 
-The first step is to create an IOC collection. It can be done manually following [the dedicated documentation](https://docs.sekoia.com/sekoia-solutions/intelligence/consume/ioccollections#create-an-ioc-collection) or automatically relying on the REST endpoint:
+The first step is to create an IOC collection. It can be done manually following [the dedicated documentation](https://docs.sekoia.com/intelligence/consume/ioccollections#create-an-ioc-collection) or automatically relying on the REST endpoint:
 
 ```py
 import requests
@@ -325,7 +325,7 @@ print("Import finished")
 3. One IOC per line. Hashes belonging to the same IOC can be added on the same line separated by a comma
 4. It is possible to link the created indicators to several threats by providing their ids inside the `x_ic_related_threat_refs` field.
 5. When importing indicators various attributes can be provided like the validity dates, a description, the kill chain phases, ... 
-To get information about them check [the documentation about this endpoint](https://docs.sekoia.com/cti/develop/rest_api/intelligence/#tag/IOC-Collections/operation/post_collection_indicators_text_resource)
+To get information about them check [the documentation about this endpoint](https://docs.sekoia.com/api/intelligence/ioc-collections)
 6. Connect to `LiveAPI` using a websocket to be notified in real time of events happening in the community
 7. Keep only messages that are about our task
 
@@ -422,7 +422,7 @@ Several values can be specified separated by commas.
 Several values can be specified separated by commas. i.e. `Phishing,APT-29`
 9.  If the first line contains the columns names we can ignore it when processing the file
 10.  When importing indicators various attributes can be provided like the validity dates, a description, the kill chain phases, ... 
-To get information about them check [the documentation about this endpoint](https://docs.sekoia.com/cti/develop/rest_api/intelligence/#tag/IOC-Collections/operation/post_collection_indicators_text_resource)
+To get information about them check [the documentation about this endpoint](https://docs.sekoia.com/api/intelligence/ioc-collections)
 11.   Connect to `LiveAPI` using a websocket to be notified in real time of events happening in the community
 12.    Keep only messages that are about our task
 
@@ -432,7 +432,7 @@ Your indicators are stored in an IOC Collection that you can create and populate
 
 ## Related articles
 
-- [IOC Collections](https://docs.sekoia.com/sekoia-solutions/intelligence/consume/ioccollections): How to create IOC collections and import indicators.
-- [Detect threats using IOC Collections](https://docs.sekoia.com/sekoia-solutions/defend/detect/ioccollections#detect-threats-using-ioc-collections): How to create a CTI detection rule for an IOC collection.
-- [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage_api_keys): How to create the API key used by the code samples.
-- [Intelligence API](https://docs.sekoia.com/cti/develop/rest_api/intelligence/): Reference for the IOC Collections endpoints.
+- [IOC Collections](https://docs.sekoia.com/intelligence/consume/ioccollections): How to create IOC collections and import indicators.
+- [Detect threats using IOC Collections](https://docs.sekoia.com/defend/detect/ioccollections#detect-threats-using-ioc-collections): How to create a CTI detection rule for an IOC collection.
+- [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): How to create the API key used by the code samples.
+- [Intelligence API](https://docs.sekoia.com/api/intelligence/ioc-collections): Reference for the IOC Collections endpoints.

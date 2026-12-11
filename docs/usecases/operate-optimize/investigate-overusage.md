@@ -25,7 +25,7 @@ To begin your investigation, you must confirm which community is exceeding its l
 {% hint style="info" %}
 **Reference documentation**
 
-For more information on reading usage metrics, see the [Usage page documentation](https://docs.sekoia.com/getting-started/subscription/monitor_your_usage).
+For more information on reading usage metrics, see the [Usage page documentation](https://docs.sekoia.com/getting-started/subscription/monitor-your-usage).
 {% endhint %}
 
 ## Identify the top-consuming intakes
@@ -124,5 +124,5 @@ You have identified the specific logs, event codes, or hosts responsible for the
 
 ## Related articles
 
-- [Optimization rules overview](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization-rules/optimization_rules_overview): Overview of optimization rules.
-- [Create an optimization rule](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization-rules/create_optimization_rule): How to create an optimization rule step by step.
+- [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview): Overview of optimization rules.
+- [Create an optimization rule](https://docs.sekoia.com/defend/collect/optimization-rules/create-optimization-rule): How to create an optimization rule step by step.

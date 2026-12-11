@@ -17,7 +17,7 @@ Platform-level rules filter events after they reach Sekoia, at the intake level.
 
 ## When to use platform-level optimization rules
 
-Use platform-level rules when you cannot filter at the source or forwarder level, or when your source is not the Sekoia Endpoint Agent. If you are unsure which approach fits your situation, start with [Log volume reduction strategies](https://docs.sekoia.com/usecases/log_volume_reduction_strategies).
+Use platform-level rules when you cannot filter at the source or forwarder level, or when your source is not the Sekoia Endpoint Agent. If you are unsure which approach fits your situation, start with [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies).
 
 ## Logic and execution
 
@@ -47,7 +47,7 @@ Rules are evaluated at parsing time, before enrichment runs. Fields added during
 * **Processing efficiency**: Actions like shrinking events or deleting message fields optimize the internal workflow and associated storage.
 
 ## See also
-* [Investigate overusage](https://docs.sekoia.com/usecases/investigate_overusage) to learn more about overusage and how to avoid it. 
+* [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage) to learn more about overusage and how to avoid it. 
 * [Optimization rules technical reference](optimization-rules-reference.md) to learn more about filter operators, action bitmask values and more.
 * [Create an optimization rule](create-optimization-rule.md) to start creating your rule thanks to our step by step guide. 
-* [Log volume reduction strategies](https://docs.sekoia.com/usecases/log_volume_reduction_strategies) to align your rules on your usage.
+* [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies) to align your rules on your usage.

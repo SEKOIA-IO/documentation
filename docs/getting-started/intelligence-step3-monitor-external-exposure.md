@@ -151,7 +151,7 @@ After the trigger starts, Flare events are available in Sekoia as events associa
 
 Detection rules can create Sekoia alerts from matching Flare events.
 
-1. Open the [Rules catalog](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog).
+1. Open the [Rules catalog](https://docs.sekoia.com/defend/detect/rules-catalog).
 2. Filter the rules by the **Flare Events** intake format.
 3. Review the available rules.
 4. Activate the rules that match your monitoring and response requirements.
@@ -175,10 +175,10 @@ You have configured the Flare workflow in Sekoia Digital Risk. Flare monitors th
 
 ## Related articles
 
-[Sekoia Digital Risk](https://docs.sekoia.com/sekoia-solutions/cti/digital_risk): Overview of how Flare events are collected, normalized, detected, and investigated in Sekoia.
+[Sekoia Digital Risk](https://docs.sekoia.com/intelligence/monitor/digital-risk): Overview of how Flare events are collected, normalized, detected, and investigated in Sekoia.
 
 [Flare Events](https://docs.sekoia.com/integrations/action_library/overview): Reference for the integration prerequisites, supported event types, raw samples, collection model, and detection coverage.
 
-[Rules catalog](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog): How to review and activate built-in detection rules.
+[Rules catalog](https://docs.sekoia.com/defend/detect/rules-catalog): How to review and activate built-in detection rules.
 
-[Events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events): How to review and investigate events collected in Sekoia.
+[Events](https://docs.sekoia.com/defend/investigate/events): How to review and investigate events collected in Sekoia.

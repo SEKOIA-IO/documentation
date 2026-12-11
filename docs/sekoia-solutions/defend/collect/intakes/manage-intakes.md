@@ -118,5 +118,5 @@ Reach out to Sekoia support in the following situations:
 
 * [Intakes](./): Concept overview of what intakes are, how they connect to Sekoia, and what the different event types mean.
 * [Intake details page](intakes-details.md): Reference for all metrics, indicators, and menu options available on the intake details page, including a full explanation of the event delivery metric.
-* [Turn on notifications](https://docs.sekoia.com/getting-started/create_a_notification): How to configure notification channels and triggers for intake inactivity alerts.
+* [Turn on notifications](https://docs.sekoia.com/getting-started/admin/notifications/create-a-notification): How to configure notification channels and triggers for intake inactivity alerts.
 * [Create a format](https://docs.sekoia.com/integrations/develop_integration/formats/create_a_format): How to build a custom intake format for unsupported log sources.

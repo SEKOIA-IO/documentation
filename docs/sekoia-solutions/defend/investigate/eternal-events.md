@@ -92,7 +92,7 @@ Eternal events live in a store of their own rather than being folded into `event
 
 ## Eternal events and cold storage
 
-If your workspace uses the Hot/Cold storage model, you can also [restore data from cold storage](https://docs.sekoia.com/faq-and-troubleshooting/restore_data_cold_storage). The two mechanisms solve different problems and are easy to confuse:
+If your workspace uses the Hot/Cold storage model, you can also [restore data from cold storage](https://docs.sekoia.com/faq/storage/restore-data-cold-storage). The two mechanisms solve different problems and are easy to confuse:
 
 |          | Eternal events                               | Cold storage restore                 |
 | -------- | -------------------------------------------- | ------------------------------------ |
@@ -109,5 +109,5 @@ Use eternal events when you need the evidence behind a specific alert or case. U
 * [Cases](cases/): How to group alerts, events and findings into a single investigation.
 * [Events page](events.md): How to search and filter events within your retention window.
 * [SOL Data Sources Reference](sekoia-operating-language/sol-ref-datasources.md): Reference for the `eternal_events` datasource and every other datasource available to SOL.
-* [Data storage and retention](https://docs.sekoia.com/faq-and-troubleshooting/data_storage_retention): Storage engines, retention windows and region availability.
-* [Restore data from cold storage](https://docs.sekoia.com/faq-and-troubleshooting/restore_data_cold_storage): How to rehydrate archived events for a given timespan.
+* [Data storage and retention](https://docs.sekoia.com/faq/storage/data-storage-retention): Storage engines, retention windows and region availability.
+* [Restore data from cold storage](https://docs.sekoia.com/faq/storage/restore-data-cold-storage): How to rehydrate archived events for a given timespan.

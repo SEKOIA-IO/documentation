@@ -60,6 +60,6 @@ Monitoring both regularly helps ensure your data collection remains healthy and 
 
 - [Manage intakes](manage-intakes.md): Step-by-step procedures for creating, configuring, renaming, and deleting intakes.
 
-- [Turn on notifications](https://docs.sekoia.com/getting-started/create_a_notification): How to configure notification channels and triggers for intake inactivity alerts.
+- [Turn on notifications](https://docs.sekoia.com/getting-started/admin/notifications/create-a-notification): How to configure notification channels and triggers for intake inactivity alerts.
 
 - [Integrations](https://docs.sekoia.com/integrations/action_library/overview): Full catalog of supported data source integrations and their setup documentation.

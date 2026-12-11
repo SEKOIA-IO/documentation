@@ -52,7 +52,7 @@ Navigate to **Settings > Usage** and review the current and projected consumptio
 
 See: [Monitor your usage](../subscription/monitor-your-usage.md)
 
-If consumption approaches a limit, review [Investigate overusage](https://docs.sekoia.com/usecases/investigate_overusage), the [Optimization rules overview](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization_rules_overview), and [Log volume reduction strategies](https://docs.sekoia.com/usecases/log_volume_reduction_strategies) before changing your data collection configuration.
+If consumption approaches a limit, review [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage), the [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview), and [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies) before changing your data collection configuration.
 
 ### Step 3: Confirm your region
 
@@ -119,8 +119,8 @@ Once your workspace is configured, guide your analysts through the quick start f
 
 * [Understand your subscription](../subscription/understand-your-subscription.md): What each plan includes and how to read your subscription page.
 * [Monitor your usage](../subscription/monitor-your-usage.md): How to review consumption from the beginning of your subscription.
-* [Investigate overusage](https://docs.sekoia.com/usecases/investigate_overusage): Identify the causes of usage above your expected volume.
-* [Optimization rules overview](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization_rules_overview): How optimization rules reduce unnecessary event processing.
+* [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage): Identify the causes of usage above your expected volume.
+* [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview): How optimization rules reduce unnecessary event processing.
 * [Invite users](users-and-roles/invite-users.md): How to add team members to your workspace or community.
 * [Roles and permissions](users-and-roles/roles-and-permissions.md): Built-in and custom roles explained.
 * [Manage API keys](manage-api-keys.md): Create and manage programmatic access tokens.

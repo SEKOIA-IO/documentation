@@ -96,5 +96,5 @@ Visit the [Sekoia Academy](https://academy.sekoia.io) for video tutorials on usi
 - [Step 1: Explore the threat intelligence database](intelligence-step1-explore-threat-database.md): Search for threat objects and understand the data model.
 - [Step 2: Investigate and disseminate threat intelligence](intelligence-step2-read-threat-reports.md): Read reports, disseminate intelligence, and set up feeds.
 - [Step 3: Monitor external exposure](intelligence-step3-monitor-external-exposure.md): Configure Flare, collect exposure events, activate detections, and investigate alerts.
-- [Sekoia Digital Risk](https://docs.sekoia.com/sekoia-solutions/cti/digital_risk): Overview of the Flare event flow, normalized fields, and investigation pivot.
+- [Sekoia Digital Risk](https://docs.sekoia.com/intelligence/monitor/digital-risk): Overview of the Flare event flow, normalized fields, and investigation pivot.
 - [Glossary](glossary.md): Definitions of CTI terms including indicator, observable, IOC, STIX, TLP, and FLINT.

@@ -124,4 +124,4 @@ Sekoia provides a default set of contextual properties for each asset type. You 
 * [Asset risk scoring](../../reveal/investigate-assets/asset-risk-scoring.md): Overview of how Reveal calculates the asset risk score.
 * [Understand passive asset discovery](../../reveal/get-started-with-reveal/reveal-asset-discovery.md): Overview of how Reveal creates and enriches assets from telemetry.
 * [Map asset connector data to asset categories](../../reveal/asset-connectors/reveal-asset-connector-category-mapping.md): Reference for the categories and properties that Reveal asset connectors assign.
-* [Assets FAQ](https://docs.sekoia.com/faq-and-troubleshooting/Assets_qa): Reference for frequently asked questions about assets.
+* [Assets FAQ](https://docs.sekoia.com/faq/detection/assets-qa): Reference for frequently asked questions about assets.

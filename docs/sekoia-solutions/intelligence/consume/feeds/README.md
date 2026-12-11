@@ -63,7 +63,7 @@ When you select **Disseminate** from the **Actions (⋯)** menu of a feed, you a
 | **Public API URL** | Direct API calls and integrations (`BASE_URL/v2/inthreat/collections/...`) |
 | **Public TAXII URL** | TAXII-compatible systems and platforms (`BASE_URL/v2/inthreat/taxii-server/...`) |
 
-In these examples, replace `BASE_URL` with the [API base URL for your region](https://docs.sekoia.com/api-documentation/quickstart#step-1-find-your-base-url), without a trailing slash. For example, FRA1 uses `https://api.sekoia.io`, while FRA2 uses `https://app.fra2.sekoia.io/api`.
+In these examples, replace `BASE_URL` with the [API base URL for your region](https://docs.sekoia.com/api#step-1-find-your-base-url), without a trailing slash. For example, FRA1 uses `https://api.sekoia.io`, while FRA2 uses `https://app.fra2.sekoia.io/api`.
 
 {% hint style="info" %}
 **Public API URL for FRA1**

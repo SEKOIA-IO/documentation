@@ -25,7 +25,7 @@ In addition to the recommended roles:
 * `event-collector`
 * `compliance-collector`
 
-For installation instructions and host hygiene configuration, see [Install the Sekoia Endpoint Agent](https://docs.sekoia.com/integration/categories/endpoint/install_sekoia_endpoint_agent/#enable-host-hygiene-collection).
+For installation instructions and host hygiene configuration, see [Install the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/categories/endpoint/install_sekoia_endpoint_agent#enable-host-hygiene-collection).
 
 The Applications tab lists software associated with a host asset and shows which applications have associated CVE findings. You can review the application inventory, filter vulnerable applications, and click an application's CVE count to review its related vulnerabilities from the asset context panel.
 

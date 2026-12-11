@@ -73,5 +73,5 @@ This behavior ensures the notification remains visible until the situation is re
 
 ## Related links
 
-* [Subscriptions](https://docs.sekoia.com/getting-started/understand_your_subscription): An overview of the Subscriptions page, including access requirements, subscription details, and trial specifications for single-tenant and MSSP communities.
+* [Subscriptions](https://docs.sekoia.com/getting-started/subscription/understand-your-subscription): An overview of the Subscriptions page, including access requirements, subscription details, and trial specifications for single-tenant and MSSP communities.
 * [Assign a trial subscription](assign-a-subscription.md): Step-by-step instructions for manually assigning a trial subscription to a community from the MSSP workspace.

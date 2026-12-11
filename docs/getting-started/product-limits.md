@@ -34,7 +34,7 @@ An event that its format cannot parse is still stored, and remains searchable, w
 
 | Data | Retention | Notes |
 |---|---|---|
-| Events | Set by your subscription (hot storage and archiving duration) | See [Data storage and retention](https://docs.sekoia.com/faq-and-troubleshooting/data-storage-retention). |
+| Events | Set by your subscription (hot storage and archiving duration) | See [Data storage and retention](https://docs.sekoia.com/faq/storage/data-storage-retention). |
 | Event search results | 30 minutes by default, up to 24 hours through the API | After that, run the search again. |
 | SOL query results | 24 hours, for queries run outside a notebook | After that, run the query again. |
 | Export download link | 24 hours | Start a new export to get a new link. |
@@ -51,7 +51,7 @@ An event that its format cannot parse is still stored, and remains searchable, w
 | Exports running at the same time | 5 | Community | A new export is refused with HTTP 429 until one ends. |
 | Exported volume | 50 GB per calendar month, compressed | Community | A new export is refused with HTTP 429 until the next month. |
 
-See [Export technical reference](https://docs.sekoia.com/sekoia-solutions/defend/investigate/massive-event-export/export-reference) for the export formats and API.
+See [Export technical reference](https://docs.sekoia.com/defend/investigate/massive-event-export/export-reference) for the export formats and API.
 
 ### SOL queries
 
@@ -64,7 +64,7 @@ See [Export technical reference](https://docs.sekoia.com/sekoia-solutions/defend
 | Datasets | 5 on Defend Core, 20 on Defend Advanced, 100 on Defend Prime | Community | The dataset cannot be imported. |
 | Dataset file size | 100 MB | File | The file cannot be imported. |
 
-See [Understand SOL performance](https://docs.sekoia.com/sekoia-solutions/defend/investigate/sekoia-operating-language/sol-best-practices) to write queries that stay within these limits.
+See [Understand SOL performance](https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-best-practices) to write queries that stay within these limits.
 
 ## Detection
 
@@ -80,7 +80,7 @@ See [Understand SOL performance](https://docs.sekoia.com/sekoia-solutions/defend
 | Correlation rule timespan | 24 hours | Rule | The rule cannot be saved. |
 | Events attached to a correlation alert | 1,000 | Alert | Other events are not attached to the alert. |
 | CTI retrohunt | From 5 days before the indicator's validity start, at most 1,000 matching events | Community and indicator | Older events are not searched. Further matches do not raise alerts. |
-| Alert storm | 30 distinct alerts in 30 seconds | Rule, or rule and indicator for CTI rules | No alert is raised for 30 minutes. See [Alert Storm Control](https://docs.sekoia.com/faq-and-troubleshooting/alerts-qa#alert-storm-control). |
+| Alert storm | 30 distinct alerts in 30 seconds | Rule, or rule and indicator for CTI rules | No alert is raised for 30 minutes. See [Alert Storm Control](https://docs.sekoia.com/faq/alerts-qa#alert-storm-control). |
 
 ## Alerts and cases
 
@@ -101,7 +101,7 @@ See [Understand SOL performance](https://docs.sekoia.com/sekoia-solutions/defend
 | Detection properties per asset | 1000 | Asset | New detection properties are ignored |
 | Assets created from events | 10,000 hosts and 20,000 accounts per day, after the community's first 90 days | Community | Further assets are not created that day. |
 
-Asset connectors have their own rate limits and storage limits: see [Asset connector limits](https://docs.sekoia.com/sekoia-solutions/reveal/asset-connectors/reveal-asset-connectors-limits).
+Asset connectors have their own rate limits and storage limits: see [Asset connector limits](https://docs.sekoia.com/reveal/asset-connectors/reveal-asset-connectors-limits).
 
 ## Playbooks
 
@@ -130,10 +130,10 @@ Asset connectors have their own rate limits and storage limits: see [Asset conne
 |---|---|---|---|
 | Failed logins | 5 per minute | Email address and IP address | Login is blocked for 30 minutes. |
 | Failed two-factor authentication attempts | 5 in 2 minutes | User | Further attempts are refused. |
-| Session duration | 15 minutes to 30 days, set by the community | Session | The user is logged out. See [Session duration](https://docs.sekoia.com/sekoia-solutions/settings/session-duration). |
+| Session duration | 15 minutes to 30 days, set by the community | Session | The user is logged out. See [Session duration](https://docs.sekoia.com/settings/advanced-configuration/security-and-access/session-duration). |
 | Invitation | Valid for 7 days | Invitation | The invitation expires. Send a new one. |
 | API key expiration | Optional, at least 1 day | API key | Requests with the key are refused with HTTP 401. |
-| Inactive users | Deactivated after 90 days, when enabled | Community | See [Deactivate inactive users](https://docs.sekoia.com/sekoia-solutions/settings/inactive-users). |
+| Inactive users | Deactivated after 90 days, when enabled | Community | See [Deactivate inactive users](https://docs.sekoia.com/settings/advanced-configuration/user-lifecycle/inactive-users). |
 
 ## Notifications
 
@@ -145,7 +145,7 @@ Asset connectors have their own rate limits and storage limits: see [Asset conne
 
 ## Elevate
 
-Elevate runs come with your Elevate subscription and are shared by your community and its sub-communities. See [Elevate quota](https://docs.sekoia.com/sekoia-solutions/elevate/manage-elevate/elevate-quota) to monitor them.
+Elevate runs come with your Elevate subscription and are shared by your community and its sub-communities. See [Elevate quota](https://docs.sekoia.com/elevate/manage-elevate/elevate-quota) to monitor them.
 
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
@@ -161,4 +161,4 @@ Elevate runs come with your Elevate subscription and are shared by your communit
 - [Understand your subscription](subscription/understand-your-subscription.md): What each plan includes.
 - [Monitor your usage](subscription/monitor-your-usage.md): Track your volume, assets and runs.
 - [Log volume and fair use](subscription/log-volume-and-fair-use.md): How the monthly volume allowance works.
-- [Data storage and retention](https://docs.sekoia.com/faq-and-troubleshooting/data-storage-retention): How long Sekoia keeps your events.
+- [Data storage and retention](https://docs.sekoia.com/faq/storage/data-storage-retention): How long Sekoia keeps your events.

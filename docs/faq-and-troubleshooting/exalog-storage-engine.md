@@ -8,7 +8,7 @@ For information on which regions and workspaces use ExaLog, see [Data storage an
 
 ExaLog provides a unified retention window: there is no distinction between recent and older events within the retention period. All data is indexed in a single layer and available for immediate search.
 
-Events linked to alerts or cases are preserved as [eternal events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/eternal_events) in dedicated indexes beyond the standard retention window, ensuring that forensic data remains available for investigation even after the original retention period expires.
+Events linked to alerts or cases are preserved as [eternal events](https://docs.sekoia.com/defend/investigate/eternal-events) in dedicated indexes beyond the standard retention window, ensuring that forensic data remains available for investigation even after the original retention period expires.
 
 ## Capabilities
 
@@ -35,7 +35,7 @@ Detection rules and correlation logic operate over the full ExaLog retention win
 | Benefit | Description |
 |---|---|
 | Unified retention | All events within the retention window are immediately searchable with no rehydration required |
-| Extended retention for alert-related events | Events linked to alerts or cases are preserved beyond the standard retention window as [eternal events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/eternal_events) |
+| Extended retention for alert-related events | Events linked to alerts or cases are preserved beyond the standard retention window as [eternal events](https://docs.sekoia.com/defend/investigate/eternal-events) |
 | Search performance | Search performance is equivalent to or better than the Hot/Cold storage model |
 | Cost efficiency | The storage model reduces indexing and storage costs, enabling Sekoia.io to offer competitive retention pricing |
 | Encryption | Data is encrypted at rest; Sekoia.io manages the encryption keys |
@@ -53,6 +53,6 @@ To initiate or check the status of your workspace migration, contact your Custom
 
 - [Data storage and retention](data-storage-retention.md): Overview of both storage models and region availability.
 - [Migrate your workspace to ExaLog](migrate-workspace-to-exalog.md): Step-by-step guide to checking your current storage model and requesting a migration.
-- [Events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events): How to search and filter events in the Sekoia.io investigation interface.
-- [Understand massive event export](https://docs.sekoia.com/sekoia-solutions/defend/investigate/event_export): How to export large volumes of events to an external S3-compatible storage.
-- [Retrohunt](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog): How to run retrohunt queries across historical event data to identify past threats.
+- [Events page](https://docs.sekoia.com/defend/investigate/events): How to search and filter events in the Sekoia.io investigation interface.
+- [Understand massive event export](https://docs.sekoia.com/defend/investigate/massive-event-export/event-export): How to export large volumes of events to an external S3-compatible storage.
+- [Retrohunt](https://docs.sekoia.com/defend/detect/rules-catalog): How to run retrohunt queries across historical event data to identify past threats.

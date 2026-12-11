@@ -89,7 +89,7 @@ The Sekoia connector uses a scheduled pull model.
 * The throttle controls the wait time between individual event requests.
 * The concurrency controls how many event details the connector requests at the same time. The requests remain paced by `throttle_seconds`.
 
-For the parameter limits and recommended defaults, see [Step 3: Monitor external exposure](https://docs.sekoia.com/getting-started/intelligence_step3_monitor_external_exposure#review-the-connector-parameters).
+For the parameter limits and recommended defaults, see [Step 3: Monitor external exposure](https://docs.sekoia.com/getting-started/quick-starts/intelligence/intelligence-step3-monitor-external-exposure#review-the-connector-parameters).
 
 ## Known limits
 
@@ -150,7 +150,7 @@ You need:
 
 ## Related articles
 
-[Step 3: Monitor external exposure](https://docs.sekoia.com/getting-started/intelligence_step3_monitor_external_exposure): How to configure Flare, collect events, activate detections, and investigate a Flare alert.
+[Step 3: Monitor external exposure](https://docs.sekoia.com/getting-started/quick-starts/intelligence/intelligence-step3-monitor-external-exposure): How to configure Flare, collect events, activate detections, and investigate a Flare alert.
 
 [Flare Events](https://docs.sekoia.com/integrations/action_library/overview): Reference for prerequisites, supported event types, collection details, raw samples, normalized fields, and detection coverage.
 

@@ -98,7 +98,7 @@ See: [Create a notification](admin/notifications/create-a-notification.md) for t
 | Warning events | Less than 3% of total events per intake |
 | Invalid events | Less than 1% of total events per intake |
 
-If warning or invalid rates exceed these thresholds, review the technology-specific setup guide for your intake in the [integration catalog](https://docs.sekoia.com/integrations/categories).
+If warning or invalid rates exceed these thresholds, review the technology-specific setup guide for your intake in the [integration catalog](https://docs.sekoia.com/integrations/categories/index).
 
 ## Related links
 

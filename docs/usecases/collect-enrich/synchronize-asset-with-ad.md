@@ -35,9 +35,9 @@ Before setting up the synchronization, ensure the following prerequisites are me
 
 To understand and test this action, you can start with a basic playbook comprising four nodes:
 
-1. **Manual Trigger:** Start with a manual trigger using the default configuration [module documentation](https://docs.sekoia.com/sekoia-solutions/defend/automate/triggers#manual-trigger-webhook).
+1. **Manual Trigger:** Start with a manual trigger using the default configuration [module documentation](https://docs.sekoia.com/defend/automate/triggers#manual-trigger-webhook).
 2. **Search in AD Action:** Configure this node to read data from your Active Directory [module documentation](https://docs.sekoia.com/integrations/action_library/iam/microsoft-active-directory#search-in-ad).
-3. **ForEach Operator:** Loop over the result of the AD search action. For the configuration, use the output of the Search in AD node, referencing it as `{{ node.X.search_result }}` [module documentation](https://docs.sekoia.com/sekoia-solutions/defend/automate/operators#foreach).
+3. **ForEach Operator:** Loop over the result of the AD search action. For the configuration, use the output of the Search in AD node, referencing it as `{{ node.X.search_result }}` [module documentation](https://docs.sekoia.com/defend/automate/operators#foreach).
 4. **Synchronize Assets with AD Action:** This node will handle the synchronization based on the looped AD entries [module documentation](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#synchronize-assets-with-ad).
 
 Here's a screenshot of the playbook structure:
@@ -73,8 +73,8 @@ This action requires three configuration parameters:
     ```
 
     * **asset\_name\_field:** This should match the name of the field in your Active Directory that Sekoia will use as the Asset Name in the platform.
-    * **detection\_properties:** This section maps Sekoia Detection properties (e.g., `email`, `username`) to their corresponding Active Directory fields. This ensures that assets are correctly identified and consolidated based on these properties [Detection properties documentation](https://docs.sekoia.com/sekoia-solutions/defend/collect/assets#detection-properties).
-    * **contextual\_properties:** These are additional contextual details you want to add to your assets. You can define any relevant properties here, associating them with corresponding AD fields [Contextual properties documentation](https://docs.sekoia.com/sekoia-solutions/defend/collect/assets#contextual-properties).
+    * **detection\_properties:** This section maps Sekoia Detection properties (e.g., `email`, `username`) to their corresponding Active Directory fields. This ensures that assets are correctly identified and consolidated based on these properties [Detection properties documentation](https://docs.sekoia.com/defend/collect/assets#detection-properties).
+    * **contextual\_properties:** These are additional contextual details you want to add to your assets. You can define any relevant properties here, associating them with corresponding AD fields [Contextual properties documentation](https://docs.sekoia.com/defend/collect/assets#contextual-properties).
 
 #### Example configuration
 
@@ -125,7 +125,7 @@ Your Sekoia asset database now keeps a single asset per real user, created, upda
 
 * [Sekoia actions](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#synchronize-assets-with-ad): Reference for the **Synchronize Assets with AD** action.
 * [Microsoft Active Directory actions](https://docs.sekoia.com/integrations/action_library/iam/microsoft-active-directory#search-in-ad): Reference for the **Search in AD** action.
-* [Operators](https://docs.sekoia.com/sekoia-solutions/defend/automate/operators#foreach): Reference for the **Foreach** operator.
-* [Triggers](https://docs.sekoia.com/sekoia-solutions/defend/automate/triggers): Reference for the manual and scheduled playbook triggers.
-* [Assets](https://docs.sekoia.com/sekoia-solutions/defend/collect/assets): Overview of assets, detection properties, and contextual properties.
+* [Operators](https://docs.sekoia.com/defend/automate/operators#foreach): Reference for the **Foreach** operator.
+* [Triggers](https://docs.sekoia.com/defend/automate/triggers): Reference for the manual and scheduled playbook triggers.
+* [Assets](https://docs.sekoia.com/defend/collect/assets): Overview of assets, detection properties, and contextual properties.
 * [Microsoft Active Directory user asset connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_ad_user): How to synchronize on-premises Active Directory user assets with an asset connector.

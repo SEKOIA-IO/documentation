@@ -16,7 +16,7 @@ example for USA1 region:
 ```
 https://api.usa1.sekoia.io/v1/sic/conf/events/search/jobs/{job_uuid}/export
 ```
-For a complete list of regions, see the [Sekoia.io Regions Documentation](https://docs.sekoia.com/getting_started/regions/).
+For a complete list of regions, see the [Sekoia.io Regions Documentation](https://docs.sekoia.com/settings/advanced-configuration/reference/regions).
 
 </details>
 
@@ -68,4 +68,4 @@ The API response includes the unique SSE-C encryption key. You must provide this
 
 ## See also: 
 - To see how these API steps are automated into a single command-line interface, refer to the [Export events with the CLI](export-event-cli.md) guide.
-- Get inspired by practical examples and step-by-step workflows for common scenarios with our  [Export Large Volumes of Events - Use Case Guide](https://docs.sekoia.com/usecases/massive_export)
+- Get inspired by practical examples and step-by-step workflows for common scenarios with our  [Export Large Volumes of Events - Use Case Guide](https://docs.sekoia.com/use-cases/investigate-respond/massive-export)

@@ -29,7 +29,7 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 **Alert** A security notification generated when an incoming event matches an active detection rule. Alerts have an urgency score, a lifecycle (from Pending to Closed), and contain the events that triggered them. Alerts are the primary unit of work for SOC analysts in Sekoia Defend. See: [Triage your first alert](defend-step4-triage-first-alert.md)
 
-**Alert filter** An alert filter suppresses or limits future alerts that match a known false-positive pattern. Alert filters affect alert generation or handling, whereas filters used on the Events page only change which events are displayed. See: [Create an alert filter](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alert_details#create-an-alert-filter)
+**Alert filter** An alert filter suppresses or limits future alerts that match a known false-positive pattern. Alert filters affect alert generation or handling, whereas filters used on the Events page only change which events are displayed. See: [Create an alert filter](https://docs.sekoia.com/defend/investigate/alerts/alert-details#create-an-alert-filter)
 
 **API key** An authentication token that grants programmatic access to the Sekoia platform. API keys are permissions-based (not role-based) and are used to connect external tools, run integrations, and operate playbooks. A key is only displayed once at creation and must be stored securely. See: [Manage API keys](admin/manage-api-keys.md)
 
@@ -63,7 +63,7 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 **Event** A normalized log entry ingested from one of your data sources via an intake. Events are the raw material on which detection rules operate. Sekoia normalizes events to the Elastic Common Schema (ECS) to enable technology-agnostic detection. See: [Verify event reception](defend-step2-verify-event-reception.md)
 
-**Event search filter** A filter used to narrow the events displayed in an event search. Event search filters do not change alert generation or detection rules. See: [Filter events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events#filters) and [Querying events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/querying_events).
+**Event search filter** A filter used to narrow the events displayed in an event search. Event search filters do not change alert generation or detection rules. See: [Filter events](https://docs.sekoia.com/defend/investigate/events#filters) and [Querying events](https://docs.sekoia.com/defend/investigate/querying-events).
 
 ## F
 

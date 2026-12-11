@@ -211,7 +211,7 @@ curl 'https://<PLATFORM-DOMAIN>/api/v1/communities/<COMMUNITY-UUID>/domains' \
 2. Enter your identity provider's client ID, client secret, and authorization endpoint.
 3. Select **Save**.
 
-For the full OpenID Connect configuration, see [Configure SSO with OpenID Connect](https://docs.sekoia.com/sekoia-solutions/settings/openid_connect).
+For the full OpenID Connect configuration, see [Configure SSO with OpenID Connect](https://docs.sekoia.com/settings/advanced-configuration/security-and-access/openid-connect).
 
 ## Related links
 

@@ -110,9 +110,9 @@ asset_poi
 
 ### Reduce false positives with alert filters and Elevate
 
-Use [Alert Filters](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog) to exclude known benign event patterns from alert generation while retaining the underlying telemetry for hunting and forensic investigations. Apply filters carefully, review their scope and monitor their expiration.
+Use [Alert Filters](https://docs.sekoia.com/defend/detect/rules-catalog) to exclude known benign event patterns from alert generation while retaining the underlying telemetry for hunting and forensic investigations. Apply filters carefully, review their scope and monitor their expiration.
 
-Use [Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview) to investigate alerts automatically. Elevate can:
+Use [Elevate](https://docs.sekoia.com/elevate/overview) to investigate alerts automatically. Elevate can:
 
 * assess the relevance of an alert and the likelihood of a false positive;
 * collect and correlate evidence across the available data sources;
@@ -154,8 +154,8 @@ Sekoia now collects Microsoft Entra ID and on-premises Active Directory telemetr
 * [Microsoft Entra ID Asset Connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_entra_id): Synchronize Entra ID users, groups and authentication context.
 * [Microsoft Active Directory user asset connector](https://docs.sekoia.com/integrations/assets_categories/user/microsoft_ad_user): Synchronize on-premises Active Directory user assets.
 * [Synchronize Assets with an Active Directory](synchronize-asset-with-ad.md): Merge and enrich user assets using your Active Directory data.
-* [Discover Points of Interest](https://docs.sekoia.com/sekoia-solutions/reveal/investigate-assets/points_of_interest): Investigate behavioral signals surfaced by Reveal.
-* [Asset risk scoring](https://docs.sekoia.com/sekoia-solutions/reveal/investigate-assets/asset_risk_scoring): Understand how Reveal calculates and displays asset priority.
-* [Reference: `asset_poi` and `asset_risk_scores` data sources](https://docs.sekoia.com/sekoia-solutions/defend/investigate/sol_ref_datasources): Query Points of Interest and current asset risk scores with SOL.
-* [Elevate overview](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Investigate alerts with AI-generated findings, verdicts and confidence scores.
+* [Discover Points of Interest](https://docs.sekoia.com/reveal/investigate-assets/points-of-interest): Investigate behavioral signals surfaced by Reveal.
+* [Asset risk scoring](https://docs.sekoia.com/reveal/investigate-assets/asset-risk-scoring): Understand how Reveal calculates and displays asset priority.
+* [Reference: `asset_poi` and `asset_risk_scores` data sources](https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-ref-datasources): Query Points of Interest and current asset risk scores with SOL.
+* [Elevate overview](https://docs.sekoia.com/elevate/overview): Investigate alerts with AI-generated findings, verdicts and confidence scores.
 * [Microsoft Entra ID Action Library](https://docs.sekoia.com/integrations/action_library/iam/microsoft-entra-id): Automate Entra ID enrichment, containment and remediation actions.

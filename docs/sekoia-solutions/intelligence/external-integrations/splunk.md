@@ -6,10 +6,10 @@ Sekoia is providing an application for Splunk to detect threats in your logs bas
 
 * An operational Splunk instance with administrator privileges (**Enterprise** for OnPrem or **Cloud** for the SaaS version)
 * An active Sekoia.io license with access to the CTI
-* An access to Sekoia.io User Center with the role that contains the permission to [create an API key](https://docs.sekoia.com/getting-started/manage_api_keys) (e.g. Built-in [Analyst Role](https://docs.sekoia.com/getting-started/roles_and_permissions#built-in-roles)) or create a custom role with [custom role with the equivalent CTI permissions](https://docs.sekoia.com/getting-started/roles_and_permissions#custom-roles)
+* An access to Sekoia.io User Center with the role that contains the permission to [create an API key](https://docs.sekoia.com/getting-started/admin/manage-api-keys) (e.g. Built-in [Analyst Role](https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions#built-in-roles)) or create a custom role with [custom role with the equivalent CTI permissions](https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions#custom-roles)
 
 {% hint style="info" %}
-When creating an API key, only permissions are selectable, not [built-in roles](https://docs.sekoia.com/getting-started/roles_and_permissions#built-in-roles)
+When creating an API key, only permissions are selectable, not [built-in roles](https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions#built-in-roles)
 
 Here are the selectable permissions corresponding to the `Analyst Role`:
 
@@ -54,7 +54,7 @@ The corresponding permissions selectable for the API key are listed above, in th
 **Optional**
 
 * `Sekoia API url`: the default url is https://api.sekoia.io
-* `Feed ID`: default feed is used by default. For custom feed, add the feed ID. Please find [more information on this documentation](https://docs.sekoia.com/cti/features/consume/feeds/#feeds-listing)
+* `Feed ID`: default feed is used by default. For custom feed, add the feed ID. Please find [more information on this documentation](https://docs.sekoia.com/intelligence/consume/feeds#feeds-listing)
 * `Proxy URL` - Here are 2 ways to configure a proxy:
   1. If you need the Sekoia application for Splunk to connect directly through a proxy, this field needs to be filled on the installation page (To connect, in a Web browser, type and replace `username`, `password`,`host` and `port` by their values: http://\[username:password@]host:port)
   2. If you don't want to distinguish the Sekoia application for Splunk network configuration from the configuration of your Splunk instance, the Sekoia application for Splunk takes into account the global Splunk proxy configuration provided by means of the `HTTP_PROXY` and `HTTPS_PROXY` environment variables.
@@ -106,13 +106,13 @@ Logs have to be collected in Splunk. Please consult [Splunk documentation](https
     When installing Sekoia application for Splunk, a message will be displayed requesting to configure the lookup table.
 2. Sightings will be displayed on a section ![Sekoia.io App for Splunk](../../.gitbook/assets/splunk.png)
 
-Please refer to [our documentation to search IOCs in Intelligence page](https://docs.sekoia.com/cti/features/consume/intelligence/#search-for-objects) for more information.
+Please refer to [our documentation to search IOCs in Intelligence page](https://docs.sekoia.com/intelligence/consume/intelligence#search-for-objects) for more information.
 
 ## 5. Troubleshoot
 
 ### 1. False positive
 
-Compare Sekoia IOCs valid date in [Sekoia Intelligence](https://docs.sekoia.com/cti/features/consume/intelligence/#search-bars).
+Compare Sekoia IOCs valid date in [Sekoia Intelligence](https://docs.sekoia.com/intelligence/consume/intelligence#search-bars).
 
 ### 2. Splunk issues
 
