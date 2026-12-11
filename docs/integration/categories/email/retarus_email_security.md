@@ -1,6 +1,8 @@
+---
 uuid: 46fe3905-9e38-4fb2-be09-44d31626b694
 name: Retarus Email Security
 type: intake
+---
 
 ## Overview
 
@@ -12,9 +14,9 @@ Protection solution for user and technical messaging.
 - **Supported application or feature**: Email gateway
 
 
-{!_shared_content/operations_center/integrations/generated/46fe3905-9e38-4fb2-be09-44d31626b694_sample.md!}
+{% include "../../.gitbook/includes/intakes/46fe3905-9e38-4fb2-be09-44d31626b694_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 
-{!_shared_content/operations_center/integrations/generated/46fe3905-9e38-4fb2-be09-44d31626b694.md!}
+{% include "../../.gitbook/includes/intakes/46fe3905-9e38-4fb2-be09-44d31626b694.md" %}

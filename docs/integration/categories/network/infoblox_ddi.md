@@ -1,6 +1,8 @@
+---
 uuid: 864ade96-a96d-4a0e-ab3d-b7cb7b7db618
 name: Infoblox DDI
 type: intake
+---
 
 ## Overview
 
@@ -17,7 +19,7 @@ Infoblox DNS, DHCP, and IP address management (DDI) enables customers to control
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![infoblox_ddi_architecture](/assets/integration/infoblox_ddi_architecture.png){: style="max-width:100%"}
+![infoblox_ddi_architecture](../../assets/integration/infoblox_ddi_architecture.png)
 
 ## Specification
 
@@ -41,8 +43,9 @@ Infoblox DNS, DHCP, and IP address management (DDI) enables customers to control
 - **Supported type(s) of structure**: Plain Text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -62,17 +65,17 @@ This setup guide will show you how to forward your Infoblox DDI logs to Sekoia.i
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/864ade96-a96d-4a0e-ab3d-b7cb7b7db618_sample.md!}
+{% include "../../.gitbook/includes/intakes/864ade96-a96d-4a0e-ab3d-b7cb7b7db618_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_864ade96-a96d-4a0e-ab3d-b7cb7b7db618_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_864ade96-a96d-4a0e-ab3d-b7cb7b7db618.md" %}
 
-{!_shared_content/operations_center/integrations/generated/864ade96-a96d-4a0e-ab3d-b7cb7b7db618.md!}
+{% include "../../.gitbook/includes/intakes/864ade96-a96d-4a0e-ab3d-b7cb7b7db618.md" %}
 
 ## Related articles
 

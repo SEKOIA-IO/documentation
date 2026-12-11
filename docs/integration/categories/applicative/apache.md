@@ -1,13 +1,16 @@
+---
 uuid: 6c2a44e3-a86a-4d98-97a6-d575ffcb29f7
 name: Apache HTTP Server
 type: intake
+---
 
 ## Overview
 
 The Apache HTTP Server, colloquially called Apache, is free and open-source cross-platform web server software, released under the terms of Apache License 2.0. Apache is developed and maintained by an open community of developers under the auspices of the Apache Software Foundation.
 
-!!! Info
-    Access logs from Tomcat are compatible with the existing format Apache HTTP server. Catalina logs are not supported.
+{% hint style="info" %}
+Access logs from Tomcat are compatible with the existing format Apache HTTP server. Catalina logs are not supported.
+{% endhint %}
 
 - **Vendor**: Apache Software Foundation
 - **Supported environment**: On Premise
@@ -20,11 +23,11 @@ The Apache HTTP Server, colloquially called Apache, is free and open-source cros
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![apache_http_server_architecture](/assets/integration/apache_http_server_architecture.png){: style="max-width:100%"}
+![apache_http_server_architecture](../../assets/integration/apache_http_server_architecture.png)
 
-!!! Alternative
-
-    This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% hint style="info" %}
+This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% endhint %}
 
 ## Specification
 
@@ -48,8 +51,9 @@ The Apache HTTP Server, colloquially called Apache, is free and open-source cros
 - **Supported type(s) of structure**: Common Log Format (CLF), Combined Log Format (combined)
 - **Supported verbosity level**: Notice, Error
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 - **Default Log Location**:
     - Access: `/var/log/apache2/access.log`
@@ -111,22 +115,23 @@ This setup guide will show you how to forward both your access and error logs to
         }
      ```
 
-!!! Note
-    If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% hint style="info" %}
+If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% endhint %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/6c2a44e3-a86a-4d98-97a6-d575ffcb29f7_sample.md!}
+{% include "../../.gitbook/includes/intakes/6c2a44e3-a86a-4d98-97a6-d575ffcb29f7_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_6c2a44e3-a86a-4d98-97a6-d575ffcb29f7_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_6c2a44e3-a86a-4d98-97a6-d575ffcb29f7.md" %}
 
-{!_shared_content/operations_center/integrations/generated/6c2a44e3-a86a-4d98-97a6-d575ffcb29f7.md!}
+{% include "../../.gitbook/includes/intakes/6c2a44e3-a86a-4d98-97a6-d575ffcb29f7.md" %}
 
 ## Related articles
 

@@ -5,11 +5,14 @@ This is the alternative way to collect Office365 events. It is recommended when:
 - The Management API approach is not suitable for your environment
 - You are using **China tenants** (operated by 21Vianet)
 
-!!! note "China tenants"
-    If you are using a China tenant (21Vianet), replace portal URLs as follows:
+{% hint style="info" %}
+**China tenants**
 
-    - Azure Portal: `https://portal.azure.cn`
-    - Microsoft Purview compliance portal: `https://compliance.microsoft.cn`
+If you are using a China tenant (21Vianet), replace portal URLs as follows:
+
+- Azure Portal: `https://portal.azure.cn`
+- Microsoft Purview compliance portal: `https://compliance.microsoft.cn`
+{% endhint %}
 
 ### Prerequisites
 
@@ -40,8 +43,9 @@ Navigate to: `Home > Event Hubs > company-eventhub > o365-event - Consumer group
 
 Exchange, SharePoint and General audit events are part of the **M365 Unified Audit Log**. They are **not** configured in the Azure Portal but in the **Microsoft Purview compliance portal**.
 
-!!! note
-    A single streaming configuration in Microsoft Purview covers all audit log categories (Exchange, SharePoint, Teams, OneDrive, General, etc.) at once. No separate configuration per category is required.
+{% hint style="info" %}
+A single streaming configuration in Microsoft Purview covers all audit log categories (Exchange, SharePoint, Teams, OneDrive, General, etc.) at once. No separate configuration per category is required.
+{% endhint %}
 
 1. Go to the [Microsoft Purview compliance portal](https://compliance.microsoft.com) (`https://compliance.microsoft.cn` for China tenants)
 2. Navigate to `Audit > Audit log streaming`
@@ -82,8 +86,11 @@ Exchange, SharePoint and General audit events are part of the **M365 Unified Aud
 
 4. Start the playbook and verify events flow into your [Events page](https://app.sekoia.io/operations/events)
 
-!!! note "Multiple clients"
-    For each client, create a dedicated Event Hub (or separate Event Hubs within the same namespace), a dedicated Sekoia intake, and a dedicated playbook. This ensures log isolation between tenants.
+{% hint style="info" %}
+**Multiple clients**
+
+For each client, create a dedicated Event Hub (or separate Event Hubs within the same namespace), a dedicated Sekoia intake, and a dedicated playbook. This ensures log isolation between tenants.
+{% endhint %}
 
 ## Related articles
 - [Microsoft: Stream Azure monitoring data to an event hub](https://docs.microsoft.com/en-us/azure/azure-monitor/platform/stream-monitoring-data-event-hubs)

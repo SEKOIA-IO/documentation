@@ -25,7 +25,7 @@ Asset connectors automatically synchronize your IT assets from various sources i
 - **Risk Management**: Understand your exposure by correlating vulnerabilities with active threats
 - **Compliance**: Track asset configurations and user access for compliance reporting
 
-An asset connector derives the category of a host or an account from the OCSF device type or user type it pushes. See [Map asset connector data to asset categories](/xdr/features/modules/reveal_asset_connector_category_mapping.md).
+An asset connector derives the category of a host or an account from the OCSF device type or user type it pushes. See [Map asset connector data to asset categories](https://docs.sekoia.com/sekoia-solutions/reveal/asset-connectors/reveal-asset-connector-category-mapping).
 
 ## Valuable Resources
 

@@ -44,7 +44,7 @@ Microsoft Sentinel is a cloud-native security information and event management (
 
 1. On the Azure Portal, in the search bar, go to `App registrations`
 
-![App registrations button](/assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/app_registration_button.png){: style="max-width:100%"}
+![App registrations button](../../assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/app_registration_button.png)
 
 2. Click [`+ New registration`](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade/quickStartType~/null/isMSAApp~/false)
 3. Type a name
@@ -52,21 +52,21 @@ Microsoft Sentinel is a cloud-native security information and event management (
 5. Click `Register`
 6. From the `Overview` page, copy `Application (client) ID` and `Directory (tenant) ID`
 
-![IDs](/assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/ids.png){: style="max-width:100%"}
+![IDs](../../assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/ids.png)
 
 #### Create a client secret
 
 1. Go to `Manage` > `Certificates & secrets`
 
-![Certificates and secrets](/assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/certificats_secrets.png){: style="max-width:100%"}
+![Certificates and secrets](../../assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/certificats_secrets.png)
 
 2. Click `+ New client secret`
 
-![Client secret button](/assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/button_create_new_button.png){: style="max-width:100%"}
+![Client secret button](../../assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/button_create_new_button.png)
 
 3. Type a description and select the desirated expiration period
 
-![Client secret configuration](/assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/add_client_secret.png){: style="max-width:100%"}
+![Client secret configuration](../../assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/add_client_secret.png)
 
 4. Click `Add`
 5. Copy the `Value` of the client secret
@@ -85,22 +85,23 @@ Microsoft Sentinel is a cloud-native security information and event management (
 10. Click `Review + assign`
 11. In the `Overview` part, you can find the `Subscription ID`
 
-![Subscription ID](/assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/subscription_id.png){: style="max-width:100%"}
+![Subscription ID](../../assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/subscription_id.png)
 
 
-!!! note
-    - You can find the `workspacename` on the `Overview` page under name when you create your `Microsoft Sentinel` instance.
-    - The `resourcegroup` depends on the resource group in which you placed your instance. You can also find this on the `Overview page` under `Resource Group`.
-    ![Microsoft Sentinel Overview page](/assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/microsoft_sentinel_overview.png){: style="max-width:100%"}
+{% hint style="info" %}
+- You can find the `workspacename` on the `Overview` page under name when you create your `Microsoft Sentinel` instance.
+- The `resourcegroup` depends on the resource group in which you placed your instance. You can also find this on the `Overview page` under `Resource Group`.
+![Microsoft Sentinel Overview page](../../assets/operation_center/integration_catalog/cloud_and_saas/microsoft_sentinel/microsoft_sentinel_overview.png)
+{% endhint %}
 
 ### Create the intake
 
 Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format **Microsoft Sentinel**.
 
-{!_shared_content/operations_center/integrations/generated/23d06c74-9311-4d56-b2ac-5d70c0b322fc_sample.md!}
+{% include "../../.gitbook/includes/intakes/23d06c74-9311-4d56-b2ac-5d70c0b322fc_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_23d06c74-9311-4d56-b2ac-5d70c0b322fc_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_23d06c74-9311-4d56-b2ac-5d70c0b322fc.md" %}
 
-{!_shared_content/operations_center/integrations/generated/23d06c74-9311-4d56-b2ac-5d70c0b322fc.md!}
+{% include "../../.gitbook/includes/intakes/23d06c74-9311-4d56-b2ac-5d70c0b322fc.md" %}

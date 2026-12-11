@@ -1,6 +1,8 @@
+---
 uuid: e2a716a2-82fd-4e1e-92ef-b07704446ee4
 name: Sophos EDR
 type: asset
+---
 
 ## Overview
 
@@ -17,8 +19,9 @@ This setup guide shows how to forward user assets from Sophos EDR to Sekoia.io.
 
 ### Create Sophos EDR credentials
 
-!!! Warning
-    If you have a "Partner" or "Organization" entity, you need to do the following procedure on every tenant attached to it. Please find more information in the [official documentation](https://developer.sophos.com/intro).
+{% hint style="warning" %}
+If you have a "Partner" or "Organization" entity, you need to do the following procedure on every tenant attached to it. Please find more information in the [official documentation](https://developer.sophos.com/intro).
+{% endhint %}
 
 In the Sophos Central Admin console:
 
@@ -33,11 +36,11 @@ To start getting your Sophos assets into Sekoia.io, you need to create an asset 
 
 1. Click the **Asset connectors** button to create a new connector.
 
-    ![Asset connectors button highlighted](/assets/operation_center/asset_connectors/vulnerability/common/create_asset_connector_button.png)
+    ![Asset connectors button highlighted](../../assets/operation_center/asset_connectors/vulnerability/common/create_asset_connector_button.png)
 
 2. Click the **+ New connector** button.
     
-    ![create_asset_step_2.png](/assets/operation_center/asset_connectors/vulnerability/common/create_asset_connector_1.png)
+    ![create_asset_step_2.png](../../assets/operation_center/asset_connectors/vulnerability/common/create_asset_connector_1.png)
 
 3. Choose **Sophos EDR users**, give it a name, and fill the required fields in the account field:
 
@@ -47,12 +50,12 @@ To start getting your Sophos assets into Sekoia.io, you need to create an asset 
     - **API Host**: The API host URL of your Sophos EDR instance (default: `https://api.central.sophos.com`).
     - **OAuth2 authorization URL**: The Sophos OAuth2 token endpoint (default: `https://id.sophos.com/api/v2/oauth2/token`).
 
-    ![Sophos EDR connector configuration form](/assets/operation_center/asset_connectors/user/sophos/sophos_connector.png)
+    ![Sophos EDR connector configuration form](../../assets/operation_center/asset_connectors/user/sophos/sophos_connector.png)
 
 4. Test the connection by clicking the **Test connector** button.
 
-    ![Connector test result and Create asset connector button highlighted](/assets/operation_center/asset_connectors/user/sophos/sophos_test.png)
+    ![Connector test result and Create asset connector button highlighted](../../assets/operation_center/asset_connectors/user/sophos/sophos_test.png)
 
 5. Click the **Create asset connector** button.
 
-{!_shared_content/operations_center/integrations/generated_assets_documentation/sophos_user.md!}
+{% include "../../.gitbook/includes/asset_connectors/sophos_user.md" %}

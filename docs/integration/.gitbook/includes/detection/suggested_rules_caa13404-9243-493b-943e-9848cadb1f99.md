@@ -1,0 +1,1147 @@
+### Related Built-in Rules
+
+The following Sekoia.io built-in rules match the intake **Microsoft 365 / Office 365**. This documentation is updated automatically and is based solely on the fields used by the intake which are checked against our rules. This means that some rules will be listed but might not be relevant with the intake.
+
+[SEKOIA.IO x Microsoft 365 / Office 365 on ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/#layerURL=https%3A%2F%2Fraw.githubusercontent.com%2FSEKOIA-IO%2Fdocumentation%2Fmain%2F_shared_content%2Foperations_center%2Fdetection%2Fgenerated%2Fattack_caa13404-9243-493b-943e-9848cadb1f99_do_not_edit_manually.json)
+<details>
+<summary>ACLight Discovering Privileged Accounts</summary>
+
+Detects use of ACLight tool. This tool aims to discover privileged accounts by scanning the network.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Account Added To A Security Enabled Group</summary>
+
+Detection in order to investigate who has added a specific Domain User in Domain Admins or Group Policy Creator Owners (Security event 4728)
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Account Removed From A Security Enabled Group</summary>
+
+Detection in order to investigate who has removed a specific Domain User in Domain Admins or Group Policy Creator Owners (Security event 4729)
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Active Directory Data Export Using Csvde</summary>
+
+Detects the use of Csvde, a command-line tool from Windows Server that can be used to export Active Directory data to CSV files. This export doesn't include password hashes, but can be used as a discovery tool to enumerate users, machines and group memberships.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>AdFind Usage</summary>
+
+Detects the usage of the AdFind tool. AdFind.exe is a free tool that extracts information from Active Directory.  Wizard Spider (Bazar, TrickBot, Ryuk), FIN6 and MAZE operators have used AdFind.exe to collect information about Active Directory organizational units and trust objects 
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Adexplorer Usage</summary>
+
+Detects the usage of Adexplorer, a legitimate tool from the Sysinternals suite that could be abused by attackers as it can saves snapshots of the Active Directory Database.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Advanced IP Scanner</summary>
+
+Detects the use of Advanced IP Scanner. Seems to be a popular tool for ransomware groups.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Aspnet Compiler</summary>
+
+Detects the starts of aspnet compiler.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Bloodhound and Sharphound Tools Usage</summary>
+
+Detects default process names and default command line parameters used by Bloodhound and Sharphound tools.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Burp Suite Tool Detected</summary>
+
+Burp Suite is a cybersecurity tool. When used as a proxy service, its purpose is to intercept packets and modify them to send them to the server. Burp Collaborator is a network service that Burp Suite uses to help discover many kinds of vulnerabilities (vulnerabilities scanner).
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>CVE-2017-11882 Microsoft Office Equation Editor Vulnerability</summary>
+
+Detects the exploitation of CVE-2017-11882 vulnerability. The Microsoft Office Equation Editor has no reason to do a network request or drop an executable file. This requires a sysmon configuration with file and network events.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>CVE-2020-0688 Microsoft Exchange Server Exploit</summary>
+
+Detects the exploitation of CVE-2020-0688. The POC exploit a .NET serialization vulnerability in the Exchange Control Panel (ECP) web page. The vulnerability is due to Microsoft Exchange Server not randomizing the keys on a per-installation basis resulting in them using the same validationKey and decryptionKey values. With knowledge of these, values an attacker can craft a special viewstate to use an OS command to be executed by NT_AUTHORITY\SYSTEM using .NET deserialization. To exploit this vulnerability, an attacker needs to leverage the credentials of an account it had already compromised to authenticate to OWA.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>CVE-2020-17530 Apache Struts RCE</summary>
+
+Detects the exploitation of the Apache Struts RCE vulnerability (CVE-2020-17530).
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>CVE-2021-20021 SonicWall Unauthenticated Administrator Access</summary>
+
+Detects the exploitation of SonicWall Unauthenticated Admin Access.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>CVE-2021-20023 SonicWall Arbitrary File Read</summary>
+
+Detects Arbitrary File Read, which can be used with other vulnerabilities as a mean to obtain outputs generated by attackers, or sensitive data.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>CVE-2021-22893 Pulse Connect Secure RCE Vulnerability</summary>
+
+Detects potential exploitation of the authentication by-pass vulnerability that can allow an unauthenticated user to perform remote arbitrary file execution on the Pulse Connect Secure gateway. It is highly recommended to apply the Pulse Secure mitigations and seach for indicators of compromise on affected servers if you are in doubt over the integrity of your Pulse Connect Secure product.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Certificate Authority Modification</summary>
+
+Installation of new certificate(s) in the Certificate Authority can be used to trick user when spoofing website or to add trusted destinations.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Certify Or Certipy</summary>
+
+Detects the use of certify and certipy which are two different tools used to enumerate and abuse Active Directory Certificate Services.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Cobalt Strike Default Beacons Names</summary>
+
+Detects the default names of Cobalt Strike beacons / payloads.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Computer Account Deleted</summary>
+
+Detects computer account deletion.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Covenant Default HTTP Beaconing</summary>
+
+Detects potential Covenant communications through the user-agent and specific urls
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Credential Dump Tools Related Files</summary>
+
+Detects processes or file names related to credential dumping tools and the dropped files they generate by default.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Cryptomining</summary>
+
+Detection of domain names potentially related to cryptomining activities.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>DNS Query For Iplookup</summary>
+
+Detects dns query of observables tagged as iplookup.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Detect requests to Konni C2 servers</summary>
+
+This rule detects requests to Konni C2 servers. These patterns come from an analysis done in 2022, September.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Discord Suspicious Download</summary>
+
+Discord is a messaging application. It allows users to create their own communities to share messages and attachments. Those attachments have little to no overview and can be downloaded by almost anyone, which has been abused by attackers to host malicious payloads.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Discovery Commands Correlation</summary>
+
+Detects some frequent discovery commands used by some ransomware operators.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Domain Trust Created Or Removed</summary>
+
+A trust was created or removed to a domain. An attacker could perform that in order to do lateral movement easily between domains or shutdown the ability of two domains to communicate.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Dynamic DNS Contacted</summary>
+
+Detect communication with dynamic dns domain. This kind of domain is often used by attackers. This rule can trigger false positive in non-controlled environment because dynamic dns is not always malicious.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Elevated Shell Launched By Browser</summary>
+
+Detects when openwith.exe is launched with privileges followed by a browser launching an elevated shell. Related to the CVE-2024-38014.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Enable Root Account With Dsenableroot</summary>
+
+Detects when root is enabled. Attackers can use this as a mean of persistence since root is disabled by default.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Consent Attempt to Suspicious OAuth Application</summary>
+
+Detects an attempt to authorize account access to an OAuth application commonly used in business email compromise (BEC) attacks. Investigate the source IP address: unusual countries, RDP hosts and VPN providers are likely indicators of malicious activity.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Password Compromised By Known Credential Testing Tool</summary>
+
+Detects a sign-in that has a correlation ID known to be used by malicious credential testing scripts. Note that even if the sign-in was blocked by MFA (error 50074) or device authentication (error 50097), these verifications only occur after the correct password was submitted. The account's password must still be considered compromised, and be changed.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Password Compromised Via Seamless SSO Credential Testing</summary>
+
+Detects a sign-in using the Entra ID Seamless SSO `usernamemixed` endpoint. This endpoint is rarely used legitimately, and often abused by credential testing tools. Note that even if the sign-in was blocked by MFA (error 50074) or device authentication (error 50097), these verifications only occur after the correct password was submitted. The account's password must still be considered compromised, and be changed.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Sign-In Via Known AiTM Phishing Kit (CEPHAS 2FA)</summary>
+
+Detects a sign-in attempt with known characteristics of the adversary-in-the-middle phishing kit CEPHAS 2FA.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Sign-In Via Known AiTM Phishing Kit (Gabagool)</summary>
+
+Detects a sign-in attempt with known characteristics of the adversary-in-the-middle phishing kit Gabagool. The `filter_password_spraying` exclusion corresponds to a password spraying tool which is already detected by the rule `Entra ID Password Compromised By Known Credential Testing Tool`.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Sign-In Via Known AiTM Phishing Kit (Greatness)</summary>
+
+Detects a sign-in attempt with known characteristics of the adversary-in-the-middle phishing kit Greatness.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Sign-In Via Known AiTM Phishing Kit (HoneySecurity / HoneyStorm)</summary>
+
+Detects a sign-in attempt with known characteristics of the adversary-in-the-middle phishing kit HoneySecurity / HoneyStorm.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Sign-In Via Known AiTM Phishing Kit (Mamba 2FA)</summary>
+
+Detects a sign-in attempt with known characteristics of the adversary-in-the-middle phishing kit tracked by Sekoia.io as Mamba 2FA.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Sign-In Via Known AiTM Phishing Kit (Rockstar 2FA)</summary>
+
+Detects a sign-in attempt with known characteristics of the adversary-in-the-middle phishing kit Rockstar 2FA.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Sign-In Via Known AiTM Phishing Kit (Sneaky 2FA)</summary>
+
+Detects a sign-in attempt with an impossible device shift characteristic of the adversary-in-the-middle phishing kit Sneaky 2FA.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Entra ID Sign-In Via Known AiTM Phishing Kit (Tycoon 2FA)</summary>
+
+Detects a sign-in attempt with known characteristics of the adversary-in-the-middle phishing kit Tycoon 2FA.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Exfiltration And Tunneling Tools Execution</summary>
+
+Execution of well known tools for data exfiltration and tunneling
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Exfiltration Domain</summary>
+
+Detects traffic toward a domain flagged as a possible exfiltration vector.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>HTA Infection Chains</summary>
+
+Detect the creation of a ZIP file and an HTA file as it is often used in infection chains. Furthermore it also detects the use of suspicious processes launched by explorer.exe combined with the creation of an HTA file, since it is also often used in infection chains (LNK - HTA for instance).
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>HTML Smuggling Suspicious Usage</summary>
+
+Based on several samples from different botnets, this rule aims at detecting HTML infection chain by looking for HTML created files followed by suspicious files being executed.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>HackTools Suspicious Names</summary>
+
+Quick-win rule to detect the default process names or file names of several HackTools.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>ISO LNK Infection Chain</summary>
+
+Detection of an ISO (or any other similar archive file) downloaded file, followed by a child-process of explorer, which is characteristic of an infection using an ISO containing an LNK file. For events with `host.name`.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Impacket Addcomputer</summary>
+
+Detects suspicious computer account creation based on impacket default pattern
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Kernel Module Alteration</summary>
+
+Kernel module installation can be used to configure system settings to automatically execute a program during system boot or logon to maintain persistence or gain higher-level privileges on compromised systems. The prerequisites are to enable monitoring of the finit_module, init_module, delete_module syscalls using Auditbeat.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Koadic MSHTML Command</summary>
+
+Detects Koadic payload using MSHTML module
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Mass User And Computer Account Deleted</summary>
+
+Detects when mutiple user and computer accounts are deleted in a short time.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Anti-Phishing Policy Deletion</summary>
+
+Detects when the anti-phishing policy is removed from Microsoft 365 (Office 365). By default, Microsoft 365 (Office 365) includes built-in features that help protect users from phishing attacks. This policy specifies the phishing protections to enable or disable, and the actions to apply options.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Anti-Phishing Rule Deletion</summary>
+
+Detects the deactivation of the anti-phishing rule from Microsoft 365 (Office 365). The anti-phishing rule specifies the priority and recipient filters (who the policy applies to) for an anti-phish policy.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) AtpDetection</summary>
+
+Detects when an AtpDetection (Advanced Threat Protection) event from the Office365 ThreatIntelligence service is raised. AtpDetection is a service which secures emails, attachments, and files by scanning them for threats.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) DLP Policy Removed</summary>
+
+Detects when a DLP (Data Loss Prevention) policy is removed in Microsoft 365 (Office 365). DLP policies defines which resources can be shared and with whom, preventing sensitive information from being leaked.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) MCAS Detection Velocity</summary>
+
+Detects when Microsoft Cloud App Security identifies two user activities (a single or multiple sessions) originating from geographically distant locations within a time period shorter than the time it would have taken the user to travel from the first location to the second. To use this feature, you must have an Microsoft 365 (Office 365) E5 license (https://docs.microsoft.com/en-us/defender-cloud-apps/get-started?culture=fr-fr&country=FR).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) MCAS Inbox Hiding</summary>
+
+Detects when Microsoft Cloud App Security identifies that a suspicious inbox rule was set on a user’s inbox. This may indicate that the user account is compromised, and that the mailbox is being used to distribute spam and malware in your organization. To use this feature, you must have an Microsoft 365 (Office 365) E5 license (https://docs.microsoft.com/en-us/defender-cloud-apps/get-started?culture=fr-fr&country=FR).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) MCAS New Country</summary>
+
+Detects when Microsoft Cloud App Security identifies a sign-in from a country where it has never connected. To use this feature, you must have an Microsoft 365 (Office 365) E5 license (https://docs.microsoft.com/en-us/defender-cloud-apps/get-started?culture=fr-fr&country=FR).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) MCAS Repeated Delete</summary>
+
+Detects when Microsoft Cloud App Security identifies that a user has deleted an unusually large volume of files. To use this feature, you must have an Microsoft 365 (Office 365) E5 license (https://docs.microsoft.com/en-us/defender-cloud-apps/get-started?culture=fr-fr&country=FR).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) MCAS Repeated Failed Login</summary>
+
+Detects when Microsoft Cloud App Security identifies a large number of failed login attempts which may indicate a brute-force attempt. To use this feature, you must have an Microsoft 365 (Office 365) E5 license (https://docs.microsoft.com/en-us/defender-cloud-apps/get-started?culture=fr-fr&country=FR).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) MCAS Risky IP</summary>
+
+Detects when Microsoft Cloud App Security identifies sign-ins from a risky IP address, for example, using an anonymous browser or VPN. To use this feature, you must have an Microsoft 365 (Office 365) E5 license (https://docs.microsoft.com/en-us/defender-cloud-apps/get-started?culture=fr-fr&country=FR).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) MailBoxAuditBypassAssociation Option Implementation</summary>
+
+Detects the implementation of a MailBoxAuditBypassAssociation option in Microsoft 365 (Office 365). This option is used when you configure a user or computer account to bypass mailbox audit logging, access or actions taken by the user or computer account to any mailbox isn't logged.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Malware Filter Policy Removed</summary>
+
+Detects when a malware policy has been deleted in Microsoft 365 (Office 365). A malware filter policy is used to alert administrators that an internal user sent a message that contained malware.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Malware Filter Rule Deletion</summary>
+
+Detects when a malware filter rule has been deleted in Microsoft 365 (Office 365). The malware filter rule specifies the priority and recipient filters (who the policy applies to) for a malware filter policy.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Malware Uploaded On OneDrive</summary>
+
+Detects when Microsoft 365 (Office 365) identifies a malicious file uploaded to OneDrive. Attackers can use this method to propagate through the network.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Malware Uploaded On SharePoint</summary>
+
+Detects when Microsoft 365 (Office 365) identifies a malicious file uploaded to SharePoint. Attackers can use this method to propagate through the network.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Mass Download By A Single User</summary>
+
+Identifies when Microsoft Cloud App Security reports that a single user performs more than 50 downloads within 1 minute.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Potential Ransomware Activity Detected</summary>
+
+Detects when Microsoft Cloud App Security reports that a user has uploaded files to the cloud that might be infected with ransomware.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Safe Attachment Rule Disabled</summary>
+
+Detects when the safe attachment rule has been deleted in Microsoft 365 (Office 365). Safe Attachments is a feature in Microsoft Defender for Microsoft 365 (Office 365) that opens email attachments in a special hypervisor environment to detect malicious activity.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Safelinks Disabled</summary>
+
+Detects when a safelink rule has been deleted in Microsoft 365 (Office 365). Safe Links is a feature in Defender for Microsoft 365 (Office 365) that provides URL scanning and rewriting of inbound email messages in mail flow, and time-of-click verification of URLs and links in email messages and other locations.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 (Office 365) Unusual Volume Of File Deletion</summary>
+
+Detects when Microsoft Cloud App Security identifies that a user has deleted an unusually large volume of files.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 Authenticated Activity From Tor IP Address</summary>
+
+Detects authenticated Microsoft 365 activity from an IP address associated with Tor.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Microsoft 365 Device Code Authentication</summary>
+
+Authentication via a device code is designed for use with input constrained devices. This method can however be abused, particularly in social engineering attacks. Whitelisting based on the organisation's practices is likely required to make this rule useful (e.g. excluding the public IP ranges of the organisation, excluding authentications attempt from managed devices, etc.). Note: if you collect Entra ID SignInLogs, the rule "Microsoft Entra ID (Azure AD) Device Code Authentication" is a better equivalent to this rule.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 Email Forwarding To Consumer Email Address</summary>
+
+An email forwarding rule was created, that automatically forwards incoming emails to an address outside of the organization (most common consumer email services).
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft 365 Email Forwarding To Email Address With Rare TLD</summary>
+
+An email forwarding rule was created, that automatically forwards incoming emails to an address outside of the organization (less common top-level domain).
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft 365 Email Forwarding To Privacy Email Address</summary>
+
+An email forwarding rule was created, that automatically forwards incoming emails to an address outside of the organization (most common privacy email services).
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Microsoft 365 Security and Compliance Center High Severity Alert</summary>
+
+A security or compliance-related alert of high severity was raised, based on the policies of the tenant. This rule can be very noisy depending on the configuration of the tenant. Alert filters are likely required. In addition, most alerts don't include any context, and are only useful if the analysts have access to the Microsoft portals to investigate.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 Security and Compliance Center Medium Severity Alert</summary>
+
+A security or compliance-related alert of medium severity was raised, based on the policies of the tenant. This rule can be very noisy depending on the configuration of the tenant. Alert filters are likely required. In addition, most alerts don't include any context, and are only useful if the analysts have access to the Microsoft portals to investigate.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft 365 Sign-in With No User Agent</summary>
+
+Detects a sign-in without any User-Agent header. This may indicate that the sign-in originated from an adversary-in-the-middle phishing page or a password spraying tool. Sign-ins happening through a regular web browser always have a User-Agent header. Investigate the source IP address. If it is unknown, assume that the account's password is compromised.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Microsoft 365 Suspicious Inbox Rule</summary>
+
+Business Email Compromise threat actors often create inbox rules to forward, hide, or delete emails containing sensitive information. This rule detects common caracteristics of malicious inbox rules.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Microsoft Defender for Office 365 High Severity AIR Alert</summary>
+
+Microsoft Defender for Office 365 includes the capability to run Automated investigation and response (AIR) actions. This rule detects when a High severity alert triggers an automated investigation, such as when a potentially malicious URL click was detected, or when a user is restricted from sending email.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft Defender for Office 365 Low Severity AIR Alert Handled Automatically</summary>
+
+Microsoft Defender for Office 365 includes the capability to run Automated investigation and response (AIR) actions. This rule detects when a Low or Informational severity alert triggered an automated investigation, and remediation was conducted automatically. Low and Informational alerts include when an email is reported by a user, or when a malicious email is removed after delivery.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft Defender for Office 365 Low Severity AIR Alert Requires Action</summary>
+
+Microsoft Defender for Office 365 includes the capability to run Automated investigation and response (AIR) actions. This rule detects when a Low or Informational severity alert triggered an automated investigation, and remediation actions need to be approved or conducted. Low and Informational alerts include when an email is reported by a user, or when a malicious email is removed after delivery.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft Defender for Office 365 Medium Severity AIR Alert</summary>
+
+Microsoft Defender for Office 365 includes the capability to run Automated investigation and response (AIR) actions. This rule detects when a Medium severity alert triggers an automated investigation, such as when suspicious email sending patterns are detected from an account.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft Entra ID (Azure AD) Domain Trust Modification</summary>
+
+Adversaries may add new domain trusts or modify the properties of existing domain trusts to evade defenses and/or elevate privileges. Confirm the added or modified target domain/URL is legitimate administrator behavior.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Microsoft Exchange Server Creating Unusual Files</summary>
+
+Look for Microsoft Exchange Server’s Unified Messaging service creating non-standard content on disk, which could indicate web shells or other malicious content, suggesting exploitation of CVE-2021-26858 vulnerability
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Multiple Authentication On Microsoft 365 (Office 365) Portal From Two IP Addresses</summary>
+
+Detection of login events from two IP addresses within 3mn, as it could happen if someone got phished with a tool like Evilginx2.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Network Scanning and Discovery</summary>
+
+Tools and command lines used for network discovery from current system
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Network Sniffing</summary>
+
+List of common tools used for network packages sniffing
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Network Sniffing Windows</summary>
+
+Network sniffing refers to using the network interface on a system to monitor or capture information sent over a wired or wireless connection. An adversary may place a network interface into promiscuous mode to passively access data in transit over the network, or use span ports to capture a larger amount of data.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Nimbo-C2 User Agent</summary>
+
+Nimbo-C2 Uses an unusual User-Agent format in its implants.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>NlTest Usage</summary>
+
+Detects attempts to gather information on domain trust relationships that may be used to identify lateral movement opportunities. These command lines were observed in numerous attacks, but also sometimes from legitimate administrators for debugging purposes. The rule does not cover very basics commands but rather the ones that are interesting for attackers to gather information on a domain.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Password Change On Directory Service Restore Mode (DSRM) Account</summary>
+
+The Directory Service Restore Mode (DSRM) account is a local administrator account on Domain Controllers. Attackers may change the password to gain persistence.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>PasswordDump SecurityXploded Tool</summary>
+
+Detects the execution of the PasswordDump SecurityXploded Tool
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Possible Malicious File Double Extension</summary>
+
+Detects request to potential malicious file with double extension
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Possible Replay Attack</summary>
+
+This event can be a sign of Kerberos replay attack or, among other things, network device configuration or routing problems.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Potential Bazar Loader User-Agents</summary>
+
+Detects potential Bazar loader communications through the user-agent
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Potential Lemon Duck User-Agent</summary>
+
+Detects LemonDuck user agent. The format used two sets of alphabetical characters separated by dashes, for example "User-Agent: Lemon-Duck-[A-Z]-[A-Z]".
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>ProxyShell Microsoft Exchange Suspicious Paths</summary>
+
+Detects suspicious calls to Microsoft Exchange resources, in locations related to webshells observed in campaigns using this vulnerability.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>PsExec Process</summary>
+
+Detects PsExec execution, command line which contains pstools or installation of the PsExec service. PsExec is a SysInternals which can be used to execute a program on another computer. The tool is as much used by attackers as by administrators. 
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>RDP Configuration File From Mail Process</summary>
+
+Detects RDP configuration file being created or executed by a Mail-related process like Outlook. RDP configuration file will allow, when opened, an user to connect to the configured server easily. Attackers use this to trick victims in order to get a shared drive and potentially retrieve the data from that drive, but also drop a malicious file on the drive to establish persistence. Using RDP can also expose the victim's credential and clipboard data on some cases.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>RDP Session Discovery</summary>
+
+Detects use of RDP session discovery via qwinsta or quser. Used by some threat actors to know if someone is working via RDP on a server.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>RTLO Character</summary>
+
+Detects RTLO (Right-To-Left character) in file and process names.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Raccoon Stealer 2.0 Legitimate Third-Party DLL Download URL</summary>
+
+Detects Raccoon Stealer 2.0 malware downloading legitimate third-party DLLs from its C2 server. These legitimate DLLs are used by the information stealer to collect data on the compromised hosts.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Remote Access Tool Domain</summary>
+
+Detects traffic toward a domain flagged as a Remote Administration Tool (RAT).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Remote Monitoring and Management Software - AnyDesk</summary>
+
+Detect artifacts related to the installation or execution of the Remote Monitoring and Management tool AnyDesk.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Remote Monitoring and Management Software - Atera</summary>
+
+Detect artifacts related to the installation or execution of the Remote Monitoring and Management tool Atera.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>SEKOIA.IO Intelligence Feed</summary>
+
+Detect threats based on indicators of compromise (IOCs) collected by SEKOIA's Threat and Detection Research team.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Sekoia.io EICAR Detection</summary>
+
+Detects observables in Sekoia.io CTI tagged as EICAR, which are fake samples meant to test detection.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Sigma Intelligence Arcane Stealer HTTP Communication</summary>
+
+Detects potential Arcane Stealer communications through the User-Agent.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Sign-In Via Known AiTM Phishing Kit</summary>
+
+Detects a sign-in attempt from an IP address belonging to a known adversary-in-the-middle phishing kit.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>SolarWinds Suspicious File Creation</summary>
+
+Detects SolarWinds process creating a file with a suspicious extension. The process solarwinds.businesslayerhost.exe created an unexpected file whose extension is ".exe", ".ps1", ".jpg", ".png" or ".dll".
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious Double Extension</summary>
+
+Detects suspicious use of an .exe extension after a non-executable file extension like .pdf.exe, a set of spaces or underlines to cloak the executable file in spearphishing campaigns
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious Download Links From Legitimate Services</summary>
+
+Detects users clicking on Google docs links to download suspicious files. This technique was used a lot by Bazar Loader in the past.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious Email Attachment Received</summary>
+
+Detects email containing a suspicious file as an attachment, based on its extension.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious File Name</summary>
+
+Detects suspicious file name possibly linked to malicious tool.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious PROCEXP152.sys File Created In Tmp</summary>
+
+Detects the creation of the PROCEXP152.sys file in the application-data local temporary folder. This driver is used by Sysinternals Process Explorer but also by KDU (https://github.com/hfiref0x/KDU) or Ghost-In-The-Logs (https://github.com/bats3c/Ghost-In-The-Logs), which uses KDU. Note - Clever attackers may easily bypass this detection by just renaming the driver filename. Therefore just Medium-level and don't rely on it.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious TOR Gateway</summary>
+
+Detects suspicious TOR gateways. Gateways are often used by the victim to pay and decrypt the encrypted files without installing TOR. Tor intercepts the network traffic from one or more apps on user’s computer, usually the user web browser, and shuffles it through a number of randomly-chosen computers before passing it on to its destination. This disguises user location, and makes it harder for servers to pick him/her out on repeat visits, or to tie together separate visits to different sites, this making tracking and surveillance more difficult. Before a network packet starts its journey, user’s computer chooses a random list of relays and repeatedly encrypts the data in multiple layers, like an onion. Each relay knows only enough to strip off the outermost layer of encryption, before passing what’s left on to the next relay in the list.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious URI Used In A Lazarus Campaign</summary>
+
+Detects suspicious requests to a specific URI, usually on an .asp page. The website is often compromised.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>System Info Discovery</summary>
+
+System info discovery, attempt to detects basic command use to fingerprint a host.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>TOR Usage Generic Rule</summary>
+
+Detects TOR usage globally, whether the IP is a destination or source. TOR is short for The Onion Router, and it gets its name from how it works. TOR intercepts the network traffic from one or more apps on user’s computer, usually the user web browser, and shuffles it through a number of randomly-chosen computers before passing it on to its destination. This disguises user location, and makes it harder for servers to pick him/her out on repeat visits, or to tie together separate visits to different sites, this making tracking and surveillance more difficult. Before a network packet starts its journey, user’s computer chooses a random list of relays and repeatedly encrypts the data in multiple layers, like an onion. Each relay knows only enough to strip off the outermost layer of encryption, before passing what’s left on to the next relay in the list.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>TrevorC2 HTTP Communication</summary>
+
+Detects TrevorC2 HTTP communication based on the HTTP request URI and the user-agent. 
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>User Account Created</summary>
+
+Detects user creation on windows servers, which shouldn't happen in an Active Directory environment. Apply this on your windows server logs and not on your DC logs. One default account `defaultuser0` is excluded as only used during Windows set-up. This detection use Security Event ID 4720. 
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>User Account Deleted</summary>
+
+Detects local user deletion
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>WCE wceaux.dll Creation</summary>
+
+Detects wceaux.dll creation while Windows Credentials Editor (WCE) is executed.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>ZIP LNK Infection Chain</summary>
+
+Detection of an ZIP download followed by a child-process of explorer, followed by multiple Windows processes.This is widely used as an infection chain mechanism.
+
+- **Effort:** advanced
+
+</details>

@@ -1,12 +1,15 @@
+---
 uuid: 8461aabe-6eba-4044-ad7f-a0c39a2b2279
 name: Office 365 Message Trace (deprecated)
 type: intake
+---
 
 ## Overview
 
-!!! Warning
-    This integration is deprecated in favor of [Office 365 Message Trace (Graph API)](message_trace_graph_api.md) and will be removed next.
-    The legacy Office 365 Message Trace Reporting service, used by this integration, will be deprecated on April 8, 2026 by Microsoft (see [announcement](https://techcommunity.microsoft.com/blog/exchange/announcing-general-availability-ga-of-the-new-message-trace-in-exchange-online/4420243))
+{% hint style="warning" %}
+This integration is deprecated in favor of [Office 365 Message Trace (Graph API)](message_trace_graph_api.md) and will be removed next.
+The legacy Office 365 Message Trace Reporting service, used by this integration, will be deprecated on April 8, 2026 by Microsoft (see [announcement](https://techcommunity.microsoft.com/blog/exchange/announcing-general-availability-ga-of-the-new-message-trace-in-exchange-online/4420243))
+{% endhint %}
 
 - **Vendor**: Microsoft
 - **Supported environment**: Cloud
@@ -25,7 +28,7 @@ According to [docs.microsoft.com](https://docs.microsoft.com/en-us/microsoft-365
 - Microsoft Defender for Office 365 plan 1 and plan 2
 - Microsoft 365 Defender
 
-In Sekoia.io XDR, [create a new intake key](/xdr/features/collect/intakes.md#create-an-intake-from-our-integrations-catalog) using the "Message Trace" format.
+In Sekoia.io XDR, [create a new intake key](https://docs.sekoia.com/sekoia-solutions/defend/collect/intakes#create-an-intake-from-our-integrations-catalog) using the "Message Trace" format.
 
 ## Configure OAuth
 
@@ -59,22 +62,22 @@ Add required permission:
 Add required role:
 
 1. From the `Microsoft Entra ID (Azure AD) ` page
-![Microsoft Entra ID home page](/assets/operation_center/integration_catalog/email/office365_message_trace/home_page.png){: style="max-width:100%"}
+![Microsoft Entra ID home page](../../assets/operation_center/integration_catalog/email/office365_message_trace/home_page.png)
 
 2. Open `Roles and administrators`
-![Roles button](/assets/operation_center/integration_catalog/email/office365_message_trace/role_button.png){: style="max-width:50%"}
+![Roles button](../../assets/operation_center/integration_catalog/email/office365_message_trace/role_button.png)
 
 3. Search and open `Global Reader`
-![App registrations button](/assets/operation_center/integration_catalog/email/office365_message_trace/role_and_admin_page.png){: style="max-width:100%"}
+![App registrations button](../../assets/operation_center/integration_catalog/email/office365_message_trace/role_and_admin_page.png)
 
 4. Use the `+ Add assignments` to add this role to your application
-![App registrations button](/assets/operation_center/integration_catalog/email/office365_message_trace/global_reader_page.png){: style="max-width:100%"}
+![App registrations button](../../assets/operation_center/integration_catalog/email/office365_message_trace/global_reader_page.png)
 
 5. Open `No member select` to select your application
-![App registrations button](/assets/operation_center/integration_catalog/email/office365_message_trace/add_assignments.png){: style="max-width:100%"}
+![App registrations button](../../assets/operation_center/integration_catalog/email/office365_message_trace/add_assignments.png)
 
 6. Search for your application by name
-![App registrations button](/assets/operation_center/integration_catalog/email/office365_message_trace/select_app.png){: style="max-width:100%"}
+![App registrations button](../../assets/operation_center/integration_catalog/email/office365_message_trace/select_app.png)
 
 7. click on `Next` and add a `Comment`
 
@@ -152,10 +155,10 @@ Configure the trigger `start_time` parameter to pull events from X hours ago if 
 
 If your user cannot access the MessageTrace API, please visit the [Azure Sign-in Logs dashboard](https://portal.azure.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/SignIns) and use the `Add filters` button to filter on the username. You can then choose an authentication event to learn about the issue and use the `Launch the Sign-in Diagnostic.` button to go further.
 
-{!_shared_content/operations_center/integrations/generated/8461aabe-6eba-4044-ad7f-a0c39a2b2279_sample.md!}
+{% include "../../.gitbook/includes/intakes/8461aabe-6eba-4044-ad7f-a0c39a2b2279_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_8461aabe-6eba-4044-ad7f-a0c39a2b2279_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/8461aabe-6eba-4044-ad7f-a0c39a2b2279.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_8461aabe-6eba-4044-ad7f-a0c39a2b2279.md" %}
+{% include "../../.gitbook/includes/intakes/8461aabe-6eba-4044-ad7f-a0c39a2b2279.md" %}

@@ -1,8 +1,10 @@
+---
 uuid: b99bf94b-08b3-4717-b880-6020fb67b5c1
 name: Nozomi Devices
 type: asset
+---
 
-_**[Reveal module](/xdr/features/modules/reveal_index.md)**  — This feature requires the Reveal add-on module._
+_**[Reveal module](https://docs.sekoia.com/sekoia-solutions/reveal/overview)**  — This feature requires the Reveal add-on module._
 
 ## Overview
 
@@ -31,9 +33,10 @@ To connect Nozomi Networks to Sekoia.io, you need an Open API key in the Guardia
 
 4. Click **Generate**, then copy the **Key name** and the **Key token** to a safe place. You will use both in Sekoia.io.
 
-!!! warning
-    - The key token is displayed only once upon creation. Store it securely; if lost, you will need to generate a new key.
-    - If you restrict the allowed IP addresses of the key, make sure the Sekoia.io outbound IP addresses are allowed.
+{% hint style="warning" %}
+- The key token is displayed only once upon creation. Store it securely; if lost, you will need to generate a new key.
+- If you restrict the allowed IP addresses of the key, make sure the Sekoia.io outbound IP addresses are allowed.
+{% endhint %}
 
 More details are available in the Nozomi Networks documentation: [Open API keys](https://technicaldocs.nozominetworks.com/).
 
@@ -43,11 +46,11 @@ To start getting your Nozomi Networks assets into Sekoia.io, you need to create 
 
 1. Click the **Asset connectors** button to create a new connector.
 
-    ![Asset connectors button highlighted](/assets/operation_center/asset_connectors/device/common/create_asset_connector_button.png)
+    ![Asset connectors button highlighted](../../assets/operation_center/asset_connectors/device/common/create_asset_connector_button.png)
 
 2. Click the **+ New connector** button.
 
-    ![New connector button highlighted](/assets/operation_center/asset_connectors/device/common/create_asset_connector_1.png)
+    ![New connector button highlighted](../../assets/operation_center/asset_connectors/device/common/create_asset_connector_1.png)
 
 3. Choose **Nozomi Devices**, give it a name, and fill the required fields:
 
@@ -59,9 +62,9 @@ To start getting your Nozomi Networks assets into Sekoia.io, you need to create 
 
 5. Click the **Create asset connector** button.
 
-{!_shared_content/operations_center/integrations/generated_assets_documentation/nozomi_device.md!}
+{% include "../../.gitbook/includes/asset_connectors/nozomi_device.md" %}
 
 ## Related articles
 
 - [Nozomi Networks technical documentation](https://technicaldocs.nozominetworks.com/)
-- [Nozomi Vantage intake](/integration/categories/network_security/nozomi_vantage.md)
+- [Nozomi Vantage intake](../../categories/network_security/nozomi_vantage.md)

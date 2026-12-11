@@ -1,6 +1,8 @@
+---
 uuid: 9044ba46-2b5d-4ebd-878a-51d62e84c8df
 name: ISC DHCP
 type: intake
+---
 
 ## Overview
 
@@ -16,9 +18,9 @@ ISC DHCP offers a complete open-source solution for implementing DHCP servers.
 
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 
-!!! Alternative
-
-    This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% hint style="info" %}
+This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% endhint %}
 
 ## Specification
 
@@ -43,8 +45,9 @@ ISC DHCP offers a complete open-source solution for implementing DHCP servers.
 - **Supported type(s) of structure**: syslog
 - **Supported verbosity level**: Emergency / Alert / Critical / Error / Warning / Notice / Informational / Debug
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -64,17 +67,17 @@ This setup guide will show you how to forward your ISC DHCP logs to Sekoia.io by
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 ## Detection section
 
-{!_shared_content/operations_center/integrations/generated/9044ba46-2b5d-4ebd-878a-51d62e84c8df.md!}
+{% include "../../.gitbook/includes/intakes/9044ba46-2b5d-4ebd-878a-51d62e84c8df.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_9044ba46-2b5d-4ebd-878a-51d62e84c8df_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_9044ba46-2b5d-4ebd-878a-51d62e84c8df.md" %}
 
 ## Related articles
 

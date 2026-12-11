@@ -6,9 +6,12 @@ type: intake
 
 ## Nutanix (Prism) [BETA]
 
-!!! warning "Beta"
-	This integration is currently in beta. Features, field names and suggested rules may change.
-	Validate parsing and detection rules before deploying to production.
+{% hint style="warning" %}
+**Beta**
+
+This integration is currently in beta. Features, field names and suggested rules may change.
+Validate parsing and detection rules before deploying to production.
+{% endhint %}
 
 This page explains how to collect Nutanix logs (Prism Central / Prism Element) and forward them to Sekoia.io using Syslog (recommended), API, or object storage exports.
 
@@ -69,18 +72,20 @@ Go to the intake page and create a new intake using the Nutanix format on Sekoia
 
 ### Configure a forwarder
 
-Use the [Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) to collect syslog events from multiple sources and forward them to their corresponding Sekoia intakes. The forwarder maps each listening port to an intake key, so each source normally requires a dedicated port.
+Use the [Sekoia.io Forwarder](../../ingestion_methods/syslog/sekoiaio_forwarder.md) to collect syslog events from multiple sources and forward them to their corresponding Sekoia intakes. The forwarder maps each listening port to an intake key, so each source normally requires a dedicated port.
 
-!!! warning "Use the supported forwarder"
+{% hint style="warning" %}
+**Use the supported forwarder**
 
-    The Sekoia.io Forwarder is the officially supported method for collecting syslog events with Sekoia. Other syslog services are documented for reference purposes and are not officially supported.
+The Sekoia.io Forwarder is the officially supported method for collecting syslog events with Sekoia. Other syslog services are documented for reference purposes and are not officially supported.
+{% endhint %}
 
-{!_shared_content/operations_center/integrations/generated/4b84d5b6-dee1-460a-8595-e9cfaeebf045_sample.md!}
+{% include "../../.gitbook/includes/intakes/4b84d5b6-dee1-460a-8595-e9cfaeebf045_sample.md" %}
 
 {!_shared_content/operations_center/integrations/generated/nutanix_sample.md!}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_4b84d5b6-dee1-460a-8595-e9cfaeebf045_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_4b84d5b6-dee1-460a-8595-e9cfaeebf045.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 

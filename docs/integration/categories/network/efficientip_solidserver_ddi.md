@@ -1,6 +1,8 @@
+---
 uuid: f95fea50-533c-4897-9272-2f8361e63644
 name: EfficientIP SOLIDServer DDI
 type: intake
+---
 
 ## Overview
 
@@ -37,22 +39,22 @@ An internal syslog concentrator is required to collect and forward events to Sek
 1. Log in SOLIDServer console
 2. On the left panel, click `Administration`
 
-    ![Adminstation](/assets/integration/network/efficientip_solidserver/01 - administration.png)
+    ![Adminstation](../../assets/integration/network/efficientip_solidserver/01%20-%20administration.png)
 
 3. In the `monitoring` section, click `Configuration`
 
-    ![Configuration](/assets/integration/network/efficientip_solidserver/02 - configuration.png)
+    ![Configuration](../../assets/integration/network/efficientip_solidserver/02%20-%20configuration.png)
 
 4. In the menu, click `+ Add`
 
-    ![syslog](/assets/integration/network/efficientip_solidserver/03 - syslog.png)
+    ![syslog](../../assets/integration/network/efficientip_solidserver/03%20-%20syslog.png)
 
 5. In the `Services` drop-dwon, select the following services:
 	- `dns`
 
 6. In the `Target server`, fill the ip address and the port of the log concentrator.
 
-    ![target](/assets/integration/network/efficientip_solidserver/04 - target.png)
+    ![target](../../assets/integration/network/efficientip_solidserver/04%20-%20target.png)
 
 7. Click `OK`
 
@@ -64,12 +66,12 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 ## Forward logs to Sekoia.io
 
-Please consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/f95fea50-533c-4897-9272-2f8361e63644_sample.md!}
+{% include "../../.gitbook/includes/intakes/f95fea50-533c-4897-9272-2f8361e63644_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_f95fea50-533c-4897-9272-2f8361e63644_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/f95fea50-533c-4897-9272-2f8361e63644.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_f95fea50-533c-4897-9272-2f8361e63644.md" %}
+{% include "../../.gitbook/includes/intakes/f95fea50-533c-4897-9272-2f8361e63644.md" %}

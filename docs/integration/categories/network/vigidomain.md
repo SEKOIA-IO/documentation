@@ -1,6 +1,8 @@
+---
 uuid: fd96d670-553f-4ca8-abc6-3fa2d790a1f2
 name: Vigidomain
 type: intake
+---
 
 ## Overview
  

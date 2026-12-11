@@ -18,11 +18,11 @@ Microsoft Internet Information Services (IIS) is a web server software for Windo
 
 This guide explains how to forward Microsoft IIS logs to Sekoia.io using NXLog and a syslog transport channel.
 
-!!! warning
+{% hint style="warning" %}
+To avoid time offset issues when events are parsed by Sekoia.io, configure your server timezone to **UTC**.
 
-    To avoid time offset issues when events are parsed by Sekoia.io, configure your server timezone to **UTC**.
-
-    For more information, see the [Sekoia.io timezone requirements](https://docs.sekoia.com/xdr/FAQ/datetime/) documentation.
+For more information, see the [Sekoia.io timezone requirements](https://docs.sekoia.com/xdr/FAQ/datetime/) documentation.
+{% endhint %}
 
 ### Create an intake
 
@@ -38,11 +38,11 @@ This guide explains how to forward Microsoft IIS logs to Sekoia.io using NXLog a
 
 3. Open the **Logging** section.
 
-![IIS logging configuration](/assets/integration/application/microsoft-iis/screenshot11.png)
+![IIS logging configuration](../../assets/integration/application/microsoft-iis/screenshot11.png)
 
 4. Select the **IIS** log format and set the encoding to **UTF-8**.
 
-![IIS log format and encoding](/assets/integration/application/microsoft-iis/screenshot12.png)
+![IIS log format and encoding](../../assets/integration/application/microsoft-iis/screenshot12.png)
 
 ## Forward logs with NXLog
 
@@ -66,9 +66,9 @@ This section explains how to configure NXLog to forward IIS logs directly to a S
 
 4. Update the configuration file with your intake key.
 
-!!! note
-
-    Replace `YOUR_INTAKE_KEY` with the intake key created for Microsoft IIS.
+{% hint style="info" %}
+Replace `YOUR_INTAKE_KEY` with the intake key created for Microsoft IIS.
+{% endhint %}
 
 ```text
 ## This is a sample configuration file.
@@ -143,7 +143,7 @@ After restarting NXLog, the service can establish a secure connection with the S
 
 ## Forward logs through a syslog service
 
-Use this configuration when NXLog sends IIS logs to an intermediate syslog service, such as the [Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md).
+Use this configuration when NXLog sends IIS logs to an intermediate syslog service, such as the [Sekoia.io Forwarder](../../ingestion_methods/syslog/sekoiaio_forwarder.md).
 
 ### Configure NXLog
 
@@ -199,21 +199,21 @@ LogFile %ROOT%\data\nxlog.log
 </Route>
 ```
 
-!!! info
+{% hint style="info" %}
+Replace `SYSLOG_SERVICE_HOST` with the hostname or IP address of your syslog service.
+{% endhint %}
 
-    Replace `SYSLOG_SERVICE_HOST` with the hostname or IP address of your syslog service.
-
-!!! warning
-
-    Keep `OutputType Syslog_TLS` when using the TCP configuration shown above. Remove it only if you change the output module to UDP with `om_udp`.
+{% hint style="warning" %}
+Keep `OutputType Syslog_TLS` when using the TCP configuration shown above. Remove it only if you change the output module to UDP with `om_udp`.
+{% endhint %}
 
 For more information, see the [NXLog syslog documentation](https://docs.nxlog.co/refman/current/xm/syslog.html).
 
-!!! note
+{% hint style="info" %}
+The `iso8859-1` character encoding supports only 256 characters. It does not include some French characters, such as `é`, `è`, `ê`, and `ë`.
 
-    The `iso8859-1` character encoding supports only 256 characters. It does not include some French characters, such as `é`, `è`, `ê`, and `ë`.
-
-    To process these characters correctly, use the [Sekoia.io agent](https://docs.sekoia.com/integration/integrations/endpoint/sekoiaio/), which is designed to provide secure and accurate endpoint event collection.
+To process these characters correctly, use the [Sekoia.io agent](https://docs.sekoia.com/integration/integrations/endpoint/sekoiaio/), which is designed to provide secure and accurate endpoint event collection.
+{% endhint %}
 
 5. Restart the NXLog service:
 
@@ -223,21 +223,21 @@ Restart-Service nxlog
 
 ### Configure the syslog service to forward events to Sekoia.io
 
-Use the [Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) to collect syslog events from NXLog and forward them to the corresponding Sekoia.io intake.
+Use the [Sekoia.io Forwarder](../../ingestion_methods/syslog/sekoiaio_forwarder.md) to collect syslog events from NXLog and forward them to the corresponding Sekoia.io intake.
 
 The Forwarder maps each listening port to an intake key. Configure a dedicated listening port for the Microsoft IIS intake.
 
-For third-party syslog services, see [Third-party syslog services](/integration/ingestion_methods/syslog/syslog_service.md).
+For third-party syslog services, see [Third-party syslog services](../../ingestion_methods/syslog/syslog_service.md).
 
-!!! note
+{% hint style="info" %}
+The Sekoia.io Forwarder is the recommended option for this setup. You can also use another syslog service if you prefer to manage and maintain your own forwarding infrastructure.
+{% endhint %}
 
-    The Sekoia.io Forwarder is the recommended option for this setup. You can also use another syslog service if you prefer to manage and maintain your own forwarding infrastructure.
+{% include "../../.gitbook/includes/intakes/63974ce1-2f0a-44f7-a4cf-3e64787c1c39_sample.md" %}
 
-{!_shared_content/operations_center/integrations/generated/63974ce1-2f0a-44f7-a4cf-3e64787c1c39_sample.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_63974ce1-2f0a-44f7-a4cf-3e64787c1c39.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_63974ce1-2f0a-44f7-a4cf-3e64787c1c39_do_not_edit_manually.md!}
-
-{!_shared_content/operations_center/integrations/generated/63974ce1-2f0a-44f7-a4cf-3e64787c1c39.md!}
+{% include "../../.gitbook/includes/intakes/63974ce1-2f0a-44f7-a4cf-3e64787c1c39.md" %}
 

@@ -1,6 +1,8 @@
+---
 uuid: 80b8382e-0667-4469-bbc9-74be1e0ca1c1
 name: Microsoft Always On VPN
 type: intake
+---
 
 ## Overview
 - **Vendor**:
@@ -73,19 +75,19 @@ Restart the NXLog service through the Services tool as Administrator or use Powe
 
 ### Forward logs to Sekoia.io
 
-Please consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 ### Enjoy your events
 Go to the [events page](https://app.sekoia.io/operations/events) to watch your incoming events.
 
 
-{!_shared_content/operations_center/integrations/generated/80b8382e-0667-4469-bbc9-74be1e0ca1c1_sample.md!}
+{% include "../../.gitbook/includes/intakes/80b8382e-0667-4469-bbc9-74be1e0ca1c1_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_80b8382e-0667-4469-bbc9-74be1e0ca1c1_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/80b8382e-0667-4469-bbc9-74be1e0ca1c1.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_80b8382e-0667-4469-bbc9-74be1e0ca1c1.md" %}
+{% include "../../.gitbook/includes/intakes/80b8382e-0667-4469-bbc9-74be1e0ca1c1.md" %}
 
 ## Related articles
 - [NXLog Community Edition Reference Manual](https://nxlog.co/docs/nxlog-ce/nxlog-reference-manual.html)

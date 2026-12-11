@@ -1,12 +1,15 @@
+---
 uuid: a423222d-e8cc-4ad0-a266-8776f8993feb
 name: Microsoft Defender for Endpoint Device
 type: asset
+---
 
-_**[Reveal module](/xdr/features/modules/reveal_index.md)**  — This feature requires the Reveal add-on module._
+_**[Reveal module](https://docs.sekoia.com/sekoia-solutions/reveal/overview)**  — This feature requires the Reveal add-on module._
 
-!!! info
-    This article describes the **device** integration, which collects the inventory of your devices (hostname, OS, IP addresses, risk and exposure levels, Intune management data...) from Microsoft Defender for Endpoint.
-    If you want to collect the **vulnerabilities (CVEs)** detected on your devices by Microsoft Defender Vulnerability Management, please read our dedicated article: [Microsoft Defender Vulnerability](../vulnerability/microsoft_defender.md).
+{% hint style="info" %}
+This article describes the **device** integration, which collects the inventory of your devices (hostname, OS, IP addresses, risk and exposure levels, Intune management data...) from Microsoft Defender for Endpoint.
+If you want to collect the **vulnerabilities (CVEs)** detected on your devices by Microsoft Defender Vulnerability Management, please read our dedicated article: [Microsoft Defender Vulnerability](../vulnerability/microsoft_defender.md).
+{% endhint %}
 
 ## Overview
 
@@ -24,19 +27,19 @@ To connect Microsoft Defender for Endpoint to Sekoia.io, you need to create an a
 
 1. Sign in to the Azure portal and navigate to Microsoft Entra ID.
 
-    ![Azure portal Microsoft Entra ID section](/assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_1.png)
+    ![Azure portal Microsoft Entra ID section](../../assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_1.png)
 
 2. Click **App registrations** in the left navigation pane, then click **New registration**.
 
-    ![App registrations page with New registration button highlighted](/assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_2.png)
+    ![App registrations page with New registration button highlighted](../../assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_2.png)
 
 3. Enter a name for the application (e.g., `sekoia-defender-reader`) and click **Register**.
 
-    ![App registration form with name field](/assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_3.png)
+    ![App registration form with name field](../../assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_3.png)
 
 4. Copy the **Application (client) ID** and **Directory (tenant) ID** to a safe location. You'll need these values to configure the connector in Sekoia.io.
 
-    ![App registration overview with client and tenant IDs](/assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_4.png)
+    ![App registration overview with client and tenant IDs](../../assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_4.png)
 
 ### How to generate a client secret
 
@@ -46,20 +49,21 @@ After creating the app registration, you need to generate a client secret for au
 
 2. Click **New client secret** to generate a new secret.
 
-    ![New client secret button highlighted](/assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_5.png)
+    ![New client secret button highlighted](../../assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_5.png)
 
 3. Enter a description for the secret (e.g., `sekoia-defender-secret`) and select an expiration period, then click **Add**.
 
-    ![Client secret creation form](/assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_6.png)
+    ![Client secret creation form](../../assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_6.png)
 
 4. Copy the **Value** of the client secret to a safe location. You'll need this secret to configure the connector in Sekoia.io.
 
-    ![Client secret value display](/assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_7.png)
+    ![Client secret value display](../../assets/operation_center/asset_connectors/user/microsoft/entra_id/entra_id_application_7.png)
 
-!!! Warning
-    - The client secret value is only shown when you create it. If you lose it, you must create a new client secret.
-    - Store this secret securely and never share it publicly.
-    - Consider rotating client secrets regularly for security best practices.
+{% hint style="warning" %}
+- The client secret value is only shown when you create it. If you lose it, you must create a new client secret.
+- Store this secret securely and never share it publicly.
+- Consider rotating client secrets regularly for security best practices.
+{% endhint %}
 
 ### Required API permissions
 
@@ -71,11 +75,13 @@ The app registration must have the following **application** permissions. They b
 | WindowsDefenderATP | `Vulnerability.Read.All` | Application | Required for the **Test connector** button to succeed (see the note below) |
 | Microsoft Graph | `DeviceManagementManagedDevices.Read.All` | Application | Read Microsoft Intune managed device data |
 
-!!! warning
-    `Machine.Read.All` is a **WindowsDefenderATP** permission, not a Microsoft Graph permission. Microsoft Graph permissions with similar names, such as `Device.Read.All`, do not give access to the Microsoft Defender for Endpoint API and cannot replace it.
+{% hint style="warning" %}
+`Machine.Read.All` is a **WindowsDefenderATP** permission, not a Microsoft Graph permission. Microsoft Graph permissions with similar names, such as `Device.Read.All`, do not give access to the Microsoft Defender for Endpoint API and cannot replace it.
+{% endhint %}
 
-!!! note
-    The connection test currently also calls the vulnerability endpoints of the Microsoft Defender for Endpoint API. Until this is changed, grant `Vulnerability.Read.All` even if you only collect devices, otherwise the test fails with an HTTP 403 error.
+{% hint style="info" %}
+The connection test currently also calls the vulnerability endpoints of the Microsoft Defender for Endpoint API. Until this is changed, grant `Vulnerability.Read.All` even if you only collect devices, otherwise the test fails with an HTTP 403 error.
+{% endhint %}
 
 ### How to grant API permissions
 
@@ -99,11 +105,11 @@ To start getting your Microsoft Defender for Endpoint devices into Sekoia.io, yo
 
 1. Click the **Asset connectors** button to create a new connector.
 
-    ![Asset connectors button highlighted](/assets/operation_center/asset_connectors/device/common/create_asset_connector_button.png)
+    ![Asset connectors button highlighted](../../assets/operation_center/asset_connectors/device/common/create_asset_connector_button.png)
 
 2. Click the **+ New connector** button.
 
-    ![New connector button highlighted](/assets/operation_center/asset_connectors/device/common/create_asset_connector_1.png)
+    ![New connector button highlighted](../../assets/operation_center/asset_connectors/device/common/create_asset_connector_1.png)
 
 3. Choose **Microsoft Defender Device**, give it a name, and fill in the required fields:
 
@@ -117,7 +123,7 @@ To start getting your Microsoft Defender for Endpoint devices into Sekoia.io, yo
 5. Click the **Create asset connector** button.
 
 
-{!_shared_content/operations_center/integrations/generated_assets_documentation/microsoft-defender_device.md!}
+{% include "../../.gitbook/includes/asset_connectors/microsoft-defender_device.md" %}
 
 ### Troubleshooting
 

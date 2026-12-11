@@ -1,6 +1,8 @@
+---
 uuid: 90179796-f949-490c-8729-8cbc9c65be55
 name: Umbrella DNS Logs
 type: intake
+---
 
 ## Overview
 Cisco Umbrella offers flexible, cloud-delivered security. It combines multiple security functions into one solution, so that protection can be extended to devices, remote users, and distributed locations anywhere.
@@ -13,7 +15,7 @@ Cisco Umbrella offers flexible, cloud-delivered security. It combines multiple s
 
 ## Configure
 
-{!_shared_content/operations_center/integrations/cisco_umbrella_set_aws_forwarding.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-cisco_umbrella_set_aws_forwarding.md" %}
 
 ### Create a S3 Event notification
 
@@ -26,21 +28,22 @@ Once created:
 3. As the destination, choose the SQS service
 4. Select the queue you created in the previous section
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/connector_configuration.md!}
+{% include "../../.gitbook/includes/integration-connector_configuration.md" %}
 
-!!! Info
-    Refer to the **AWS Authentication Setup** section above for instructions on configuring either OIDC (recommended) or static access keys.
+{% hint style="info" %}
+Refer to the **AWS Authentication Setup** section above for instructions on configuring either OIDC (recommended) or static access keys.
+{% endhint %}
 
-{!_shared_content/operations_center/integrations/generated/90179796-f949-490c-8729-8cbc9c65be55_sample.md!}
+{% include "../../.gitbook/includes/intakes/90179796-f949-490c-8729-8cbc9c65be55_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_90179796-f949-490c-8729-8cbc9c65be55_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_90179796-f949-490c-8729-8cbc9c65be55.md" %}
 
-{!_shared_content/operations_center/integrations/generated/90179796-f949-490c-8729-8cbc9c65be55.md!}
+{% include "../../.gitbook/includes/intakes/90179796-f949-490c-8729-8cbc9c65be55.md" %}
 
 ## Related articles
 - [CISCO Umbrella User Guide - Manage your logs](https://docs.umbrella.com/deployment-umbrella/docs/setting-up-an-amazon-s3-bucket)
