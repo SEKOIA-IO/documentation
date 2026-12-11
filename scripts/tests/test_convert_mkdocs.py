@@ -469,3 +469,72 @@ def test_metadata_is_wrapped_by_convert(docs):
     page = docs / "integration" / "categories" / "page.md"
     out = cm.convert("uuid: 1234\nname: Page\n\n!!! note\n    Body\n", page, docs, docs.parent, False)
     assert out.startswith("---\nuuid: 1234\nname: Page\n---\n\n{% hint style=\"info\" %}")
+
+
+@pytest.fixture
+def generated(docs):
+    root = docs.parent / "_shared_content" / "operations_center"
+    (root / "integrations" / "generated").mkdir(parents=True)
+    (root / "integrations" / "generated_assets_documentation").mkdir()
+    (root / "detection" / "generated").mkdir(parents=True)
+    (root / "integrations" / "generated" / "u-1.md").write_text(
+        "### Events { data-search-exclude }\n\n=== \"a.json\"\n\n    Sample\n"
+    )
+    (root / "integrations" / "generated" / "u-1_sample.md").write_text("### Raw\n")
+    (root / "integrations" / "generated_assets_documentation" / "okta_user.md").write_text("## Okta\n")
+    (root / "detection" / "generated" / "suggested_rules_u-1_do_not_edit_manually.md").write_text(
+        '[Navigator](https://x){ .md-button }\n??? abstract "Rule"\n    Text\n'
+    )
+    page = docs / "integration" / "categories" / "page.md"
+    page.write_text(
+        "{!_shared_content/operations_center/integrations/generated/u-1.md!}\n"
+        "{!_shared_content/operations_center/integrations/generated/u-1_sample.md!}\n"
+        "{!_shared_content/operations_center/integrations/generated_assets_documentation/okta_user.md!}\n"
+        "{!_shared_content/operations_center/detection/generated/suggested_rules_u-1_do_not_edit_manually.md!}\n"
+    )
+    return page
+
+
+def test_generated_includes_are_written_where_the_generators_write(generated, docs):
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert generated.read_text() == (
+        '{% include "../.gitbook/includes/intakes/u-1.md" %}\n'
+        '{% include "../.gitbook/includes/intakes/u-1_sample.md" %}\n'
+        '{% include "../.gitbook/includes/asset_connectors/okta_user.md" %}\n'
+        '{% include "../.gitbook/includes/detection/suggested_rules_u-1.md" %}\n'
+    )
+    includes = docs / "integration" / ".gitbook" / "includes"
+    assert (includes / "intakes" / "u-1.md").read_text() == (
+        '### Events\n\n{% tabs %}\n{% tab title="a.json" %}\nSample\n{% endtab %}\n{% endtabs %}\n'
+    )
+    assert (includes / "intakes" / "u-1_sample.md").read_text() == "### Raw\n"
+    assert (includes / "asset_connectors" / "okta_user.md").read_text() == "## Okta\n"
+    rules = (includes / "detection" / "suggested_rules_u-1.md").read_text()
+    assert rules == "[Navigator](https://x)\n<details>\n<summary>Rule</summary>\n\nText\n\n</details>\n"
+    assert cm.stats["generated includes -> GitBook reusable content {% include %}"] == 4
+
+
+def test_generated_includes_are_kept_without_the_option(generated, docs):
+    before = generated.read_text()
+    run(docs, "--only", "integration", "--gitbook-includes", "--write")
+    assert generated.read_text() == before
+    assert not (docs / "integration" / ".gitbook" / "includes" / "intakes").exists()
+
+
+def test_generated_includes_are_refreshed_from_their_source(generated, docs):
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    source = docs.parent / "_shared_content/operations_center/integrations/generated_assets_documentation/okta_user.md"
+    source.write_text("## Okta v2\n")
+    cm.REUSABLE.clear()
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert (docs / "integration/.gitbook/includes/asset_connectors/okta_user.md").read_text() == "## Okta v2\n"
+
+
+def test_generated_includes_need_gitbook_includes(docs):
+    with pytest.raises(SystemExit):
+        run(docs, "--generated-includes")
+
+
+def test_heading_attributes_are_removed_but_not_anchors():
+    out = cm.convert_inline("### Raw { data-search-exclude }\n## Keep {#anchor}\n## B {: .x }\n", Path("x.md"), Path("docs"))
+    assert out == "### Raw\n## Keep {#anchor}\n## B\n"

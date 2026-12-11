@@ -108,7 +108,12 @@ Any change to these pages must go through the Integrations team's generators.
 - Internal links: relative, to the `.md` file.
 - Hand-written `{!_shared_content/a/x.md!}` -> `{% include "../.gitbook/includes/a-x.md" %}` (`--gitbook-includes`
   option): the converted file is written to the section's `.gitbook/includes/`, which GitBook reads as
-  reusable content. Generated includes (`generated`, `do_not_edit`) are left as is, nested ones too.
+  reusable content. Generated includes (`generated`, `do_not_edit`) are left as is, nested ones too,
+  unless `--generated-includes` is given: then the intakes, samples, asset connectors and suggested rules
+  already generated in `_shared_content/` are converted and written where the GitBook generators write them
+  (`.gitbook/includes/intakes/<uuid>.md` and `<uuid>_sample.md` (#3383), `asset_connectors/<name>.md` (#3413),
+  `detection/suggested_rules_<uuid>.md`), so the generators overwrite the same files once they run.
+- Attributes at the end of a heading (`### Title { data-search-exclude }`) are removed; `{#id}` anchors are kept.
   `{!...!}` inside code blocks and inline code is never replaced.
 - `src="/assets/..."` in HTML tags (`<img>`, `<video>`): made relative like Markdown images. With
   `--write`, images are copied into the section (`docs/integration/assets/`), to be committed with the pages.
@@ -120,5 +125,6 @@ Any change to these pages must go through the Integrations team's generators.
   `--report` lists it file by file, to be fixed by hand.
 
 The Integrations team uses the same script on its scope:
-`python3 scripts/convert_mkdocs.py docs --only integration --exclude integration/action_library --gitbook-includes --report`
-(without `--inline-includes`: the generated includes of `docs/integration/` are handled by the intakes generator (#3383) and the asset connectors generator (#3413)).
+`python3 scripts/convert_mkdocs.py docs --only integration --exclude integration/action_library --gitbook-includes --generated-includes --report`
+(without `--inline-includes`; `--generated-includes` converts the content already generated, at the paths of the
+intakes generator (#3383) and the asset connectors generator (#3413), which take these files over once they run on GitBook).

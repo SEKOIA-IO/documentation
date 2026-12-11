@@ -56,7 +56,7 @@ In the commands below, `<only>` stands for the `--only integration/<path>` optio
 ### 3. Dry run
 
 ```bash
-python3 -I scripts/convert_mkdocs.py docs <only> --exclude integration/action_library --gitbook-includes --report
+python3 -I scripts/convert_mkdocs.py docs <only> --exclude integration/action_library --gitbook-includes --generated-includes --report
 ```
 
 The dry run writes nothing.
@@ -67,7 +67,13 @@ Note the number of files to convert, the counters, and every `  !` warning.
 reusable content: the shared file is converted and written to `docs/integration/.gitbook/includes/`,
 and the page references it with `{% include "…/.gitbook/includes/<path>.md" %}`, where `<path>` is the path under `_shared_content/` with `/` replaced by `-` (`_shared_content/cti/misp.md` -> `cti-misp.md`). The same shared file
 is written once, whatever the number of pages that include it, so the counter of files to convert
-also counts the files created under `.gitbook/includes/`. Generated inclusions are left as they are.
+also counts the files created under `.gitbook/includes/`.
+
+`--generated-includes` does the same for the generated inclusions already present in `_shared_content/`,
+at the paths the GitBook generators use, so that they overwrite the same files once they run:
+`intakes/<uuid>.md` and `intakes/<uuid>_sample.md` (intakes generator, #3383),
+`asset_connectors/<name>.md` (asset connectors generator, #3413) and `detection/suggested_rules_<uuid>.md`
+(suggested rules). Other generated inclusions are left as they are.
 
 ### 4. Convert
 
@@ -137,9 +143,10 @@ that remain must all be items you chose to keep and will list in your report.
 
 ## Do not touch
 
-- The generated `{!_shared_content/…!}` inclusions left by the converter (paths containing `generated`
-  or `do_not_edit`): generated intakes are handled by the intakes generator (#3383), asset
-  connectors by the asset connectors generator (#3413). Never inline them and never turn them into reusable content by hand.
+- The generated content (`_shared_content/…/generated…/`, `do_not_edit`) and the files the converter writes from it
+  under `.gitbook/includes/intakes/`, `asset_connectors/` and `detection/`: they belong to the generators
+  (intakes: #3383, asset connectors: #3413). Never edit them by hand; a generated inclusion the converter
+  left as is stays as is.
 - `_shared_content/` outside `_shared_content/integration/`, and anything under `_shared_content/` other than
   the hand-written files the converter reported: they belong to other teams or to the generators.
 - `docs/integration/action_library/` and any generated content: it is fixed in the generators.
