@@ -23,7 +23,6 @@ Your subscription sets a monthly volume allowance, described in [Log volume and 
 | Event size | 250 KB | Event | The event is rejected. In a batch request, only that event is rejected and the other events are accepted. |
 | Syslog message size | 250 KB | Syslog message | The message is truncated. The end of the message is lost. |
 | Optimization rules | 50 | Intake | The rule cannot be created. |
-| Sample logs | 1,000 | Custom format | The sample cannot be added. |
 
 !!! tip "Events that fail parsing are kept"
     An event that its format cannot parse is still stored, and remains searchable, with `sekoiaio.intake.parsing_status` set to `failure`.
