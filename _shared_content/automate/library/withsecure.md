@@ -206,4 +206,4 @@ Update status on Incident.
 
 ## Extra
 
-Module **`WithSecure` v2.17.1**
+Module **`WithSecure` v2.19.0**
