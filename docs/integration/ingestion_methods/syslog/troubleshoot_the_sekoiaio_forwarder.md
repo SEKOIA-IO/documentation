@@ -82,9 +82,9 @@ The Forwarder may receive an event but parse it incorrectly when the source send
 
 5. If the Syslog header is malformed, update the source configuration to generate a valid RFC 3164 or RFC 5424 message, then disable debug logging after testing.
 
-!!! note
-
-    If the source sends JSON or another structured payload, make sure that the payload is not inserted into the Syslog header. The payload should remain in the message body.
+{% hint style="info" %}
+If the source sends JSON or another structured payload, make sure that the payload is not inserted into the Syslog header. The payload should remain in the message body.
+{% endhint %}
 
 ## Check connectivity to Sekoia
 
@@ -111,9 +111,11 @@ The Forwarder may receive an event but parse it incorrectly when the source send
 
 5. Check the [Sekoia status page](https://status.sekoia.io/).
 
-!!! note "Use the endpoint for your region"
+{% hint style="info" %}
+**Use the endpoint for your region**
 
-    Replace `intake.sekoia.io` with the regional host configured by `REGION` when you test a non-FRA1 deployment.
+Replace `intake.sekoia.io` with the regional host configured by `REGION` when you test a non-FRA1 deployment.
+{% endhint %}
 
 ## Check container logs
 
@@ -135,7 +137,7 @@ Check the container status:
 sudo docker compose ps
 ````
 
-If the container fails after you add a custom rsyslog file, see [Route multiple technologies through one port](/integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md) for syntax and listener checks.
+If the container fails after you add a custom rsyslog file, see [Route multiple technologies through one port](route_multiple_technologies_through_one_port.md) for syntax and listener checks.
 
 ## Result
 
@@ -143,6 +145,6 @@ You have identified whether the problem is caused by the source configuration, t
 
 ## Related articles
 
-- [Configure the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md): How to deploy and configure the forwarder.
-- [Route multiple technologies through one port](/integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md): How to troubleshoot custom shared-port routing.
-- [Monitor the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/monitor_the_sekoiaio_forwarder.md): How to send forwarder health metrics to Sekoia.
+- [Configure the Sekoia.io Forwarder](sekoiaio_forwarder.md): How to deploy and configure the forwarder.
+- [Route multiple technologies through one port](route_multiple_technologies_through_one_port.md): How to troubleshoot custom shared-port routing.
+- [Monitor the Sekoia.io Forwarder](monitor_the_sekoiaio_forwarder.md): How to send forwarder health metrics to Sekoia.
