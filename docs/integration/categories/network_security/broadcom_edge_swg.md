@@ -1,6 +1,8 @@
+---
 uuid: 2886cd2d-f686-4e7d-9976-250cba2eaf5b
 name: Broadcom Edge Secure Web Gateway
 type: intake
+---
 
 ## Overview
 

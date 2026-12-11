@@ -1,6 +1,8 @@
+---
 uuid: 48121ba7-6091-4bbc-accd-50e7c286e7af
 name: Nanocorp
 type: intake
+---
 
 ## Overview
 Nanocorp provides network observability and security events, offering centralized visibility and enhanced detection capabilities across the infrastructure.

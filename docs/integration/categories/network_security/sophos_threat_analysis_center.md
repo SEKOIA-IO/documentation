@@ -1,6 +1,8 @@
+---
 uuid: 99da26fc-bf7b-4e5b-a76c-408472fcfebb
 name: Sophos Threat Analysis Center (deprecated)
 type: intake
+---
 
 ## Overview
 

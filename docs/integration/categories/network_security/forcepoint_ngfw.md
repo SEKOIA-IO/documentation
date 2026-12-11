@@ -1,6 +1,8 @@
+---
 uuid: 2c9ce787-85dc-45d9-a320-33a96077fead
 name: Forcepoint NGFW
 type: intake
+---
 
 ## Overview
 

@@ -1,6 +1,8 @@
+---
 uuid: 622999fe-d383-4d41-9f2d-eed5013fe463
 name: SonicWall SMA 100 Series (deprecated)
 type: intake
+---
 
 ## Overview
 

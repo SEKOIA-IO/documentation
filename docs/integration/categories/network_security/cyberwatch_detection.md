@@ -1,6 +1,8 @@
+---
 uuid: c6a43439-7b9d-4678-804b-ebda6756db60
 name: Cyberwatch Detection
 type: intake
+---
 
 ## Overview
 

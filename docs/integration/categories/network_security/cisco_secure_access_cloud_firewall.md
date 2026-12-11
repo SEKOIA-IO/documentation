@@ -1,6 +1,8 @@
+---
 uuid: 2c159df8-019a-4217-899f-d1a3a0d51121
 name: Cisco Secure Access - Cloud Firewall
 type: intake
+---
 
 ## Overview
 

@@ -16,6 +16,8 @@ Conversions:
   ++ctrl+c++               -> `Ctrl+C`
   code  # (1)              -> code                     (annotation markers removed, the list is kept)
   ```py title="x" linenums -> {% code title="x" lineNumbers="true" %} ... {% endcode %}  (hl_lines dropped)
+  uuid: ...                -> ---\nuuid: ...\n---     (metadata lines at the top of a page, hidden by
+  name: ...                                            MkDocs, become a front matter GitBook hides too)
 
 The line endings (LF or CRLF) of each file are preserved.
 
@@ -45,6 +47,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import section_links as SL  # noqa: E402
+import yaml  # noqa: E402
 
 HINT_STYLE = {
     "note": "info", "info": "info", "abstract": "info", "summary": "info", "example": "info",
@@ -531,7 +534,45 @@ def reusable_name(src):
     return "-".join(parts)
 
 
+META_KEY_RE = re.compile(r"[A-Za-z0-9_-]+:(\s|$)")
+
+
+def is_yaml_mapping(text):
+    try:
+        return isinstance(yaml.safe_load(text), dict)
+    except yaml.YAMLError:
+        return False
+
+
+def quote_value(line):
+    """`name: Akamai: WAF` is not valid YAML: quote the value."""
+    key, _, value = line.partition(":")
+    value = value.strip().replace("\\", "\\\\").replace('"', '\\"')
+    return f'{key}: "{value}"'
+
+
+def wrap_metadata(text):
+    """Wrap the metadata lines at the top of a page (`key: value` until the first blank line,
+    the MkDocs `meta` format) in `---` lines: GitBook only hides a YAML front matter."""
+    lines = text.split("\n")
+    if not META_KEY_RE.match(lines[0]):
+        return text
+    end = 1
+    while end < len(lines) and lines[end].strip():
+        end += 1
+    block = [line if is_yaml_mapping(line) or not META_KEY_RE.match(line) else quote_value(line)
+             for line in lines[:end]]
+    if not is_yaml_mapping("\n".join(block)):
+        print(f"  ! {CURRENT[0]}: metadata at the top of the page is not valid YAML, wrap it in --- by hand",
+              file=sys.stderr)
+        stats["metadata blocks that are not valid YAML (fix by hand)"] += 1
+        return text
+    stats["metadata -> front matter"] += 1
+    return "\n".join(["---", *block, "---", *lines[end:]])
+
+
 def convert(text, path, docs_root, repo_root, do_includes, do_gitbook_includes=False):
+    text = wrap_metadata(text)
     if do_includes:
         text = inline_includes(text, repo_root)
     if do_gitbook_includes:

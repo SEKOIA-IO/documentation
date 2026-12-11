@@ -1,6 +1,8 @@
+---
 uuid: 466aeca2-e112-4ccc-a109-c6d85b91bbcf
 name: Cisco Secure Firewall
 type: intake
+---
 
 ## Overview
 

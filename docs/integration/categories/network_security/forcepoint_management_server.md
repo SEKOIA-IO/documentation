@@ -1,6 +1,8 @@
+---
 uuid: b02a2580-3457-49fd-9991-bae9d2fe7768
 name: Forcepoint Management Server [BETA]
 type: intake
+---
 
 ## Overview
 

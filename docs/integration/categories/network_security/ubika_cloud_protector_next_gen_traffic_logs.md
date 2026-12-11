@@ -1,6 +1,8 @@
+---
 uuid: 19527522-2653-45dd-acea-49ae725bb435
 name: Ubika Cloud Protector Next Generation Traffic Logs
 type: intake
+---
 
 ## Overview
 

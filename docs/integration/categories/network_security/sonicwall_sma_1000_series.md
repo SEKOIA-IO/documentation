@@ -1,6 +1,8 @@
+---
 uuid: 4ed0693e-98dc-40b3-bcba-1fa61e309dd1
 name: SonicWall SMA 1000 Series
 type: intake
+---
 
 ## Overview
 

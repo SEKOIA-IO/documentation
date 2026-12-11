@@ -1,6 +1,8 @@
+---
 uuid: ff7b9f84-43ab-4717-81b6-92bd0f7662fa
 name: Cisco Secure Access - DNS
 type: intake
+---
 
 ## Overview
 

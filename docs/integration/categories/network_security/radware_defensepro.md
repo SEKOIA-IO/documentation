@@ -1,6 +1,8 @@
+---
 uuid: 47c9021d-4add-435a-a9db-68e8dc053b6b
 name: Radware DefensePro [Beta]
 type: intake
+---
 
 ## Overview
 

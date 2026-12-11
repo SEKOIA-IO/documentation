@@ -1,6 +1,8 @@
+---
 uuid: f1eb2bd3-dd6d-4b41-b3be-80874d1bd2d5
 name: Akamai Guardicore
 type: intake
+---
 
 ## Overview
 

@@ -1,6 +1,8 @@
+---
 uuid: 52093a43-6b0d-44d1-83b8-5d1a4f34265f
 name: Cisco Secure Access - File Events
 type: intake
+---
 
 ## Overview
 
