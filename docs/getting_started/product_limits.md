@@ -95,6 +95,7 @@ See [Understand SOL performance](/xdr/features/investigate/sol_best_practices.md
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
 | Detection properties of one type | 50, such as 50 IPv4 addresses | Asset | New detection properties of that type are ignored. |
+| Detection properties per asset | 1000 | Asset | New detection properties are ignored |
 | Assets created from events | 10,000 hosts and 20,000 accounts per day, after the community's first 90 days | Community | Further assets are not created that day. |
 
 Asset connectors have their own rate limits and storage limits: see [Asset connector limits](/xdr/features/modules/reveal_asset_connectors_limits.md).
