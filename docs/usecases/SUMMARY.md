@@ -32,3 +32,11 @@
 ## Deploy and validate <a href="#deploy-validate" id="deploy-validate"></a>
 
 * [Deploy and validate Sekoia Self-Hosted in your environment](deploy-validate/deploy-and-validate-self-hosted-restricted-environment.md)
+* [Intake blocks preview](intake-preview/README.md)
+  * [Postfix](intake-preview/postfix.md)
+  * [Microsoft 365 Defender](intake-preview/microsoft-365-defender.md)
+  * [Windows](intake-preview/windows.md)
+  * [Broadcom SiteMinder](intake-preview/broadcom-siteminder.md)
+  * [CrowdStrike Falcon](intake-preview/crowdstrike-falcon.md)
+  * [Sophos EDR](intake-preview/sophos-edr.md)
+  * [Linux](intake-preview/linux.md)
