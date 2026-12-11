@@ -2,10 +2,13 @@
 
 This page lists every tool exposed by the Sekoia MCP Server, with its parameters, the permission it requires and an example prompt. All tools are read-only; your MCP client calls them on your behalf when a prompt needs Sekoia data.
 
-!!! note "Early Access"
-    This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
+{% hint style="info" %}
+**Early Access**
 
-With the [Sekoia plugins for Claude Code](/integration/mcp/plugins_skills.md), the skills choose and chain these tools for you. This page is useful to understand what they call, or to use the tools from another MCP client.
+This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
+{% endhint %}
+
+With the [Sekoia plugins for Claude Code](plugins_skills.md), the skills choose and chain these tools for you. This page is useful to understand what they call, or to use the tools from another MCP client.
 
 ## Summary
 
@@ -38,10 +41,14 @@ Retrieves an alert by its short ID.
 
 **Returns** the alert: title, urgency, status, creation and update times, the rule that raised it (name, pattern, severity), the detection type, the mapped ATT&CK techniques and the first and last seen timestamps. The events are not included; use `get_events_from_alert`.
 
-??? example "Example prompt"
-    ```
-    Fetch alert AL2h7Kq9pXmW and tell me which rule raised it and why.
-    ```
+<details>
+<summary>Example prompt</summary>
+
+```
+Fetch alert AL2h7Kq9pXmW and tell me which rule raised it and why.
+```
+
+</details>
 
 ### get_case
 
@@ -56,10 +63,14 @@ Retrieves a case by its short ID, with its alerts and their events. Alerts are s
 
 **Returns** the case details, the list of alerts and, unless `include_events` is `false`, the associated events.
 
-??? example "Example prompt"
-    ```
-    Summarize case CA4mN8xQ2rTz: which hosts and users are involved, and what is the timeline?
-    ```
+<details>
+<summary>Example prompt</summary>
+
+```
+Summarize case CA4mN8xQ2rTz: which hosts and users are involved, and what is the timeline?
+```
+
+</details>
 
 ### get_events_from_alert
 
@@ -75,10 +86,14 @@ Retrieves the events that triggered an alert, within a time window.
 
 **Returns** the list of events with their ECS fields (host, user, file, process, source and destination) and the raw fields of the intake.
 
-??? example "Example prompt"
-    ```
-    Show me the events behind alert AL2h7Kq9pXmW. Which host and user are impacted?
-    ```
+<details>
+<summary>Example prompt</summary>
+
+```
+Show me the events behind alert AL2h7Kq9pXmW. Which host and user are impacted?
+```
+
+</details>
 
 ### get_rule
 
@@ -92,10 +107,14 @@ Retrieves a detection rule by its UUID.
 
 **Returns** the rule: name, description, type, pattern, severity, effort, alert type and category, tags, datasources, ATT&CK references, similarity strategy, false positives and references, plus its enabled state and compilation status.
 
-??? example "Example prompt"
-    ```
-    Get the rule behind this alert and explain what its pattern matches.
-    ```
+<details>
+<summary>Example prompt</summary>
+
+```
+Get the rule behind this alert and explain what its pattern matches.
+```
+
+</details>
 
 ### run_sol_query
 
@@ -109,40 +128,53 @@ Runs a Sekoia Operating Language (SOL) query and returns the results with execut
 
 **Returns** the query, a run UUID and the result rows.
 
-!!! note "Permissions"
-    The API key needs `Execute query` to see the tool and `View notebook queries` to run a query and read its results. Each table read by the query also needs its own permission, or the query is rejected with a 403:
+{% hint style="info" %}
+**Permissions**
 
-    | Table | Required permission |
-    | --- | --- |
-    | `events`, `eternal_events` | `View events`, `View intakes` |
-    | `alerts` | `View alerts` |
-    | `cases` | `View cases` |
-    | Asset tables | `View existing assets` |
-    | Uploaded CSV datasets | `View query builder data sources` |
+The API key needs `Execute query` to see the tool and `View notebook queries` to run a query and read its results. Each table read by the query also needs its own permission, or the query is rejected with a 403:
 
-!!! warning "Bound queries on events"
-    Queries on the `events` and `eternal_events` tables must be bounded in time at both ends, for example `where timestamp between (ago(30d) .. now())`. A query with only `timestamp > ago(30d)` is rejected without running. Queries on `alerts` and `cases` accept `where created_at > ago(7d)`.
+| Table | Required permission |
+| --- | --- |
+| `events`, `eternal_events` | `View events`, `View intakes` |
+| `alerts` | `View alerts` |
+| `cases` | `View cases` |
+| Asset tables | `View existing assets` |
+| Uploaded CSV datasets | `View query builder data sources` |
+{% endhint %}
 
-!!! tip "Keep results small"
-    Aggregate before listing and add a `limit` to every query. A wide result set can exceed what your assistant can process in one response, and a query processes at most 10,000 rows.
+{% hint style="warning" %}
+**Bound queries on events**
 
-??? example "Example prompt"
-    ```
-    Find the last successful login of user alex.martin in the past 30 days.
-    ```
+Queries on the `events` and `eternal_events` tables must be bounded in time at both ends, for example `where timestamp between (ago(30d) .. now())`. A query with only `timestamp > ago(30d)` is rejected without running. Queries on `alerts` and `cases` accept `where created_at > ago(7d)`.
+{% endhint %}
 
-    Query generated by the assistant:
+{% hint style="success" %}
+**Keep results small**
 
-    ```shell
-    events
-    | where timestamp between (ago(30d) .. now())
-    | where user.name == 'alex.martin' and event.category == 'authentication'
-    | where action.outcome == 'success'
-    | order by timestamp desc
-    | limit 1
-    ```
+Aggregate before listing and add a `limit` to every query. A wide result set can exceed what your assistant can process in one response, and a query processes at most 10,000 rows.
+{% endhint %}
 
-See [Sekoia Operating Language (SOL)](/xdr/features/investigate/sol_overview.md) for the syntax.
+<details>
+<summary>Example prompt</summary>
+
+```
+Find the last successful login of user alex.martin in the past 30 days.
+```
+
+Query generated by the assistant:
+
+```shell
+events
+| where timestamp between (ago(30d) .. now())
+| where user.name == 'alex.martin' and event.category == 'authentication'
+| where action.outcome == 'success'
+| order by timestamp desc
+| limit 1
+```
+
+</details>
+
+See [Sekoia Operating Language (SOL)](https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-overview) for the syntax.
 
 ## Threat intelligence tools
 
@@ -158,10 +190,14 @@ Searches the threat intelligence database for objects matching a term: intrusion
 
 **Returns** the matching STIX objects with their type, ID, name, aliases, description fields, external references and timestamps.
 
-??? example "Example prompt"
-    ```
-    Search Sekoia CTI for "TeamTNT" and list the campaigns and reports associated with it.
-    ```
+<details>
+<summary>Example prompt</summary>
+
+```
+Search Sekoia CTI for "TeamTNT" and list the campaigns and reports associated with it.
+```
+
+</details>
 
 ### get_cti_object_by_id
 
@@ -175,10 +211,14 @@ Retrieves a threat intelligence object by its STIX ID.
 
 **Returns** the full object: description, aliases, first and last seen, goals, resource level, targeted sectors and external references.
 
-??? example "Example prompt"
-    ```
-    Give me the full profile of intrusion-set--21e01501-bbd1-4a6a-8efc-55d3a45f9d5a.
-    ```
+<details>
+<summary>Example prompt</summary>
+
+```
+Give me the full profile of intrusion-set--21e01501-bbd1-4a6a-8efc-55d3a45f9d5a.
+```
+
+</details>
 
 ### get_cti_object_relationships_by_id
 
@@ -193,13 +233,20 @@ Retrieves the relationship graph around an object: the malware an intrusion set 
 
 **Returns** the relationships and the related objects.
 
-!!! tip "Filter well-connected objects"
-    Major intrusion sets have hundreds of relationships. Ask for specific target types to keep the response readable.
+{% hint style="success" %}
+**Filter well-connected objects**
 
-??? example "Example prompt"
-    ```
-    Which malware and tools does this intrusion set use? Limit the relationships to malware and tool objects.
-    ```
+Major intrusion sets have hundreds of relationships. Ask for specific target types to keep the response readable.
+{% endhint %}
+
+<details>
+<summary>Example prompt</summary>
+
+```
+Which malware and tools does this intrusion set use? Limit the relationships to malware and tool objects.
+```
+
+</details>
 
 ### get_cti_object_reports_by_id
 
@@ -213,10 +260,14 @@ Retrieves the reports referencing an object.
 
 **Returns** the reports, with their name, publication date, description, linked objects, external references and attached files. For FLINT reports, the description is the introduction or the key takeaways; the full report is available as a PDF in the platform.
 
-??? example "Example prompt"
-    ```
-    List the reports Sekoia published about this malware family, most recent first.
-    ```
+<details>
+<summary>Example prompt</summary>
+
+```
+List the reports Sekoia published about this malware family, most recent first.
+```
+
+</details>
 
 ### search_observables
 
@@ -231,17 +282,21 @@ Looks up observables (IP addresses, domains, URLs, file hashes and more) in the 
 
 **Returns** the matching observables, their types, validity periods and, when requested, the intrusion sets, malware or campaigns they indicate.
 
-??? example "Example prompt"
-    ```
-    Are 198.51.100.23 and onenote2.exe.lnk known to Sekoia, and which threat are they linked to?
-    ```
+<details>
+<summary>Example prompt</summary>
+
+```
+Are 198.51.100.23 and onenote2.exe.lnk known to Sekoia, and which threat are they linked to?
+```
+
+</details>
 
 ## Related articles
 
-* [Sekoia MCP Server](/integration/mcp/overview.md): Use cases, how the server works, access control and limits.
-* [Plugins and skills](/integration/mcp/plugins_skills.md): The skills that call these tools for you.
-* [SOC how-to guides](/integration/mcp/how_to_soc.md): Alerts, cases and SOL queries in plain language.
-* [Threat intelligence how-to guides](/integration/mcp/how_to_cti.md): Explore, report and check your telemetry.
-* [Install in Claude Code](/integration/mcp/install_claude_code.md): Install the Sekoia plugins and connect the server.
-* [Sekoia Operating Language (SOL)](/xdr/features/investigate/sol_overview.md): The query language behind `run_sol_query`.
-* [Manage API keys](/getting_started/manage_api_keys.md): Create, scope and revoke API keys.
+* [Sekoia MCP Server](overview.md): Use cases, how the server works, access control and limits.
+* [Plugins and skills](plugins_skills.md): The skills that call these tools for you.
+* [SOC how-to guides](how_to_soc.md): Alerts, cases and SOL queries in plain language.
+* [Threat intelligence how-to guides](how_to_cti.md): Explore, report and check your telemetry.
+* [Install in Claude Code](install_claude_code.md): Install the Sekoia plugins and connect the server.
+* [Sekoia Operating Language (SOL)](https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-overview): The query language behind `run_sol_query`.
+* [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): Create, scope and revoke API keys.

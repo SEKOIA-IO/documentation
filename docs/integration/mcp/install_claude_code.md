@@ -2,23 +2,29 @@
 
 This article explains how to connect Claude Code, Anthropic's command-line agent, to the Sekoia MCP Server with the Sekoia plugins. The plugins come from the Sekoia marketplace for Claude Code. Each one connects the server and adds skills that guide the assistant through Sekoia data.
 
-!!! note "Early Access"
-    This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
+{% hint style="info" %}
+**Early Access**
+
+This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
+{% endhint %}
 
 | Plugin | For | Skills |
 |---|---|---|
 | `sekoia-cti` | CTI analysts, detection engineers, anyone who needs Sekoia threat intelligence | `query`, `exposure-assessment`, `threat-horizon-assessment`, `intelligence-delta`, `evidence-protocol`, `report-hunt` |
 | `sekoia-soc` | SOC analysts working alerts, cases and hunts on their community | `alert-details`, `case-summary`, `sol-hunt` |
 
-Install the plugin that matches your work, or both. See [Plugins and skills](/integration/mcp/plugins_skills.md) for what each skill does.
+Install the plugin that matches your work, or both. See [Plugins and skills](plugins_skills.md) for what each skill does.
 
 ## Prerequisites
 
 - Claude Code installed and authenticated.
 - A Sekoia API key with the permissions of the plugin you install. See [Permissions](#permissions).
 
-!!! note "Only admins can create API keys"
-    If you are not an admin, ask one to create the key for you. See [Manage API keys](/getting_started/manage_api_keys.md).
+{% hint style="info" %}
+**Only admins can create API keys**
+
+If you are not an admin, ask one to create the key for you. See [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys).
+{% endhint %}
 
 ## Permissions
 
@@ -31,8 +37,11 @@ A key with fewer permissions still works: the skills say which step they skipped
 
 ## Install the plugins
 
-!!! warning "Keep the key out of your files"
-    The plugins read the key from the `SEKOIA_API_KEY` environment variable when Claude Code starts. Never write the key into a `.mcp.json` file, a dotfiles repository or any file that could be committed. If the key is ever shared in plain text, revoke it and create a new one.
+{% hint style="warning" %}
+**Keep the key out of your files**
+
+The plugins read the key from the `SEKOIA_API_KEY` environment variable when Claude Code starts. Never write the key into a `.mcp.json` file, a dotfiles repository or any file that could be committed. If the key is ever shared in plain text, revoke it and create a new one.
+{% endhint %}
 
 1. Export your API key in the shell that starts Claude Code:
 
@@ -55,7 +64,7 @@ A key with fewer permissions still works: the skills say which step they skipped
     /plugin install sekoia-soc@sekoia
     ```
 
-    Not sure which one you need? See the [SOC how-to guides](/integration/mcp/how_to_soc.md) for `sekoia-soc` and the [Threat intelligence how-to guides](/integration/mcp/how_to_cti.md) for `sekoia-cti`.
+    Not sure which one you need? See the [SOC how-to guides](how_to_soc.md) for `sekoia-soc` and the [Threat intelligence how-to guides](how_to_cti.md) for `sekoia-cti`.
 
 5. Restart Claude Code to load the plugins.
 
@@ -81,7 +90,7 @@ Get everything on alert AL2h7Kq9pXmW.
 
 You can also call a skill by name, for example `/sekoia-cti:query` or `/sekoia-soc:sol-hunt`.
 
-See the [SOC how-to guides](/integration/mcp/how_to_soc.md) and the [Threat intelligence how-to guides](/integration/mcp/how_to_cti.md) for more prompts.
+See the [SOC how-to guides](how_to_soc.md) and the [Threat intelligence how-to guides](how_to_cti.md) for more prompts.
 
 ## Update the plugins
 
@@ -112,8 +121,11 @@ Revoke the API key in **Settings > Workspace > API Keys** if it is no longer nee
 
 To use the tools without the skills, add the server to Claude Code directly. The assistant then chooses the tools on its own, without the guidance of the skills.
 
-!!! warning "Keep the trailing slash"
-    The URL must end with `/`. Without it, the server redirects and the connection fails with an error that looks like an authentication problem.
+{% hint style="warning" %}
+**Keep the trailing slash**
+
+The URL must end with `/`. Without it, the server redirects and the connection fails with an error that looks like an authentication problem.
+{% endhint %}
 
 ```bash
 export SEKOIA_API_KEY="YOUR_API_KEY"
@@ -126,8 +138,8 @@ The `--scope user` option makes the server available in every project; omit it t
 
 ## Related articles
 
-* [Sekoia MCP Server](/integration/mcp/overview.md): Use cases, how the server works, access control and limits.
-* [Getting started with the Sekoia MCP Server](/integration/mcp/getting_started.md): A first investigation with the skills.
-* [Plugins and skills](/integration/mcp/plugins_skills.md): Every skill, what it is for and the permissions it needs.
-* [MCP tools](/integration/mcp/tools_reference.md): Parameters and permissions for every tool.
-* [Manage API keys](/getting_started/manage_api_keys.md): Create, scope and revoke API keys.
+* [Sekoia MCP Server](overview.md): Use cases, how the server works, access control and limits.
+* [Getting started with the Sekoia MCP Server](getting_started.md): A first investigation with the skills.
+* [Plugins and skills](plugins_skills.md): Every skill, what it is for and the permissions it needs.
+* [MCP tools](tools_reference.md): Parameters and permissions for every tool.
+* [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): Create, scope and revoke API keys.
