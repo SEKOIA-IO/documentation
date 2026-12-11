@@ -1,6 +1,8 @@
+---
 uuid: 60af2bd6-7ef0-48a7-a6db-90fcdd7236f1
 name: FortiMail
 type: intake
+---
 
 ## Overview
 
@@ -16,7 +18,7 @@ Fortinet cybersecurity solutions sell physical products such as firewalls, plus 
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![fortinet_fortimail_architecture](/assets/integration/fortinet_fortimail_architecture.png){: style="max-width:100%"}
+![fortinet_fortimail_architecture](../../assets/integration/fortinet_fortimail_architecture.png)
 
 ## Specification
 
@@ -40,8 +42,9 @@ Fortinet cybersecurity solutions sell physical products such as firewalls, plus 
 - **Supported type(s) of structure**: Key-Value
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -84,17 +87,17 @@ This setup guide will show you how to forward your FortiMail logs to Sekoia.io b
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/60af2bd6-7ef0-48a7-a6db-90fcdd7236f1_sample.md!}
+{% include "../../.gitbook/includes/intakes/60af2bd6-7ef0-48a7-a6db-90fcdd7236f1_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_60af2bd6-7ef0-48a7-a6db-90fcdd7236f1_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_60af2bd6-7ef0-48a7-a6db-90fcdd7236f1.md" %}
 
-{!_shared_content/operations_center/integrations/generated/60af2bd6-7ef0-48a7-a6db-90fcdd7236f1.md!}
+{% include "../../.gitbook/includes/intakes/60af2bd6-7ef0-48a7-a6db-90fcdd7236f1.md" %}
 
 ## Related articles
 

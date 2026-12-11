@@ -1,6 +1,8 @@
+---
 uuid: e4a758fc-7620-49e6-b8ed-b7fb3d7fa232
 name: Vade M365
 type: intake
+---
 
 ## Overview
 
@@ -17,8 +19,9 @@ In this documentation we will explain how to collect and send Vade for M365 logs
 
 ## Configure
 
-!!! info
-     Consuming logs from Vade now requires the Vade Threat Intel & Investigation (TII) module. MSSP partners can benefit from this module from their Partner's Portal. Final customers are invited to contact their Vade commercial contact to setup this module.
+{% hint style="info" %}
+Consuming logs from Vade now requires the Vade Threat Intel & Investigation (TII) module. MSSP partners can benefit from this module from their Partner's Portal. Final customers are invited to contact their Vade commercial contact to setup this module.
+{% endhint %}
 
 First you need to reach the `Playbooks` page in order to initiate your playbook using the dedicated button.
 
@@ -36,12 +39,12 @@ Lastly, you must add the Sekoia's action `Push Events to intake` to the graph an
 - the Sekoia.io `api_key` generated within the user center
 - the `base_url` (`https://intake.sekoia.io`)
 - the `events_path` to push on Intake (your logs, you will probably fill it with `{{ node.0['emails_path'] }}`)
-- the `intake_key` of the intake you have previously created (documentation can be found [here](/xdr/features/collect/intakes.md))
+- the `intake_key` of the intake you have previously created (documentation can be found [here](https://docs.sekoia.com/sekoia-solutions/defend/collect/intakes))
 
-{!_shared_content/operations_center/integrations/generated/e4a758fc-7620-49e6-b8ed-b7fb3d7fa232_sample.md!}
+{% include "../../.gitbook/includes/intakes/e4a758fc-7620-49e6-b8ed-b7fb3d7fa232_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_e4a758fc-7620-49e6-b8ed-b7fb3d7fa232_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_e4a758fc-7620-49e6-b8ed-b7fb3d7fa232.md" %}
 
-{!_shared_content/operations_center/integrations/generated/e4a758fc-7620-49e6-b8ed-b7fb3d7fa232.md!}
+{% include "../../.gitbook/includes/intakes/e4a758fc-7620-49e6-b8ed-b7fb3d7fa232.md" %}

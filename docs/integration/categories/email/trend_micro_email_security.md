@@ -1,6 +1,8 @@
+---
 uuid: 2e9d87ed-6606-445a-90d1-9c7695b28335
 name: Trend Micro Email Security
 type: intake
+---
 
 ## Overview
 Trend Micro Email Security is a robust email protection solution that safeguards against email-borne threats such as phishing, malware, and spam, offering advanced threat detection and content filtering to secure corporate email communications effectively.
@@ -22,40 +24,41 @@ According to the solution you use, the procedure will change:
 
 ### How to create an API token 
 
-=== "Trend Micro Email Security"
+{% tabs %}
+{% tab title="Trend Micro Email Security" %}
+1. Log on to the Trend Micro Email Security administrator console.
+2. Go to **Administration**
 
-    1. Log on to the Trend Micro Email Security administrator console.
-    2. Go to **Administration**
+    ![Step 1](../../assets/integration/email/trend_micro/step_1.png)
 
-        ![Step 1](/assets/integration/email/trend_micro/step_1.png)
+3. Click on **Service Integration**. The API Access tab displays by default.
 
-    3. Click on **Service Integration**. The API Access tab displays by default.
+    ![Click on Service Integration](../../assets/integration/email/trend_micro/step_2.png)
 
-        ![Click on Service Integration](/assets/integration/email/trend_micro/step_2.png)
+4. Click **Add** to generate an API Key.
 
-    4. Click **Add** to generate an API Key.
+    ![Click on Add](../../assets/integration/email/trend_micro/step_3.png)
 
-        ![Click on Add](/assets/integration/email/trend_micro/step_3.png)
+5. Copy the API Key value and save the value. Keep the API Key private
+{% endtab %}
+{% tab title="Trend Vision One" %}
+1. Log in the Trend Vision One console
+2. On the left panel, click `Administration` then click `API keys`
 
-    5. Copy the API Key value and save the value. Keep the API Key private
+    ![step 1](../../assets/integration/cloud_and_saas/trend_micro_vision_one/01_administration.png)
 
-=== "Trend Vision One"
+3. Click `Add API key`
 
-    1. Log in the Trend Vision One console
-    2. On the left panel, click `Administration` then click `API keys`
+    ![step 2](../../assets/integration/cloud_and_saas/trend_micro_vision_one/02_create_api_key.png)
 
-        ![step 1](/assets/integration/cloud_and_saas/trend_micro_vision_one/01_administration.png)
+4. Type a name for the API key
+5. Select the `Email administrator` role and an expiration time
+6. Check `status` to enable the API key
+7. Copy the API key and click `Close`
 
-    3. Click `Add API key`
-
-        ![step 2](/assets/integration/cloud_and_saas/trend_micro_vision_one/02_create_api_key.png)
-
-    4. Type a name for the API key
-    5. Select the `Email administrator` role and an expiration time
-    6. Check `status` to enable the API key
-    7. Copy the API key and click `Close`
-
-        ![step 4](/assets/integration/cloud_and_saas/trend_micro_vision_one/04_save_api_key.png)
+    ![step 4](../../assets/integration/cloud_and_saas/trend_micro_vision_one/04_save_api_key.png)
+{% endtab %}
+{% endtabs %}
 
 
 ### Create your intake
@@ -79,10 +82,10 @@ According to the solution you use, the procedure will change:
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/46ca6fc8-3d30-434c-92ff-0e1cde564161_sample.md!}
+{% include "../../.gitbook/includes/intakes/46ca6fc8-3d30-434c-92ff-0e1cde564161_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_2e9d87ed-6606-445a-90d1-9c7695b28335_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_2e9d87ed-6606-445a-90d1-9c7695b28335.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2e9d87ed-6606-445a-90d1-9c7695b28335.md!}
+{% include "../../.gitbook/includes/intakes/2e9d87ed-6606-445a-90d1-9c7695b28335.md" %}

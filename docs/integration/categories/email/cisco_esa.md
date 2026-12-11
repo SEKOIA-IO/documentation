@@ -1,6 +1,8 @@
+---
 uuid: 2ee6048e-8322-4575-8e47-1574946412b6
 name: Cisco Email Security Appliance
 type: intake
+---
 
 ## Overview
 
@@ -17,7 +19,7 @@ Cisco Email Security Appliance (ESA) is an email gateway appliance that provides
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![cisco_esa_architecture](/assets/integration/cisco_esa_architecture.png){: style="max-width:100%"}
+![cisco_esa_architecture](../../assets/integration/cisco_esa_architecture.png)
 
 ## Specification
 
@@ -41,8 +43,9 @@ Cisco Email Security Appliance (ESA) is an email gateway appliance that provides
 - **Supported type(s) of structure**: CEF
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -64,17 +67,17 @@ This setup guide will show you how to provide an integration between Cisco Email
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2ee6048e-8322-4575-8e47-1574946412b6_sample.md!}
+{% include "../../.gitbook/includes/intakes/2ee6048e-8322-4575-8e47-1574946412b6_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_2ee6048e-8322-4575-8e47-1574946412b6_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_2ee6048e-8322-4575-8e47-1574946412b6.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2ee6048e-8322-4575-8e47-1574946412b6.md!}
+{% include "../../.gitbook/includes/intakes/2ee6048e-8322-4575-8e47-1574946412b6.md" %}
 
 ## Related articles
 

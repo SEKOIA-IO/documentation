@@ -1,6 +1,8 @@
+---
 uuid: 71bd28dc-163d-4262-9d50-84ec4a9cef65
 name: Checkpoint Harmony Email and Collaboration
 type: intake
+---
 
 ## Overview
 
@@ -37,26 +39,27 @@ This integration supports the following event types:
 
 3. On the left panel, navigate to `Security Settings` > `Security Engines`
 
-    ![Step 01](/assets/integration/checkpoint_hec/step_01.png)
+    ![Step 01](../../assets/integration/checkpoint_hec/step_01.png)
 
 4. Scroll down to the `SIEM Integration` section
 
 5. Click `Configure`
 
-    ![Step 02](/assets/integration/checkpoint_hec/step_02.png)
+    ![Step 02](../../assets/integration/checkpoint_hec/step_02.png)
 
 6. Select `HTTP Collector` as **Transport**
 
 7. Type `https://intake.sekoia.io/plain` as **HTTP Collector URL**
 
-    ![Step 03](/assets/integration/checkpoint_hec/step_03.png)
+    ![Step 03](../../assets/integration/checkpoint_hec/step_03.png)
     
-!!! warning 
-    The previous URL works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s HTTP-intake domain—for example:
+{% hint style="warning" %}
+The previous URL works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s HTTP-intake domain—for example:
 
-    https://app.usa1.sekoia.io/api/v1/intake-http
+https://app.usa1.sekoia.io/api/v1/intake-http
 
-    You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+{% endhint %}
 
 
 8. Select `JSON` as **Format**
@@ -69,10 +72,11 @@ This integration supports the following event types:
 
 12. Click `Save`
 
-    ![Step 04](/assets/integration/checkpoint_hec/step_04.png)
+    ![Step 04](../../assets/integration/checkpoint_hec/step_04.png)
 
-!!! info
-    Events can take up to 15 minutes to be sent by Checkpoint Harmony after being generated.
+{% hint style="info" %}
+Events can take up to 15 minutes to be sent by Checkpoint Harmony after being generated.
+{% endhint %}
 
 #### Create an intake
 
@@ -80,10 +84,10 @@ This integration supports the following event types:
 2. Copy the intake key that was generated.
 3. Use this intake key in the Checkpoint Harmony configuration as described above.
 
-{!_shared_content/operations_center/integrations/generated/71bd28dc-163d-4262-9d50-84ec4a9cef65_sample.md!}
+{% include "../../.gitbook/includes/intakes/71bd28dc-163d-4262-9d50-84ec4a9cef65_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_71bd28dc-163d-4262-9d50-84ec4a9cef65_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_71bd28dc-163d-4262-9d50-84ec4a9cef65.md" %}
 
-{!_shared_content/operations_center/integrations/generated/71bd28dc-163d-4262-9d50-84ec4a9cef65.md!}
+{% include "../../.gitbook/includes/intakes/71bd28dc-163d-4262-9d50-84ec4a9cef65.md" %}

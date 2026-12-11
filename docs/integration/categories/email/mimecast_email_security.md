@@ -1,6 +1,8 @@
+---
 uuid: 041e915e-2fb6-4604-9b24-902c9daa2d3c
 name: Mimecast Email Security
 type: intake
+---
 
 ## Overview
 A secure email gateway to block spam, viruses, and malware.
@@ -30,7 +32,7 @@ This integration can collect the following datasets from Mimecast:
 - **Type of integration**: PULL by Sekoia.io
 - **Schema**
 
-![mimecast_es_architecture](/assets/integration/mimecast_es_architecture.png){: style="max-width:100%"}
+![mimecast_es_architecture](../../assets/integration/mimecast_es_architecture.png)
 
 ## Specification
 
@@ -52,8 +54,9 @@ This integration can collect the following datasets from Mimecast:
 - **Supported type(s) of structure**: JSON
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -89,7 +92,7 @@ This integration can collect the following datasets from Mimecast:
 1. Login to **Mimecast Administration Console**
 2. Navigate to **Account** > **Account Settings** > **Enhanced Logging**
 3. Select the Enhanced Logging option that you want:
-![mimecast_logging](/assets/integration/mimecast_logging.png){: style="max-width:100%"}
+![mimecast_logging](../../assets/integration/mimecast_logging.png)
 
 ### Instruction on Sekoia
 #### Create your intake
@@ -99,19 +102,20 @@ This integration can collect the following datasets from Mimecast:
 3. Configure the settings by choosing your preferred `Chunk Size` and `Frequency`.  
 4. Copy the newly created Intake Key for use in your setup.  
 
-!!! Note
-    Mimecast provides events in batches every 15 minutes. In order to comply with the Mimecast ratelimiting (50 calls per 15 minutes), the default frequency is set to 8 minutes.
+{% hint style="info" %}
+Mimecast provides events in batches every 15 minutes. In order to comply with the Mimecast ratelimiting (50 calls per 15 minutes), the default frequency is set to 8 minutes.
+{% endhint %}
 
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/041e915e-2fb6-4604-9b24-902c9daa2d3c_sample.md!}
+{% include "../../.gitbook/includes/intakes/041e915e-2fb6-4604-9b24-902c9daa2d3c_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_041e915e-2fb6-4604-9b24-902c9daa2d3c_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_041e915e-2fb6-4604-9b24-902c9daa2d3c.md" %}
 
-{!_shared_content/operations_center/integrations/generated/041e915e-2fb6-4604-9b24-902c9daa2d3c.md!}
+{% include "../../.gitbook/includes/intakes/041e915e-2fb6-4604-9b24-902c9daa2d3c.md" %}
 
 ## Related articles
 - [Create API 2.0 Application](https://community.mimecast.com/s/article/api-integrations-managing-api-2-0-for-cloud-gateway)

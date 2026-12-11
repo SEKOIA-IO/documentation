@@ -1,6 +1,8 @@
+---
 uuid: 838ed6e5-6d5e-4a5b-b079-ab35ac6b2ab9
 name: Vade Cloud
 type: intake
+---
 
 ## Overview
 
@@ -25,16 +27,18 @@ In this documentation we will explain how to collect and send Vade Cloud logs to
      - The email of the user: the login you use to connect to the admin interface of Vade Cloud. The account type **MUST** be "Admin".
      - The user password: the password you use to connect to the admin interface of Vade Cloud.
 
-!!! Info
-     Please make sure that the login is your account email.
+{% hint style="info" %}
+Please make sure that the login is your account email.
+{% endhint %}
 
-!!! Info
-     The events collection will not take events older than 7 days into account.
+{% hint style="info" %}
+The events collection will not take events older than 7 days into account.
+{% endhint %}
 
-{!_shared_content/operations_center/integrations/generated/838ed6e5-6d5e-4a5b-b079-ab35ac6b2ab9_sample.md!}
+{% include "../../.gitbook/includes/intakes/838ed6e5-6d5e-4a5b-b079-ab35ac6b2ab9_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_838ed6e5-6d5e-4a5b-b079-ab35ac6b2ab9_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_838ed6e5-6d5e-4a5b-b079-ab35ac6b2ab9.md" %}
 
-{!_shared_content/operations_center/integrations/generated/838ed6e5-6d5e-4a5b-b079-ab35ac6b2ab9.md!}
+{% include "../../.gitbook/includes/intakes/838ed6e5-6d5e-4a5b-b079-ab35ac6b2ab9.md" %}
