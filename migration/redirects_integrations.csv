@@ -1,0 +1,5 @@
+source,destination
+/integration/ingestion_methods/logstash/,docs/integration/ingestion_methods/https/logstash.md
+/integration/ingestion_methods/rsyslog/,docs/integration/ingestion_methods/syslog/rsyslog.md
+/integration/ingestion_methods/sekoiaio_forwarder/,docs/integration/ingestion_methods/syslog/sekoiaio_forwarder.md
+/integration/ingestion_methods/syslog-ng/,docs/integration/ingestion_methods/syslog/syslog-ng.md
