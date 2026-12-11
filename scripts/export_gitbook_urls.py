@@ -9,7 +9,7 @@ redirect plan (old MkDocs URLs -> GitBook URLs).
   - Final URL: https://docs.sekoia.com/ + section path (nothing for the default section)
     + / + page path; the first page of a space (its home page) is served at the section root.
   - Markdown file of each page, for the sections of this repository (migration/sections.yaml,
-    without skip): from the API when it gives the Git path of the page, otherwise by walking the
+    skip sections included): from the API when it gives the Git path of the page, otherwise by walking the
     section's SUMMARY.md alongside the API tree (same order, same title, same depth). Never an
     approximate match: when in doubt the file is left empty and the page is reported.
 
@@ -228,8 +228,10 @@ def align(docs, entries):
 # --- Main ------------------------------------------------------------------------------------
 
 def repo_sections():
+    """All the sections of migration/sections.yaml, skip ones included (Integrations, API Reference):
+    their files are only read here, to give each page its file."""
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
-    return [s for s in cfg["sections"] if not s.get("skip")]
+    return cfg["sections"]
 
 
 def repo_section_of(sp, docs, sections, forced):
@@ -242,7 +244,7 @@ def repo_section_of(sp, docs, sections, forced):
         return next((s for s in sections if s["dir"] == d), None), f"--map {d}"
     if sp["git_dir"]:
         found = next((s for s in sections if s["dir"] == sp["git_dir"]), None)
-        return (found, "Git Sync") if found else (None, f"Git Sync docs/{sp['git_dir']}, not exported (skip)")
+        return (found, "Git Sync") if found else (None, f"Git Sync docs/{sp['git_dir']}, not in {CONFIG}")
     keys = {sp["section_path"].lower(), sp["section_title"].lower(), sp["space_title"].lower()} - {""}
     found = [s for s in sections if {s["url"].lower(), s["dir"].lower(), s["title"].lower()} & keys]
     if len(found) == 1:

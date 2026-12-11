@@ -44,6 +44,8 @@
   `migration/detached_includes.tsv` changed on main) stays open after clean syncs: close it by
   hand once the page is updated in GitBook.
   New pages ported from main are renamed to lowercase with hyphens by the sync; this is a standing request.
+- Whenever the structure changes in GitBook (slugs, pages moved), re-run export_gitbook_urls.py before
+  regenerating cross-space links or redirects.
 
 On a sync conflict: explain each conflict to me file by file and propose a resolution.
 Default rule: structure and location = `gitbook` version; text = source version.
@@ -55,6 +57,8 @@ Default rule: structure and location = `gitbook` version; text = source version.
 - All open PRs on `main` are merged or closed.
 - The Integrations content is merged into `gitbook` (converted pages, `action_library`, SUMMARY.md)
   and their generators point to `gitbook`.
+- After the last Integrations batch is merged: re-run export_gitbook_urls.py, then rewrite_site_links.py --write,
+  so that links to the Integrations space use their real URLs.
 - The GitBook equivalent of the UUID redirects (`plugins/integration_by_uuid.py`) is ready.
 
 ### At the freeze (no more merges on `main` from then on)

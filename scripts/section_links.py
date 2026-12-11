@@ -5,10 +5,12 @@ Shared link rules after the section split (one folder = one GitBook space):
   - page in another section -> absolute site URL (a space cannot see the others);
   - old path (before the section split or a GitBook rename) -> followed through the Git history.
 """
+import csv
 import os
 import re
 import shutil
 import subprocess
+import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -18,6 +20,7 @@ CONFIG = Path("migration/sections.yaml")
 PORTED = Path("migration/ported_pages.tsv")   # source path -> page created by the sync
 RENAMED = Path("migration/renamed_on_port.tsv")   # source path -> new page renamed by the sync
 BASELINE = "gitbook-baseline"
+URLS = Path("migration/gitbook_urls.csv")   # real URLs of the pages (scripts/export_gitbook_urls.py)
 
 
 @lru_cache(maxsize=1)
@@ -187,11 +190,32 @@ def _layout(sec_dir):
     return files, {k.strip("/"): v for k, v in redirects.items()}, sec.get("fallback")
 
 
+@lru_cache(maxsize=1)
+def real_urls():
+    """Markdown file (relative to docs/) -> URL of the page on the GitBook site, as exported from the
+    GitBook API by scripts/export_gitbook_urls.py."""
+    if not URLS.exists():
+        return {}
+    with URLS.open(encoding="utf-8", newline="") as f:
+        return {r["md_file"][len("docs/"):]: r["final_url"] for r in csv.DictReader(f) if r["md_file"]}
+
+
+_warned = set()
+
+
 def url_of(target_rel):
-    """Public GitBook URL of a page (path relative to docs/), or None outside any section."""
+    """Public GitBook URL of a page (path relative to docs/), or None outside any section.
+    The real URL from migration/gitbook_urls.csv; otherwise (page missing from the export) the URL
+    is built from the folders and sections.yaml, with a warning."""
+    if target_rel in real_urls():
+        return real_urls()[target_rel]
     sec = section_of(target_rel)
     if not sec or "/" not in target_rel:
         return None
+    if target_rel.endswith(".md") and target_rel not in _warned:
+        _warned.add(target_rel)
+        print(f"  ! {target_rel} is not in {URLS}: URL built from the folders "
+              f"(re-run scripts/export_gitbook_urls.py)", file=sys.stderr, flush=True)
     inner = target_rel.split("/", 1)[1]
     layout = _layout(sec["dir"])
     if layout:
@@ -204,7 +228,7 @@ def url_of(target_rel):
     if inner == _readme(sec["dir"]):
         inner = ""   # the space home page is served at the root of the space
     inner = re.sub(r"(^|/)(README|index)$", "", inner[:-3] if inner.endswith(".md") else inner)
-    return f"{config()['site_url'].rstrip('/')}/{sec['url']}/{inner}".rstrip("/")
+    return "/".join(p for p in (config()["site_url"].rstrip("/"), sec["url"].strip("/"), inner) if p)
 
 
 @lru_cache(maxsize=None)
