@@ -1,172 +1,154 @@
-uuid: c10307ea-5dd1-45c6-85aa-2a6a900df99b
-name: Winlogbeat
+uuid: c10307ea-5dd1-45c6-85aa-2a6a900df99b\
+name: Winlogbeat\
 type: intake
+
+# Winlogbeat
 
 ## Overview
 
-Winlogbeat is an open-source log collector that ships Windows Event Logs as JSON events to a Losgtash log concentrator before being sent to Sekoia.io.
+Winlogbeat is an open-source log collector from Elastic that reads Windows Event Logs and sends them as JSON events to a Logstash log concentrator. Logstash then forwards the events to Sekoia.io over HTTPS.
 
 - **Vendor**: Elastic
-- **Supported environment**: On Premise
+- **Supported environment**: On-premise
 - **Detection based on**: Telemetry
-- **Supported application or feature**: System Monitoring and Security
+- **Supported application or feature**: System monitoring and security
 
-## High-Level Architecture Diagram
+## High-level architecture diagram
 
-- **Type of integration**: Outbound (PUSH to Sekoia.io)
-- **Schema**
+- **Type of integration**: Outbound, with Winlogbeat sending events to Logstash and Logstash forwarding them to Sekoia.io
+- **Schema**: JSON
 
-![winlogbeat_architecture](/assets/integration/winlogbeat_architecture.png){: style="max-width:100%"}
+![Winlogbeat architecture](/assets/integration/winlogbeat_architecture.png){: style="max-width:100%"}
 
 ## Specification
 
 ### Prerequisites
 
-- **Resource**:
-    - Self-managed logstash server
-- **Network**:
-    - Outbound traffic allowed
-- **Permissions**:
-    - Administrator access to the Windows server
-    - Root access to the Linux server with the logstash
+- A self-managed Logstash server.
+- Outbound HTTPS traffic from the Logstash server to Sekoia.io.
+- Administrator access to the Windows server running Winlogbeat.
+- Root access to the Linux server running Logstash, if Logstash is hosted on Linux.
 
-### Transport Protocol/Method
+### Transport protocol and method
 
-- **Indirect HTTP**
+Winlogbeat sends events to Logstash through the Beats input. Logstash forwards the complete JSON events to Sekoia.io through the Sekoia.io HTTP intake endpoint.
 
-### Logs details
+### Log details
 
-- **Supported functionalities**: See section [Overview](#overview)
-- **Supported type(s) of structure**: JSON
-- **Supported verbosity level**: Informational
+- **Supported functionalities**: Windows application, system, security, forwarded events, and PowerShell event collection. See [Overview](#overview).
+- **Supported structure**: JSON.
+- **Supported verbosity level**: Informational.
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+!!! note "Log levels"
 
-## Step-by-Step Configuration Procedure
-
-### Instructions on the 3rd Party Solution
-
-#### Install and Configure Winlogbeat
-
-1. Download Winlogbeat zip from the Elastic.co [download page](https://www.elastic.co/downloads/beats/winlogbeat)
-2. Extract the archive into `C:\Program Files\winlogbeat`
-3. Open a PowerShell prompt as an Administrator and run the following commands to install the service
-
-```powershell
-PS C:\Users\Administrator> cd 'C:\Program Files\winlogbeat'
-PS C:\Program Files\winlogbeat> .\install-service-winlogbeat.ps1
+```
+Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt this description if the source uses different terminology.
 ```
 
-4. Replace the configuration file `C:\Program Files\winlogbeat\winlogbeat.yml` by the following content:
+## Configure Winlogbeat
 
-```yaml
-winlogbeat.event_logs:
-  - name: Application
-    ignore_older: 72h
-  - name: System
-  - name: Security
-  - name: ForwardedEvents
-    tags: [forwarded]
-  - name: Windows PowerShell
-    event_id: 400, 403, 600, 800
-  - name: Microsoft-Windows-PowerShell/Operational
-    event_id: 4103, 4104, 4105, 4106
+### Install and configure Winlogbeat
 
-# ====================== Elasticsearch template settings =======================
+1. Download the Winlogbeat archive from the [Elastic download page](https://www.elastic.co/downloads/beats/winlogbeat).
+2. Extract the archive to `C:\Program Files\winlogbeat`.
+3. Open PowerShell as an administrator.
+4. Change to the Winlogbeat installation directory.
+   ```powershell
+   cd 'C:\Program Files\winlogbeat'
+   ```
+5. Install the Winlogbeat service.
+   ```powershell
+   .\install-service-winlogbeat.ps1
+   ```
+6. Replace `C:\Program Files\winlogbeat\winlogbeat.yml` with the following configuration:
+   ```yaml
+   winlogbeat.event_logs:
+     - name: Application
+       ignore_older: 72h
+   
+     - name: System
+   
+     - name: Security
+   
+     - name: ForwardedEvents
+       tags: [forwarded]
+   
+     - name: Windows PowerShell
+       event_id: 400, 403, 600, 800
+   
+     - name: Microsoft-Windows-PowerShell/Operational
+       event_id: 4103, 4104, 4105, 4106
+   
+   setup.template.settings:
+     index.number_of_shards: 1
+   
+   output.elasticsearch:
+     enabled: false
+   
+   output.logstash:
+     # The Logstash hosts
+     hosts: ["logstash_concentrator:5044"]
+   
+     # Optional SSL. By default is off.
+     # List of root certificates for HTTPS server verifications
+     # ssl.certificate_authorities: ["/etc/pki/root/ca.pem"]
+     # Certificate for SSL client authentication
+     # ssl.certificate: "/etc/pki/client/cert.pem"
+     # Client Certificate Key
+     # ssl.key: "/etc/pki/client/cert.key"
+   
+   processors:
+     - add_host_metadata:
+         when.not.contains.tags: forwarded
+     - add_cloud_metadata: ~
+   
+   logging.level: info
+   ```
 
-setup.template.settings:
-  index.number_of_shards: 1
-  #index.codec: best_compression
-  #_source.enabled: false
+   Replace `logstash_concentrator` with the hostname or IP address of your Logstash server. Keep the `:5044` port unless you configure the Logstash Beats input to use another port.
 
-# ================================== Outputs ===================================
+   !!! warning "Use the correct Logstash address"
+   ```
+    The value of `output.logstash.hosts` must resolve from the Windows server running Winlogbeat. If the Logstash server uses a different port, update the value to match the Beats input configuration.
+   ```
+7. Validate the configuration.
+   ```powershell
+   .\winlogbeat.exe test config -c .\winlogbeat.yml -e
+   ```
+8. Set up the Winlogbeat assets.
+   ```powershell
+   .\winlogbeat.exe setup -e
+   ```
+9. Start the Winlogbeat service.
+   ```powershell
+   Start-Service winlogbeat
+   ```
 
-# Configure what output to use when sending the data collected by the beat.
+### Configure your intake
 
-# ---------------------------- Elasticsearch Output ----------------------------
-output.elasticsearch:
-  enabled: false
+{!\_shared\_content/integration/intake\_configuration.md!}
 
-# ------------------------------ Logstash Output -------------------------------
+## Forward logs to Sekoia.io
 
-output.logstash:
-  # The Logstash hosts
-  hosts: ["logstash_concentrator:5044"]
+Configure Logstash to accept Winlogbeat events and forward the complete JSON payload to Sekoia.io. Follow the [Logstash forwarding guide](/integration/ingestion_methods/logstash.md) and replace its intake key placeholder with the key from the Winlogbeat intake.
 
-  # Optional SSL. By default is off.
-  # List of root certificates for HTTPS server verifications
-  #ssl.certificate_authorities: ["/etc/pki/root/ca.pem"]
-
-  # Certificate for SSL client authentication
-  #ssl.certificate: "/etc/pki/client/cert.pem"
-
-  # Client Certificate Key
-  #ssl.key: "/etc/pki/client/cert.key"
-
-# ================================= Processors =================================
-
-processors:
-  - add_host_metadata:
-      when.not.contains.tags: forwarded
-  - add_cloud_metadata: ~
-
-# ================================== Logging ===================================
-
-logging.level: info
-#logging.to_files: true
-#logging.files:
-  #path: C:\ProgramData\winlogbeat\Logs
-  #name: winlogbeat
-  #keepfiles: 7
-  #permissions: 0640
-```
-
-!!! Warning
-    Don't forget to specify the location of your logstash server in this configuration
-
-5. Save and validate the configuration with the command:
-
-```powershell
-PS C:\Program Files\Winlogbeat> .\winlogbeat.exe test config -c .\winlogbeat.yml -e
-```
-
-6. Set up assets:
-
-```powershell
-PS C:\Program Files\Winlogbeat> .\winlogbeat.exe setup -e
-```
-
-7. Start the Winlogbeat service:
-
-```powershell
-PS C:\Program Files\Winlogbeat> Start-Service winlogbeat
-```
-
-!!! Note
-    If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
-
-### Instruction on Sekoia
-
-{!_shared_content/integration/intake_configuration.md!}
-
-
-### Forward logs to Sekoia.io
-
-Please consult our [guide](/integration/ingestion_methods/https/logstash.md) to configure logs forwarding from Logstash to Sekoia.io.
-
-{!_shared_content/operations_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b_sample.md!}
+{!\_shared\_content/operations\_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b\_sample.md!}
 
 ## Detection section
 
-{!_shared_content/operations_center/integrations/generated/021e9def-5a55-4369-941e-af269b45bef1.md!}
+!!! tip
 
-{!_shared_content/integration/detection_section.md!}
+```
+The list of related built-in rules below is generated automatically. To check whether a specific rule applies to Winlogbeat events, search for it in the [built-in detection rule catalog](/xdr/features/detect/rules_catalog.md) before creating a custom rule.
+```
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c10307ea-5dd1-45c6-85aa-2a6a900df99b_do_not_edit_manually.md!}
+{!\_shared\_content/integration/detection\_section.md!}
 
-{!_shared_content/operations_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b.md!}
+{!\_shared\_content/operations\_center/detection/generated/suggested\_rules\_c10307ea-5dd1-45c6-85aa-2a6a900df99b\_do\_not\_edit\_manually.md!}
 
-## Further Readings
-- [Winlogbeat documentation](https://www.elastic.co/guide/en/beats/winlogbeat/current/_winlogbeat_overview.html)
-- [Winlogbeat configuration](https://github.com/elastic/beats/blob/main/winlogbeat/winlogbeat.yml)
+{!\_shared\_content/operations\_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b.md!}
+
+## Related articles
+
+- [Winlogbeat overview](https://www.elastic.co/docs/reference/beats/winlogbeat): Overview of Winlogbeat and its capabilities.
+- [Winlogbeat configuration reference](https://github.com/elastic/beats/blob/main/winlogbeat/winlogbeat.yml): Reference for the Winlogbeat configuration file.
