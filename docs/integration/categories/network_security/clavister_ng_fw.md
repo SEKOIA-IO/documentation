@@ -81,10 +81,10 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 Please consult the [Syslog Forwarding](../../ingestion_methods/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/64d118f0-84a5-4f46-ab05-7776bd6d0eed_sample.md!}
+{% include "../../.gitbook/includes/intakes/64d118f0-84a5-4f46-ab05-7776bd6d0eed_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_64d118f0-84a5-4f46-ab05-7776bd6d0eed_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_64d118f0-84a5-4f46-ab05-7776bd6d0eed.md" %}
 
-{!_shared_content/operations_center/integrations/generated/64d118f0-84a5-4f46-ab05-7776bd6d0eed.md!}
+{% include "../../.gitbook/includes/intakes/64d118f0-84a5-4f46-ab05-7776bd6d0eed.md" %}

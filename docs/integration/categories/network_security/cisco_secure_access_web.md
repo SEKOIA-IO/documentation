@@ -20,8 +20,8 @@ Important note - This format is currently in beta. We highly value your feedback
 
 {% include "../../.gitbook/includes/operations_center-integrations-cisco_secure_access_forwarding.md" %}
 
-{!_shared_content/operations_center/integrations/generated/7bd92a1f-9cb9-4a65-a51c-dfddc0bf691f.md!}
+{% include "../../.gitbook/includes/intakes/7bd92a1f-9cb9-4a65-a51c-dfddc0bf691f.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_7bd92a1f-9cb9-4a65-a51c-dfddc0bf691f_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_7bd92a1f-9cb9-4a65-a51c-dfddc0bf691f.md" %}

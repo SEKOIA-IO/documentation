@@ -81,8 +81,8 @@ If you encounter any issues during the configuration specified in this section "
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2bfa5c39-bc73-48cf-afbd-7fd0eccf1d59_sample.md!}
+{% include "../../.gitbook/includes/intakes/2bfa5c39-bc73-48cf-afbd-7fd0eccf1d59_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2bfa5c39-bc73-48cf-afbd-7fd0eccf1d59.md!}
+{% include "../../.gitbook/includes/intakes/2bfa5c39-bc73-48cf-afbd-7fd0eccf1d59.md" %}

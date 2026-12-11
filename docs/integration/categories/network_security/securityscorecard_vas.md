@@ -51,13 +51,13 @@ You can find your region’s domain here: [https://docs.sekoia.com/getting_start
 {% endhint %}
 
 
-{!_shared_content/operations_center/integrations/generated/8f472113-ba5b-45b9-9a2c-944834396333_sample.md!}
+{% include "../../.gitbook/includes/intakes/8f472113-ba5b-45b9-9a2c-944834396333_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_8f472113-ba5b-45b9-9a2c-944834396333_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/8f472113-ba5b-45b9-9a2c-944834396333.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_8f472113-ba5b-45b9-9a2c-944834396333.md" %}
+{% include "../../.gitbook/includes/intakes/8f472113-ba5b-45b9-9a2c-944834396333.md" %}
 
 ## Related articles
 

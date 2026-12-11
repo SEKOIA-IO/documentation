@@ -60,10 +60,10 @@ The secret cannot be viewed or retrieved later.
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/1df44c62-33d3-41d4-8176-f1fa13589eea_sample.md!}
+{% include "../../.gitbook/includes/intakes/1df44c62-33d3-41d4-8176-f1fa13589eea_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_1df44c62-33d3-41d4-8176-f1fa13589eea_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/1df44c62-33d3-41d4-8176-f1fa13589eea.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_1df44c62-33d3-41d4-8176-f1fa13589eea.md" %}
+{% include "../../.gitbook/includes/intakes/1df44c62-33d3-41d4-8176-f1fa13589eea.md" %}

@@ -41,10 +41,10 @@ This is the only time the token will be visible. Record the token and keep it se
 For this procedure, you will need the `Intake key` created on the previous step, and `User's email`, `API token`, `Corporation name` and `Site name` from the Fastly WAF dashboard
 {% endhint %}
 
-{!_shared_content/operations_center/integrations/generated/916c13a8-c109-49f0-94db-d6a2300f5580_sample.md!}
+{% include "../../.gitbook/includes/intakes/916c13a8-c109-49f0-94db-d6a2300f5580_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_916c13a8-c109-49f0-94db-d6a2300f5580_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/916c13a8-c109-49f0-94db-d6a2300f5580.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_916c13a8-c109-49f0-94db-d6a2300f5580.md" %}
+{% include "../../.gitbook/includes/intakes/916c13a8-c109-49f0-94db-d6a2300f5580.md" %}
 

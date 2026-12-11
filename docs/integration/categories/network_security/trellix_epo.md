@@ -38,10 +38,10 @@ This setup guide will show you how to forward your Trellix ePO events to Sekoia.
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format Trellix.
 2. Set up the intake configuration with the Client Id and Client Secret. 
 
-{!_shared_content/operations_center/integrations/generated/ba40ab72-1456-11ee-be56-0242ac120002_sample.md!}
+{% include "../../.gitbook/includes/intakes/ba40ab72-1456-11ee-be56-0242ac120002_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ba40ab72-1456-11ee-be56-0242ac120002_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/ba40ab72-1456-11ee-be56-0242ac120002.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ba40ab72-1456-11ee-be56-0242ac120002.md" %}
+{% include "../../.gitbook/includes/intakes/ba40ab72-1456-11ee-be56-0242ac120002.md" %}

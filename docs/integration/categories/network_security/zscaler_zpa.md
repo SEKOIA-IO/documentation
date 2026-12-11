@@ -60,13 +60,13 @@ You must have a Sekoia Forwarder instance running in your infrastructure. This f
 For more information on forwarding logs to Sekoia.io using the Sekoia Forwarder, see [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md)
 
 
-{!_shared_content/operations_center/integrations/generated/c3621017-d090-44c8-af7a-9408332a15d0.md!}
+{% include "../../.gitbook/includes/intakes/c3621017-d090-44c8-af7a-9408332a15d0.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c3621017-d090-44c8-af7a-9408332a15d0_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c3621017-d090-44c8-af7a-9408332a15d0.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c3621017-d090-44c8-af7a-9408332a15d0.md!}
+{% include "../../.gitbook/includes/intakes/c3621017-d090-44c8-af7a-9408332a15d0.md" %}
 
 ## Related articles
 

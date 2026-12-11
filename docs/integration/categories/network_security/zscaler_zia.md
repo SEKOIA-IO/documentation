@@ -202,13 +202,13 @@ In the Zscaler ZIA console:
 7. Select `Save`
 
 
-{!_shared_content/operations_center/integrations/generated/dc0f339f-5dbe-4e68-9fa0-c63661820941_sample.md!}
+{% include "../../.gitbook/includes/intakes/dc0f339f-5dbe-4e68-9fa0-c63661820941_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_dc0f339f-5dbe-4e68-9fa0-c63661820941_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/dc0f339f-5dbe-4e68-9fa0-c63661820941.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_dc0f339f-5dbe-4e68-9fa0-c63661820941.md" %}
+{% include "../../.gitbook/includes/intakes/dc0f339f-5dbe-4e68-9fa0-c63661820941.md" %}
 
 ## Related articles
 

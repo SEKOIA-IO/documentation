@@ -66,10 +66,10 @@ Olfeo forward syslogs in UDP on port 514. You must setup your internal log conce
 
 {% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/a2915a14-d1e9-4397-86fc-8f8b2c617466_sample.md!}
+{% include "../../.gitbook/includes/intakes/a2915a14-d1e9-4397-86fc-8f8b2c617466_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a2915a14-d1e9-4397-86fc-8f8b2c617466_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a2915a14-d1e9-4397-86fc-8f8b2c617466.md" %}
 
-{!_shared_content/operations_center/integrations/generated/a2915a14-d1e9-4397-86fc-8f8b2c617466.md!}
+{% include "../../.gitbook/includes/intakes/a2915a14-d1e9-4397-86fc-8f8b2c617466.md" %}

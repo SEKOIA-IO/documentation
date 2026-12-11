@@ -103,13 +103,13 @@ This setup guide will show you how to forward your FortiWeb logs to Sekoia.io by
 
 {% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2259adc3-9d93-4150-9c1c-46804e636084_sample.md!}
+{% include "../../.gitbook/includes/intakes/2259adc3-9d93-4150-9c1c-46804e636084_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_2259adc3-9d93-4150-9c1c-46804e636084_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_2259adc3-9d93-4150-9c1c-46804e636084.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2259adc3-9d93-4150-9c1c-46804e636084.md!}
+{% include "../../.gitbook/includes/intakes/2259adc3-9d93-4150-9c1c-46804e636084.md" %}
 
 ## Related articles
 

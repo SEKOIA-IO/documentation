@@ -100,13 +100,13 @@ Once applied, the sensor starts pushing JSON events to Sekoia.io over HTTPS.
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/21e0297d-93cc-4d92-90df-cefc92be563d_sample.md!}
+{% include "../../.gitbook/includes/intakes/21e0297d-93cc-4d92-90df-cefc92be563d_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_21e0297d-93cc-4d92-90df-cefc92be563d_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/21e0297d-93cc-4d92-90df-cefc92be563d.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_21e0297d-93cc-4d92-90df-cefc92be563d.md" %}
+{% include "../../.gitbook/includes/intakes/21e0297d-93cc-4d92-90df-cefc92be563d.md" %}
 
 ## Related articles
 

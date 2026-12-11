@@ -40,12 +40,12 @@ In the general configuration tab of desired sites, in the `Organization Owner/Ad
 For `OGO Shield Satellite` owners, go to `Admin Cluster > Maintenance` and activate the `Log export`.
 
 
-{!_shared_content/operations_center/integrations/generated/cf5c916e-fa26-11ed-a844-f7f4d7348199_sample.md!}
+{% include "../../.gitbook/includes/intakes/cf5c916e-fa26-11ed-a844-f7f4d7348199_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_cf5c916e-fa26-11ed-a844-f7f4d7348199_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/cf5c916e-fa26-11ed-a844-f7f4d7348199.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_cf5c916e-fa26-11ed-a844-f7f4d7348199.md" %}
+{% include "../../.gitbook/includes/intakes/cf5c916e-fa26-11ed-a844-f7f4d7348199.md" %}
 
 ## Related articles
 

@@ -79,8 +79,8 @@ If you encounter any issues during the configuration specified in this section "
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/f5f05e2a-32fc-432d-9f00-11f490ae15f4_sample.md!}
+{% include "../../.gitbook/includes/intakes/f5f05e2a-32fc-432d-9f00-11f490ae15f4_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/integrations/generated/f5f05e2a-32fc-432d-9f00-11f490ae15f4.md!}
+{% include "../../.gitbook/includes/intakes/f5f05e2a-32fc-432d-9f00-11f490ae15f4.md" %}

@@ -40,13 +40,13 @@ Find more information in official [Documentation](https://techdocs.broadcom.com/
 
 {% include "../../.gitbook/includes/integration-connector_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d626fec3-473a-44b3-9e3d-587fdd99a421_sample.md!}
+{% include "../../.gitbook/includes/intakes/d626fec3-473a-44b3-9e3d-587fdd99a421_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_d626fec3-473a-44b3-9e3d-587fdd99a421_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_d626fec3-473a-44b3-9e3d-587fdd99a421.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d626fec3-473a-44b3-9e3d-587fdd99a421.md!}
+{% include "../../.gitbook/includes/intakes/d626fec3-473a-44b3-9e3d-587fdd99a421.md" %}
 
 ## Related articles
 

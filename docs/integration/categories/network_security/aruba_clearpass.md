@@ -47,10 +47,10 @@ Aruba ClearPass is a vendor-agnostic network access control (NAC) and policy man
 5. In the Export template list, when you select the System events and Audit records export templates, the Filter and columns tab is not enabled. Proceed to the Summary tab and click Save.
 6. Repeat steps to add syslog export filters for all Session, Insight, Audit records and System events export templates based on the details from the table in Export template items.
 
-{!_shared_content/operations_center/integrations/generated/bbbb10ea-72a1-4b60-8385-6543b588dc3f_sample.md!}
+{% include "../../.gitbook/includes/intakes/bbbb10ea-72a1-4b60-8385-6543b588dc3f_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_bbbb10ea-72a1-4b60-8385-6543b588dc3f_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_bbbb10ea-72a1-4b60-8385-6543b588dc3f.md" %}
 
-{!_shared_content/operations_center/integrations/generated/bbbb10ea-72a1-4b60-8385-6543b588dc3f.md!}
+{% include "../../.gitbook/includes/intakes/bbbb10ea-72a1-4b60-8385-6543b588dc3f.md" %}

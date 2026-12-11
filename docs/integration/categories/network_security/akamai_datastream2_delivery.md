@@ -106,8 +106,8 @@ Typical fields included in the delivery stream:
     - Sekoia.io access to the relevant intake configuration and credentials.
 
 
-{!_shared_content/operations_center/integrations/generated/364584f1-59ba-4616-ba18-52bb9cd8ca32.md!}
+{% include "../../.gitbook/includes/intakes/364584f1-59ba-4616-ba18-52bb9cd8ca32.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_364584f1-59ba-4616-ba18-52bb9cd8ca32_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_364584f1-59ba-4616-ba18-52bb9cd8ca32.md" %}

@@ -71,13 +71,13 @@ See GCenter documentation for more details:
 
 {% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/bba2bed2-d925-440f-a0ce-dbcae04eaf26_sample.md!}
+{% include "../../.gitbook/includes/intakes/bba2bed2-d925-440f-a0ce-dbcae04eaf26_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_bba2bed2-d925-440f-a0ce-dbcae04eaf26_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_bba2bed2-d925-440f-a0ce-dbcae04eaf26.md" %}
 
-{!_shared_content/operations_center/integrations/generated/bba2bed2-d925-440f-a0ce-dbcae04eaf26.md!}
+{% include "../../.gitbook/includes/intakes/bba2bed2-d925-440f-a0ce-dbcae04eaf26.md" %}
 
 ## Related articles
 

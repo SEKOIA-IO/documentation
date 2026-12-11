@@ -13,6 +13,8 @@ Conversions:
   {!_shared_content/x.md!} -> content of the included file (--inline-includes option)
   {!_shared_content/a/x.md!} -> {% include "../.gitbook/includes/a-x.md" %} (--gitbook-includes option:
                               GitBook reusable content, generated includes are left as is)
+  {!.../generated/<uuid>.md!} -> {% include "../.gitbook/includes/intakes/<uuid>.md" %} (--generated-includes
+                              option: generated includes written where the GitBook generators write them)
   ++ctrl+c++               -> `Ctrl+C`
   code  # (1)              -> code                     (annotation markers removed, the list is kept)
   ```py title="x" linenums -> {% code title="x" lineNumbers="true" %} ... {% endcode %}  (hl_lines dropped)
@@ -110,6 +112,34 @@ FENCE_HL_RE = re.compile(r'\s*\bhl_lines="[^"]*"')
 
 # Includes produced by the generators (intakes generator: #3383, asset connectors generator: #3413)
 GENERATED_INCLUDE_RE = re.compile(r'generated|do_not_edit')
+# --generated-includes: generated include -> path under .gitbook/includes/ where the GitBook generator
+# writes it, so that the generator overwrites the same file once it runs. (source, reusable content)
+GENERATED_TARGETS = [
+    ("_shared_content/operations_center/integrations/generated/{}.md", "intakes/{}.md"),  # also <uuid>_sample
+    ("_shared_content/operations_center/integrations/generated_assets_documentation/{}.md", "asset_connectors/{}.md"),
+    ("_shared_content/operations_center/detection/generated/suggested_rules_{}_do_not_edit_manually.md",
+     "detection/suggested_rules_{}.md"),
+]
+# Attribute at the end of a heading: ### Title { data-search-exclude }. Not {#id}: links may use it.
+HEADING_ATTR_RE = re.compile(r'^(#{1,6}[ \t].*?)[ \t]*\{:?[ \t]*(?![#%])[^}#%\n]*\}[ \t]*$', re.M)
+
+
+def generated_target(src):
+    """Generated include source -> path under .gitbook/includes/, or None."""
+    for source, target in GENERATED_TARGETS:
+        m = re.fullmatch(re.escape(source).replace(r"\{\}", r"([^/]+?)"), src)
+        if m:
+            return target.format(m.group(1))
+    return None
+
+
+def generated_source(target):
+    """Path under .gitbook/includes/ -> generated include source, or None."""
+    for source, pattern in GENERATED_TARGETS:
+        m = re.fullmatch(re.escape(pattern).replace(r"\{\}", r"([^/]+?)"), target)
+        if m:
+            return source.format(m.group(1))
+    return None
 
 stats = Counter()
 REUSABLE = {}  # reusable content to write (path -> text), --gitbook-includes option
@@ -352,6 +382,11 @@ def convert_inline(text, path, docs_root):
         return m.group(1)
     text = ATTR_RE.sub(attr, text)
 
+    def heading_attr(m):
+        stats["{ ... } heading attributes removed"] += 1
+        return m.group(1)
+    text = sub_outside_code(HEADING_ATTR_RE, heading_attr, text)
+
     sectioned = SL.config() and docs_root == Path("docs").absolute()
 
     def resolve(target):
@@ -465,14 +500,16 @@ def shared_sources(repo_root):
     return index
 
 
-def gitbook_includes(text, path, docs_root, repo_root):
+def gitbook_includes(text, path, docs_root, repo_root, do_generated=False):
     """{!_shared_content/a/x.md!} -> {% include "<relative>/.gitbook/includes/a-x.md" %}.
 
     The included file (hand-written) is converted and written to the .gitbook/includes/ folder of the
     GitBook section (first folder under docs_root), where GitBook reads it as reusable content.
     Its name is built from its whole path under _shared_content/, so that files with the same name in
     different folders (ioccollections.md, misp.md...) never share a reusable content.
-    A nested include is copied into the reusable content. Generated includes are left as is.
+    A nested include is copied into the reusable content. Generated includes are left as is, unless
+    do_generated (--generated-includes): then they are converted and written where the GitBook
+    generators write them (GENERATED_TARGETS).
     The reusable contents already referenced by a converted page are regenerated from their source
     too, so a change in _shared_content/ reaches .gitbook/includes/ on the next run.
     """
@@ -480,11 +517,12 @@ def gitbook_includes(text, path, docs_root, repo_root):
     section = docs_root / rel.parts[0] if len(rel.parts) > 1 else docs_root
     includes_dir = section / ".gitbook" / "includes"
 
-    def generate(src):
-        target = includes_dir / reusable_name(src)
-        others = [o for o in shared_sources(repo_root).get(target.name, []) if o != src]
-        if others:
-            raise SystemExit(f"{src} and {others[0]} would share {target}: rename one of them")
+    def generate(src, target=None):
+        if target is None:
+            target = includes_dir / reusable_name(src)
+            others = [o for o in shared_sources(repo_root).get(target.name, []) if o != src]
+            if others:
+                raise SystemExit(f"{src} and {others[0]} would share {target}: rename one of them")
         if target not in REUSABLE:
             page, CURRENT[0] = CURRENT[0], target.relative_to(docs_root).as_posix()
             content = (repo_root / src).read_text(encoding="utf-8").rstrip("\n")
@@ -503,19 +541,31 @@ def gitbook_includes(text, path, docs_root, repo_root):
 
     def repl(m):
         src = m.group(1)
-        if GENERATED_INCLUDE_RE.search(src):
+        generated = GENERATED_INCLUDE_RE.search(src)
+        sub = generated_target(src) if generated and do_generated else None
+        if generated and not sub:
             stats["generated includes left as is (generators to adapt)"] += 1
             return m.group(0)
         if not (repo_root / src).exists():
             stats["includes not found"] += 1
             print(f"  ! {CURRENT[0]}: include not found: {src}", file=sys.stderr)
             return m.group(0)
-        target = generate(src)
-        stats["includes -> GitBook reusable content {% include %}"] += 1
+        if sub:
+            target = generate(src, includes_dir / sub)
+            stats["generated includes -> GitBook reusable content {% include %}"] += 1
+        else:
+            target = generate(src)
+            stats["includes -> GitBook reusable content {% include %}"] += 1
         link = os.path.relpath(target, path.parent).replace(os.sep, "/")
         return f'{{% include "{link}" %}}'
 
     def refresh(m):
+        target = (path.parent / m.group(1)).resolve()
+        if do_generated and target.is_relative_to(includes_dir.resolve()):
+            src = generated_source(target.relative_to(includes_dir.resolve()).as_posix())
+            if src and (repo_root / src).exists():
+                generate(src, includes_dir / target.relative_to(includes_dir.resolve()))
+                return m.group(0)
         name = Path(m.group(1)).name
         srcs = shared_sources(repo_root).get(name, [])
         if srcs and (path.parent / m.group(1)).resolve() == (includes_dir / name).resolve():
@@ -571,12 +621,12 @@ def wrap_metadata(text):
     return "\n".join(["---", *block, "---", *lines[end:]])
 
 
-def convert(text, path, docs_root, repo_root, do_includes, do_gitbook_includes=False):
+def convert(text, path, docs_root, repo_root, do_includes, do_gitbook_includes=False, do_generated=False):
     text = wrap_metadata(text)
     if do_includes:
         text = inline_includes(text, repo_root)
     if do_gitbook_includes:
-        text = gitbook_includes(text, path, docs_root, repo_root)
+        text = gitbook_includes(text, path, docs_root, repo_root, do_generated)
     text = "\n".join(convert_blocks(text.split("\n")))
     return convert_inline(text, path, docs_root)
 
@@ -607,12 +657,18 @@ def main(argv=None):
     ap.add_argument("--gitbook-includes", action="store_true",
                     help="replace hand-written {!...!} with a GitBook {%% include %%} "
                          "(converted file written to the section's .gitbook/includes/); generated includes are kept")
+    ap.add_argument("--generated-includes", action="store_true",
+                    help="with --gitbook-includes: also convert the generated includes (intakes, samples, asset "
+                         "connectors, suggested rules), written where the GitBook generators write them. "
+                         "For the migration: once a generator runs on GitBook, it owns these files")
     ap.add_argument("--repo-root", type=Path, default=Path("."), help="base of the {!...!} paths (default: .)")
     ap.add_argument("--report", action="store_true",
                     help="list, file by file, the syntax to fix by hand (HTML, embeds...)")
     args = ap.parse_args(argv)
     if args.inline_includes and args.gitbook_includes:
         ap.error("--inline-includes and --gitbook-includes are mutually exclusive")
+    if args.generated_includes and not args.gitbook_includes:
+        ap.error("--generated-includes needs --gitbook-includes")
     if args.since and args.gitbook_includes:
         # A change in _shared_content/ alone would select no page and leave the reusable contents stale
         ap.error("--since is not supported with --gitbook-includes: run it on the folders (--only)")
@@ -647,7 +703,7 @@ def main(argv=None):
         original = path.read_bytes().decode("utf-8")
         crlf = "\r\n" in original
         new = convert(original.replace("\r\n", "\n"), path, docs_root, args.repo_root.resolve(),
-                      args.inline_includes, args.gitbook_includes)
+                      args.inline_includes, args.gitbook_includes, args.generated_includes)
         if crlf:
             new = new.replace("\n", "\r\n")
         pages.append((path, rel, original, new))

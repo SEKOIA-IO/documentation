@@ -57,9 +57,9 @@ On a device, please download the `ISRG ROOT X1` certificate: <https://letsencryp
 12. Click `APPLY`
 
 
-{!_shared_content/operations_center/integrations/generated/79029ef9-e5d3-44f3-b70f-fd3b54ba1fe4_sample.md!}
+{% include "../../.gitbook/includes/intakes/79029ef9-e5d3-44f3-b70f-fd3b54ba1fe4_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_79029ef9-e5d3-44f3-b70f-fd3b54ba1fe4_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/79029ef9-e5d3-44f3-b70f-fd3b54ba1fe4.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_79029ef9-e5d3-44f3-b70f-fd3b54ba1fe4.md" %}
+{% include "../../.gitbook/includes/intakes/79029ef9-e5d3-44f3-b70f-fd3b54ba1fe4.md" %}

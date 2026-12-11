@@ -86,13 +86,13 @@ This setup guide will show you how to provide an integration between Broadcom Ed
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2886cd2d-f686-4e7d-9976-250cba2eaf5b_sample.md!}
+{% include "../../.gitbook/includes/intakes/2886cd2d-f686-4e7d-9976-250cba2eaf5b_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_2886cd2d-f686-4e7d-9976-250cba2eaf5b_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_2886cd2d-f686-4e7d-9976-250cba2eaf5b.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2886cd2d-f686-4e7d-9976-250cba2eaf5b.md!}
+{% include "../../.gitbook/includes/intakes/2886cd2d-f686-4e7d-9976-250cba2eaf5b.md" %}
 
 ## Related articles
 

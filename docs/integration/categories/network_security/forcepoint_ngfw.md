@@ -47,13 +47,13 @@ Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_f
 
 Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the `Forcepoint NGFW` format.
 
-{!_shared_content/operations_center/integrations/generated/2c9ce787-85dc-45d9-a320-33a96077fead_sample.md!}
+{% include "../../.gitbook/includes/intakes/2c9ce787-85dc-45d9-a320-33a96077fead_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_2c9ce787-85dc-45d9-a320-33a96077fead_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/2c9ce787-85dc-45d9-a320-33a96077fead.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_2c9ce787-85dc-45d9-a320-33a96077fead.md" %}
+{% include "../../.gitbook/includes/intakes/2c9ce787-85dc-45d9-a320-33a96077fead.md" %}
 
 ### Additional Resources
 - [Forcepoint NGFW: Forwarding log data from Log Servers to external hosts](https://help.forcepoint.com/ngfw/en-us/7.0.1/GUID-1856F6D5-AC49-4A41-8EE0-766BAB088E39.html)

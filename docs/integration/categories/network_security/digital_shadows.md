@@ -37,10 +37,10 @@ You now have all information to configure the Digital Shadows Searchlight module
 
 {% include "../../.gitbook/includes/integration-connector_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ccf942fe-c839-42be-a081-5c3f946e80f5_sample.md!}
+{% include "../../.gitbook/includes/intakes/ccf942fe-c839-42be-a081-5c3f946e80f5_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ccf942fe-c839-42be-a081-5c3f946e80f5_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/ccf942fe-c839-42be-a081-5c3f946e80f5.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ccf942fe-c839-42be-a081-5c3f946e80f5.md" %}
+{% include "../../.gitbook/includes/intakes/ccf942fe-c839-42be-a081-5c3f946e80f5.md" %}
 

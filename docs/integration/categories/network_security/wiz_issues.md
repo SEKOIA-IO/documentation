@@ -32,10 +32,10 @@ To setup the integration, you need to have access to `Wiz Console`.
 
 Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format **Wiz Issues**.
 
-{!_shared_content/operations_center/integrations/generated/de3bfaa0-8ed4-4b5a-b3fa-bd82b7744a9a_sample.md!}
+{% include "../../.gitbook/includes/intakes/de3bfaa0-8ed4-4b5a-b3fa-bd82b7744a9a_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_de3bfaa0-8ed4-4b5a-b3fa-bd82b7744a9a_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_de3bfaa0-8ed4-4b5a-b3fa-bd82b7744a9a.md" %}
 
-{!_shared_content/operations_center/integrations/generated/de3bfaa0-8ed4-4b5a-b3fa-bd82b7744a9a.md!}
+{% include "../../.gitbook/includes/intakes/de3bfaa0-8ed4-4b5a-b3fa-bd82b7744a9a.md" %}

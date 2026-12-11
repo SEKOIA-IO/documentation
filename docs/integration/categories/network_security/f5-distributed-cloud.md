@@ -78,10 +78,10 @@ Please find more information on how to configure remote logging [here](https://d
 
 You can create another Global Log Receiver object for each kind of log (Request, DNS and Audit)
 
-{!_shared_content/operations_center/integrations/generated/d1d24b7a-c6a7-482d-8334-affc0a11dedd_sample.md!}
+{% include "../../.gitbook/includes/intakes/d1d24b7a-c6a7-482d-8334-affc0a11dedd_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_d1d24b7a-c6a7-482d-8334-affc0a11dedd_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_d1d24b7a-c6a7-482d-8334-affc0a11dedd.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d1d24b7a-c6a7-482d-8334-affc0a11dedd.md!}
+{% include "../../.gitbook/includes/intakes/d1d24b7a-c6a7-482d-8334-affc0a11dedd.md" %}

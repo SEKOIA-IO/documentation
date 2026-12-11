@@ -88,11 +88,11 @@ Replace :
 
 {% include "../../.gitbook/includes/operations_center-integrations-cloudflare_useful_zones_scoped_api_endpoints.md" %}
 
-{!_shared_content/operations_center/integrations/generated/16676d72-463e-4b8a-b13a-f8dd48cddc8c_sample.md!}
+{% include "../../.gitbook/includes/intakes/16676d72-463e-4b8a-b13a-f8dd48cddc8c_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_16676d72-463e-4b8a-b13a-f8dd48cddc8c_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_16676d72-463e-4b8a-b13a-f8dd48cddc8c.md" %}
 
-{!_shared_content/operations_center/integrations/generated/16676d72-463e-4b8a-b13a-f8dd48cddc8c.md!}
+{% include "../../.gitbook/includes/intakes/16676d72-463e-4b8a-b13a-f8dd48cddc8c.md" %}
 

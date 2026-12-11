@@ -82,9 +82,9 @@ action(
 Don't forget to replace the variables $PROTOCOL (tcp or udp) to choose the protocol by which Varonis logs are received, the $PORT of entry, your $APP-NAME syslog, and your $INTAKE-KEY Sekoia.
 {% endhint %}
 
-{!_shared_content/operations_center/integrations/generated/7b75d498-4a65-4d44-aa81-31090d723a60_sample.md!}
+{% include "../../.gitbook/includes/intakes/7b75d498-4a65-4d44-aa81-31090d723a60_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_7b75d498-4a65-4d44-aa81-31090d723a60_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/7b75d498-4a65-4d44-aa81-31090d723a60.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_7b75d498-4a65-4d44-aa81-31090d723a60.md" %}
+{% include "../../.gitbook/includes/intakes/7b75d498-4a65-4d44-aa81-31090d723a60.md" %}

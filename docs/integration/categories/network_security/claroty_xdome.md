@@ -102,13 +102,13 @@ This setup guide will show you how to forward both your access and error logs to
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/9f47aa9f-52d7-4849-9462-cf7fc8bcd51a_sample.md!}
+{% include "../../.gitbook/includes/intakes/9f47aa9f-52d7-4849-9462-cf7fc8bcd51a_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_9f47aa9f-52d7-4849-9462-cf7fc8bcd51a_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_9f47aa9f-52d7-4849-9462-cf7fc8bcd51a.md" %}
 
-{!_shared_content/operations_center/integrations/generated/9f47aa9f-52d7-4849-9462-cf7fc8bcd51a.md!}
+{% include "../../.gitbook/includes/intakes/9f47aa9f-52d7-4849-9462-cf7fc8bcd51a.md" %}
 
 ## Related articles
 

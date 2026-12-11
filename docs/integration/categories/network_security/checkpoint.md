@@ -63,13 +63,13 @@ The solution to collect Check Point logs leverages the [Log Exporter](https://su
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/f0a10c21-37d1-419f-8671-77903dc8de69_sample.md!}
+{% include "../../.gitbook/includes/intakes/f0a10c21-37d1-419f-8671-77903dc8de69_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_f0a10c21-37d1-419f-8671-77903dc8de69_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_f0a10c21-37d1-419f-8671-77903dc8de69.md" %}
 
-{!_shared_content/operations_center/integrations/generated/f0a10c21-37d1-419f-8671-77903dc8de69.md!}
+{% include "../../.gitbook/includes/intakes/f0a10c21-37d1-419f-8671-77903dc8de69.md" %}
 
 ## Related articles
 

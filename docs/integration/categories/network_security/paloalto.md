@@ -152,9 +152,9 @@ Please follow [Configure Log Forwarding](https://docs.paloaltonetworks.com/pan-o
 
 8. Click `Save`
 
-{!_shared_content/operations_center/integrations/generated/903ec1b8-f206-4ba5-8563-db21da09cafd_sample.md!}
+{% include "../../.gitbook/includes/intakes/903ec1b8-f206-4ba5-8563-db21da09cafd_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_903ec1b8-f206-4ba5-8563-db21da09cafd_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/903ec1b8-f206-4ba5-8563-db21da09cafd.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_903ec1b8-f206-4ba5-8563-db21da09cafd.md" %}
+{% include "../../.gitbook/includes/intakes/903ec1b8-f206-4ba5-8563-db21da09cafd.md" %}

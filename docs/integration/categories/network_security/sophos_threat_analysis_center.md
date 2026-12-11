@@ -83,13 +83,13 @@ To enable hydrating the data lake for server:
 3. In the intake configuration section choose a `frequency` - Default is `300` -.
 
 
-{!_shared_content/operations_center/integrations/generated/99da26fc-bf7b-4e5b-a76c-408472fcfebb_sample.md!}
+{% include "../../.gitbook/includes/intakes/99da26fc-bf7b-4e5b-a76c-408472fcfebb_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_99da26fc-bf7b-4e5b-a76c-408472fcfebb_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/99da26fc-bf7b-4e5b-a76c-408472fcfebb.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_99da26fc-bf7b-4e5b-a76c-408472fcfebb.md" %}
+{% include "../../.gitbook/includes/intakes/99da26fc-bf7b-4e5b-a76c-408472fcfebb.md" %}
 
 ## Related articles
 

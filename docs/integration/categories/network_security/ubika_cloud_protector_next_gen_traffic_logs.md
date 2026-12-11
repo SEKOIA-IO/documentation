@@ -30,9 +30,9 @@ Important note - This format is currently in beta. We highly value your feedback
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/19527522-2653-45dd-acea-49ae725bb435_sample.md!}
+{% include "../../.gitbook/includes/intakes/19527522-2653-45dd-acea-49ae725bb435_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_19527522-2653-45dd-acea-49ae725bb435_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/19527522-2653-45dd-acea-49ae725bb435.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_19527522-2653-45dd-acea-49ae725bb435.md" %}
+{% include "../../.gitbook/includes/intakes/19527522-2653-45dd-acea-49ae725bb435.md" %}

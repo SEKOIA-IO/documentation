@@ -44,11 +44,11 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 ### Configure the Rsyslog server
 Please consult the [Rsyslog Transport](../../ingestion_methods/syslog/overview.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/bae128bb-98c6-45f7-9763-aad3451821e5_sample.md!}
+{% include "../../.gitbook/includes/intakes/bae128bb-98c6-45f7-9763-aad3451821e5_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_bae128bb-98c6-45f7-9763-aad3451821e5_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/bae128bb-98c6-45f7-9763-aad3451821e5.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_bae128bb-98c6-45f7-9763-aad3451821e5.md" %}
+{% include "../../.gitbook/includes/intakes/bae128bb-98c6-45f7-9763-aad3451821e5.md" %}
 

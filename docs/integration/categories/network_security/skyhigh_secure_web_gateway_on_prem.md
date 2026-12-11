@@ -56,11 +56,11 @@ The double at characters without spaces (@@) indicates that syslog messages are 
 
 Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/40bac399-2d8e-40e3-af3b-f73a622c9687_sample.md!}
+{% include "../../.gitbook/includes/intakes/40bac399-2d8e-40e3-af3b-f73a622c9687_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_40bac399-2d8e-40e3-af3b-f73a622c9687_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/40bac399-2d8e-40e3-af3b-f73a622c9687.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_40bac399-2d8e-40e3-af3b-f73a622c9687.md" %}
+{% include "../../.gitbook/includes/intakes/40bac399-2d8e-40e3-af3b-f73a622c9687.md" %}
 
