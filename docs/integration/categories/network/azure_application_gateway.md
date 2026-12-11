@@ -1,6 +1,8 @@
+---
 uuid: 6967b0ca-f27e-480a-b124-fa4ab0b9d889
 name: Azure Application Gateway
 type: intake
+---
 
 ## Overview
 Azure Application Gateway is a web traffic load balancer that manages traffic to your web applications with advanced routing, SSL termination, and Web Application Firewall (WAF) features. It ensures high availability, scalability, and integrates seamlessly with other Azure services for efficient deployment and management. Additionally, it offers insights and diagnostics to monitor and optimize application performance.
@@ -22,7 +24,7 @@ Azure Application Gateway is a web traffic load balancer that manages traffic to
 
 ### How to setup Event Hub
 
-{!_shared_content/operations_center/integrations/event_hub.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-event_hub.md" %}
 
 ### Enable Application Gateway diagnostics logs
 
@@ -41,12 +43,12 @@ These instructions are illustrated and more detailed [here](https://learn.micros
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Azure Application Gateway`.
 2. Set up the intake configuration with the EventHub's `Connection string-primary key`, the hub name, the consumer group, the storage's `Connection string-primary key` and the container name.
 
-{!_shared_content/operations_center/integrations/generated/6967b0ca-f27e-480a-b124-fa4ab0b9d889_sample.md!}
+{% include "../../.gitbook/includes/intakes/6967b0ca-f27e-480a-b124-fa4ab0b9d889_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_6967b0ca-f27e-480a-b124-fa4ab0b9d889_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/6967b0ca-f27e-480a-b124-fa4ab0b9d889.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_6967b0ca-f27e-480a-b124-fa4ab0b9d889.md" %}
+{% include "../../.gitbook/includes/intakes/6967b0ca-f27e-480a-b124-fa4ab0b9d889.md" %}
 
 
 ## Related articles

@@ -1,6 +1,8 @@
+---
 uuid: a199fbde-508e-4cb9-ae37-842703494be0
 name: BIND
 type: intake
+---
 
 ## Overview
 
@@ -17,11 +19,11 @@ BIND is an implementation of the Domain Name System (DNS) of the Internet. It pe
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![bind_architecture](/assets/integration/bind_architecture.png){: style="max-width:100%"}
+![bind_architecture](../../assets/integration/bind_architecture.png)
 
-!!! Alternative
-
-    This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% hint style="info" %}
+This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% endhint %}
 
 ## Specification
 
@@ -45,8 +47,9 @@ BIND is an implementation of the Domain Name System (DNS) of the Internet. It pe
 - **Supported type(s) of structure**: Plain Text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -112,17 +115,17 @@ For more information on [how to configure your BIND instance on its official web
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/a199fbde-508e-4cb9-ae37-842703494be0_sample.md!}
+{% include "../../.gitbook/includes/intakes/a199fbde-508e-4cb9-ae37-842703494be0_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a199fbde-508e-4cb9-ae37-842703494be0_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a199fbde-508e-4cb9-ae37-842703494be0.md" %}
 
-{!_shared_content/operations_center/integrations/generated/a199fbde-508e-4cb9-ae37-842703494be0.md!}
+{% include "../../.gitbook/includes/intakes/a199fbde-508e-4cb9-ae37-842703494be0.md" %}
 ## Related articles
 
 - [BIND documentation](https://kb.isc.org/docs/aa-01526)

@@ -1,6 +1,8 @@
+---
 uuid: a0dbb8f3-ca1c-4c6b-aafa-595bd430c0cb
 name: Squid
 type: intake
+---
 
 # Squid
 
@@ -16,7 +18,7 @@ As of now, the main solution to collect Squid logs leverages the Rsyslog recipe.
 
 ### Rsyslog
 
-In this Section, we detail how to configure Squid’s logging output for Sekoia.io by means of the Rsyslog transport. We hereby focus on the configuration of Squid and invite the reader to the [Rsyslog Transport](/integration/ingestion_methods/syslog/overview.md) documentation to forward these logs to Sekoia.io.
+In this Section, we detail how to configure Squid’s logging output for Sekoia.io by means of the Rsyslog transport. We hereby focus on the configuration of Squid and invite the reader to the [Rsyslog Transport](../../ingestion_methods/syslog/overview.md) documentation to forward these logs to Sekoia.io.
 
 To configure Squid logging, you can create a new configuration `99-sekoiaio.conf` file in the `/etc/squid/conf.d/` directory of your server. With most of Squid configurations (including Debian, Red Hat Enterprise Linux, etc.), this file will automatically be used.
 
@@ -35,13 +37,13 @@ access_log syslog:local5.info sekoiaio
 
 ## Related articles
 
-{!_shared_content/operations_center/integrations/generated/a0dbb8f3-ca1c-4c6b-aafa-595bd430c0cb_sample.md!}
+{% include "../../.gitbook/includes/intakes/a0dbb8f3-ca1c-4c6b-aafa-595bd430c0cb_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a0dbb8f3-ca1c-4c6b-aafa-595bd430c0cb_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/a0dbb8f3-ca1c-4c6b-aafa-595bd430c0cb.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a0dbb8f3-ca1c-4c6b-aafa-595bd430c0cb.md" %}
+{% include "../../.gitbook/includes/intakes/a0dbb8f3-ca1c-4c6b-aafa-595bd430c0cb.md" %}
 
 - [Integration Source Code](https://github.com/Sekoia-io/intake-formats/tree/master/Squid)
 - [Squid Wiki - Log configuration](https://wiki.squid-cache.org/SquidFaq/SquidLogs)

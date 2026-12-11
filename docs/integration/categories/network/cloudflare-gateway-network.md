@@ -1,6 +1,8 @@
+---
 uuid: d14567dd-56b1-42f8-aa64-fb65d4b0a4cf
 name: Cloudflare Gateway Network
 type: intake
+---
 
 ## Overview
 
@@ -19,20 +21,21 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 ### Configure events forwarding on Cloudflare
 
-{!_shared_content/operations_center/integrations/cloudflare_necessary_info.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-cloudflare_necessary_info.md" %}
 
 #### Create a Logpush job
 
-Configure a [Logpush job](https://developers.cloudflare.com/logs/reference/logpush-api-configuration/){:target="_blank"} with the following destination:
+Configure a [Logpush job](https://developers.cloudflare.com/logs/reference/logpush-api-configuration/) with the following destination:
 
 `https://intake.sekoia.io/plain/batch?header_X-SEKOIAIO-INTAKE-KEY=<YOUR_INTAKE_KEY>`
 
-!!! warning 
-    The previous URL works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s HTTP-intake domain—for example:
+{% hint style="warning" %}
+The previous URL works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s HTTP-intake domain—for example:
 
-    https://app.usa1.sekoia.io/api/v1/intake-http
+https://app.usa1.sekoia.io/api/v1/intake-http
 
-    You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+{% endhint %}
 
 
 To do so, you can manage Logpush with cURL:
@@ -48,10 +51,11 @@ $ curl -X POST https://api.cloudflare.com/client/v4/accounts/<CLOUDFLARE_ACCOUNT
     "max_upload_records": 1000,
     "output_options":"timestamp_format=rfc3339",
     "destination_conf": "https://intake.sekoia.io/plain/batch?header_X-SEKOIAIO-INTAKE-KEY=<YOUR_INTAKE_KEY>"
-}' # (1)
+}'
 ```
 
-1. will return
+The command returns:
+
 ```json
 {
   "errors": [],
@@ -76,19 +80,20 @@ $ curl -X POST https://api.cloudflare.com/client/v4/accounts/<CLOUDFLARE_ACCOUNT
 }
 ```
 
-!!! Important
-    Replace :
+{% hint style="warning" %}
+Replace :
 
-    - `<YOUR_INTAKE_KEY>` with the Intake key you generated in the [Create the intake on Sekoia.io](#create-the-intake-on-sekoiaio) step.
-    - `<CLOUDFLARE_ACCOUNT_ID>` with the ACCOUNT_ID found on the overview page
-    - `<CLOUDFLARE_API_TOKEN>` with the API Token you generated
+- `<YOUR_INTAKE_KEY>` with the Intake key you generated in the [Create the intake on Sekoia.io](#create-the-intake-on-sekoiaio) step.
+- `<CLOUDFLARE_ACCOUNT_ID>` with the ACCOUNT_ID found on the overview page
+- `<CLOUDFLARE_API_TOKEN>` with the API Token you generated
+{% endhint %}
 
-{!_shared_content/operations_center/integrations/cloudflare_useful_accounts_scoped_api_endpoints.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-cloudflare_useful_accounts_scoped_api_endpoints.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d14567dd-56b1-42f8-aa64-fb65d4b0a4cf_sample.md!}
+{% include "../../.gitbook/includes/intakes/d14567dd-56b1-42f8-aa64-fb65d4b0a4cf_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_d14567dd-56b1-42f8-aa64-fb65d4b0a4cf_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_d14567dd-56b1-42f8-aa64-fb65d4b0a4cf.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d14567dd-56b1-42f8-aa64-fb65d4b0a4cf.md!}
+{% include "../../.gitbook/includes/intakes/d14567dd-56b1-42f8-aa64-fb65d4b0a4cf.md" %}
