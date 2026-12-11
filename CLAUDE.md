@@ -113,6 +113,8 @@ Any change to these pages must go through the Integrations team's generators.
 - `src="/assets/..."` in HTML tags (`<img>`, `<video>`): made relative like Markdown images. With
   `--write`, images are copied into the section (`docs/integration/assets/`), to be committed with the pages.
 - Relative links to a missing `.md` page are reported, never changed.
+- Metadata lines at the top of a page (`uuid:`, `name:`, `type:` until the first blank line, hidden by MkDocs)
+  are wrapped in `---`: GitBook only hides a YAML front matter.
 - Line endings (LF/CRLF) are preserved.
 - The rest (HTML with style, `<br>`, `<table>`, `<iframe>`/`<video>`) is not converted:
   `--report` lists it file by file, to be fixed by hand.

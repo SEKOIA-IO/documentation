@@ -434,3 +434,38 @@ def test_gitbook_includes_is_idempotent(shared, docs, capsys):
 def test_inline_and_gitbook_includes_are_exclusive(docs):
     with pytest.raises(SystemExit):
         run(docs, "--inline-includes", "--gitbook-includes")
+
+
+def test_metadata_lines_become_front_matter():
+    text = "uuid: 1234\nname: Akamai WAF\ntype: intake\n\n## Overview\n"
+    assert cm.wrap_metadata(text) == "---\nuuid: 1234\nname: Akamai WAF\ntype: intake\n---\n\n## Overview\n"
+
+
+def test_metadata_value_that_is_not_valid_yaml_is_quoted():
+    text = 'uuid: 1234\nname: Akamai: "WAF"\n\nText'
+    out = cm.wrap_metadata(text)
+    assert out == '---\nuuid: 1234\nname: "Akamai: \\"WAF\\""\n---\n\nText'
+    assert cm.yaml.safe_load(out.split("---")[1]) == {"uuid": 1234, "name": 'Akamai: "WAF"'}
+
+
+def test_front_matter_is_left_as_is():
+    text = "---\nuuid: 1234\n---\n\n## Overview\n"
+    assert cm.wrap_metadata(text) == text
+    assert cm.wrap_metadata(cm.wrap_metadata("uuid: 1\n\nText")) == "---\nuuid: 1\n---\n\nText"
+
+
+def test_page_without_metadata_is_left_as_is():
+    for text in ("# Title\n\nuuid: 1234\n", "Some text\n", "", "[Link](x.md): text\n"):
+        assert cm.wrap_metadata(text) == text
+
+
+def test_invalid_metadata_is_reported_and_left_as_is(capsys):
+    text = "uuid: 1234\nnot a key\n\nText"
+    assert cm.wrap_metadata(text) == text
+    assert "not valid YAML" in capsys.readouterr().err
+
+
+def test_metadata_is_wrapped_by_convert(docs):
+    page = docs / "integration" / "categories" / "page.md"
+    out = cm.convert("uuid: 1234\nname: Page\n\n!!! note\n    Body\n", page, docs, docs.parent, False)
+    assert out.startswith("---\nuuid: 1234\nname: Page\n---\n\n{% hint style=\"info\" %}")
