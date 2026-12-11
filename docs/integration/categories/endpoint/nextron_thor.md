@@ -136,7 +136,7 @@ In THOR Cloud, the syslog outputs are set in an **output profile**, which is att
 ### Check the collection
 
 1. Run a THOR scan on an endpoint, from a THOR Cloud campaign or from the command line.
-2. In Sekoia.io, open the [events page](https://app.sekoia.io/operations/events) and search for `sekoiaio.intake.uuid:"<intake UUID>"` using the UUID of your Nextron THOR intake.
+2. In Sekoia.io, go to the [Events](/xdr/features/investigate/events.md) page of your workspace and search for `sekoiaio.intake.uuid:"<intake UUID>"`, using the UUID of your Nextron THOR intake.
 3. Check that the `Startup` and `Report` events of the scan are listed. The findings of THOR are set with `event.kind: alert` when their level is `Alert`, and their THOR score is set in `event.risk_score`.
 
 {!_shared_content/operations_center/integrations/generated/3960e1fc-1b9b-435e-bc5d-7a3c888a6b03_sample.md!}
