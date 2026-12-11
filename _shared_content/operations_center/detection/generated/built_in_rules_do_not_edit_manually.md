@@ -1,4 +1,4 @@
-Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-12-10_](rules_changelog.md)).
+Rules catalog includes **1140 built-in detection rules** ([_last update on 2026-12-11_](rules_changelog.md)).
 ## Reconnaissance
 **Gather Victim Identity Information**
 
@@ -1085,6 +1085,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 14/08/2025 - major - Excluding Wiz Audit Logs format to avoid false positives
         - 29/10/2026 - major - Excluding Entra ID following parser changes to avoid false positives. A dedicated rule for Entra ID exists and is called "Microsoft Entra ID (Azure AD) Impossible Travel".
             
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+    
 ??? abstract "Broadcom Edge Secure Web Gateway High Threat"
     
     Detects when a high threat is detected by Broadcom Edge Secure Web Gateway.
@@ -3942,6 +3948,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 05/03/2026 - minor - Update rule type to integration
             
+??? abstract "Anomaly Excessive Share Access"
+    
+    Detects a high number of share with different names.
+    
+    - **Effort:** master
+    
 ??? abstract "Bitdefender GravityZone Endpoint Detection"
     
     Bitdefender GravityZone detected a malicious activity on an endpoint
@@ -6892,6 +6904,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 14/08/2025 - major - Excluding Wiz Audit Logs format to avoid false positives
         - 29/10/2026 - major - Excluding Entra ID following parser changes to avoid false positives. A dedicated rule for Entra ID exists and is called "Microsoft Entra ID (Azure AD) Impossible Travel".
             
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+    
 ??? abstract "Broadcom Edge Secure Web Gateway High Threat"
     
     Detects when a high threat is detected by Broadcom Edge Secure Web Gateway.
@@ -8942,6 +8960,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 14/08/2025 - major - Excluding Wiz Audit Logs format to avoid false positives
         - 29/10/2026 - major - Excluding Entra ID following parser changes to avoid false positives. A dedicated rule for Entra ID exists and is called "Microsoft Entra ID (Azure AD) Impossible Travel".
             
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+    
 ??? abstract "Broadcom Edge Secure Web Gateway High Threat"
     
     Detects when a high threat is detected by Broadcom Edge Secure Web Gateway.
@@ -10786,6 +10810,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 14/08/2025 - major - Excluding Wiz Audit Logs format to avoid false positives
         - 29/10/2026 - major - Excluding Entra ID following parser changes to avoid false positives. A dedicated rule for Entra ID exists and is called "Microsoft Entra ID (Azure AD) Impossible Travel".
             
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+    
 ??? abstract "Brute Force WALLIX Bastion"
     
     Detects a successful login after many failed attempts by the same user.
@@ -11232,6 +11262,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 08/04/2024 - minor - change field name on query
         - 12/06/2024 - minor - Adding new fields to be displayed in alerts.
             
+??? abstract "Bitwarden Individual Vault Exported"
+    
+    Detects a member of the organization exporting their individual vault (EventType 1007). The export file contains all of the user's credentials in a readable or password-protected form and can be used to take credentials outside of Bitwarden. False positives are possible when a user makes a personal backup or migrates to another client.
+    
+    - **Effort:** master
+    
 ??? abstract "Credential Harvesting Via Vaultcmd.exe"
     
     Detects when the process vaultcmd is used for credential harvesting.

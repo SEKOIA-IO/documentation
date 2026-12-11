@@ -15,6 +15,18 @@ The following Sekoia.io built-in rules match the intake **Bitwarden Event Logs**
     
     - **Effort:** master
 
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+
+??? abstract "Bitwarden Individual Vault Exported"
+    
+    Detects a member of the organization exporting their individual vault (EventType 1007). The export file contains all of the user's credentials in a readable or password-protected form and can be used to take credentials outside of Bitwarden. False positives are possible when a user makes a personal backup or migrates to another client.
+    
+    - **Effort:** master
+
 ??? abstract "Computer Account Deleted"
     
     Detects computer account deletion.
