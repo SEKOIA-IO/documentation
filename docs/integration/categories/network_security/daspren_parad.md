@@ -34,14 +34,15 @@ Daspren is the only Data Detection and Response (DDR) that integrates detection 
 - **Supported type(s) of structure**: JSON
 - **Supported verbosity level**: Informational
 
-!!! Note
-    This is a description of the log level based on the taxonomy of the [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424) for standardization purpose. Please adapt to the wording used by the editor.
+{% hint style="info" %}
+This is a description of the log level based on the taxonomy of the [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424) for standardization purpose. Please adapt to the wording used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Instructions on the 3rd Party Solution
 
@@ -57,7 +58,7 @@ Daspren is the only Data Detection and Response (DDR) that integrates detection 
 
 {!_shared_content/operations_center/integrations/generated/23813540-b658-48dd-b030-e9b92168bbf4_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_23813540-b658-48dd-b030-e9b92168bbf4_do_not_edit_manually.md!}
 

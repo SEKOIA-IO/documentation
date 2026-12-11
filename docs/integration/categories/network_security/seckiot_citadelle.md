@@ -33,7 +33,7 @@ Seckiot Citadelle is an integrated cybersecurity platform designed for industria
 ## Step-by-Step Configuration Procedure
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 #### Configure Seckiot Alert Forwarding
 
@@ -41,19 +41,19 @@ Seckiot Citadelle is an integrated cybersecurity platform designed for industria
   2. In the left panel, click on `Capture architecture`.
   3. Click on `Add -> Add a forwarder`
 
-      ![step 3](/assets/integration/network/seckiot_citadelle/03-add-forwarder.png){: style="max-width:100%"}
+      ![step 3](../../assets/integration/network/seckiot_citadelle/03-add-forwarder.png)
 
   4. Select the forwarder type `Sekoia.io`
 
   5. Enter a `Name` to identify the forwarder, then go back to the intake you created earlier in step `Configure Your Intake` in the Sekoia platform. Finally, copy your intake key into the `Intake Key` field.
 
-      ![step 5](/assets/integration/network/seckiot_citadelle/05-add-forwarder-sekoia.png){: style="max-width:100%"}
+      ![step 5](../../assets/integration/network/seckiot_citadelle/05-add-forwarder-sekoia.png)
 
   8. Click `Add Forwarder`
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/integrations/generated/ec7fd978-5526-42c8-acd5-e1b4aa752a73.md!}
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 {!_shared_content/operations_center/detection/generated/suggested_rules_ec7fd978-5526-42c8-acd5-e1b4aa752a73_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/ec7fd978-5526-42c8-acd5-e1b4aa752a73.md!}

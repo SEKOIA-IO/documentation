@@ -24,9 +24,9 @@ Nozomi Vantage is a comprehensive SaaS-based platform that delivers real-time vi
 3. Select `API Keys`.
 4. To generate a new API key, select `Add`, fill the form and click `Generate`.
 
-    ![step 1](/assets/operation_center/integration_catalog/network_security/nozomi_vantage/step1.png){: style="max-width:100%"}
+    ![step 1](../../assets/operation_center/integration_catalog/network_security/nozomi_vantage/step1.png)
     
-    ![step 2](/assets/operation_center/integration_catalog/network_security/nozomi_vantage/step2.png){: style="max-width:100%"}
+    ![step 2](../../assets/operation_center/integration_catalog/network_security/nozomi_vantage/step2.png)
 
 More details you can find in the Nozomi documentation: [Generate an API key](https://technicaldocs.nozominetworks.com/products/vantage/topics/administration/teams/t_vantage_admin_teams_api-keys_generate-1.html).
 
@@ -36,7 +36,7 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 {!_shared_content/operations_center/integrations/generated/b21d2080-03e4-4d8c-a175-83691c1e071c_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_b21d2080-03e4-4d8c-a175-83691c1e071c_do_not_edit_manually.md!}
 

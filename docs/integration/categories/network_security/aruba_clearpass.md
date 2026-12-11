@@ -14,9 +14,9 @@ Aruba ClearPass is a vendor-agnostic network access control (NAC) and policy man
 
 ### Instructions on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 ### Configure Aruba ClearPass syslog server
 1. Sign in to the **ClearPass Policy Manager** console.
@@ -47,7 +47,7 @@ Aruba ClearPass is a vendor-agnostic network access control (NAC) and policy man
 
 {!_shared_content/operations_center/integrations/generated/bbbb10ea-72a1-4b60-8385-6543b588dc3f_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_bbbb10ea-72a1-4b60-8385-6543b588dc3f_do_not_edit_manually.md!}
 

@@ -15,7 +15,7 @@ Siteminder generates access logs directly on the system. Then the data can be se
 
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
-![broadcom_siteminder_architecture](/assets/integration/broadcom_siteminder_architecture.png){: style="max-width:100%"}
+![broadcom_siteminder_architecture](../../assets/integration/broadcom_siteminder_architecture.png)
 
 ## Specification
 
@@ -39,8 +39,9 @@ Siteminder generates access logs directly on the system. Then the data can be se
 - **Supported type(s) of structure**: Syslog
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -68,17 +69,18 @@ log {source(s_siteminder_accessdestination); destination(d_syslog_forwarder);};
 ```bash
 systemctl restart syslog-ng
 ```
-!!! Note
-    If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% hint style="info" %}
+If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% endhint %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/2bfa5c39-bc73-48cf-afbd-7fd0eccf1d59_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/integrations/generated/2bfa5c39-bc73-48cf-afbd-7fd0eccf1d59.md!}

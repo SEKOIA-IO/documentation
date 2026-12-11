@@ -26,25 +26,25 @@ Google Cloud Load Balancing is a fully distributed, software-defined managed ser
 - **Supported verbosity level**: Informational
 
 ### How to set up Google PubSub
-{!_shared_content/operations_center/integrations/google_cloud.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-google_cloud.md" %}
 
 ### How to configure log forwarding
 1. On the Google cloud console, go to **Monitoring**
 2. On the left panel, Click **Log router**
 
-    ![Click Log router](/assets/operation_center/integration_catalog/network_security/google_cloud_load_balancing/1_log_router.png)
+    ![Click Log router](../../assets/operation_center/integration_catalog/network_security/google_cloud_load_balancing/1_log_router.png)
 
 3. On the top, Click **Create sink**
 
-    ![Create sink](/assets/operation_center/integration_catalog/network_security/google_cloud_load_balancing/2_create_sink.png)
+    ![Create sink](../../assets/operation_center/integration_catalog/network_security/google_cloud_load_balancing/2_create_sink.png)
 
 4. Type `name` for the sink and click **Next**
 
-   ![Type name](/assets/operation_center/integration_catalog/network_security/google_cloud_load_balancing/3_enter_name.png)
+   ![Type name](../../assets/operation_center/integration_catalog/network_security/google_cloud_load_balancing/3_enter_name.png)
 
 5. Select **Cloud Pub/Sub topic** as Sink service and select the Pub/Sub topic as destination. Click **Next**
 
-    ![Select destination](/assets/operation_center/integration_catalog/network_security/google_cloud_load_balancing/4_select_destination.png)
+    ![Select destination](../../assets/operation_center/integration_catalog/network_security/google_cloud_load_balancing/4_select_destination.png)
 
 6. As **Build inclusion filter**, type:
     ```
@@ -56,7 +56,7 @@ and click **Next**
 
 {!_shared_content/operations_center/integrations/generated/4d50ae7e-ccac-4a5b-9a4c-58a7893f93bb_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/integrations/generated/4d50ae7e-ccac-4a5b-9a4c-58a7893f93bb.md!}
 

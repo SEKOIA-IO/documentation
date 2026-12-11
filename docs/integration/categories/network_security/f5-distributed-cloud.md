@@ -42,7 +42,7 @@ F5 Distributed Cloud is a cloud-native platform that provides integrated solutio
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Instructions on the 3rd Party Solution
 
@@ -62,12 +62,13 @@ To configure F5 Distributed Cloud to send Security, Request, DNS or Audit logs, 
             - Password: YOUR_INTAKE_KEY
 4. Save your Global Log Receiver object.
 
-!!! warning 
-    The previous URL works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s HTTP-intake domain—for example:
+{% hint style="warning" %}
+The previous URL works for the FRA1 region. For any other region, replace the domain “intake.sekoia.io” with your region’s HTTP-intake domain—for example:
 
-    https://app.usa1.sekoia.io/api/v1/intake-http
+https://app.usa1.sekoia.io/api/v1/intake-http
 
-    You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+{% endhint %}
 
 Please find more information on how to configure remote logging [here](https://docs.cloud.f5.com/docs-v2/multi-cloud-network-connect/how-tos/others/global-log-streaming?searchQuery=global%20log%20receiver).
 
@@ -77,7 +78,7 @@ You can create another Global Log Receiver object for each kind of log (Request,
 
 {!_shared_content/operations_center/integrations/generated/d1d24b7a-c6a7-482d-8334-affc0a11dedd_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_d1d24b7a-c6a7-482d-8334-affc0a11dedd_do_not_edit_manually.md!}
 

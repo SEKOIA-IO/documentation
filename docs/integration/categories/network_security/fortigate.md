@@ -17,7 +17,7 @@ The range of Fortigate firewalls is a complete appliance solution whose security
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![fortinet_fortigate_architecture](/assets/integration/fortinet_fortigate_architecture.png){: style="max-width:100%"}
+![fortinet_fortigate_architecture](../../assets/integration/fortinet_fortigate_architecture.png)
 
 ## Specification
 
@@ -41,8 +41,9 @@ The range of Fortigate firewalls is a complete appliance solution whose security
 - **Supported type(s) of structure**: Standard, CSV, CEF (Common Event Format)
 - **Supported verbosity level**: Alert
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -102,10 +103,11 @@ This setup guide will show you how to forward your Fortigate logs to Sekoia.io b
         end
         ```
 
-      !!! warning
-          With some Fortigate appliances, it may not be possible to do the above configuration through the command line. An alternative method is to use the graphical interface and go to the `Log Settings` menu. From there you can choose every logging option within `Event Logging` and `Local Traffic Log` except for the `Denied` options.
+      {% hint style="warning" %}
+      With some Fortigate appliances, it may not be possible to do the above configuration through the command line. An alternative method is to use the graphical interface and go to the `Log Settings` menu. From there you can choose every logging option within `Event Logging` and `Local Traffic Log` except for the `Denied` options.
 
-          To open the CLI console from the GUI, click the `>_` icon in the top-right corner, then run the CLI commands from this guide.
+      To open the CLI console from the GUI, click the `>_` icon in the top-right corner, then run the CLI commands from this guide.
+      {% endhint %}
 
       - To use the CEF format, use the following commands:
 
@@ -115,15 +117,15 @@ This setup guide will show you how to forward your Fortigate logs to Sekoia.io b
         end
         ```
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/5702ae4e-7d8a-455f-a47b-ef64dd87c981_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_5702ae4e-7d8a-455f-a47b-ef64dd87c981_do_not_edit_manually.md!}
 

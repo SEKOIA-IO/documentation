@@ -43,7 +43,7 @@ This intake consumes records from Google Pubsub and pushes them to Sekoia.io.
 |---|---|
 |name| Configuration name|
 |auth_provider_x509_cert_url| The URL of the public x509 certificate, used to verify the signature on JWTs, such as ID tokens, signed by the authentication provider. `https://wwww.googleapis.com/oauth2/v1/certs`|
-|auth_url| Google authentification url `https://accounts.google.com/o/oauth2/auth`|
+|auth_url| Google authentication url `https://accounts.google.com/o/oauth2/auth`|
 |client_email| Client email|
 |client_id| Client id|
 |client_x509_cert_url| The URL of the public x509 certificate, used to verify JWTs signed by the client|

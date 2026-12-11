@@ -38,8 +38,9 @@ For Cloud version, only an dministrator privileges on the Darktrace appliance is
 - **Supported type(s) of structure**: JSON
 - **Supported verbosity level**: Informational, Alert
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -47,16 +48,19 @@ This setup guide describes how to forward logs from Darktrace Threat visualizer 
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-!!! warning "On-Premise version — connector not required"
-    For the **On-Premise** version, a connector is **not** needed. Logs are forwarded via a self-managed syslog forwarder (see below).
+{% hint style="warning" %}
+**On-Premise version — connector not required**
 
-    However, due to how the intake format is currently integrated, the Sekoia interface may still prompt you to fill in connector information even when creating an On-Premise intake. As a workaround, **enter placeholder (fake) data** in the connector fields and **disable the connector** afterwards.
+For the **On-Premise** version, a connector is **not** needed. Logs are forwarded via a self-managed syslog forwarder (see below).
+
+However, due to how the intake format is currently integrated, the Sekoia interface may still prompt you to fill in connector information even when creating an On-Premise intake. As a workaround, **enter placeholder (fake) data** in the connector fields and **disable the connector** afterwards.
+{% endhint %}
 
 #### For Cloud version only
 
-{!_shared_content/integration/connector_configuration.md!}
+{% include "../../.gitbook/includes/integration-connector_configuration.md" %}
 
 ### Instructions on the 3rd party solution
 #### For Cloud version - Acquire your public and private key
@@ -92,11 +96,11 @@ control the source of alerts sent by the Unified View for this configuration.
 11. Scroll to the top of the entry and **click Verify alert settings** to send a test alert to the specified Syslog server.
 12. Finally, **turn on Send Alerts** and **save** changes.
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 
 {!_shared_content/operations_center/integrations/generated/98fa7079-41ae-4033-a93f-bbd70d114188_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/integrations/generated/98fa7079-41ae-4033-a93f-bbd70d114188.md!}

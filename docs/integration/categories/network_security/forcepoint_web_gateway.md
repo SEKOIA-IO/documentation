@@ -6,8 +6,9 @@ type: intake
 
 Forcepoint Secure Web Gateway (SWG) is a proxy, installed on the endpoint, applying routing policies and analyzing the traffic against threats. This product is supported by Forcepoint LLC.
 
-!!! note
-    This integration was initially developed for the on-premise product of Forcepoint Secure Web Gateway, specifically for version 8.5.
+{% hint style="info" %}
+This integration was initially developed for the on-premise product of Forcepoint Secure Web Gateway, specifically for version 8.5.
+{% endhint %}
 
 - **Vendor**: Forcepoint LLC
 - **Supported environment**: On Premise
@@ -19,9 +20,9 @@ Forcepoint Secure Web Gateway (SWG) is a proxy, installed on the endpoint, apply
 
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 
-!!! Alternative
-
-    This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% hint style="info" %}
+This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% endhint %}
 
 ## Specification
 
@@ -46,8 +47,9 @@ Forcepoint Secure Web Gateway (SWG) is a proxy, installed on the endpoint, apply
 - **Supported type(s) of structure**: syslog/CEF
 - **Supported verbosity level**: Emergency / Alert / Critical / Error / Warning / Notice / Informational / Debug
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -60,7 +62,7 @@ In this guide, you will configure the gateway to forward events to syslog. This 
 #### Detailed Procedure:
 
 1. **Internal Syslog Concentrator Requirement:**
-   - An internal syslog concentrator is required to collect and forward events to Sekoia.io. We highly recommend using the [Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md).
+   - An internal syslog concentrator is required to collect and forward events to Sekoia.io. We highly recommend using the [Sekoia.io Forwarder](../../ingestion_methods/syslog/sekoiaio_forwarder.md).
 
 2. **Enable SIEM Integration:**
    - Log on to the Web Security module of the Forcepoint Security Manager and navigate to `Settings > General > SIEM Integration`.
@@ -73,15 +75,15 @@ In this guide, you will configure the gateway to forward events to syslog. This 
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 ## Detection section
 
 {!_shared_content/operations_center/integrations/generated/f0f95532-9928-4cde-a399-ddd992d48472.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_f0f95532-9928-4cde-a399-ddd992d48472_do_not_edit_manually.md!}
 

@@ -28,19 +28,19 @@ This instruction will share all necessary steps you should follow to generate cr
 - Click `Add API Credentials`.
 - The New API Credential dialog will contain randomly generated characters in the `Username` and `Password` fields. Save them.
 
-    ![Broadcom Cloud SWG Credentials](/assets/instructions/broadcom/credentials.png){ align=center width=100% }
+    ![Broadcom Cloud SWG Credentials](../../assets/instructions/broadcom/credentials.png)
 
 Find more information in official [Documentation](https://techdocs.broadcom.com/us/en/symantec-security-software/web-and-network-security/cloud-swg/help/cloudswg-api-reference/api-keys.html)
 
 ## Sekoia.io configuration procedure
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/connector_configuration.md!}
+{% include "../../.gitbook/includes/integration-connector_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/d626fec3-473a-44b3-9e3d-587fdd99a421_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_d626fec3-473a-44b3-9e3d-587fdd99a421_do_not_edit_manually.md!}
 

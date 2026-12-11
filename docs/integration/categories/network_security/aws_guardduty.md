@@ -12,7 +12,7 @@ AWS GuardDuty is a service that detects potential security issues within your ne
 
 ## Configure
 
-{!_shared_content/operations_center/integrations/aws_create_s3_sqs_notification.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-aws_create_s3_sqs_notification.md" %}
 
 #### Forward findings to S3
 
@@ -26,7 +26,7 @@ You have to:
 4. Select or create a key for the KMS encryption
 6. Click the button `Save`
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Pull events
 #### Create your intake
@@ -40,7 +40,7 @@ You have to:
 
 {!_shared_content/operations_center/integrations/generated/3e060900-4004-4754-a597-d2944a601930_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_3e060900-4004-4754-a597-d2944a601930_do_not_edit_manually.md!}
 

@@ -40,7 +40,7 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 {!_shared_content/operations_center/integrations/generated/016fda46-6c98-4c2d-855e-d3fd74d86cb4_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_016fda46-6c98-4c2d-855e-d3fd74d86cb4_do_not_edit_manually.md!}
 

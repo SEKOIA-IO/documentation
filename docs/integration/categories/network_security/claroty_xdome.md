@@ -17,7 +17,7 @@ Claroty xDome is an integrated cybersecurity platform designed for industrial co
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![claroty_xdome_architecture](/assets/integration/claroty_xdome_architecture.png){: style="max-width:100%"}
+![claroty_xdome_architecture](../../assets/integration/claroty_xdome_architecture.png)
 
 ## Specification
 
@@ -41,15 +41,16 @@ Claroty xDome is an integrated cybersecurity platform designed for industrial co
 - **Supported type(s) of structure**: CEF
 - **Supported verbosity level**: Alert
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Instructions on the 3rd Party Solution
 
@@ -59,19 +60,19 @@ This setup guide will show you how to forward both your access and error logs to
    1. Log in to the Claroty platform.
    2. In the top bar, click `Settings > System Settings`.
 
-      ![step 2](/assets/integration/cloud_and_saas/claroty_xdome/step_01.png){: style="max-width:100%"}
+      ![step 2](../../assets/integration/cloud_and_saas/claroty_xdome/step_01.png)
 
    3. In the left panel, click `My Integrations`.
 
-      ![step 3](/assets/integration/cloud_and_saas/claroty_xdome/step_02.png){: style="max-width:100%"}
+      ![step 3](../../assets/integration/cloud_and_saas/claroty_xdome/step_02.png)
 
    4. In the `My Integrations` tab, click `+ Add Integration`.
 
-      ![step 4](/assets/integration/cloud_and_saas/claroty_xdome/step_03.png){: style="max-width:100%"}
+      ![step 4](../../assets/integration/cloud_and_saas/claroty_xdome/step_03.png)
 
    5. To create the new integration, select the `Internal Services` category and the `Syslog` integration. Click `Add`.
 
-      ![step 5](/assets/integration/cloud_and_saas/claroty_xdome/step_04.png){: style="max-width:100%"}
+      ![step 5](../../assets/integration/cloud_and_saas/claroty_xdome/step_04.png)
 
    6. In the settings of the integration:
       - Define the concentrator IP address and port as the destination.
@@ -79,29 +80,29 @@ This setup guide will show you how to forward both your access and error logs to
       - Select `CEF` as the message format and `RFC 5424` as the syslog protocol standard.
       - Name the integration and select the collection server to use.
 
-      ![step 6](/assets/integration/cloud_and_saas/claroty_xdome/step_05.png){: style="max-width:100%"}
+      ![step 6](../../assets/integration/cloud_and_saas/claroty_xdome/step_05.png)
 
    7. In the `Integration Tasks` section:
       - Click `Export Alerts` (1).
       - Enable the Export (2).
       - Click `Select All` (3).
 
-      ![step 7](/assets/integration/cloud_and_saas/claroty_xdome/step_06.png){: style="max-width:100%"}
+      ![step 7](../../assets/integration/cloud_and_saas/claroty_xdome/step_06.png)
 
    8. In the `Integration Tasks` section:
       - Click `Export Comm. Events` (1).
       - Enable the Export (2).
       - Click `Select All` (3).
 
-      ![step 8](/assets/integration/cloud_and_saas/claroty_xdome/step_07.png){: style="max-width:100%"}
+      ![step 8](../../assets/integration/cloud_and_saas/claroty_xdome/step_07.png)
 
    9. Click `Apply`.
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/9f47aa9f-52d7-4849-9462-cf7fc8bcd51a_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_9f47aa9f-52d7-4849-9462-cf7fc8bcd51a_do_not_edit_manually.md!}
 

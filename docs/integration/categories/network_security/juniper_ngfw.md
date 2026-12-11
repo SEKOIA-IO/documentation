@@ -15,7 +15,7 @@ Juniper Next-Generation Firewall (NGFW) services provide a set of cyber defenses
 
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
-![juniper_ngfw_architecture](/assets/integration/juniper_ngfw_architecture.png){: style="max-width:100%"}
+![juniper_ngfw_architecture](../../assets/integration/juniper_ngfw_architecture.png)
 
 ## Specification
 
@@ -39,8 +39,9 @@ Juniper Next-Generation Firewall (NGFW) services provide a set of cyber defenses
 - **Supported type(s) of structure**: Syslog
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Quick Configuration Procedure
 
@@ -66,17 +67,18 @@ Juniper Next-Generation Firewall (NGFW) services provide a set of cyber defenses
     ```
     > [log security categories reference](https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/security-edit-category-security-logging.html)
 
-!!! Note
-    If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% hint style="info" %}
+If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% endhint %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/f5f05e2a-32fc-432d-9f00-11f490ae15f4_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/integrations/generated/f5f05e2a-32fc-432d-9f00-11f490ae15f4.md!}

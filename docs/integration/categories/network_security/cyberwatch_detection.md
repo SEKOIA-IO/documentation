@@ -18,7 +18,7 @@ This integration encompasses the detection logs from Cyberwatch Vulnerability Ma
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![cyberwatch_detection_architecture](/assets/integration/cyberwatch_detection_architecture.png){: style="max-width:100%"}
+![cyberwatch_detection_architecture](../../assets/integration/cyberwatch_detection_architecture.png)
 
 ## Specification
 
@@ -42,8 +42,9 @@ This integration encompasses the detection logs from Cyberwatch Vulnerability Ma
 - **Supported verbosity level**: Alert / Informational
 - **Supported type(s) of structure**: Key-Value
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -67,18 +68,18 @@ This setup guide will show you how to forward your Cyberwatch logs to Sekoia.io 
    - In the Remote Syslog server configuration, provide the address, the port, and the transport to the syslog concentrator.
 
    <video controls width="100%">
-     <source src="/assets/integration/application/cyberwatch/Cyberwatch.webm" type="video/webm">
+     <source src="../../assets/integration/application/cyberwatch/Cyberwatch.webm" type="video/webm">
    </video>
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/c6a43439-7b9d-4678-804b-ebda6756db60_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_c6a43439-7b9d-4678-804b-ebda6756db60_do_not_edit_manually.md!}
 

@@ -33,17 +33,21 @@ The Upwind API uses OAuth 2.0 with the client credentials grant. You must genera
 
 For more details, refer to the [Credentials](https://docs.upwind.io/settings/credentials) page in the Upwind documentation.
 
-!!! note
-    Access tokens automatically expire after 24 hours. The Sekoia.io connector requests a new token as needed using the client credentials, so no manual token rotation is required.
+{% hint style="info" %}
+Access tokens automatically expire after 24 hours. The Sekoia.io connector requests a new token as needed using the client credentials, so no manual token rotation is required.
+{% endhint %}
 
-!!! warning "Select the correct region"
-    Upwind exposes regional API endpoints. The **Base URL** you configure must match the region of your Upwind organization:
+{% hint style="warning" %}
+**Select the correct region**
 
-    - **US**: `https://api.upwind.io`
-    - **EU**: `https://api.eu.upwind.io`
-    - **ME**: `https://api.me.upwind.io`
+Upwind exposes regional API endpoints. The **Base URL** you configure must match the region of your Upwind organization:
 
-    An access token is only valid for the region it was issued for and cannot be used across regions.
+- **US**: `https://api.upwind.io`
+- **EU**: `https://api.eu.upwind.io`
+- **ME**: `https://api.me.upwind.io`
+
+An access token is only valid for the region it was issued for and cannot be used across regions.
+{% endhint %}
 
 ### Create your intake
 
@@ -59,7 +63,7 @@ When configuring the connector, provide the following information:
 
 {!_shared_content/operations_center/integrations/generated/1a3734fa-0919-4c38-877c-e8320eb3ec6b_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_1a3734fa-0919-4c38-877c-e8320eb3ec6b_do_not_edit_manually.md!}
 

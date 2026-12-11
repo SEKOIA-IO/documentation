@@ -15,7 +15,7 @@ Ubika Cloud Protector Next Generation Alerts offers cutting-edge security for cl
 
 ### How to create refresh token
 
-{!_shared_content/operations_center/integrations/ubika_cloud_protector_next_gen_refresh_token.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-ubika_cloud_protector_next_gen_refresh_token.md" %}
 
 ### Create your intake
 
@@ -26,7 +26,7 @@ Ubika Cloud Protector Next Generation Alerts offers cutting-edge security for cl
 
 {!_shared_content/operations_center/integrations/generated/e04c988c-cbb7-4b6a-8025-7b80a301ac28_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_e04c988c-cbb7-4b6a-8025-7b80a301ac28_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/e04c988c-cbb7-4b6a-8025-7b80a301ac28.md!}
