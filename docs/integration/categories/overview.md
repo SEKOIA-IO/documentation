@@ -4,7 +4,7 @@ Welcome to the Intake Categories section of our documentation! This section prov
 
 ## Structure of the Intake Categories Section
 
-The Intake Categories section is organized into several sub-categories as explained in the [Best Practices for Using Sekoia SOC Platform page](/getting_started/best_practices.md), each representing a different type of data source. Below is the structure of the folder:
+The Intake Categories section is organized into several sub-categories as explained in the [Best Practices for Using Sekoia SOC Platform page](https://docs.sekoia.com/getting-started/best-practices), each representing a different type of data source. Below is the structure of the folder:
 
 - **Applicative**: This category includes documentation on various application-level technologies  like Apache HTTP Server, Salesforce, JumpCloud.
 - **Email**: Documentation related to email data sources can be found here.
@@ -18,8 +18,9 @@ Each category contains detailed pages for individual integrations.
 
 ## Standardized Page Structure for Integrations
 
-!!! Note
-    The standardisation is still in Work In Progress. Feel free to contribute to the effort by communicating inconstancies to the Support with your detailed written suggestions or the pull request link.
+{% hint style="info" %}
+The standardisation is still in Work In Progress. Feel free to contribute to the effort by communicating inconstancies to the Support with your detailed written suggestions or the pull request link.
+{% endhint %}
 
 To ensure consistency and ease of use, each detailed page of an integration follows a standardized structure. This includes:
 

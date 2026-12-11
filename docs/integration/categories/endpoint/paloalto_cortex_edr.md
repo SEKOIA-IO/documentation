@@ -35,23 +35,24 @@ Before using the **Cortex XDR** connector, you must generate an API key in Corte
 1. Within **Cortex XDR**, click **Settings**.
 2. Click **Configurations**.
 
-    ![Configuration Page](/assets/integration/cloud_and_saas/paloalto_cortex_edr/configuration.png){: style="max-width:100%; height: 500px;"}
+    ![Configuration Page](../../assets/integration/cloud_and_saas/paloalto_cortex_edr/configuration.png)
 
 3. In the **Configurations** menu, select **API Keys**, which appears in the **Integrations** section.
 4. In the API Keys window, click **+New Key** button to create a new API key. And the **Generate API Key** window will open.
 
-    ![Api Key Page](/assets/integration/cloud_and_saas/paloalto_cortex_edr/api_key.png){: style="max-width:100%"}
+    ![Api Key Page](../../assets/integration/cloud_and_saas/paloalto_cortex_edr/api_key.png)
 
 5. Select the **Standard** Security Level.
 6. Select a role for the API key. After selecting the role, click **Generate**.
 
-    ![Generation Button](/assets/integration/cloud_and_saas/paloalto_cortex_edr/generate.png){: style="max-width:100%"}
+    ![Generation Button](../../assets/integration/cloud_and_saas/paloalto_cortex_edr/generate.png)
 
 7. After you’ve generated the key, copy the **API key** value presented and keep it secure.
 8. Return to the **API Keys** window, and select the API key you just generated. Also make note of the **API key ID**, which appears in the API Keys table.
 
-    !!! info
-        - You will need also the `Fqdn` which is a unique host and domain name associated with each tenant. When you generate the API Key and Key ID, you are assigned an individual `Fqdn`.
+    {% hint style="info" %}
+    - You will need also the `Fqdn` which is a unique host and domain name associated with each tenant. When you generate the API Key and Key ID, you are assigned an individual `Fqdn`.
+    {% endhint %}
 
 
 ## Configure
@@ -65,7 +66,7 @@ Before using the **Cortex XDR** connector, you must generate an API key in Corte
 
 {!_shared_content/operations_center/integrations/generated/9b95c9cf-8b78-4830-a1ed-b9e88f05e67a_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_9b95c9cf-8b78-4830-a1ed-b9e88f05e67a_do_not_edit_manually.md!}
 

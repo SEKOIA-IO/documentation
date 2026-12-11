@@ -2,7 +2,7 @@ uuid: 00bbde4f-cb17-4c3f-9f5e-a585fc7c8fc0
 name: Google Kubernetes Engine (GKE)
 type: intake
 
-{!_shared_content/operations_center/integrations/google_cloud.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-google_cloud.md" %}
 
 
 
@@ -10,12 +10,12 @@ type: intake
 
 There are different types of logs produced by GKE:
 
-**Auditd logs**: Most important logs from a security point of view. We recommend that you use [Auditbeat](/integration/categories/endpoint/auditbeat_linux.md) to collect Auditd logs.
+**Auditd logs**: Most important logs from a security point of view. We recommend that you use [Auditbeat](auditbeat_linux.md) to collect Auditd logs.
 
 **Flow Logs**: From [Google VPC FLow Logs documentation](https://cloud.google.com/vpc/docs/using-flow-logs):
 > VPC Flow Logs records a sample of network flows sent from and received by VM instances, including instances used as GKE nodes. These logs can be used for network monitoring, forensics, real-time security analysis, and expense optimization.
 
-Please read the [dedicated documentation](/integration/categories/network/google_vpc_flow_logs.md).
+Please read the [dedicated documentation](../network/google_vpc_flow_logs.md).
 (*Intake type: Google VPC Flow Logs*)
 
 **Activity logs** (*Intake type: Google Cloud Audit log*):
@@ -39,7 +39,7 @@ To learn more, consult the following resources:
 {!_shared_content/operations_center/integrations/generated/00bbde4f-cb17-4c3f-9f5e-a585fc7c8fc0_sample.md!}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_00bbde4f-cb17-4c3f-9f5e-a585fc7c8fc0_do_not_edit_manually.md!}
 

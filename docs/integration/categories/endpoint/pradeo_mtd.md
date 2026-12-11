@@ -26,7 +26,7 @@ Pradeo Mobile Threat Defense (MTD) is a comprehensive security solution designed
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Instructions on the 3rd Party Solution
 
@@ -45,7 +45,7 @@ This setup guide will show you how to forward events from Pradeo Security to Sek
 
 {!_shared_content/operations_center/integrations/generated/3cedbe29-02f8-42bf-9ec2-0158186c2827_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_3cedbe29-02f8-42bf-9ec2-0158186c2827_do_not_edit_manually.md!}
 

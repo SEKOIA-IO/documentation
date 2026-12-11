@@ -15,15 +15,15 @@ This intake format will ingest Observed Attack Techniques from Trend Micro Visio
     
 ## Configure
 
-{!_shared_content/operations_center/integrations/trend_micro_vision_one_api_key.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-trend_micro_vision_one_api_key.md" %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/2345b987-a94a-4363-b7bc-a6e4a9efd98a.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_2345b987-a94a-4363-b7bc-a6e4a9efd98a_do_not_edit_manually.md!}
 

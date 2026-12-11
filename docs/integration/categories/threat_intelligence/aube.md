@@ -76,8 +76,9 @@ Events wait in a queue in AUBE Portal and are retried while Sekoia.io cannot be 
 4. Tick `Enable Sekoia.io integration` and click `Save`.
 5. Click `Send test event`.
 
-!!! note
-    The `Delivery` line of the card shows the events pending and failed, the last delivery and the last error. `Retry failed` sends the failed events again.
+{% hint style="info" %}
+The `Delivery` line of the card shows the events pending and failed, the last delivery and the last error. `Retry failed` sends the failed events again.
+{% endhint %}
 
 ### Check the events
 
@@ -86,7 +87,7 @@ Events wait in a queue in AUBE Portal and are retried while Sekoia.io cannot be 
 
 {!_shared_content/operations_center/integrations/generated/491233f5-5491-4690-9344-fdfcf77a29f1_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_491233f5-5491-4690-9344-fdfcf77a29f1_do_not_edit_manually.md!}
 

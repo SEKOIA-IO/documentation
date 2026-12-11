@@ -42,8 +42,9 @@ In this documentation, you will learn how to collect and send PingFederate logs 
 - **Supported type(s) of structure**: Syslog messages (RFC5424)
 - **Supported verbosity level**: Informational / Audit
 
-!!! Note
-    Log levels follow the RFC5424 taxonomy. Adapt your forwarder's parsing rules accordingly.
+{% hint style="info" %}
+Log levels follow the RFC5424 taxonomy. Adapt your forwarder's parsing rules accordingly.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -224,25 +225,26 @@ This setup guide will lead you into forwarding PingFederate's logs to Sekoia.io 
       2025-09-02 11:02:32,869 tid:Z8I1vdotGu084PB7b2HrQ0A1kKU INFO [org.sourceid.saml20.service.impl.AuthnRequestProcessorImpl] Processing authentication request
       ```
 
-!!! Note
-    **Important Pattern Requirements:**
+{% hint style="info" %}
+**Important Pattern Requirements:**
 
-    - The timestamp **must** use the format `yyyy-MM-dd HH:mm:ss,SSS` (comma before milliseconds)
-    - The tracking ID **must** appear as `tid:XXXXX` (with the colon)
-    - The log level **must** be 5 characters wide with left padding (`%-5level`)
-    - The logger name **must** be enclosed in brackets `[%c]`
+- The timestamp **must** use the format `yyyy-MM-dd HH:mm:ss,SSS` (comma before milliseconds)
+- The tracking ID **must** appear as `tid:XXXXX` (with the colon)
+- The log level **must** be 5 characters wide with left padding (`%-5level`)
+- The logger name **must** be enclosed in brackets `[%c]`
 
-    Any deviation from this pattern will cause parsing failures in Sekoia.io.
+Any deviation from this pattern will cause parsing failures in Sekoia.io.
+{% endhint %}
 
 
 ### Instruction on Sekoia
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 {!_shared_content/operations_center/integrations/generated/c47d2c82-494e-400c-b804-d68fb7a60859_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_c47d2c82-494e-400c-b804-d68fb7a60859_do_not_edit_manually.md!}
 

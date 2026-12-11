@@ -24,7 +24,7 @@ In the WithSecure Elements Central Admin console:
 3. Give it a description, check it is `Read-Only` and click on `Add`.
 4. In the `API client` Summary, copy the `Client ID` and the `Secret` before checking the box `I have copied and stored the secret` and closing the windows. They will be used later in Sekoia.io to retrieve the events.
 
-![WithSecure API Client Creation](/assets/integration/endpoint/withsecure/withsecure_create_api_client.png){: style="max-width:80%"}
+![WithSecure API Client Creation](../../assets/integration/endpoint/withsecure/withsecure_create_api_client.png)
 
 ### Create the intake
 
@@ -34,7 +34,7 @@ In the WithSecure Elements Central Admin console:
 
 {!_shared_content/operations_center/integrations/generated/033cd098-b21b-4c9b-85c4-c8174c307e48_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_033cd098-b21b-4c9b-85c4-c8174c307e48_do_not_edit_manually.md!}
 

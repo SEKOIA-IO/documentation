@@ -13,8 +13,9 @@ Microsoft Defender XDR (formerly Microsoft 365 Defender) is a unified pre- and p
 
 This setup guide describes how to forward events produced by `Microsoft Defender XDR (Graph API)` to Sekoia.io XDR.
 
-!!! Warning
-	Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% endhint %}
 
 ## Microsoft Defender XDR event types supported
 Here is a list of all the Microsoft Defender XDR event types supported by this integration:
@@ -22,9 +23,10 @@ Here is a list of all the Microsoft Defender XDR event types supported by this i
 * Alert
 * Alert Evidence
 
-!!! warning
-	This integration will **only** collect Alert Info and Alert Evidence. 
-	If you need to collect more event types, please use the [Microsoft Defender XDR (Microsoft 365 Defender)](/integration/categories/endpoint/microsoft_365_defender.md).
+{% hint style="warning" %}
+This integration will **only** collect Alert Info and Alert Evidence. 
+If you need to collect more event types, please use the [Microsoft Defender XDR (Microsoft 365 Defender)](microsoft_365_defender.md).
+{% endhint %}
 
 ## Configure
 
@@ -74,7 +76,7 @@ Go to your Sekoia.io [Intakes page](https://app.sekoia.io/operations/intakes), a
 
 {!_shared_content/operations_center/integrations/generated/f5ec9a05-7a5c-48a7-8898-057387d7c5d4_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_f5ec9a05-7a5c-48a7-8898-057387d7c5d4_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/f5ec9a05-7a5c-48a7-8898-057387d7c5d4.md!}

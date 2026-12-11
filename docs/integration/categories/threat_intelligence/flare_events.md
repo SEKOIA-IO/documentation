@@ -109,7 +109,7 @@ The connector also applies client-side throttling and relies on SDK retry logic 
 
 {!_shared_content/operations_center/integrations/generated/75153d22-df06-4d8e-b18e-c5f5f287d3ac_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_75153d22-df06-4d8e-b18e-c5f5f287d3ac_do_not_edit_manually.md!}
 

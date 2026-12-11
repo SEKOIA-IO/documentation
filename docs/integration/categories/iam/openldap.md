@@ -39,11 +39,11 @@ Below is a couple of suggestions you can follow to configure your system to coll
    ```
 
 ### Forward logs to SEKOIA.IO
-Please consult the [Rsyslog Transport](/integration/ingestion_methods/syslog/overview.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Rsyslog Transport](../../ingestion_methods/syslog/overview.md) documentation to forward these logs to Sekoia.io.
 
 {!_shared_content/operations_center/integrations/generated/35855de3-0728-4a83-ae19-e38e167432a1_sample.md!}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_35855de3-0728-4a83-ae19-e38e167432a1_do_not_edit_manually.md!}
 {!_shared_content/operations_center/integrations/generated/35855de3-0728-4a83-ae19-e38e167432a1.md!}
