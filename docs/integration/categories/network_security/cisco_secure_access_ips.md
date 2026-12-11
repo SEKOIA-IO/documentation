@@ -1,6 +1,8 @@
+---
 uuid: 5937865a-fd37-4ec2-9f91-54f51865e53d
 name: Cisco Secure Access - IPS
 type: intake
+---
 
 ## Overview
 

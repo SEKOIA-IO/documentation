@@ -1,6 +1,8 @@
+---
 uuid: bbbb10ea-72a1-4b60-8385-6543b588dc3f
 name: Aruba ClearPass
 type: intake
+---
 
 ## Overview
 

@@ -1,6 +1,8 @@
+---
 uuid: 364584f1-59ba-4616-ba18-52bb9cd8ca32
 name: Akamai Datastream2 Delivery
 type: intake
+---
 
 ## Overview
 

@@ -1,6 +1,8 @@
+---
 uuid: 2bfa5c39-bc73-48cf-afbd-7fd0eccf1d59
 name: Broadcom Siteminder
 type: intake
+---
 
 ## Overview
 

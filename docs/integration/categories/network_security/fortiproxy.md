@@ -1,6 +1,8 @@
+---
 uuid: 270777d7-0c5a-42fb-b901-b7fadfb0ba48
 name: FortiProxy
 type: intake
+---
 
 ## Overview
 

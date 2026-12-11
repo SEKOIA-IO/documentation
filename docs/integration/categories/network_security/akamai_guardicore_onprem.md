@@ -1,6 +1,8 @@
+---
 uuid: 042ca68e-dbdd-4646-8d9d-01ca28882c3f
 name: Akamai Guardicore On-Premises
 type: intake
+---
 
 ## Overview
 

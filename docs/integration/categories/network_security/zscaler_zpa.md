@@ -1,6 +1,8 @@
+---
 uuid: c3621017-d090-44c8-af7a-9408332a15d0
 name: Zscaler Private Access
 type: intake
+---
 
 ## Overview
 The Zscaler Private Access (ZPA) service enables organizations to provide access to internal applications and services while ensuring the security of their networks. ZPA is an easier to deploy, more cost-effective, and more secure alternative to VPNs. Unlike VPNs, which require users to connect to your network to access your enterprise applications, ZPA allows you to give users policy-based secure access only to the internal apps they need to get their work done. With ZPA, application access does not require network access.

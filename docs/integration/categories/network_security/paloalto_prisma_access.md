@@ -1,6 +1,8 @@
+---
 uuid: ea265b9d-fb48-4e92-9c26-dcfbf937b630
 name: Palo Alto Prisma Access
 type: intake
+---
 
 ## Overview
 

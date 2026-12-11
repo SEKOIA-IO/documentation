@@ -1,6 +1,8 @@
+---
 uuid: 5a8ef52f-d143-4735-8546-98539fc07725
 name: Umbrella Proxy Logs
 type: intake
+---
 
 ## Overview
 

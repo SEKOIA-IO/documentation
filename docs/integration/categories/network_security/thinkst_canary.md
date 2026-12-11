@@ -1,6 +1,8 @@
+---
 uuid: 89346697-b64b-45d4-a456-72fd8a2be5d8
 name: Thinkst Canary
 type: intake
+---
 
 ## Overview
 

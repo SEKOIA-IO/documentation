@@ -1,6 +1,8 @@
+---
 uuid: e04c988c-cbb7-4b6a-8025-7b80a301ac28
 name: Ubika Cloud Protector Next Generation Alerts
 type: intake
+---
 
 ## Overview
 

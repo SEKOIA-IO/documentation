@@ -1,6 +1,8 @@
+---
 uuid: 8f472113-ba5b-45b9-9a2c-944834396333
 name: Security Scorecard Vulnerability Assessment Scanner
 type: intake
+---
 
 ## Overview
 SecurityScorecard's Vulnerability Assessment Scanner is a tool designed to identify and assess vulnerabilities in an

@@ -1,6 +1,8 @@
+---
 uuid: 21e0297d-93cc-4d92-90df-cefc92be563d
 name: Corelight
 type: intake
+---
 
 ## Overview
 
