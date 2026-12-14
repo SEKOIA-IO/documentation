@@ -143,18 +143,8 @@ Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.or
 ## Forward logs to Sekoia.io
 !!! note "Log levels"
     Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt this description if the source uses different terminology.
-
-Configure Logstash to accept Winlogbeat events and forward the complete JSON payload to Sekoia.io. Follow the [Logstash forwarding guide](/integration/ingestion_methods/logstash.md) and replace its intake key placeholder with the key from the Winlogbeat intake.
-
-{!\_shared\_content/operations\_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b\_sample.md!}
-
-## Detection section
-
 !!! tip
-
-```
-The list of related built-in rules below is generated automatically. To check whether a specific rule applies to Winlogbeat events, search for it in the [built-in detection rule catalog](/xdr/features/detect/rules_catalog.md) before creating a custom rule.
-```
+    The list of related built-in rules below is generated automatically. To check whether a specific rule applies to Winlogbeat events, search for it in the [built-in detection rule catalog](/xdr/features/detect/rules_catalog.md) before creating a custom rule.
 
 {!\_shared\_content/integration/detection\_section.md!}
 
