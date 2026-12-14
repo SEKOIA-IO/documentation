@@ -1,6 +1,8 @@
+---
 uuid: 021e9def-5a55-4369-941e-af269b45bef1
 name: Linux AuditBeat
 type: intake
+---
 
 ## Overview
 
@@ -271,13 +273,13 @@ If you encounter any issues during the configuration specified in this section "
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/021e9def-5a55-4369-941e-af269b45bef1_sample.md!}
+{% include "../../.gitbook/includes/intakes/021e9def-5a55-4369-941e-af269b45bef1_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_021e9def-5a55-4369-941e-af269b45bef1_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_021e9def-5a55-4369-941e-af269b45bef1.md" %}
 
-{!_shared_content/operations_center/integrations/generated/021e9def-5a55-4369-941e-af269b45bef1.md!}
+{% include "../../.gitbook/includes/intakes/021e9def-5a55-4369-941e-af269b45bef1.md" %}
 
 ## Related articles
 

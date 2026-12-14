@@ -100,13 +100,13 @@ To enable Syslog server in ESET Protect on Cloud:
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2ffff1fd-fed7-4a24-927a-d619f2bb584a_sample.md!}
+{% include "../../.gitbook/includes/intakes/2ffff1fd-fed7-4a24-927a-d619f2bb584a_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_2ffff1fd-fed7-4a24-927a-d619f2bb584a_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_2ffff1fd-fed7-4a24-927a-d619f2bb584a.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2ffff1fd-fed7-4a24-927a-d619f2bb584a.md!}
+{% include "../../.gitbook/includes/intakes/2ffff1fd-fed7-4a24-927a-d619f2bb584a.md" %}
 
 ## Related articles
 

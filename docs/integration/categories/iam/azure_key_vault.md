@@ -1,6 +1,8 @@
+---
 uuid: ae62a8c4-11f8-4aea-af5b-6968f8ac04ba
 name: Azure Key Vault
 type: intake
+---
 
 ## Overview
 
@@ -32,10 +34,10 @@ Detailed instructions can be found in official docs [here](https://learn.microso
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Azure Key Vault`. 
 2. Set up the intake configuration with `account_key`, `account_name` and the `container_name`.
 
-{!_shared_content/operations_center/integrations/generated/ae62a8c4-11f8-4aea-af5b-6968f8ac04ba_sample.md!}
+{% include "../../.gitbook/includes/intakes/ae62a8c4-11f8-4aea-af5b-6968f8ac04ba_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ae62a8c4-11f8-4aea-af5b-6968f8ac04ba_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ae62a8c4-11f8-4aea-af5b-6968f8ac04ba.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ae62a8c4-11f8-4aea-af5b-6968f8ac04ba.md!}
+{% include "../../.gitbook/includes/intakes/ae62a8c4-11f8-4aea-af5b-6968f8ac04ba.md" %}

@@ -1,6 +1,8 @@
+---
 uuid: a6de059b-27c5-41a6-a881-59cde4a88d9b
 name: BeyondTrust PRA Vault Account Activity
 type: intake
+---
 
 ## Overview
 
@@ -55,13 +57,13 @@ Important note - This format is currently in beta. We highly value your feedback
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format BeyondTrust PRA Vault Account Activity. 
 2. Set up the intake configuration with the Base URL, Client ID and Client Secret
 
-{!_shared_content/operations_center/integrations/generated/a6de059b-27c5-41a6-a881-59cde4a88d9b_sample.md!}
+{% include "../../.gitbook/includes/intakes/a6de059b-27c5-41a6-a881-59cde4a88d9b_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a6de059b-27c5-41a6-a881-59cde4a88d9b_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a6de059b-27c5-41a6-a881-59cde4a88d9b.md" %}
 
-{!_shared_content/operations_center/integrations/generated/a6de059b-27c5-41a6-a881-59cde4a88d9b.md!}
+{% include "../../.gitbook/includes/intakes/a6de059b-27c5-41a6-a881-59cde4a88d9b.md" %}
 
 ## Related articles
 

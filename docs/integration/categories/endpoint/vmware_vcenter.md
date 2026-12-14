@@ -1,6 +1,8 @@
+---
 uuid: 0642b03a-9d4a-4c88-a5e2-4597e366b8c4
 name: VMWare VCenter
 type: intake
+---
 
 ## Overview
 - **Vendor**:
@@ -80,13 +82,13 @@ volumes:
     - ./extended_conf:/extended_conf
 ```
 
-{!_shared_content/operations_center/integrations/generated/0642b03a-9d4a-4c88-a5e2-4597e366b8c4_sample.md!}
+{% include "../../.gitbook/includes/intakes/0642b03a-9d4a-4c88-a5e2-4597e366b8c4_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_0642b03a-9d4a-4c88-a5e2-4597e366b8c4_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/0642b03a-9d4a-4c88-a5e2-4597e366b8c4.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_0642b03a-9d4a-4c88-a5e2-4597e366b8c4.md" %}
+{% include "../../.gitbook/includes/intakes/0642b03a-9d4a-4c88-a5e2-4597e366b8c4.md" %}
 
 ## Related articles
 

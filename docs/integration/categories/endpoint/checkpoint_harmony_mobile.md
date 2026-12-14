@@ -1,6 +1,8 @@
+---
 uuid: ff53e0db-059b-4e16-ba90-8c4dbf5cee35
 name: Check Point Harmony Mobile
 type: intake
+---
 
 ## Overview
 
@@ -38,10 +40,10 @@ Check Point Harmony Mobile is the industry's first unified security solution for
 1. To create the intake, go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Check Point Harmony Mobile`.
 2. Set up the intake configuration with the Client ID, Client Secret and Authentication URL.
 
-{!_shared_content/operations_center/integrations/generated/ff53e0db-059b-4e16-ba90-8c4dbf5cee35_sample.md!}
+{% include "../../.gitbook/includes/intakes/ff53e0db-059b-4e16-ba90-8c4dbf5cee35_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ff53e0db-059b-4e16-ba90-8c4dbf5cee35_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ff53e0db-059b-4e16-ba90-8c4dbf5cee35.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ff53e0db-059b-4e16-ba90-8c4dbf5cee35.md!}
+{% include "../../.gitbook/includes/intakes/ff53e0db-059b-4e16-ba90-8c4dbf5cee35.md" %}

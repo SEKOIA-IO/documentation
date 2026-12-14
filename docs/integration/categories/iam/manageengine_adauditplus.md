@@ -1,6 +1,8 @@
+---
 uuid: 890207d2-4878-440d-9079-3dd25d472e0a
 name: ManageEngine ADAudit Plus
 type: intake
+---
 
 
 ## Overview
@@ -55,5 +57,5 @@ Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_f
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_890207d2-4878-440d-9079-3dd25d472e0a_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/890207d2-4878-440d-9079-3dd25d472e0a.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_890207d2-4878-440d-9079-3dd25d472e0a.md" %}
+{% include "../../.gitbook/includes/intakes/890207d2-4878-440d-9079-3dd25d472e0a.md" %}

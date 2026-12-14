@@ -1,6 +1,8 @@
+---
 uuid: ff575606-1cec-4d9f-8e08-d02dd9100af8
 name: Trellix Advanced Threat Defense
 type: intake
+---
 
 ## Overview
 
@@ -66,10 +68,10 @@ If you encounter any issues during the configuration specified in this section "
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ff575606-1cec-4d9f-8e08-d02dd9100af8_sample.md!}
+{% include "../../.gitbook/includes/intakes/ff575606-1cec-4d9f-8e08-d02dd9100af8_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ff575606-1cec-4d9f-8e08-d02dd9100af8_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ff575606-1cec-4d9f-8e08-d02dd9100af8.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ff575606-1cec-4d9f-8e08-d02dd9100af8.md!}
+{% include "../../.gitbook/includes/intakes/ff575606-1cec-4d9f-8e08-d02dd9100af8.md" %}

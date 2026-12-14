@@ -1,6 +1,8 @@
+---
 uuid: 2b13307b-7439-4973-900a-2b58303cac90
 name: VMWare ESXi
 type: intake
+---
 
 ## Overview
 - **Vendor**:
@@ -33,11 +35,11 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/2b13307b-7439-4973-900a-2b58303cac90_sample.md!}
+{% include "../../.gitbook/includes/intakes/2b13307b-7439-4973-900a-2b58303cac90_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_2b13307b-7439-4973-900a-2b58303cac90_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/2b13307b-7439-4973-900a-2b58303cac90.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_2b13307b-7439-4973-900a-2b58303cac90.md" %}
+{% include "../../.gitbook/includes/intakes/2b13307b-7439-4973-900a-2b58303cac90.md" %}
 

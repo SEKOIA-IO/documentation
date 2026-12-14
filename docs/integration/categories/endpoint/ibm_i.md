@@ -1,6 +1,8 @@
+---
 uuid: fc03f783-5039-415e-915a-a4b010d9a872
 name: IBM iSeries (AS/400)
 type: intake
+---
 
 ## Overview
 
@@ -70,10 +72,10 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/fc03f783-5039-415e-915a-a4b010d9a872_sample.md!}
+{% include "../../.gitbook/includes/intakes/fc03f783-5039-415e-915a-a4b010d9a872_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_fc03f783-5039-415e-915a-a4b010d9a872_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/fc03f783-5039-415e-915a-a4b010d9a872.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_fc03f783-5039-415e-915a-a4b010d9a872.md" %}
+{% include "../../.gitbook/includes/intakes/fc03f783-5039-415e-915a-a4b010d9a872.md" %}

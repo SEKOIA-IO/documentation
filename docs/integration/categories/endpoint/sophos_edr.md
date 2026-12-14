@@ -1,6 +1,8 @@
+---
 uuid: 3f330d19-fdea-48ac-96bd-91a447bb26bd
 name: Sophos EDR
 type: intake
+---
 
 ## Overview
 
@@ -50,13 +52,13 @@ In the Sophos Central Admin console:
 ![Sophos Module Configuration](../../assets/integration/cloud_and_saas/sophos_edr/sophos_module_configuration.png)
 ![Sophos Trigger Configuration](../../assets/integration/cloud_and_saas/sophos_edr/sophos_trigger_configuration.png)
 
-{!_shared_content/operations_center/integrations/generated/3f330d19-fdea-48ac-96bd-91a447bb26bd_sample.md!}
+{% include "../../.gitbook/includes/intakes/3f330d19-fdea-48ac-96bd-91a447bb26bd_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_3f330d19-fdea-48ac-96bd-91a447bb26bd_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_3f330d19-fdea-48ac-96bd-91a447bb26bd.md" %}
 
-{!_shared_content/operations_center/integrations/generated/3f330d19-fdea-48ac-96bd-91a447bb26bd.md!}
+{% include "../../.gitbook/includes/intakes/3f330d19-fdea-48ac-96bd-91a447bb26bd.md" %}
 
 ## Related articles
 

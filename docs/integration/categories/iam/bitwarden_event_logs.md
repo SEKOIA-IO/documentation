@@ -1,6 +1,8 @@
+---
 uuid: c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8
 name: Bitwarden Event Logs
 type: intake
+---
 
 
 ## Overview
@@ -16,7 +18,7 @@ Bitwarden Event Logs provide an audit trail of authentication, vault usage, orga
 
 ### Create the intake in Sekoia.io
 
-1. Log in to the Sekoia.io workspace of your [region](https://docs.sekoia.com/sekoia-solutions/settings/regions), go to **Intakes** (for FRA1: [intake page](https://app.sekoia.io/operations/intakes)), and create a new intake from the format `Bitwarden Event Logs`.
+1. Log in to the Sekoia.io workspace of your [region](https://docs.sekoia.com/settings/advanced-configuration/reference/regions), go to **Intakes** (for FRA1: [intake page](https://app.sekoia.io/operations/intakes)), and create a new intake from the format `Bitwarden Event Logs`.
 2. Copy the **intake key** displayed in the intake details (for example, `ExAmPlEiNtAkEkEy0123456789abcdef`), not the intake page URL or the UUID it contains.
 
     ![Intake key in the intake details](../../assets/integration/iam/bitwarden_event_logs/intake_key.png)
@@ -43,7 +45,7 @@ Bitwarden Event Logs provide an audit trail of authentication, vault usage, orga
 
     {% hint style="warning" %}
     - The intake key must be in the URL: Bitwarden sends the token in an `Authorization: Splunk <token>` header, which Sekoia.io does not read. The token field is mandatory in Bitwarden but not used by Sekoia.io.
-    - For regions other than FRA1, use `https://intake.<region>.sekoia.io/api/v1/intake-http/jsons?intake_key=<YOUR_INTAKE_KEY>`. See [Regions](https://docs.sekoia.com/sekoia-solutions/settings/regions).
+    - For regions other than FRA1, use `https://intake.<region>.sekoia.io/api/v1/intake-http/jsons?intake_key=<YOUR_INTAKE_KEY>`. See [Regions](https://docs.sekoia.com/settings/advanced-configuration/reference/regions).
     {% endhint %}
 
 4. Select **Save**.
@@ -56,13 +58,13 @@ For details on the Bitwarden side, see [Bitwarden documentation - Generic HEC In
 2. In Sekoia.io, open your intake and verify incoming events are received.
 3. Confirm normalized fields are populated, including event.code, event.action, user.id, and source.ip.
 
-{!_shared_content/operations_center/integrations/generated/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8_sample.md!}
+{% include "../../.gitbook/includes/intakes/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8.md!}
+{% include "../../.gitbook/includes/intakes/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8.md" %}
 
 ## Related articles
 

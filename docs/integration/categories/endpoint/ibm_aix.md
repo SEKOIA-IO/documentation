@@ -1,6 +1,8 @@
+---
 uuid: e8cb3372-41c8-409f-8e0e-ca4e6cecf7e6
 name: IBM AIX
 type: intake
+---
 
 ## Overview
 
@@ -64,13 +66,13 @@ This setup guide will show you how to forward your IBM AIX logs to Sekoia.io by 
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/e8cb3372-41c8-409f-8e0e-ca4e6cecf7e6_sample.md!}
+{% include "../../.gitbook/includes/intakes/e8cb3372-41c8-409f-8e0e-ca4e6cecf7e6_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_e8cb3372-41c8-409f-8e0e-ca4e6cecf7e6_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_e8cb3372-41c8-409f-8e0e-ca4e6cecf7e6.md" %}
 
-{!_shared_content/operations_center/integrations/generated/e8cb3372-41c8-409f-8e0e-ca4e6cecf7e6.md!}
+{% include "../../.gitbook/includes/intakes/e8cb3372-41c8-409f-8e0e-ca4e6cecf7e6.md" %}
 
 ## Related articles
 

@@ -1,6 +1,8 @@
+---
 uuid: c4ebb6b1-bd6d-4e8b-a191-cca754c03a95
 name: Sophos Fusion [BETA]
 type: intake
+---
 
 ## Overview
 
@@ -91,11 +93,11 @@ When the Sophos console of a tenant shows the upgrade to Sophos Fusion:
 | `5xx` error | Error on the Sophos side. The connector retries on the next cycle. |
 | No event, no error | Check that the tenant is upgraded to Sophos Fusion and that `Security Operations` > `Detections` lists detections. If `min_severity` is set, check that the detections reach this severity. |
 
-{!_shared_content/operations_center/integrations/generated/c4ebb6b1-bd6d-4e8b-a191-cca754c03a95_sample.md!}
+{% include "../../.gitbook/includes/intakes/c4ebb6b1-bd6d-4e8b-a191-cca754c03a95_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c4ebb6b1-bd6d-4e8b-a191-cca754c03a95.md!}
+{% include "../../.gitbook/includes/intakes/c4ebb6b1-bd6d-4e8b-a191-cca754c03a95.md" %}
 
 ## Further Readings
 

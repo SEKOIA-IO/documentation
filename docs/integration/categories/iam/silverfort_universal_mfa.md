@@ -1,6 +1,8 @@
+---
 uuid: be2dfa31-3def-4bc0-9250-65a8b3563848
 name: Silverfort Universal MFA
 type: intake
+---
 
 ## Overview
 
@@ -64,10 +66,10 @@ This setup guide will show you how to forward your Silverfort Universal MFA logs
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/be2dfa31-3def-4bc0-9250-65a8b3563848_sample.md!}
+{% include "../../.gitbook/includes/intakes/be2dfa31-3def-4bc0-9250-65a8b3563848_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_be2dfa31-3def-4bc0-9250-65a8b3563848_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_be2dfa31-3def-4bc0-9250-65a8b3563848.md" %}
 
-{!_shared_content/operations_center/integrations/generated/be2dfa31-3def-4bc0-9250-65a8b3563848.md!}
+{% include "../../.gitbook/includes/intakes/be2dfa31-3def-4bc0-9250-65a8b3563848.md" %}

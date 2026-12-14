@@ -1,6 +1,8 @@
+---
 uuid: 94d4ef59-638c-4230-b38d-e4a1381db8ed
 name: One Identity Safeguard for Privileged Sessions
 type: intake
+---
 
 ## Overview
 
@@ -66,14 +68,14 @@ Example of a payload that **will not** be parsed (note the leading timestamp and
 Configure your forwarder to strip the syslog header so that only the CEF payload (starting with `CEF:0|`) is sent to Sekoia.io. For example, with Rsyslog, use a template that outputs `$msg` only; with Syslog-NG, use `template("${MESSAGE}\n")` on the destination.
 {% endhint %}
 
-{!_shared_content/operations_center/integrations/generated/94d4ef59-638c-4230-b38d-e4a1381db8ed_sample.md!}
+{% include "../../.gitbook/includes/intakes/94d4ef59-638c-4230-b38d-e4a1381db8ed_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_94d4ef59-638c-4230-b38d-e4a1381db8ed_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_94d4ef59-638c-4230-b38d-e4a1381db8ed.md" %}
 
-{!_shared_content/operations_center/integrations/generated/94d4ef59-638c-4230-b38d-e4a1381db8ed.md!}
+{% include "../../.gitbook/includes/intakes/94d4ef59-638c-4230-b38d-e4a1381db8ed.md" %}
 
 ## Related articles
 

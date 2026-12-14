@@ -1,6 +1,8 @@
+---
 uuid: 033cd098-b21b-4c9b-85c4-c8174c307e48
 name: WithSecure Elements
 type: intake
+---
 
 ## Overview
 
@@ -32,10 +34,10 @@ In the WithSecure Elements Central Admin console:
 2. Set the intake account with your API Client credentials `Client ID`/`Secret`
 3. After a couple of minutes check on the Events page that WithSecure Elements logs are being received.
 
-{!_shared_content/operations_center/integrations/generated/033cd098-b21b-4c9b-85c4-c8174c307e48_sample.md!}
+{% include "../../.gitbook/includes/intakes/033cd098-b21b-4c9b-85c4-c8174c307e48_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_033cd098-b21b-4c9b-85c4-c8174c307e48_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_033cd098-b21b-4c9b-85c4-c8174c307e48.md" %}
 
-{!_shared_content/operations_center/integrations/generated/033cd098-b21b-4c9b-85c4-c8174c307e48.md!}
+{% include "../../.gitbook/includes/intakes/033cd098-b21b-4c9b-85c4-c8174c307e48.md" %}

@@ -2,7 +2,7 @@
 
 This page lists the data source categories, transformed event samples, and extracted ECS fields produced by the Sekoia Endpoint Agent. Use it as a reference when building custom detection rules or hunting in the events page.
 
-{!_shared_content/operations_center/integrations/generated/250e4095-fa08-4101-bb02-e72f870fcbd1.md!}
+{% include "../../.gitbook/includes/intakes/250e4095-fa08-4101-bb02-e72f870fcbd1.md" %}
 
 ## Related articles
 

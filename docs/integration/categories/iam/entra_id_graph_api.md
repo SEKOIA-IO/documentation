@@ -1,6 +1,8 @@
+---
 uuid: a9b9f7be-a036-4e10-a407-53bc3b8308b4
 name: Microsoft Entra ID (Graph API)
 type: intake
+---
 
 ## Overview
 
@@ -136,7 +138,7 @@ To grant the required permissions to your app registration:
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a9b9f7be-a036-4e10-a407-53bc3b8308b4_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/a9b9f7be-a036-4e10-a407-53bc3b8308b4.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a9b9f7be-a036-4e10-a407-53bc3b8308b4.md" %}
+{% include "../../.gitbook/includes/intakes/a9b9f7be-a036-4e10-a407-53bc3b8308b4.md" %}
 
 

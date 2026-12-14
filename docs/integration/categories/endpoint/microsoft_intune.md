@@ -1,6 +1,8 @@
+---
 uuid: c20528c1-621e-4959-83ba-652eca2e8ed0
 name: Microsoft Intune
 type: intake
+---
 
 ## Overview
 - **Vendor**:
@@ -45,11 +47,11 @@ When you have an **Event Hub** follow [this guide](https://learn.microsoft.com/e
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/c20528c1-621e-4959-83ba-652eca2e8ed0_sample.md!}
+{% include "../../.gitbook/includes/intakes/c20528c1-621e-4959-83ba-652eca2e8ed0_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c20528c1-621e-4959-83ba-652eca2e8ed0_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/c20528c1-621e-4959-83ba-652eca2e8ed0.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c20528c1-621e-4959-83ba-652eca2e8ed0.md" %}
+{% include "../../.gitbook/includes/intakes/c20528c1-621e-4959-83ba-652eca2e8ed0.md" %}
 

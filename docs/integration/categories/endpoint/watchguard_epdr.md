@@ -1,6 +1,8 @@
+---
 uuid: 4f9ea4fb-e8b8-4001-822a-4c7a547c31d6
 name: WatchGuard EPDR
 type: intake
+---
 
 ## Overview
 
@@ -35,13 +37,13 @@ It provides real-time monitoring and automated response capabilities, ensuring c
     - **application key**: The API Key you copied when you created the credentials.
     - **account id**: The account ID of your WatchGuard Cloud account ID. You can find it on the My Account page in WatchGuard Cloud.
 
-{!_shared_content/operations_center/integrations/generated/4f9ea4fb-e8b8-4001-822a-4c7a547c31d6_sample.md!}
+{% include "../../.gitbook/includes/intakes/4f9ea4fb-e8b8-4001-822a-4c7a547c31d6_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_4f9ea4fb-e8b8-4001-822a-4c7a547c31d6_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_4f9ea4fb-e8b8-4001-822a-4c7a547c31d6.md" %}
 
-{!_shared_content/operations_center/integrations/generated/4f9ea4fb-e8b8-4001-822a-4c7a547c31d6.md!}
+{% include "../../.gitbook/includes/intakes/4f9ea4fb-e8b8-4001-822a-4c7a547c31d6.md" %}
 
 ## Related articles
 - [Get Started with WatchGuard APIs](https://www.watchguard.com/help/docs/API/Content/en-US/api_get_started/get_started.html)

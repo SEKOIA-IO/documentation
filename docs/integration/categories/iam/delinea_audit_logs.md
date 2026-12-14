@@ -1,6 +1,8 @@
+---
 uuid: 049b3dfd-8f67-40b6-a22d-b86ba3b42a05
 name: Delinea Platform Audit Logs
 type: intake
+---
 
 ## Overview
 
@@ -106,14 +108,14 @@ This setup guide will show you how to forward your Delinea logs to Sekoia.io.
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Delinea PRA`.
 2. Set up the intake configuration with the base url, the username as `client id` and the password as `client_secret` of the previously created service user.
 
-{!_shared_content/operations_center/integrations/generated/049b3dfd-8f67-40b6-a22d-b86ba3b42a05.md!}
+{% include "../../.gitbook/includes/intakes/049b3dfd-8f67-40b6-a22d-b86ba3b42a05.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_049b3dfd-8f67-40b6-a22d-b86ba3b42a05_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_049b3dfd-8f67-40b6-a22d-b86ba3b42a05.md" %}
 
-{!_shared_content/operations_center/integrations/generated/049b3dfd-8f67-40b6-a22d-b86ba3b42a05.md!}
+{% include "../../.gitbook/includes/intakes/049b3dfd-8f67-40b6-a22d-b86ba3b42a05.md" %}
 
 ## Related articles
 

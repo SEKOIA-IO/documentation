@@ -1,6 +1,8 @@
+---
 uuid: a1dbed03-cd69-4a51-8ae5-aa67d2f29fcb
 name: Jumpcloud Directory Insights
 type: intake
+---
 
 
 ## Overview
@@ -31,8 +33,8 @@ Jumpcloud Directory Insights provides activity records related to your organizat
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a1dbed03-cd69-4a51-8ae5-aa67d2f29fcb_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/a1dbed03-cd69-4a51-8ae5-aa67d2f29fcb.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a1dbed03-cd69-4a51-8ae5-aa67d2f29fcb.md" %}
+{% include "../../.gitbook/includes/intakes/a1dbed03-cd69-4a51-8ae5-aa67d2f29fcb.md" %}
 
 ## Related articles
 

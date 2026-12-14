@@ -1,6 +1,8 @@
+---
 uuid: 6b8cb346-6605-4240-ac15-3828627ba899
 name: Wallix
 type: intake
+---
 
 ## Overview
 WALLIX Bastion is a “Privileged Access Management” solution.
@@ -49,10 +51,10 @@ Logs will then be sent to the selected IP address, port and transmission protoco
 
 Please consult the [Sekoia.io Forwarder](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/6b8cb346-6605-4240-ac15-3828627ba899_sample.md!}
+{% include "../../.gitbook/includes/intakes/6b8cb346-6605-4240-ac15-3828627ba899_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_6b8cb346-6605-4240-ac15-3828627ba899_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/6b8cb346-6605-4240-ac15-3828627ba899.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_6b8cb346-6605-4240-ac15-3828627ba899.md" %}
+{% include "../../.gitbook/includes/intakes/6b8cb346-6605-4240-ac15-3828627ba899.md" %}
 

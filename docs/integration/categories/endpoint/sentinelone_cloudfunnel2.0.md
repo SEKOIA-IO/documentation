@@ -1,6 +1,8 @@
+---
 uuid: 40deb162-6bb1-4635-9c99-5c2de7e1d340
 name: SentinelOne Cloud Funnel 2.0
 type: intake
+---
 
 ## Overview
 
@@ -97,10 +99,10 @@ In the [Sekoia.io Operations Center](https://app.sekoia.io/operations/intakes):
     - The **AWS Access Key** and **Secret Access Key** (for static credentials)
 6. Set up the intake configuration with the name of the SQS queue
 
-{!_shared_content/operations_center/integrations/generated/40deb162-6bb1-4635-9c99-5c2de7e1d340_sample.md!}
+{% include "../../.gitbook/includes/intakes/40deb162-6bb1-4635-9c99-5c2de7e1d340_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_40deb162-6bb1-4635-9c99-5c2de7e1d340_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_40deb162-6bb1-4635-9c99-5c2de7e1d340.md" %}
 
-{!_shared_content/operations_center/integrations/generated/40deb162-6bb1-4635-9c99-5c2de7e1d340.md!}
+{% include "../../.gitbook/includes/intakes/40deb162-6bb1-4635-9c99-5c2de7e1d340.md" %}

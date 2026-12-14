@@ -1,6 +1,8 @@
+---
 uuid: 11c536e0-9dce-40f0-832a-ecbd1582e007
 name: Microsoft Defender XDR Incidents (Graph API) [BETA]
 type: intake
+---
 
 ## Overview
 - **Vendor**: Microsoft
@@ -78,9 +80,9 @@ Go to your Sekoia.io [Intakes page](https://app.sekoia.io/operations/intakes), a
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/11c536e0-9dce-40f0-832a-ecbd1582e007_sample.md!}
+{% include "../../.gitbook/includes/intakes/11c536e0-9dce-40f0-832a-ecbd1582e007_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_11c536e0-9dce-40f0-832a-ecbd1582e007_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/11c536e0-9dce-40f0-832a-ecbd1582e007.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_11c536e0-9dce-40f0-832a-ecbd1582e007.md" %}
+{% include "../../.gitbook/includes/intakes/11c536e0-9dce-40f0-832a-ecbd1582e007.md" %}

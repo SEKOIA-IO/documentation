@@ -1,6 +1,8 @@
+---
 uuid: f6cfddb4-543a-41fe-9802-c66b7c90366d
 name: BeyondTrust PRA Sessions
 type: intake
+---
 
 ## Overview
 
@@ -59,13 +61,13 @@ This integration allows you to ingest BeyondTrust Privileged Remote Access sessi
 
 ### Instruction on Sekoia
 
-{!_shared_content/operations_center/integrations/generated/f6cfddb4-543a-41fe-9802-c66b7c90366d_sample.md!}
+{% include "../../.gitbook/includes/intakes/f6cfddb4-543a-41fe-9802-c66b7c90366d_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_f6cfddb4-543a-41fe-9802-c66b7c90366d_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_f6cfddb4-543a-41fe-9802-c66b7c90366d.md" %}
 
-{!_shared_content/operations_center/integrations/generated/f6cfddb4-543a-41fe-9802-c66b7c90366d.md!}
+{% include "../../.gitbook/includes/intakes/f6cfddb4-543a-41fe-9802-c66b7c90366d.md" %}
 
 ## Related articles
 

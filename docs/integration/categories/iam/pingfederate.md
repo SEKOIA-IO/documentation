@@ -242,13 +242,13 @@ Any deviation from this pattern will cause parsing failures in Sekoia.io.
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c47d2c82-494e-400c-b804-d68fb7a60859_sample.md!}
+{% include "../../.gitbook/includes/intakes/c47d2c82-494e-400c-b804-d68fb7a60859_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c47d2c82-494e-400c-b804-d68fb7a60859_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c47d2c82-494e-400c-b804-d68fb7a60859.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c47d2c82-494e-400c-b804-d68fb7a60859.md!}
+{% include "../../.gitbook/includes/intakes/c47d2c82-494e-400c-b804-d68fb7a60859.md" %}
 
 ## Related articles
 

@@ -1,6 +1,8 @@
+---
 uuid: 547234b3-82ea-4507-b28f-3ee3cd5b9a8e
 name: Cisco Duo Security
 type: intake
+---
 
 
 ## Overview
@@ -29,10 +31,10 @@ More details in [Duo documentation](https://duo.com/docs/adminapi#first-steps)
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Cisco Duo Security`.
 2. Set up the intake account configuration with the Hostname, Integration Key and Secret Key
 
-{!_shared_content/operations_center/integrations/generated/547234b3-82ea-4507-b28f-3ee3cd5b9a8e_sample.md!}
+{% include "../../.gitbook/includes/intakes/547234b3-82ea-4507-b28f-3ee3cd5b9a8e_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_547234b3-82ea-4507-b28f-3ee3cd5b9a8e_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_547234b3-82ea-4507-b28f-3ee3cd5b9a8e.md" %}
 
-{!_shared_content/operations_center/integrations/generated/547234b3-82ea-4507-b28f-3ee3cd5b9a8e.md!}
+{% include "../../.gitbook/includes/intakes/547234b3-82ea-4507-b28f-3ee3cd5b9a8e.md" %}

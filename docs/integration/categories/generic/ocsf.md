@@ -1,6 +1,8 @@
+---
 uuid: a9c959ac-78ec-47a4-924e-8156a77cebf5
 name: OCSF
 type: intake
+---
 
 ## Overview
 
@@ -50,13 +52,13 @@ In the configuration settings of your OCSF intake, we recommend using the follow
 
 [Start the intake](https://docs.sekoia.com/xdr/features/collect/intakes/#startstop-a-pull-intake) and enjoy your events.
 
-{!_shared_content/operations_center/integrations/generated/a9c959ac-78ec-47a4-924e-8156a77cebf5_sample.md!}
+{% include "../../.gitbook/includes/intakes/a9c959ac-78ec-47a4-924e-8156a77cebf5_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a9c959ac-78ec-47a4-924e-8156a77cebf5_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a9c959ac-78ec-47a4-924e-8156a77cebf5.md" %}
 
-{!_shared_content/operations_center/integrations/generated/a9c959ac-78ec-47a4-924e-8156a77cebf5.md!}
+{% include "../../.gitbook/includes/intakes/a9c959ac-78ec-47a4-924e-8156a77cebf5.md" %}
 
 ## Related articles
 

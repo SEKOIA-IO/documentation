@@ -1,6 +1,8 @@
+---
 uuid: 255764ef-eaf6-4964-958e-81b9418e6584
 name: Kaspersky Endpoint Security
 type: intake
+---
 
 ## Overview
 
@@ -125,13 +127,13 @@ This setup guide describes how to forward events produced by **Kaspersky Endpoin
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/255764ef-eaf6-4964-958e-81b9418e6584_sample.md!}
+{% include "../../.gitbook/includes/intakes/255764ef-eaf6-4964-958e-81b9418e6584_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_255764ef-eaf6-4964-958e-81b9418e6584_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_255764ef-eaf6-4964-958e-81b9418e6584.md" %}
 
-{!_shared_content/operations_center/integrations/generated/255764ef-eaf6-4964-958e-81b9418e6584.md!}
+{% include "../../.gitbook/includes/intakes/255764ef-eaf6-4964-958e-81b9418e6584.md" %}
 
 ## Related articles
 

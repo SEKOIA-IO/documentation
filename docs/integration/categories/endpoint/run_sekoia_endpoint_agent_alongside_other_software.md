@@ -84,7 +84,7 @@ If the host runs an EDR, its own detection and response actions generate events 
 
 ### Sysmon
 
-The agent forwards Sysmon events when Sysmon is installed, and ignores the Sysmon events it already produces itself. Sysmon is a Microsoft tool and is not supported by Sekoia. See [Install Sysmon](configure_sekoia_endpoint_agent.md#install-sysmon-windows-only) and the [agent FAQ](https://docs.sekoia.com/faq-and-troubleshooting/endpoint-agent).
+The agent forwards Sysmon events when Sysmon is installed, and ignores the Sysmon events it already produces itself. Sysmon is a Microsoft tool and is not supported by Sekoia. See [Install Sysmon](configure_sekoia_endpoint_agent.md#install-sysmon-windows-only) and the [agent FAQ](https://docs.sekoia.com/faq/ingestion/endpoint-agent).
 
 ## Report an issue
 

@@ -1,6 +1,8 @@
+---
 uuid: 9b95c9cf-8b78-4830-a1ed-b9e88f05e67a
 name: Palo Alto Cortex XDR (EDR)
 type: intake
+---
 
 
 ## Overview
@@ -64,13 +66,13 @@ Before using the **Cortex XDR** connector, you must generate an API key in Corte
 3. Edit the intake configuration with a `chunk size` - Default is `100` and a `frequency` - Default is `60`
 
 
-{!_shared_content/operations_center/integrations/generated/9b95c9cf-8b78-4830-a1ed-b9e88f05e67a_sample.md!}
+{% include "../../.gitbook/includes/intakes/9b95c9cf-8b78-4830-a1ed-b9e88f05e67a_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_9b95c9cf-8b78-4830-a1ed-b9e88f05e67a_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_9b95c9cf-8b78-4830-a1ed-b9e88f05e67a.md" %}
 
-{!_shared_content/operations_center/integrations/generated/9b95c9cf-8b78-4830-a1ed-b9e88f05e67a.md!}
+{% include "../../.gitbook/includes/intakes/9b95c9cf-8b78-4830-a1ed-b9e88f05e67a.md" %}
 
 ## Further Readings
 - [Get start with cortex API](https://docs-cortex.paloaltonetworks.com/r/Cortex-XDR/Cortex-XDR-API-Reference/Get-Started-with-APIs)

@@ -1,6 +1,8 @@
+---
 uuid: 19cd2ed6-f90c-47f7-a46b-974354a107bb
 name: Microsoft Entra ID (Azure AD)
 type: intake
+---
 
 ## Overview
 
@@ -71,8 +73,8 @@ Navigate to [Home > Microsoft Entra ID (Azure AD)  (e.g. `company-ad`) > Monitor
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_19cd2ed6-f90c-47f7-a46b-974354a107bb_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/19cd2ed6-f90c-47f7-a46b-974354a107bb.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_19cd2ed6-f90c-47f7-a46b-974354a107bb.md" %}
+{% include "../../.gitbook/includes/intakes/19cd2ed6-f90c-47f7-a46b-974354a107bb.md" %}
 
 #### Related articles
 

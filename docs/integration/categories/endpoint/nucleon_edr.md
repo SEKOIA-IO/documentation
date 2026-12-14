@@ -1,6 +1,8 @@
+---
 uuid: 516d93f9-86b0-4038-a85b-c9be72035ac4
 name: NucleonEDR
 type: intake
+---
 
 ## Overview
 
@@ -61,10 +63,10 @@ Copy the intake key. This key will be configured in the EDR Console.
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/516d93f9-86b0-4038-a85b-c9be72035ac4_sample.md!}
+{% include "../../.gitbook/includes/intakes/516d93f9-86b0-4038-a85b-c9be72035ac4_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_516d93f9-86b0-4038-a85b-c9be72035ac4_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/516d93f9-86b0-4038-a85b-c9be72035ac4.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_516d93f9-86b0-4038-a85b-c9be72035ac4.md" %}
+{% include "../../.gitbook/includes/intakes/516d93f9-86b0-4038-a85b-c9be72035ac4.md" %}

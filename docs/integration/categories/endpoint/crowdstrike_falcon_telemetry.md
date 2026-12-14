@@ -1,6 +1,8 @@
+---
 uuid: 10999b99-9a8d-4b92-9fbd-01e3fac01cd5
 name: CrowdStrike Falcon Telemetry
 type: intake
+---
 
 ## Overview
 
@@ -43,13 +45,13 @@ To set up the integration:
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `CrowdStrike Falcon Telemetry`.
 2. Set up the intake configuration with your client id, the client secret, the region and the queue name.
 
-{!_shared_content/operations_center/integrations/generated/10999b99-9a8d-4b92-9fbd-01e3fac01cd5_sample.md!}
+{% include "../../.gitbook/includes/intakes/10999b99-9a8d-4b92-9fbd-01e3fac01cd5_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_10999b99-9a8d-4b92-9fbd-01e3fac01cd5_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_10999b99-9a8d-4b92-9fbd-01e3fac01cd5.md" %}
 
-{!_shared_content/operations_center/integrations/generated/10999b99-9a8d-4b92-9fbd-01e3fac01cd5.md!}
+{% include "../../.gitbook/includes/intakes/10999b99-9a8d-4b92-9fbd-01e3fac01cd5.md" %}
 
 
 ## Related articles

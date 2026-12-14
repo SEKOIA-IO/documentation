@@ -1,6 +1,8 @@
+---
 uuid: f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0
 name: Stormshield SES
 type: intake
+---
 
 ## Overview
 
@@ -52,13 +54,13 @@ On the SES Agent handler machines:
 3. Import the certificate in the trusted root certification authorities certificate store of the machine
    ![Certificate store](../../assets/integration/endpoint/stormshield/stormshield_ses_03.png)
 
-{!_shared_content/operations_center/integrations/generated/f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0_sample.md!}
+{% include "../../.gitbook/includes/intakes/f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0.md" %}
+{% include "../../.gitbook/includes/intakes/f5e6cf5e-bd9f-4caf-9098-fe4a9e0aeaa0.md" %}
 
 ## Related articles
 

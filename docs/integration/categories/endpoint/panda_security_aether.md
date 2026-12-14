@@ -1,6 +1,8 @@
+---
 uuid: ee6364a1-9e3c-4363-9cb6-2f574bd4ce51
 name: Panda Security Aether
 type: intake
+---
 
 ## Overview
 - **Vendor**:
@@ -44,13 +46,13 @@ At the end of the playbook, set up the action `Push events to intake` with a Sek
 
 Start the playbook and enjoy your events.
 
-{!_shared_content/operations_center/integrations/generated/ee6364a1-9e3c-4363-9cb6-2f574bd4ce51_sample.md!}
+{% include "../../.gitbook/includes/intakes/ee6364a1-9e3c-4363-9cb6-2f574bd4ce51_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ee6364a1-9e3c-4363-9cb6-2f574bd4ce51_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/ee6364a1-9e3c-4363-9cb6-2f574bd4ce51.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ee6364a1-9e3c-4363-9cb6-2f574bd4ce51.md" %}
+{% include "../../.gitbook/includes/intakes/ee6364a1-9e3c-4363-9cb6-2f574bd4ce51.md" %}
 
 ## Related articles
 

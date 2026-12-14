@@ -1,6 +1,8 @@
+---
 uuid: 0de050fb-3f56-4c7a-a9b6-76bf5298a617
 name: Cybereason MalOp activity
 type: intake
+---
 
 ## Overview
 
@@ -63,10 +65,10 @@ $ ./deploy_stack.sh docker-stack.yml CYBEREASON
 
 Go to the [Events page](https://app.sekoia.io/operations/events) and wait for your incoming events!
 
-{!_shared_content/operations_center/integrations/generated/0de050fb-3f56-4c7a-a9b6-76bf5298a617_sample.md!}
+{% include "../../.gitbook/includes/intakes/0de050fb-3f56-4c7a-a9b6-76bf5298a617_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_0de050fb-3f56-4c7a-a9b6-76bf5298a617_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/0de050fb-3f56-4c7a-a9b6-76bf5298a617.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_0de050fb-3f56-4c7a-a9b6-76bf5298a617.md" %}
+{% include "../../.gitbook/includes/intakes/0de050fb-3f56-4c7a-a9b6-76bf5298a617.md" %}

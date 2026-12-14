@@ -1,6 +1,8 @@
+---
 uuid: baf03007-4fbc-427e-a966-fa50cbe77856
 name: Nozomi CMC [Beta]
 type: intake
+---
 
 ## Overview
 
@@ -77,12 +79,12 @@ To Enable the CEF forwarding:
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/baf03007-4fbc-427e-a966-fa50cbe77856_sample.md!}
+{% include "../../.gitbook/includes/intakes/baf03007-4fbc-427e-a966-fa50cbe77856_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_baf03007-4fbc-427e-a966-fa50cbe77856_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/baf03007-4fbc-427e-a966-fa50cbe77856.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_baf03007-4fbc-427e-a966-fa50cbe77856.md" %}
+{% include "../../.gitbook/includes/intakes/baf03007-4fbc-427e-a966-fa50cbe77856.md" %}
 
 ## Related articles
 

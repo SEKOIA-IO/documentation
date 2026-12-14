@@ -35,7 +35,7 @@ Good candidates for agent-level filtering are high-frequency, low-security-value
 - File creation events in temporary or cache directories with no security relevance.
 - Network connection events between internal hosts on known management ports.
 
-To find the highest-volume event types, use **Events > Search** in Sekoia, filter by your endpoint intake, and sort by event count. The [investigate overusage playbook](https://docs.sekoia.com/usecases/operate-optimize/investigate-overusage) describes this process in detail.
+To find the highest-volume event types, use **Events > Search** in Sekoia, filter by your endpoint intake, and sort by event count. The [investigate overusage playbook](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage) describes this process in detail.
 
 ## Create an agent-level optimization rule
 
@@ -342,7 +342,7 @@ If matching events are still arriving after the agent has loaded the rule, check
 
 ## Related articles
 
-- [Log volume reduction strategies](https://docs.sekoia.com/usecases/operate-optimize/log-volume-reduction-strategies): How to choose the right filtering level for your situation.
-- [Optimization rules overview](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization-rules/optimization-rules-overview): Overview of platform-level optimization rules and how they differ from agent-level rules.
-- [Create an optimization rule](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization-rules/create-optimization-rule): How to create a platform-level optimization rule when agent-level filtering is not sufficient.
-- [Investigate overusage](https://docs.sekoia.com/usecases/operate-optimize/investigate-overusage): How to identify which sources and event types are driving unexpected volume.
+- [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies): How to choose the right filtering level for your situation.
+- [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview): Overview of platform-level optimization rules and how they differ from agent-level rules.
+- [Create an optimization rule](https://docs.sekoia.com/defend/collect/optimization-rules/create-optimization-rule): How to create a platform-level optimization rule when agent-level filtering is not sufficient.
+- [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage): How to identify which sources and event types are driving unexpected volume.

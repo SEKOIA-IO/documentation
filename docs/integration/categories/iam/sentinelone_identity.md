@@ -1,6 +1,8 @@
+---
 uuid: b502e522-6996-4b12-9538-f69326b68243
 name: SentinelOne Identity
 type: intake
+---
 
 ## Overview
 SentinelOne Singularity Identity is a cybersecurity solution that provides identity protection and zero-trust security by continuously monitoring and analyzing user behaviors to detect and prevent potential threats.
@@ -50,10 +52,10 @@ This setup guide will show you how to pull events produced by SentinelOne Singul
 
 Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `SentinelOne Identity`. Copy the intake key.
 
-{!_shared_content/operations_center/integrations/generated/b502e522-6996-4b12-9538-f69326b68243.md!}
+{% include "../../.gitbook/includes/intakes/b502e522-6996-4b12-9538-f69326b68243.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_b502e522-6996-4b12-9538-f69326b68243_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_b502e522-6996-4b12-9538-f69326b68243.md" %}
 
-{!_shared_content/operations_center/integrations/generated/b502e522-6996-4b12-9538-f69326b68243.md!}
+{% include "../../.gitbook/includes/intakes/b502e522-6996-4b12-9538-f69326b68243.md" %}

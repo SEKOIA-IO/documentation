@@ -1,6 +1,8 @@
+---
 uuid: 9844ea0a-de7f-45d4-9a9b-b07651f0630e
 name: Trend Micro Vision One Workbench Alerts [BETA]
 type: intake
+---
 
 
 ## Overview
@@ -26,10 +28,10 @@ After completing those steps, you will have to fill in the fields `API key`and `
 Be careful to chose the base_url corresponding to your tenant as follow:
     ![step 1](../../assets/integration/cloud_and_saas/trend_micro_vision_one/05_base_url.png)
 
-{!_shared_content/operations_center/integrations/generated/9844ea0a-de7f-45d4-9a9b-b07651f0630e.md!}
+{% include "../../.gitbook/includes/intakes/9844ea0a-de7f-45d4-9a9b-b07651f0630e.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_9844ea0a-de7f-45d4-9a9b-b07651f0630e_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_9844ea0a-de7f-45d4-9a9b-b07651f0630e.md" %}
 
-{!_shared_content/operations_center/integrations/generated/9844ea0a-de7f-45d4-9a9b-b07651f0630e.md!}
+{% include "../../.gitbook/includes/intakes/9844ea0a-de7f-45d4-9a9b-b07651f0630e.md" %}

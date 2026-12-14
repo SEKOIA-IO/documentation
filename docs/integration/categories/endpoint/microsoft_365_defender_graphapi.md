@@ -1,6 +1,8 @@
+---
 uuid: f5ec9a05-7a5c-48a7-8898-057387d7c5d4
 name: Microsoft Defender XDR (Graph API)
 type: intake
+---
 
 ## Overview
 - **Vendor**: Microsoft
@@ -74,9 +76,9 @@ Go to your Sekoia.io [Intakes page](https://app.sekoia.io/operations/intakes), a
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/f5ec9a05-7a5c-48a7-8898-057387d7c5d4_sample.md!}
+{% include "../../.gitbook/includes/intakes/f5ec9a05-7a5c-48a7-8898-057387d7c5d4_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_f5ec9a05-7a5c-48a7-8898-057387d7c5d4_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/f5ec9a05-7a5c-48a7-8898-057387d7c5d4.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_f5ec9a05-7a5c-48a7-8898-057387d7c5d4.md" %}
+{% include "../../.gitbook/includes/intakes/f5ec9a05-7a5c-48a7-8898-057387d7c5d4.md" %}

@@ -1,6 +1,8 @@
+---
 uuid: 3c7057d3-4689-4fae-8033-6f1f887a70f2
 name: Harfanglab
 type: intake
+---
 
 ## Overview
 
@@ -53,10 +55,10 @@ Do not insert spaces in `App name` or `Source host`. These fields are part of th
 
 ![HarfangLab Configuration](../../assets/integration/endpoint/harfanglab/harfanglab_edr.png)
 
-{!_shared_content/operations_center/integrations/generated/3c7057d3-4689-4fae-8033-6f1f887a70f2_sample.md!}
+{% include "../../.gitbook/includes/intakes/3c7057d3-4689-4fae-8033-6f1f887a70f2_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_3c7057d3-4689-4fae-8033-6f1f887a70f2_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_3c7057d3-4689-4fae-8033-6f1f887a70f2.md" %}
 
-{!_shared_content/operations_center/integrations/generated/3c7057d3-4689-4fae-8033-6f1f887a70f2.md!}
+{% include "../../.gitbook/includes/intakes/3c7057d3-4689-4fae-8033-6f1f887a70f2.md" %}

@@ -56,13 +56,13 @@ This format is currently in beta. We highly value your feedback to improve its p
 
 ### Instruction on Sekoia
 
-{!_shared_content/operations_center/integrations/generated/225da01c-9500-45e4-b499-0e4966d4361c_sample.md!}
+{% include "../../.gitbook/includes/intakes/225da01c-9500-45e4-b499-0e4966d4361c_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_225da01c-9500-45e4-b499-0e4966d4361c_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_225da01c-9500-45e4-b499-0e4966d4361c.md" %}
 
-{!_shared_content/operations_center/integrations/generated/225da01c-9500-45e4-b499-0e4966d4361c.md!}
+{% include "../../.gitbook/includes/intakes/225da01c-9500-45e4-b499-0e4966d4361c.md" %}
 
 ## Related articles
 

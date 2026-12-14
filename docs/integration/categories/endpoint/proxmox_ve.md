@@ -1,6 +1,8 @@
+---
 uuid: 8fad985c-bb61-4f96-8244-56ea8f625ac5
 name: Proxmox VE
 type: intake
+---
 
 ## Overview
 
@@ -100,9 +102,9 @@ logger -t pvedaemon "Sekoia Test Log from Proxmox VE 9.2 Node"
 Verify that the message appears under Events in your Sekoia workspace.
 
 
-{!_shared_content/operations_center/integrations/generated/8fad985c-bb61-4f96-8244-56ea8f625ac5_sample.md!}
+{% include "../../.gitbook/includes/intakes/8fad985c-bb61-4f96-8244-56ea8f625ac5_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_8fad985c-bb61-4f96-8244-56ea8f625ac5_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/8fad985c-bb61-4f96-8244-56ea8f625ac5.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_8fad985c-bb61-4f96-8244-56ea8f625ac5.md" %}
+{% include "../../.gitbook/includes/intakes/8fad985c-bb61-4f96-8244-56ea8f625ac5.md" %}

@@ -1,6 +1,8 @@
+---
 uuid: 419bd705-fa61-496c-94fa-28d6c1f2e2a8
 name: Symantec Endpoint Protection
 type: intake
+---
 
 ## Overview
 
@@ -65,13 +67,13 @@ In this guide, you will configure your Symantec Endpoint Protection Manager or y
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/419bd705-fa61-496c-94fa-28d6c1f2e2a8_sample.md!}
+{% include "../../.gitbook/includes/intakes/419bd705-fa61-496c-94fa-28d6c1f2e2a8_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_419bd705-fa61-496c-94fa-28d6c1f2e2a8_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_419bd705-fa61-496c-94fa-28d6c1f2e2a8.md" %}
 
-{!_shared_content/operations_center/integrations/generated/419bd705-fa61-496c-94fa-28d6c1f2e2a8.md!}
+{% include "../../.gitbook/includes/intakes/419bd705-fa61-496c-94fa-28d6c1f2e2a8.md" %}
 
 ## Related articles
 

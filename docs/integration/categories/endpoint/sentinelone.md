@@ -1,6 +1,8 @@
+---
 uuid: 07c556c0-0675-478c-9803-e7990afe78b6
 name: SentinelOne
 type: intake
+---
 
 ## Overview
 
@@ -62,10 +64,10 @@ In the [Sekoia.io Operation Center](https://app.sekoia.io/operations/intakes):
 
 ![SentinelOne EDR secret](../../assets/integration/endpoint/sentinelone/sentinelone_edr_api.png)
 
-{!_shared_content/operations_center/integrations/generated/07c556c0-0675-478c-9803-e7990afe78b6_sample.md!}
+{% include "../../.gitbook/includes/intakes/07c556c0-0675-478c-9803-e7990afe78b6_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_07c556c0-0675-478c-9803-e7990afe78b6_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/07c556c0-0675-478c-9803-e7990afe78b6.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_07c556c0-0675-478c-9803-e7990afe78b6.md" %}
+{% include "../../.gitbook/includes/intakes/07c556c0-0675-478c-9803-e7990afe78b6.md" %}

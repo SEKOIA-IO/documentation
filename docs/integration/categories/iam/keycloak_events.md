@@ -1,6 +1,8 @@
+---
 uuid: cc1b212e-80c2-4dde-8446-2e194c6d4e80
 name: Keycloak
 type: intake
+---
 
 ## Overview
 
@@ -144,13 +146,13 @@ volumes:
     - ./extended_conf:/extended_conf
 ```
 
-{!_shared_content/operations_center/integrations/generated/cc1b212e-80c2-4dde-8446-2e194c6d4e80_sample.md!}
+{% include "../../.gitbook/includes/intakes/cc1b212e-80c2-4dde-8446-2e194c6d4e80_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_cc1b212e-80c2-4dde-8446-2e194c6d4e80_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_cc1b212e-80c2-4dde-8446-2e194c6d4e80.md" %}
 
-{!_shared_content/operations_center/integrations/generated/cc1b212e-80c2-4dde-8446-2e194c6d4e80.md!}
+{% include "../../.gitbook/includes/intakes/cc1b212e-80c2-4dde-8446-2e194c6d4e80.md" %}
 
 ## Related articles
 

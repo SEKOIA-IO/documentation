@@ -1,6 +1,8 @@
+---
 uuid: d11df984-840d-4c29-a6dc-b9195c3a24e3
 name: Bitdefender GravityZone
 type: intake
+---
 
 ## Overview
 
@@ -272,10 +274,10 @@ The `setPushEventSettings` can take up to 2 hours to be effective, or may requir
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/d11df984-840d-4c29-a6dc-b9195c3a24e3_sample.md!}
+{% include "../../.gitbook/includes/intakes/d11df984-840d-4c29-a6dc-b9195c3a24e3_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_d11df984-840d-4c29-a6dc-b9195c3a24e3_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_d11df984-840d-4c29-a6dc-b9195c3a24e3.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d11df984-840d-4c29-a6dc-b9195c3a24e3.md!}
+{% include "../../.gitbook/includes/intakes/d11df984-840d-4c29-a6dc-b9195c3a24e3.md" %}

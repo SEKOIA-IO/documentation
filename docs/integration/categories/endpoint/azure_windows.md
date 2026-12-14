@@ -1,6 +1,8 @@
+---
 uuid: 2815eaab-2425-4eff-8038-3f7d5a3b8b11
 name: Azure Windows
 type: intake
+---
 
 ## Overview
 Azure Virtual Machines service is developed and managed by Microsoft Corp.
@@ -203,13 +205,13 @@ Finally, please send to Sekoia.io the following information:
 - Azure Event Hub’s **consumer group name** (e.g. `sekoiaio`).
 - Azure Blob Storage’s **connection string** (e.g. `"DefaultEndpointsProtocol=https;AccountName=sekoiaiocheckpoint;AccountKey=XXXXX"`).
 
-{!_shared_content/operations_center/integrations/generated/2815eaab-2425-4eff-8038-3f7d5a3b8b11_sample.md!}
+{% include "../../.gitbook/includes/intakes/2815eaab-2425-4eff-8038-3f7d5a3b8b11_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_2815eaab-2425-4eff-8038-3f7d5a3b8b11_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_2815eaab-2425-4eff-8038-3f7d5a3b8b11.md" %}
 
-{!_shared_content/operations_center/integrations/generated/2815eaab-2425-4eff-8038-3f7d5a3b8b11.md!}
+{% include "../../.gitbook/includes/intakes/2815eaab-2425-4eff-8038-3f7d5a3b8b11.md" %}
 
 ## Related articles
 

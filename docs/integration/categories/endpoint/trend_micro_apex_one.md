@@ -1,6 +1,8 @@
+---
 uuid: 064f7e8b-ce5f-474d-802e-e88fe2193365
 name: Trend Micro Apex One / Vision One Endpoint
 type: intake
+---
 
 ## Overview
 - **Vendor**:
@@ -78,13 +80,13 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 
-{!_shared_content/operations_center/integrations/generated/064f7e8b-ce5f-474d-802e-e88fe2193365_sample.md!}
+{% include "../../.gitbook/includes/intakes/064f7e8b-ce5f-474d-802e-e88fe2193365_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_064f7e8b-ce5f-474d-802e-e88fe2193365_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/064f7e8b-ce5f-474d-802e-e88fe2193365.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_064f7e8b-ce5f-474d-802e-e88fe2193365.md" %}
+{% include "../../.gitbook/includes/intakes/064f7e8b-ce5f-474d-802e-e88fe2193365.md" %}
 
 ## Related articles
 

@@ -117,13 +117,13 @@ type: intake
 
 {% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/e129243d-0eeb-4b4c-a0f6-f15051b04a7e_sample.md!}
+{% include "../../.gitbook/includes/intakes/e129243d-0eeb-4b4c-a0f6-f15051b04a7e_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_e129243d-0eeb-4b4c-a0f6-f15051b04a7e_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_e129243d-0eeb-4b4c-a0f6-f15051b04a7e.md" %}
 
-{!_shared_content/operations_center/integrations/generated/e129243d-0eeb-4b4c-a0f6-f15051b04a7e.md!}
+{% include "../../.gitbook/includes/intakes/e129243d-0eeb-4b4c-a0f6-f15051b04a7e.md" %}
 
 ## Related articles
 

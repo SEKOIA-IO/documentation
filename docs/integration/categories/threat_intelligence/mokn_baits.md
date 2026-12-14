@@ -1,6 +1,8 @@
+---
 uuid: 1a1502f5-5a93-44b4-b0b5-359bbcb14902
 name: MokN - Baits
 type: intake
+---
 
 ## Overview
 
@@ -79,10 +81,10 @@ The integration emits MokN bait attempts with the event action `mokn_bait_attemp
 
 ### Instruction on Sekoia
 
-{!_shared_content/operations_center/integrations/generated/1a1502f5-5a93-44b4-b0b5-359bbcb14902_sample.md!}
+{% include "../../.gitbook/includes/intakes/1a1502f5-5a93-44b4-b0b5-359bbcb14902_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_1a1502f5-5a93-44b4-b0b5-359bbcb14902_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_1a1502f5-5a93-44b4-b0b5-359bbcb14902.md" %}
 
-{!_shared_content/operations_center/integrations/generated/1a1502f5-5a93-44b4-b0b5-359bbcb14902.md!}
+{% include "../../.gitbook/includes/intakes/1a1502f5-5a93-44b4-b0b5-359bbcb14902.md" %}

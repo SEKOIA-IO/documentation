@@ -1,6 +1,8 @@
+---
 uuid: aeb7d407-db57-44b2-90b6-7df6738d5d7f
 name: FreeRADIUS
 type: intake
+---
 
 ## Overview
 
@@ -116,13 +118,13 @@ This setup guide will lead you into forwarding FreeRADIUS's logs to Sekoia.io by
 
 {% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/aeb7d407-db57-44b2-90b6-7df6738d5d7f_sample.md!}
+{% include "../../.gitbook/includes/intakes/aeb7d407-db57-44b2-90b6-7df6738d5d7f_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_aeb7d407-db57-44b2-90b6-7df6738d5d7f_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_aeb7d407-db57-44b2-90b6-7df6738d5d7f.md" %}
 
-{!_shared_content/operations_center/integrations/generated/aeb7d407-db57-44b2-90b6-7df6738d5d7f.md!}
+{% include "../../.gitbook/includes/intakes/aeb7d407-db57-44b2-90b6-7df6738d5d7f.md" %}
 
 
 ## Related articles

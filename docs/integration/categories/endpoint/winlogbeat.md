@@ -1,6 +1,8 @@
+---
 uuid: c10307ea-5dd1-45c6-85aa-2a6a900df99b
 name: Winlogbeat
 type: intake
+---
 
 ## Overview
 
@@ -16,7 +18,7 @@ Winlogbeat is an open-source log collector from Elastic that reads Windows Event
 - **Type of integration**: Outbound, with Winlogbeat sending events to Logstash and Logstash forwarding them to Sekoia.io
 - **Schema**: JSON
 
-![Winlogbeat architecture](/assets/integration/winlogbeat_architecture.png){: style="max-width:100%"}
+![Winlogbeat architecture](../../assets/integration/winlogbeat_architecture.png)
 
 ## Specification
 
@@ -37,8 +39,11 @@ Winlogbeat sends events to Logstash through the Beats input. Logstash forwards t
 - **Supported structure**: JSON.
 - **Supported verbosity level**: Informational.
 
-!!! note "Log levels"
-    Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt this description if the source uses different terminology.
+{% hint style="info" %}
+**Log levels**
+
+Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt this description if the source uses different terminology.
+{% endhint %}
 
 ## Configure Winlogbeat
 
@@ -107,8 +112,11 @@ Winlogbeat sends events to Logstash through the Beats input. Logstash forwards t
 
     Replace `logstash_concentrator` with the hostname or IP address of your Logstash server. Keep the `:5044` port unless you configure the Logstash Beats input to use another port.
 
-    !!! warning "Use the correct Logstash address"
-        The value of `output.logstash.hosts` must resolve from the Windows server running Winlogbeat. If the Logstash server uses a different port, update the value to match the Beats input configuration.
+    {% hint style="warning" %}
+    **Use the correct Logstash address**
+
+    The value of `output.logstash.hosts` must resolve from the Windows server running Winlogbeat. If the Logstash server uses a different port, update the value to match the Beats input configuration.
+    {% endhint %}
 
 7. Validate the configuration.
 
@@ -128,27 +136,29 @@ Winlogbeat sends events to Logstash through the Beats input. Logstash forwards t
     Start-Service winlogbeat
     ```
 
-!!! note
-    If you encounter any issues while configuring Winlogbeat, contact the vendor. We also welcome any suggestions for improving this documentation.
+{% hint style="info" %}
+If you encounter any issues while configuring Winlogbeat, contact the vendor. We also welcome any suggestions for improving this documentation.
+{% endhint %}
 
 ### Configure your intake
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ## Forward logs to Sekoia.io
 
-Configure Logstash to accept Winlogbeat events and forward the complete JSON payload to Sekoia.io. Follow the [Logstash forwarding guide](/integration/ingestion_methods/https/logstash.md) and replace its intake key placeholder with the key from the Winlogbeat intake.
+Configure Logstash to accept Winlogbeat events and forward the complete JSON payload to Sekoia.io. Follow the [Logstash forwarding guide](../../ingestion_methods/https/logstash.md) and replace its intake key placeholder with the key from the Winlogbeat intake.
 
-{!_shared_content/operations_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b_sample.md!}
+{% include "../../.gitbook/includes/intakes/c10307ea-5dd1-45c6-85aa-2a6a900df99b_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-!!! tip
-    The list of related built-in rules below is generated automatically. To check whether a specific rule applies to Winlogbeat events, search for it in the [built-in detection rule catalog](/xdr/features/detect/rules_catalog.md) before creating a custom rule.
+{% hint style="success" %}
+The list of related built-in rules below is generated automatically. To check whether a specific rule applies to Winlogbeat events, search for it in the [built-in detection rule catalog](https://docs.sekoia.com/defend/detect/rules-catalog) before creating a custom rule.
+{% endhint %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c10307ea-5dd1-45c6-85aa-2a6a900df99b_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c10307ea-5dd1-45c6-85aa-2a6a900df99b.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b.md!}
+{% include "../../.gitbook/includes/intakes/c10307ea-5dd1-45c6-85aa-2a6a900df99b.md" %}
 
 ## Related articles
 

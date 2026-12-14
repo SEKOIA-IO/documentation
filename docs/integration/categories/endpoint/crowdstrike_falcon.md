@@ -1,6 +1,8 @@
+---
 uuid: 22f2afd2-c858-443d-8e06-7b335e439c29
 name: CrowdStrike Falcon
 type: intake
+---
 
 ## Overview
 
@@ -56,10 +58,10 @@ To collect `Vertex`, add the `Threat Graph` scope with `Read` permission to the 
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `CrowdStrike Falcon`.
 2. Set up the intake configuration with the base URL of the API (e.g. https://api.eu-1.crowdstrike.com), your client id and your client secret.
 
-{!_shared_content/operations_center/integrations/generated/22f2afd2-c858-443d-8e06-7b335e439c29_sample.md!}
+{% include "../../.gitbook/includes/intakes/22f2afd2-c858-443d-8e06-7b335e439c29_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_22f2afd2-c858-443d-8e06-7b335e439c29_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_22f2afd2-c858-443d-8e06-7b335e439c29.md" %}
 
-{!_shared_content/operations_center/integrations/generated/22f2afd2-c858-443d-8e06-7b335e439c29.md!}
+{% include "../../.gitbook/includes/intakes/22f2afd2-c858-443d-8e06-7b335e439c29.md" %}

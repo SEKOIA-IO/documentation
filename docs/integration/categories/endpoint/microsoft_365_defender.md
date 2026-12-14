@@ -1,6 +1,8 @@
+---
 uuid: 05e6f36d-cee0-4f06-b575-9e43af779f9f
 name: Microsoft Defender XDR / Microsoft 365 Defender
 type: intake
+---
 
 ## Overview
 - **Vendor**: Microsoft
@@ -96,13 +98,13 @@ Be sure to size your eventhub resources accordingly to the number of EPS you hav
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/05e6f36d-cee0-4f06-b575-9e43af779f9f_sample.md!}
+{% include "../../.gitbook/includes/intakes/05e6f36d-cee0-4f06-b575-9e43af779f9f_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_05e6f36d-cee0-4f06-b575-9e43af779f9f_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/05e6f36d-cee0-4f06-b575-9e43af779f9f.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_05e6f36d-cee0-4f06-b575-9e43af779f9f.md" %}
+{% include "../../.gitbook/includes/intakes/05e6f36d-cee0-4f06-b575-9e43af779f9f.md" %}
 
 #### Related articles
 - [Estimating initial Event Hub capacity](https://learn.microsoft.com/en-us/microsoft-365/security/defender/streaming-api-event-hub?view=o365-worldwide#estimating-initial-event-hub-capacity)
