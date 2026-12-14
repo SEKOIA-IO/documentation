@@ -28,14 +28,15 @@ After receiving the IDs to connect to the Linux server, the main activities are 
 
 2. Install the relevant packages using your package manager
 
-    {% tabs %}
-    {% tab title="Debian, Ubuntu" %}
+    **Debian, Ubuntu**
+
     ```bash
     sudo apt update
     sudo apt install -y syslog-ng syslog-ng-mod-tls openssl wget
     ```
-    {% endtab %}
-    {% tab title="Alpine Linux" %}
+
+    **Alpine Linux**
+
     ```bash
     sudo apk update
     sudo apk add syslog-ng syslog-ng-scl openssl wget
@@ -44,20 +45,20 @@ After receiving the IDs to connect to the Linux server, the main activities are 
     {% hint style="info" %}
     On Alpine, TLS support is built into the main `syslog-ng` package (no separate TLS module). Alpine uses OpenRC instead of systemd, so manage the service with `rc-update add syslog-ng` and `rc-service syslog-ng restart` instead of the `systemctl` commands shown later.
     {% endhint %}
-    {% endtab %}
-    {% tab title="Fedora, Red Hat, CentOS (yum)" %}
+
+    **Fedora, Red Hat, CentOS (yum)**
+
     ```bash
     sudo yum update
     sudo yum install -y syslog-ng openssl wget
     ```
-    {% endtab %}
-    {% tab title="Fedora, Red Hat, CentOS (dnf)" %}
+
+    **Fedora, Red Hat, CentOS (dnf)**
+
     ```bash
     sudo dnf update
     sudo dnf install -y syslog-ng openssl wget
     ```
-    {% endtab %}
-    {% endtabs %}
 
 3. Add the Sekoia.io certification authority (CA) to the trusted store used by syslog-ng
 
