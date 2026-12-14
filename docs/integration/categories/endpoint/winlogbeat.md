@@ -38,10 +38,7 @@ Winlogbeat sends events to Logstash through the Beats input. Logstash forwards t
 - **Supported verbosity level**: Informational.
 
 !!! note "Log levels"
-
-```
-Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt this description if the source uses different terminology.
-```
+    Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt this description if the source uses different terminology.
 
 ## Configure Winlogbeat
 
@@ -139,12 +136,15 @@ Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.or
 {!_shared_content/integration/intake_configuration.md!}
 
 ## Forward logs to Sekoia.io
-!!! note "Log levels"
-    Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt this description if the source uses different terminology.
-!!! tip
-    The list of related built-in rules below is generated automatically. To check whether a specific rule applies to Winlogbeat events, search for it in the [built-in detection rule catalog](/xdr/features/detect/rules_catalog.md) before creating a custom rule.
+
+Configure Logstash to accept Winlogbeat events and forward the complete JSON payload to Sekoia.io. Follow the [Logstash forwarding guide](/integration/ingestion_methods/https/logstash.md) and replace its intake key placeholder with the key from the Winlogbeat intake.
+
+{!_shared_content/operations_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b_sample.md!}
 
 {!_shared_content/integration/detection_section.md!}
+
+!!! tip
+    The list of related built-in rules below is generated automatically. To check whether a specific rule applies to Winlogbeat events, search for it in the [built-in detection rule catalog](/xdr/features/detect/rules_catalog.md) before creating a custom rule.
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_c10307ea-5dd1-45c6-85aa-2a6a900df99b_do_not_edit_manually.md!}
 
