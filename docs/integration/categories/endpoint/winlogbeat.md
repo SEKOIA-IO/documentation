@@ -151,4 +151,5 @@ The list of related built-in rules below is generated automatically. To check wh
 ## Related articles
 
 - [Winlogbeat overview](https://www.elastic.co/docs/reference/beats/winlogbeat): Overview of Winlogbeat and its capabilities.
-- [Winlogbeat configuration reference](https://github.com/elastic/beats/blob/main/winlogbeat/winlogbeat.yml): Reference for the Winlogbeat configuration file.
+- [Winlogbeat configuration example](https://github.com/elastic/beats/blob/main/winlogbeat/winlogbeat.yml): Example configuration file with the most common options.
+- [Configure the Logstash output](https://www.elastic.co/docs/reference/beats/winlogbeat/logstash-output): Reference for the `output.logstash` options, including TLS.
