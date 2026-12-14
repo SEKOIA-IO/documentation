@@ -93,7 +93,7 @@ You can configure a notification when a rule enters a rate-limited state.
 - After 60 seconds, the counter resets and new matching events are added to the alert again.
 - Events that are not similar go to another alert, with its own counter.
 
-The alert is still created, and its **Occurrence** count only includes the events that were added. The other events are not added later, but they remain available on the [Events page](/xdr/features/investigate/events.md). No indicator is displayed on these events, and no notification is sent.
+The alert is still created, and the events that were not added do not count as occurrences. The other events are not added later, but they remain available on the [Events page](/xdr/features/investigate/events.md). No indicator is displayed on these events, and no notification is sent.
 
 **Example:** A rule matches 28 similar events within the same second. The first 10 events create the alert, and the other 18 are not added to it. Testing the rule over the same period returns all 28 events.
 
@@ -112,3 +112,30 @@ The alert is still created, and its **Occurrence** count only includes the event
 
 1. To see every event that matched the rule, [test the rule](/xdr/features/detect/rules_catalog.md#rule-testing) over the period of the alert. Sigma correlation rules cannot be tested: search their events on the [Events page](/xdr/features/investigate/events.md) instead.
 2. If bursts of similar events are expected and each event must appear in an alert, create a custom rule with a more specific [similarity strategy](/xdr/features/detect/rules_catalog.md#custom-similarity-strategy). Events with different similarity values go to different alerts, and each alert has its own limit.
+
+## What are the limits on events attached to an alert?
+
+Besides the [events per alert limit](#why-does-an-alert-contain-fewer-events-than-the-rule-matched) and [Alert Storm Control](#alert-storm-control), Sekoia applies the following limits to alerts and correlation rules. They are global defaults: they apply to every community and cannot be changed.
+
+| Limit | Applies to | Effect |
+| --- | --- | --- |
+| [1,000 events per correlation alert](#correlation-alerts-keep-at-most-1000-events) | Sigma correlation rules | Events beyond the first 1,000 are not attached |
+| [100 occurrences with events](#events-are-attached-to-the-first-100-occurrences-only) | All alerts | Later occurrences are counted without their events |
+| [3 hours for late events](#late-events-are-not-correlated-after-3-hours) | Sigma correlation rules | Events received too late are not correlated |
+
+### Correlation alerts keep at most 1,000 events
+
+When a [Sigma correlation](/xdr/features/detect/sigma.md#correlation) rule triggers, the alert keeps at most **1,000 events**. These are the 1,000 earliest events by `@timestamp`, not the first events Sekoia received. The other matching events are not attached to the alert, but they remain available on the [Events page](/xdr/features/investigate/events.md).
+
+### Events are attached to the first 100 occurrences only
+
+When a rule keeps matching events [similar](/xdr/features/investigate/alerts.md#alert-similarity) to an open alert, the **Occurrence** count of the alert keeps increasing. However:
+
+- For detection rules, events are attached to the alert for the first **100 occurrences** only. After that, the **Occurrence** count still increases but no new event is attached.
+- For Sigma correlation alerts, only the events of the first occurrence are attached. Later occurrences increase the **Occurrence** count but never attach events.
+
+As a result, the **Occurrence** count of an alert can be higher than the number of events attached to it. To see every matching event, search them on the [Events page](/xdr/features/investigate/events.md).
+
+### Late events are not correlated after 3 hours
+
+A Sigma correlation keeps its state for the rule's `timespan` **plus 3 hours**, counted from when Sekoia receives the first event of the correlation. An event received after that period is not correlated with the previous ones, even if its timestamp falls within the `timespan`. See [Late-arriving events](/xdr/features/detect/sigma.md#late-arriving-events).

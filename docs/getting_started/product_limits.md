@@ -75,7 +75,8 @@ See [Understand SOL performance](/xdr/features/investigate/sol_best_practices.md
 | Alerts per SOL detection rule run | 150 | Run | Further alerts are not raised. |
 | Failing SOL detection rule | 3 consecutive failed runs over at least 1 hour | Rule | The rule is disabled. |
 | Correlation rule timespan | 24 hours | Rule | The rule cannot be saved. |
-| Events attached to a correlation alert | 1,000 | Alert | Other events are not attached to the alert. |
+| Events attached to a correlation alert | 1,000 | Alert | Only the 1,000 earliest events by `@timestamp` are attached. See [Correlation alerts keep at most 1,000 events](/xdr/FAQ/Alerts_qa.md#correlation-alerts-keep-at-most-1000-events). |
+| Late events in a correlation | Rule's timespan plus 3 hours, from the reception of the first event | Correlation | Events received later are not correlated with the previous ones. See [Late events are not correlated after 3 hours](/xdr/FAQ/Alerts_qa.md#late-events-are-not-correlated-after-3-hours). |
 | CTI retrohunt | From 5 days before the indicator's validity start, at most 1,000 matching events | Community and indicator | Older events are not searched. Further matches do not raise alerts. |
 | Alert storm | 30 distinct alerts in 30 seconds | Rule, or rule and indicator for CTI rules | No alert is raised for 30 minutes. See [Alert Storm Control](/xdr/FAQ/Alerts_qa.md#alert-storm-control). |
 
@@ -84,6 +85,7 @@ See [Understand SOL performance](/xdr/features/investigate/sol_best_practices.md
 | Limit | Value | Applies to | When reached |
 |---|---|---|---|
 | Occurrences | 10 per minute | Alert | Further occurrences in that minute are not added to the alert. The matching events remain searchable. |
+| Occurrences with attached events | 100. Only the first occurrence for a correlation alert. | Alert | The **Occurrence** count keeps increasing, but no new event is attached to the alert. See [Events are attached to the first 100 occurrences only](/xdr/FAQ/Alerts_qa.md#events-are-attached-to-the-first-100-occurrences-only). |
 | Alerts | 1,000 | Case | No more alerts can be added to the case. Automatic cases stop grouping new alerts. |
 | Comments | 500 | Alert, case | No more comments can be added. Delete existing comments to make room. |
 | Custom fields | 25 | Alert, case | No more custom fields can be added. |
