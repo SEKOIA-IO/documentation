@@ -41,7 +41,7 @@ The first step is to create an IOC collection. It can be done manually following
 ```py
 import requests
 
-api_key = "{Your API Key}" # (1)!
+api_key = "{Your API Key}"
 headers = {
     "authorization": f"Bearer {api_key}"
 }
@@ -163,7 +163,7 @@ from websockets.sync.client import connect
 
 
 # 1. Build the indicators' payload
-payload = { # (1)!
+payload = {
     "indicators": [
         {"value": "94.24.86.201"},
         {"value": "152.10.13.131"},
@@ -179,13 +179,13 @@ payload = { # (1)!
 }
 
 # 2. Use your API key for authentication
-api_key = "{Your API Key}"  # (2)!
+api_key = "{Your API Key}"
 headers = {
     "authorization": f"Bearer {api_key}"
 }
 
 # 3. Send the upload request
-collection_id = "ioc-collection--xxx"  # (3)!
+collection_id = "ioc-collection--xxx"
 res = requests.post(
     f"https://api.sekoia.io/v2/inthreat/ioc-collections/{collection_id}/indicators/",
     headers=headers,
@@ -281,8 +281,8 @@ import requests
 from websockets.sync.client import connect
 
 
-api_key = "{Your API Key}"  # (1)!
-collection_id = "ioc-collection--xxx"  # (2)!
+api_key = "{Your API Key}"
+collection_id = "ioc-collection--xxx"
 
 # First we create the import task
 headers = {
@@ -292,11 +292,11 @@ observables_text = """
 microsoftsvc.com
 178.236.246.57
 d30bb9df615a8d1661f843d426ff40eb,4344e695b5f65917dc68f241ecde4b99cf25d930
-"""  # (3)!
+"""
 payload = {
     "indicators": observables_text,
-    "x_ic_related_threat_refs": ["intrusion-set--202fc7e0-1580-4ad1-83d8-5f98be4fe1a2"],  # (4)!
-} # (5)!
+    "x_ic_related_threat_refs": ["intrusion-set--202fc7e0-1580-4ad1-83d8-5f98be4fe1a2"],
+}
 res = requests.post(
     f"https://api.sekoia.io/v2/inthreat/ioc-collections/{collection_id}/indicators/text",
     headers=headers,
@@ -307,11 +307,11 @@ task_id = res.json()["task_id"]
 
 # Then we wait for the import to finish
 headers = {"Cookie": f"access_token_cookie={api_key}"}
-with connect("wss://app.sekoia.io/live/", additional_headers=headers) as websocket:  # (6)!
+with connect("wss://app.sekoia.io/live/", additional_headers=headers) as websocket:
     while True:
         raw_message = websocket.recv()
         message = json.loads(raw_message)
-        if message.get("type") == "ioc-collection" and message["attributes"].get("task_id") == task_id:  # (7)!
+        if message.get("type") == "ioc-collection" and message["attributes"].get("task_id") == task_id:
             imported = message["attributes"]["imported"]
             total = message["attributes"]["total"]
             print(f"Imported {imported}/{total}")
@@ -354,14 +354,14 @@ import requests
 from websockets.sync.client import connect
 
 
-api_key = "{Your API Key}"  # (1)!
-collection_id = "ioc-collection--xxx"  # (2)!
+api_key = "{Your API Key}"
+collection_id = "ioc-collection--xxx"
 
 # First we generate a preview of the file
 headers = {
     "authorization": f"Bearer {api_key}"
 }
-files = {"file": ("file", open("path/to/file.csv", "rb"), "text/csv")}  # (3)!
+files = {"file": ("file", open("path/to/file.csv", "rb"), "text/csv")}
 res = requests.post(
     f"https://api.sekoia.io/v2/inthreat/ioc-collections/{collection_id}/indicators/files/preview",
     headers=headers,
@@ -375,17 +375,17 @@ content = response.json()
 # but in this case we assume we know it and provide it manually.
 # Update this mapping depending on your files (one type per column).
 payload = {
-    "file_handle": content["file_handle"],  # (4)!
+    "file_handle": content["file_handle"],
     "mapping": [
-        "observable",  # (5)!
+        "observable",
         "valid_from",
         "valid_until",
-        null,  # (6)!
-        "kill_chain_phases",  # (7)!
-        "x_ic_related_threat_refs",  # (8)!
+        null,
+        "kill_chain_phases",
+        "x_ic_related_threat_refs",
     ],
-    "ignore_first_line": True,  # (9)!
-}  # (10)!
+    "ignore_first_line": True,
+}
 
 res = requests.post(
     f"https://api.sekoia.io/v2/inthreat/ioc-collections/{collection_id}/indicators/files/process",
@@ -397,11 +397,11 @@ task_id = res.json()["task_id"]
 
 # Then we wait for the import to finish
 headers = {"Cookie": f"access_token_cookie={api_key}"}
-with connect("wss://app.sekoia.io/live/", additional_headers=headers) as websocket:  # (11)!
+with connect("wss://app.sekoia.io/live/", additional_headers=headers) as websocket:
     while True:
         raw_message = websocket.recv()
         message = json.loads(raw_message)
-        if message.get("type") == "ioc-collection" and message["attributes"].get("task_id") == task_id:  # (12)!
+        if message.get("type") == "ioc-collection" and message["attributes"].get("task_id") == task_id:
             imported = message["attributes"]["imported"]
             total = message["attributes"]["total"]
             print(f"Imported {imported}/{total}")
