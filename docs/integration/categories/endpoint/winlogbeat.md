@@ -53,76 +53,88 @@ Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.or
 2. Extract the archive to `C:\Program Files\winlogbeat`.
 3. Open PowerShell as an administrator.
 4. Change to the Winlogbeat installation directory.
-   ```powershell
-   cd 'C:\Program Files\winlogbeat'
-   ```
+
+    ```powershell
+    cd 'C:\Program Files\winlogbeat'
+    ```
+
 5. Install the Winlogbeat service.
-   ```powershell
-   .\install-service-winlogbeat.ps1
-   ```
+
+    ```powershell
+    .\install-service-winlogbeat.ps1
+    ```
+
 6. Replace `C:\Program Files\winlogbeat\winlogbeat.yml` with the following configuration:
-   ```yaml
-   winlogbeat.event_logs:
-     - name: Application
-       ignore_older: 72h
-   
-     - name: System
-   
-     - name: Security
-   
-     - name: ForwardedEvents
-       tags: [forwarded]
-   
-     - name: Windows PowerShell
-       event_id: 400, 403, 600, 800
-   
-     - name: Microsoft-Windows-PowerShell/Operational
-       event_id: 4103, 4104, 4105, 4106
-   
-   setup.template.settings:
-     index.number_of_shards: 1
-   
-   output.elasticsearch:
-     enabled: false
-   
-   output.logstash:
-     # The Logstash hosts
-     hosts: ["logstash_concentrator:5044"]
-   
-     # Optional SSL. By default is off.
-     # List of root certificates for HTTPS server verifications
-     # ssl.certificate_authorities: ["/etc/pki/root/ca.pem"]
-     # Certificate for SSL client authentication
-     # ssl.certificate: "/etc/pki/client/cert.pem"
-     # Client Certificate Key
-     # ssl.key: "/etc/pki/client/cert.key"
-   
-   processors:
-     - add_host_metadata:
-         when.not.contains.tags: forwarded
-     - add_cloud_metadata: ~
-   
-   logging.level: info
-   ```
 
-   Replace `logstash_concentrator` with the hostname or IP address of your Logstash server. Keep the `:5044` port unless you configure the Logstash Beats input to use another port.
+    ```yaml
+    winlogbeat.event_logs:
+      - name: Application
+        ignore_older: 72h
 
-   !!! warning "Use the correct Logstash address"
-   ```
-    The value of `output.logstash.hosts` must resolve from the Windows server running Winlogbeat. If the Logstash server uses a different port, update the value to match the Beats input configuration.
-   ```
+      - name: System
+
+      - name: Security
+
+      - name: ForwardedEvents
+        tags: [forwarded]
+
+      - name: Windows PowerShell
+        event_id: 400, 403, 600, 800
+
+      - name: Microsoft-Windows-PowerShell/Operational
+        event_id: 4103, 4104, 4105, 4106
+
+    setup.template.settings:
+      index.number_of_shards: 1
+
+    output.elasticsearch:
+      enabled: false
+
+    output.logstash:
+      # The Logstash hosts
+      hosts: ["logstash_concentrator:5044"]
+
+      # Optional SSL. By default is off.
+      # List of root certificates for HTTPS server verifications
+      # ssl.certificate_authorities: ["/etc/pki/root/ca.pem"]
+      # Certificate for SSL client authentication
+      # ssl.certificate: "/etc/pki/client/cert.pem"
+      # Client Certificate Key
+      # ssl.key: "/etc/pki/client/cert.key"
+
+    processors:
+      - add_host_metadata:
+          when.not.contains.tags: forwarded
+      - add_cloud_metadata: ~
+
+    logging.level: info
+    ```
+
+    Replace `logstash_concentrator` with the hostname or IP address of your Logstash server. Keep the `:5044` port unless you configure the Logstash Beats input to use another port.
+
+    !!! warning "Use the correct Logstash address"
+        The value of `output.logstash.hosts` must resolve from the Windows server running Winlogbeat. If the Logstash server uses a different port, update the value to match the Beats input configuration.
+
 7. Validate the configuration.
-   ```powershell
-   .\winlogbeat.exe test config -c .\winlogbeat.yml -e
-   ```
+
+    ```powershell
+    .\winlogbeat.exe test config -c .\winlogbeat.yml -e
+    ```
+
 8. Set up the Winlogbeat assets.
-   ```powershell
-   .\winlogbeat.exe setup -e
-   ```
+
+    ```powershell
+    .\winlogbeat.exe setup -e
+    ```
+
 9. Start the Winlogbeat service.
-   ```powershell
-   Start-Service winlogbeat
-   ```
+
+    ```powershell
+    Start-Service winlogbeat
+    ```
+
+!!! note
+    If you encounter any issues while configuring Winlogbeat, contact the vendor. We also welcome any suggestions for improving this documentation.
 
 ### Configure your intake
 
