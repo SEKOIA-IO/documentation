@@ -201,23 +201,23 @@ sudo /Applications/SekoiaEndpointAgent.app/Contents/MacOs/SekoiaEndpointAgent in
 
 1. Open the configuration file:
 
-    {% tabs %}
-    {% tab title="Windows" %}
+    **Windows**
+
     ```
     C:\Windows\System32\config\systemprofile\AppData\Local\Sekoia.io\EndpointAgent\config.yaml
     ```
-    {% endtab %}
-    {% tab title="Linux" %}
+
+    **Linux**
+
     ```
     /etc/endpoint-agent/config.yaml
     ```
-    {% endtab %}
-    {% tab title="macOS" %}
+
+    **macOS**
+
     ```
     /etc/endpoint-agent/config.yaml
     ```
-    {% endtab %}
-    {% endtabs %}
 
 2. Add the following configuration:
 
@@ -230,25 +230,25 @@ sudo /Applications/SekoiaEndpointAgent.app/Contents/MacOs/SekoiaEndpointAgent in
 
 3. Restart the agent:
 
-    {% tabs %}
-    {% tab title="Windows" %}
+    **Windows**
+
     Execute the following command as an administrator:
 
     ```shell
     Restart-Service SEKOIAEndpointAgent
     ```
-    {% endtab %}
-    {% tab title="Linux" %}
+
+    **Linux**
+
     ```shell
     sudo systemctl restart SEKOIAEndpointAgent.service
     ```
-    {% endtab %}
-    {% tab title="macOS" %}
+
+    **macOS**
+
     ```shell
     sudo /Applications/SekoiaEndpointAgent.app/Contents/MacOs/SekoiaEndpointAgent service restart
     ```
-    {% endtab %}
-    {% endtabs %}
 
 ## Related articles
 
