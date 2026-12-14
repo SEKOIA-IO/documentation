@@ -15,7 +15,34 @@ Sekoia.io activity logs collect operations done, on Sekoia.io, by the members of
 
 ## Configure
 
-To monitor activities, create a new intake `Sekoia.io activity logs` in your community. Once the intake is enabled, activities will automatically appear in your events (disclaimer: a delay of two minutes may be necessary before seeing the activities appear).
+Sekoia creates the `Sekoia.io activity logs` intake automatically when your community receives a new Defend subscription, unless the community already has this intake. Every type of subscription counts, trials included, and so does a subscription that a parent community assigns to a community it manages. If the community has no `Sekoia platform` entity, Sekoia creates it with the intake. Activities then appear in your events automatically, about two minutes after they happen.
+
+To check that your community has the intake, open the **Intakes** page and search for `Sekoia.io activity logs`.
+
+!!! note "Ingested volume"
+    Activity logs events count toward the ingested volume of your community. For most communities, this volume is low. See [Log volume and fair use](/getting_started/log_volume_and_fair_use.md).
+
+### Communities without the intake
+
+Sekoia does not create the intake in the following cases:
+
+- The community received its Defend subscription before 9 December 2026 and none since. A change to an existing subscription does not create the intake.
+- The subscription is a Self-Hosted trial.
+- The `Sekoia platform` entity of the community was deleted. See [Stop collecting activity logs](#stop-collecting-activity-logs).
+
+To collect activity logs in such a community without waiting, create the intake as described in [Manage intakes](/xdr/features/collect/manage_intakes.md#create-an-intake). Once the intake is created, activities appear in your events after about two minutes.
+
+### Stop collecting activity logs
+
+!!! warning "Deleting the intake alone is not enough"
+    If you delete only the intake, the next Defend subscription created for your community creates it again. To opt out for good, also delete the `Sekoia platform` entity.
+
+To stop collecting activity logs in a community:
+
+1. Delete the `Sekoia.io activity logs` intake, as described in [Manage intakes](/xdr/features/collect/manage_intakes.md#delete-an-intake).
+2. Delete the `Sekoia platform` entity from its details page, as described in [Entities](/xdr/features/collect/entities.md#entity-details).
+
+Sekoia no longer creates the intake in this community. To collect activity logs again, create the intake by hand.
 
 {!_shared_content/operations_center/integrations/generated/41e3ca4e-a714-41aa-ad69-684a0b3835fc_sample.md!}
 
