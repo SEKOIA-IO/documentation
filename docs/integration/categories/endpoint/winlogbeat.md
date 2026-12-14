@@ -138,7 +138,7 @@ Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.or
 
 ### Configure your intake
 
-{!\_shared\_content/integration/intake\_configuration.md!}
+{!_shared_content/integration/intake_configuration.md!}
 
 ## Forward logs to Sekoia.io
 
