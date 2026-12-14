@@ -51,9 +51,9 @@ To configure Aleph Alerts to send daily generated results, you need to follow th
 2. Contact Aleph technical team
 3. Give your intake key to the Aleph technical team
 
-{!_shared_content/operations_center/integrations/generated/ece8311e-0e93-4ca8-9aa0-4ef2e19618df_sample.md!}
+{% include "../../.gitbook/includes/intakes/ece8311e-0e93-4ca8-9aa0-4ef2e19618df_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ece8311e-0e93-4ca8-9aa0-4ef2e19618df_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/ece8311e-0e93-4ca8-9aa0-4ef2e19618df.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ece8311e-0e93-4ca8-9aa0-4ef2e19618df.md" %}
+{% include "../../.gitbook/includes/intakes/ece8311e-0e93-4ca8-9aa0-4ef2e19618df.md" %}

@@ -1,6 +1,8 @@
+---
 uuid: 99a97295-dad0-4deb-af50-521c76cad45d
 name: Azure Network Watcher Flow Logs
 type: intake
+---
 
 ## Overview
 Azure Network Watcher provide insights into the traffic flowing within and out of your Azure Virtual Network. Virtual Network flow logs capture detailed information about allowed and denied network traffic, helping to enhance security and network monitoring. Sending flow logs to Sekoia.io will allow you to detect threats from the IP traffic, thanks to daily contextualized and actionable cyber threat indicators.
@@ -71,13 +73,13 @@ Azure Network Watcher provide insights into the traffic flowing within and out o
 
 Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Azure Network Watcher Flow Logs`.
 
-{!_shared_content/operations_center/integrations/generated/99a97295-dad0-4deb-af50-521c76cad45d_sample.md!}
+{% include "../../.gitbook/includes/intakes/99a97295-dad0-4deb-af50-521c76cad45d_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_99a97295-dad0-4deb-af50-521c76cad45d_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_99a97295-dad0-4deb-af50-521c76cad45d.md" %}
 
-{!_shared_content/operations_center/integrations/generated/99a97295-dad0-4deb-af50-521c76cad45d.md!}
+{% include "../../.gitbook/includes/intakes/99a97295-dad0-4deb-af50-521c76cad45d.md" %}
 
 ## Related articles
 - [Azure Network Watcher overview](https://docs.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview)

@@ -18,7 +18,7 @@ Use the **Alert Created** trigger to start a playbook, **Get Alert** to retrieve
 * An API Key with a Role that contains at least the following permission:
   * View alerts
 
-> To create your API Key, follow this [documentation](https://docs.sekoia.com/getting-started/manage_api_keys).
+> To create your API Key, follow this [documentation](https://docs.sekoia.com/getting-started/admin/manage-api-keys).
 
 ## Create the playbook
 
@@ -102,7 +102,7 @@ To highlight this specific example, we tested to send a message with alert metad
 {% hint style="info" %}
 **Additional information**
 
-Those configuration parameters were filled-in by following this [documentation](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/http#request-url).
+Those configuration parameters were filled-in by following this [documentation](https://docs.sekoia.com/integrations/action_library/generic/http#request-url).
 {% endhint %}
 
 The result is an event received on Sekoia in a dedicated Intake, with the content of the POST request that was mapped in the relevant ECS fields (thanks to the Custom Format) mandatory to display a SMART Description.
@@ -115,8 +115,8 @@ Each new alert in Sekoia now starts the playbook, which sends the selected alert
 
 ## Related articles
 
-* [Triggers](https://docs.sekoia.com/sekoia-solutions/defend/automate/triggers): Reference for playbook triggers, including **Alert Created**.
-* [HTTP](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/http#request-url): Reference for the **Request URL** action.
-* [Build playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate/build_playbooks): How to create, configure, and activate a playbook.
-* [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage_api_keys): How to create the API key used by the playbook.
+* [Triggers](https://docs.sekoia.com/defend/automate/triggers): Reference for playbook triggers, including **Alert Created**.
+* [HTTP](https://docs.sekoia.com/integrations/action_library/generic/http#request-url): Reference for the **Request URL** action.
+* [Build playbooks](https://docs.sekoia.com/defend/automate/build-playbooks): How to create, configure, and activate a playbook.
+* [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): How to create the API key used by the playbook.
 * [Create a format](https://docs.sekoia.com/integrations/develop_integration/formats/create_a_format): How to create the custom format intake used to test the workflow.

@@ -16,8 +16,8 @@ Sekoia Defend supports multiple ingestion methods for bringing security data int
 
 The collection workflow includes:
 
-1. **Choose an ingestion method:** Select the method that fits the data source and deployment model. See the supported [ingestion methods](https://docs.sekoia.com/integrations/ingestion_methods).
-2. **Connect an integration:** Use the supported [Integrations](https://docs.sekoia.com/integrations/categories) catalog to collect data from security and business applications.
+1. **Choose an ingestion method:** Select the method that fits the data source and deployment model. See the supported [ingestion methods](https://docs.sekoia.com/integrations/ingestion_methods/index).
+2. **Connect an integration:** Use the supported [Integrations](https://docs.sekoia.com/integrations/categories/index) catalog to collect data from security and business applications.
 3. **Configure Intakes:** Set up the [Intakes](collect/intakes/) that receive and process incoming logs.
 4. **Organize Intakes into Entities:** Structure data sources around the systems, environments, or business units they represent with [Entities](collect/entities.md).
 5. **Enrich events with Assets:** Add [asset](collect/assets.md) context to help analysts understand which systems and resources are involved.

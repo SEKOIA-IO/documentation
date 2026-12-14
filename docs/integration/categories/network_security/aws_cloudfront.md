@@ -1,6 +1,8 @@
+---
 uuid: fc99c983-3e6c-448c-97e6-7e0948e12415
 name: Amazon CloudFront Logs
 type: intake
+---
 
 ## Overview
 Amazon CloudFront is a web service that speeds up distribution of your static and dynamic web content, such as .html, .css, .js, and image files, to your users. CloudFront delivers your content through a worldwide network of data centers called edge locations. When a user requests content that you're serving with CloudFront, the request is routed to the edge location that provides the lowest latency (time delay), so that content is delivered with the best possible performance.
@@ -52,13 +54,13 @@ To turn on standard logging for a CloudFront distribution, follow these steps:
 
 
 
-{!_shared_content/operations_center/integrations/generated/fc99c983-3e6c-448c-97e6-7e0948e12415_sample.md!}
+{% include "../../.gitbook/includes/intakes/fc99c983-3e6c-448c-97e6-7e0948e12415_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_fc99c983-3e6c-448c-97e6-7e0948e12415_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_fc99c983-3e6c-448c-97e6-7e0948e12415.md" %}
 
-{!_shared_content/operations_center/integrations/generated/fc99c983-3e6c-448c-97e6-7e0948e12415.md!}
+{% include "../../.gitbook/includes/intakes/fc99c983-3e6c-448c-97e6-7e0948e12415.md" %}
 
 ## Related articles
 - [AWS CloudFront configuration doc](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html)

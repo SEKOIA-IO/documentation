@@ -19,7 +19,7 @@ Use a notification template to send selected alert and event fields to Slack, Mi
 	* View alerts
 	* View intakes
 
-> To create your API Key, follow this [documentation](https://docs.sekoia.com/getting-started/manage_api_keys).
+> To create your API Key, follow this [documentation](https://docs.sekoia.com/getting-started/admin/manage-api-keys).
 
 ## Create your playbook
 
@@ -54,7 +54,7 @@ Your playbook now sends alert information to your Slack or Microsoft Teams chann
 
 ## Related articles
 
-- [Playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate): Overview of playbooks and playbook templates.
-- [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage_api_keys): How to create the API key used by the playbook.
+- [Playbooks](https://docs.sekoia.com/defend/automate): Overview of playbooks and playbook templates.
+- [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): How to create the API key used by the playbook.
 - [Slack Incoming Webhooks](https://api.slack.com/messaging/webhooks)
 - [Teams Incoming Webhooks](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook)

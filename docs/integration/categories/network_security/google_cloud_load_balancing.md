@@ -1,6 +1,8 @@
+---
 uuid: 4d50ae7e-ccac-4a5b-9a4c-58a7893f93bb
 name: Google Cloud Load Balancing
 type: intake
+---
 
 ## Overview
 
@@ -54,9 +56,9 @@ and click **Next**
 
 7. Click **Create sink**
 
-{!_shared_content/operations_center/integrations/generated/4d50ae7e-ccac-4a5b-9a4c-58a7893f93bb_sample.md!}
+{% include "../../.gitbook/includes/intakes/4d50ae7e-ccac-4a5b-9a4c-58a7893f93bb_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/integrations/generated/4d50ae7e-ccac-4a5b-9a4c-58a7893f93bb.md!}
+{% include "../../.gitbook/includes/intakes/4d50ae7e-ccac-4a5b-9a4c-58a7893f93bb.md" %}
 

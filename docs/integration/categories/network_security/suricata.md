@@ -1,6 +1,8 @@
+---
 uuid: 331fa58d-8cf9-454a-a87f-48a3dc07d4d3
 name: Suricata
 type: intake
+---
 
 ## Overview
 Suricata is a free and open source, mature, fast and robust network threat detection engine. Suricata inspects the network traffic using a powerful and extensive rules and signature language, and has powerful Lua scripting support for detection of complex threats.
@@ -48,13 +50,13 @@ Once your Suricata is configured to log threw syslog you have many options to fo
 - [Update the local Rsyslog to send updated logs to a central Sekoia.io Forwarder or directly to Sekoia.io via Syslog](https://docs.sekoia.com/integration/ingestion_methods/syslog/rsyslog/)
 
 
-{!_shared_content/operations_center/integrations/generated/331fa58d-8cf9-454a-a87f-48a3dc07d4d3_sample.md!}
+{% include "../../.gitbook/includes/intakes/331fa58d-8cf9-454a-a87f-48a3dc07d4d3_sample.md" %}
 
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_331fa58d-8cf9-454a-a87f-48a3dc07d4d3_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/331fa58d-8cf9-454a-a87f-48a3dc07d4d3.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_331fa58d-8cf9-454a-a87f-48a3dc07d4d3.md" %}
+{% include "../../.gitbook/includes/intakes/331fa58d-8cf9-454a-a87f-48a3dc07d4d3.md" %}
 
 ## Related articles
 - [Suricata User Guide](https://suricata.readthedocs.io/)

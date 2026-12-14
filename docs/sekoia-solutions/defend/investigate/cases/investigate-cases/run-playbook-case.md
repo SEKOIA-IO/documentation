@@ -6,7 +6,7 @@ You can trigger a playbook directly from a case, without leaving the investigati
 
 The playbook you want to run must use the **Manual Trigger for Case** trigger and be active. Playbooks built on any other trigger do not appear in the case panel. See [Make a playbook available in cases](run-playbook-case.md#make-a-playbook-available-in-cases) below.
 
-You need the **Analyst** or **Admin** built-in role. The **Guest** role is read-only and cannot trigger a playbook. See [Built-in roles](https://docs.sekoia.com/getting-started/roles_and_permissions) for what each role covers.
+You need the **Analyst** or **Admin** built-in role. The **Guest** role is read-only and cannot trigger a playbook. See [Built-in roles](https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions) for what each role covers.
 
 ## Make a playbook available in cases
 
@@ -75,4 +75,4 @@ Triggering a playbook does not create an entry in the case activity feed. Only t
 * [Build playbooks](../../../automate/build-playbooks.md): How to create a playbook from a template or from scratch.
 * [Triggers](../../../automate/triggers.md): The trigger types available to launch a playbook.
 * [Navigate playbooks' interface](../../../automate/navigate-playbooks.md): How to read the playbook listing, workflow, runs and trigger logs.
-* [Built-in roles](https://docs.sekoia.com/getting-started/roles_and_permissions): The default Guest, Analyst and Admin roles and what each one allows.
+* [Built-in roles](https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions): The default Guest, Analyst and Admin roles and what each one allows.

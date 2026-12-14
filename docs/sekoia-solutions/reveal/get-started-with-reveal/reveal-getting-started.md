@@ -54,7 +54,7 @@ Asset Connectors provide deeper and more authoritative context than Passive Asse
 
 ## Step 4: Deploy the Sekoia Endpoint Agent
 
-[Deploy the Sekoia Endpoint Agent](https://docs.sekoia.io/integration/categories/endpoint/sekoiaio/) on endpoints where you need direct endpoint visibility and hygiene signals.
+[Deploy the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/categories/endpoint/sekoiaio) on endpoints where you need direct endpoint visibility and hygiene signals.
 
 The agent provides:
 

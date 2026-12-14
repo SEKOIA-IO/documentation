@@ -91,7 +91,7 @@ Beyond Sekoia Defend, you can operationalize Sekoia Intelligence in your own det
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Native connector**    | For technologies with a dedicated Sekoia connector (SIEM, SOAR, firewall). Always prefer this option when available: native connectors support dynamic updates and revocation, and follow Sekoia's STIX taxonomy correctly.                                                                                                                                                                                      |
 | **TAXII 2.1 connector** | For technologies that natively support ingesting STIX 2.1 data through the TAXII 2.1 protocol.                                                                                                                                                                                                                                                                                                                   |
-| **API**                 | For custom consumption needs, with the ability to run precise, segmented queries against the database. See the [Intelligence API reference](https://docs.sekoia.com/developer/api/#/intelligence). To consume the full feed reliably over time, including revoked objects, build your integration following the [API consumption guide](https://docs.sekoia.com/sekoia-solutions/cti/external-integrations/api). |
+| **API**                 | For custom consumption needs, with the ability to run precise, segmented queries against the database. See the [Intelligence API reference](https://docs.sekoia.com/api/intelligence/reports). To consume the full feed reliably over time, including revoked objects, build your integration following the [API consumption guide](https://docs.sekoia.com/intelligence/external-integrations/api). |
 
 {% hint style="info" %}
 **Model Context Protocol (MCP)**
@@ -141,6 +141,6 @@ See: [Create a notification](admin/notifications/create-a-notification.md) for t
 
 * [Quick start: Intelligence](quick-start-intelligence.md): Return to the overview of the Intelligence quick start.
 * [Step 3: Monitor external exposure](intelligence-step3-monitor-external-exposure.md): Configure Flare, collect exposure events, activate detections, and investigate alerts.
-* [Data model](https://docs.sekoia.com/sekoia-solutions/cti/data_model): Full reference on STIX objects, observables, confidence, and reliability.
+* [Data model](https://docs.sekoia.com/intelligence/data-model): Full reference on STIX objects, observables, confidence, and reliability.
 * [Create a notification](admin/notifications/create-a-notification.md): Full procedure for setting up notification rules.
 * [Glossary](glossary.md): Definitions of FLINT, IOC, TLP, indicator, and feed.

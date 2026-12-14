@@ -9,7 +9,7 @@ While the platform offers a Direct Export for small, immediate datasets (up to 1
 {% hint style="info" %}
 **Small export**
 
-[Learn more about this option in our Events FAQ](https://docs.sekoia.com/faq-and-troubleshooting/get_events))
+[Learn more about this option in our Events FAQ](https://docs.sekoia.com/faq/events/get-events))
 {% endhint %}
 
 ## How it works
@@ -50,5 +50,5 @@ You can monitor progress at any time:
 ## Next steps:
 
 * [Export events with the CLI (recommended)](export-event-cli.md): To begin your first export using our official tool, follow the **Export events with the CLI** guide.
-* [Export Large Volumes of Events - Use Case Guide](https://docs.sekoia.com/usecases/massive_export) Practical examples and step-by-step workflows for common scenarios
+* [Export Large Volumes of Events - Use Case Guide](https://docs.sekoia.com/use-cases/investigate-respond/massive-export) Practical examples and step-by-step workflows for common scenarios
 * [Export events with the API](export-event-api.md): If you rather like exporting with API, follow the **Export events with the API** guide.

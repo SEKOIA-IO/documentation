@@ -44,6 +44,8 @@
   `migration/detached_includes.tsv` changed on main) stays open after clean syncs: close it by
   hand once the page is updated in GitBook.
   New pages ported from main are renamed to lowercase with hyphens by the sync; this is a standing request.
+- Whenever the structure changes in GitBook (slugs, pages moved), re-run export_gitbook_urls.py before
+  regenerating cross-space links or redirects.
 
 On a sync conflict: explain each conflict to me file by file and propose a resolution.
 Default rule: structure and location = `gitbook` version; text = source version.
@@ -55,6 +57,8 @@ Default rule: structure and location = `gitbook` version; text = source version.
 - All open PRs on `main` are merged or closed.
 - The Integrations content is merged into `gitbook` (converted pages, `action_library`, SUMMARY.md)
   and their generators point to `gitbook`.
+- After the last Integrations batch is merged: re-run export_gitbook_urls.py, then rewrite_site_links.py --write,
+  so that links to the Integrations space use their real URLs.
 - The GitBook equivalent of the UUID redirects (`plugins/integration_by_uuid.py`) is ready.
 
 ### At the freeze (no more merges on `main` from then on)
@@ -108,15 +112,23 @@ Any change to these pages must go through the Integrations team's generators.
 - Internal links: relative, to the `.md` file.
 - Hand-written `{!_shared_content/a/x.md!}` -> `{% include "../.gitbook/includes/a-x.md" %}` (`--gitbook-includes`
   option): the converted file is written to the section's `.gitbook/includes/`, which GitBook reads as
-  reusable content. Generated includes (`generated`, `do_not_edit`) are left as is, nested ones too.
+  reusable content. Generated includes (`generated`, `do_not_edit`) are left as is, nested ones too,
+  unless `--generated-includes` is given: then the intakes, samples, asset connectors and suggested rules
+  already generated in `_shared_content/` are converted and written where the GitBook generators write them
+  (`.gitbook/includes/intakes/<uuid>.md` and `<uuid>_sample.md` (#3383), `asset_connectors/<name>.md` (#3413),
+  `detection/suggested_rules_<uuid>.md`), so the generators overwrite the same files once they run.
+- Attributes at the end of a heading (`### Title { data-search-exclude }`) are removed; `{#id}` anchors are kept.
   `{!...!}` inside code blocks and inline code is never replaced.
 - `src="/assets/..."` in HTML tags (`<img>`, `<video>`): made relative like Markdown images. With
   `--write`, images are copied into the section (`docs/integration/assets/`), to be committed with the pages.
 - Relative links to a missing `.md` page are reported, never changed.
+- Metadata lines at the top of a page (`uuid:`, `name:`, `type:` until the first blank line, hidden by MkDocs)
+  are wrapped in `---`: GitBook only hides a YAML front matter.
 - Line endings (LF/CRLF) are preserved.
 - The rest (HTML with style, `<br>`, `<table>`, `<iframe>`/`<video>`) is not converted:
   `--report` lists it file by file, to be fixed by hand.
 
 The Integrations team uses the same script on its scope:
-`python3 scripts/convert_mkdocs.py docs --only integration --exclude integration/action_library --gitbook-includes --report`
-(without `--inline-includes`: the generated includes of `docs/integration/` are handled by the intakes generator (#3383) and the asset connectors generator (#3413)).
+`python3 scripts/convert_mkdocs.py docs --only integration --exclude integration/action_library --gitbook-includes --generated-includes --report`
+(without `--inline-includes`; `--generated-includes` converts the content already generated, at the paths of the
+intakes generator (#3383) and the asset connectors generator (#3413), which take these files over once they run on GitBook).

@@ -75,13 +75,13 @@ Once configured, the connector polls the scan report as CSV from `<report_url>/<
 - **404 errors**: verify that `scan_id` and `report_url` target a valid LocateRisk report export endpoint.
 - **No events after initial ingestion**: if the report has not changed, this behavior is expected due to row-level deduplication.
 
-{!_shared_content/operations_center/integrations/generated/62e667fa-f143-42ef-bc52-3f2e86f0013c_sample.md!}
+{% include "../../.gitbook/includes/intakes/62e667fa-f143-42ef-bc52-3f2e86f0013c_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_62e667fa-f143-42ef-bc52-3f2e86f0013c_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_62e667fa-f143-42ef-bc52-3f2e86f0013c.md" %}
 
-{!_shared_content/operations_center/integrations/generated/62e667fa-f143-42ef-bc52-3f2e86f0013c.md!}
+{% include "../../.gitbook/includes/intakes/62e667fa-f143-42ef-bc52-3f2e86f0013c.md" %}
 
 ## Related articles
 

@@ -118,7 +118,7 @@ Anomalies are evaluated in real-time and can impact the user's credibility. Here
 {% hint style="info" %}
 **Error Code 429**: Indicates rate limiting when too many requests are received in a short time.
 
-A 429 on the push of an asset connector does not come from the WAF: it comes from the rate limits of asset connectors, or from the storage limits of custom asset connectors. See [Diagnose push errors](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_asset_connectors_troubleshoot#diagnose-push-errors).
+A 429 on the push of an asset connector does not come from the WAF: it comes from the rate limits of asset connectors, or from the storage limits of custom asset connectors. See [Diagnose push errors](https://docs.sekoia.com/reveal/asset-connectors/reveal-asset-connectors-troubleshoot#diagnose-push-errors).
 {% endhint %}
 
 ### 4. Recommendations and Best Practices

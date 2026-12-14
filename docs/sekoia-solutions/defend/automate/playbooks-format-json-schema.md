@@ -34,7 +34,7 @@ You can freely use this open specification to share and publish playbook templat
             "type": {
               "type": "string",
               "enum": ["trigger", "action", "operator"],
-              "description": "Type of the node, see https://docs.sekoia.com/xdr/features/automate/"
+              "description": "Type of the node, see https://docs.sekoia.com/defend/automate/playbooks"
             },
             "icon": {
               "type": "string",
@@ -69,24 +69,24 @@ You can freely use this open specification to share and publish playbook templat
             "module_uuid": {
               "type": "string",
               "format": "uuid",
-              "description": "The UUID of a sekoia-automation-library module" // (1)!
+              "description": "The UUID of a sekoia-automation-library module"
             },
             "trigger_uuid": {
               "type": "string",
               "format": "uuid",
-              "description": "(for triggers only) the UUID of the sekoia-automation-library" // (2)!
+              "description": "(for triggers only) the UUID of the sekoia-automation-library"
             },
             "action_uuid": {
               "type": "string",
               "format": "uuid",
-              "description": "(for actions only) the UUID of the sekoia-automation-library action" // (3)!
+              "description": "(for actions only) the UUID of the sekoia-automation-library action"
             },
             "arguments": {
               "type": "object",
               "properties": {
               },
               "additionalProperties": true,
-              "description": "Input arguments to the action or trigger, conforming to the action's own arguments JSON schema" // (4)!
+              "description": "Input arguments to the action or trigger, conforming to the action's own arguments JSON schema"
             }
           },
           "required": ["name", "type", "outputs"]
@@ -95,7 +95,7 @@ You can freely use this open specification to share and publish playbook templat
     },
     "workspace": {
       "type": "string",
-      "description": "A user-defined category of automation this template is made for" // (5)!
+      "description": "A user-defined category of automation this template is made for"
     },
     "description": {
       "type": "string",
@@ -114,7 +114,7 @@ You can freely use this open specification to share and publish playbook templat
 
 ### Upload a JSON playbook to your Sekoia.io community
 
-Active Sekoia.io Defend subscribers can upload a playbook to their community from any source via [a POST API endpoint](https://docs.sekoia.com/xdr/develop/rest_api/playbooks/#tag/Playbooks/operation/post_playbooks_resource) or via copy-paste in the Code tab:
+Active Sekoia.io Defend subscribers can upload a playbook to their community from any source via [a POST API endpoint](https://docs.sekoia.com/api/automation/playbooks) or via copy-paste in the Code tab:
 
 ![](../../.gitbook/assets/playbook_code.png)
 
@@ -132,7 +132,7 @@ requests.post(
     "playbook":{
       "name": "Manual e-mail notification on alert",
       "description": "Send an email about an alert when receiving a webhook event",
-      "community_uuid": "<YOUR COMMUNITY_UUID>", # (1)!
+      "community_uuid": "<YOUR COMMUNITY_UUID>",
       "tags": [
         "alert",
         "notification",
@@ -147,8 +147,8 @@ requests.post(
               "1"
             ]
           },
-          "trigger_uuid": "fc26eb9f-b272-4c15-b3bf-ace397c0dc57" # (2)!
-          "module_uuid": "92d8bb47-7c51-445d-81de-ae04edbb6f0a", # (3)!
+          "trigger_uuid": "fc26eb9f-b272-4c15-b3bf-ace397c0dc57"
+          "module_uuid": "92d8bb47-7c51-445d-81de-ae04edbb6f0a",
         },
         "1": {
           "name": "Retrieve alert",
@@ -158,7 +158,7 @@ requests.post(
               "2"
             ]
           },
-          "arguments": { # (4)!
+          "arguments": {
             "stix": False,
             "uuid": "{{ node.0['alert_uuid'] }}"
           },
@@ -173,7 +173,7 @@ requests.post(
           },
           "arguments": {
             "async": False,
-            "message": { # (5)!
+            "message": {
               "html": "<p>Hello, <br>This is a manual email alert notification.<br>A new alert has been declared: {{ node.1.rule.name }}.</p> <p>Description: {{ node.1.rule.description }}.</p> <p>Urgency: {{ node.1.urgency.current_value }}.</p>  <p>More details:</p> <ul> \t <li>Entity name: {{ node.1.entity.name }}</li>\t <li>Alert type category: {{ node.1.alert_type.value }}</li> <li>Kill Chain: {{ node.1.kill_chain_short_id }}</li>\t <li>Created at: {{ node.1.created_at|timestamp_to_iso8601 }}</li> <li>Source: {{ node.1.source | replace(\".\", \"[.]\", 1) }}</li> \t <li>Target: {{ node.1.target | replace(\".\", \"[.]\", 1) }}</li> <li>Check https://app.sekoia.io/sic/alerts/{{ node.1.short_id }} for more information.</li> </ul><br>  <ul><p>Comments:</p> {% for comment in node.1['comments'] %}     <li>{{ comment.content }}</li> {% endfor %} </ul><br>  <ul><p>Countermeasures:</p> {% for countermeasure in node.1['countermeasures'] %}     <li>{{ countermeasure.description }}</li> {% endfor %} </ul><br>",
               "merge": False,
               "subject": "A new alert concerning rule {{ node.1.rule.name }} has been created.",

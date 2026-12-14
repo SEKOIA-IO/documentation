@@ -8,7 +8,7 @@ Reporting a false positive helps Sekoia.io improve the accuracy of its detection
 
 ### **How to Request the Revocation of an IoC?**
 
-You can do this directly by following these [steps in the documentation](https://docs.sekoia.com/sekoia-solutions/defend/detect/ioccollections#revoke-an-indicator).
+You can do this directly by following these [steps in the documentation](https://docs.sekoia.com/defend/detect/ioccollections#revoke-an-indicator).
 
 ### **What Happens After Requesting the Revocation of an IoC?**
 

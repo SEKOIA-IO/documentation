@@ -1,0 +1,2542 @@
+### Related Built-in Rules
+
+The following Sekoia.io built-in rules match the intake **Forcepoint Next-Generation Firewall**. This documentation is updated automatically and is based solely on the fields used by the intake which are checked against our rules. This means that some rules will be listed but might not be relevant with the intake.
+
+[SEKOIA.IO x Forcepoint Next-Generation Firewall on ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/#layerURL=https%3A%2F%2Fraw.githubusercontent.com%2FSEKOIA-IO%2Fdocumentation%2Fmain%2F_shared_content%2Foperations_center%2Fdetection%2Fgenerated%2Fattack_2c9ce787-85dc-45d9-a320-33a96077fead_do_not_edit_manually.json)
+<details>
+<summary>ACLight Discovering Privileged Accounts</summary>
+
+Detects use of ACLight tool. This tool aims to discover privileged accounts by scanning the network.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>AMSI Deactivation Using Registry Key</summary>
+
+The rule detects attempts to deactivate/disable the AMSI provider by deleting the associated registry key.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>AccCheckConsole Executing Dll</summary>
+
+Detects suspicious LOLBIN AccCheckConsole execution with parameters as used to load an arbitrary DLL.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Account Added To A Security Enabled Group</summary>
+
+Detection in order to investigate who has added a specific Domain User in Domain Admins or Group Policy Creator Owners (Security event 4728)
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Account Removed From A Security Enabled Group</summary>
+
+Detection in order to investigate who has removed a specific Domain User in Domain Admins or Group Policy Creator Owners (Security event 4729)
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Active Directory Data Export Using Csvde</summary>
+
+Detects the use of Csvde, a command-line tool from Windows Server that can be used to export Active Directory data to CSV files. This export doesn't include password hashes, but can be used as a discovery tool to enumerate users, machines and group memberships.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Active Directory Database Dump Via Ntdsutil</summary>
+
+Detects the dump of ntdis.dit database by using the utility ntdsutil.exe. NTDS.dit database stores Active Directory data, including passwords hashes for all users in the domain.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>AdFind Usage</summary>
+
+Detects the usage of the AdFind tool. AdFind.exe is a free tool that extracts information from Active Directory.  Wizard Spider (Bazar, TrickBot, Ryuk), FIN6 and MAZE operators have used AdFind.exe to collect information about Active Directory organizational units and trust objects 
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Add User to Privileged Group</summary>
+
+Add user in a potential privileged group which can be used to elevate privileges on the system.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Address Space Layout Randomization (ASLR) Alteration</summary>
+
+ASLR is a security feature used by the Operating System to mitigate memory exploit, attacker might want to disable it
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Adexplorer Usage</summary>
+
+Detects the usage of Adexplorer, a legitimate tool from the Sysinternals suite that could be abused by attackers as it can saves snapshots of the Active Directory Database.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Adidnsdump Enumeration</summary>
+
+Detects use of the tool adidnsdump for enumeration and discovering DNS records.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Advanced IP Scanner</summary>
+
+Detects the use of Advanced IP Scanner. Seems to be a popular tool for ransomware groups.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>AppleScript Password Prompt</summary>
+
+Detects when a prompt is displayed to gain credentials. This technique is used by MacOS malware to obtain the user's password.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Aspnet Compiler</summary>
+
+Detects the starts of aspnet compiler.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Attempt to Disable Gatekeeper Execution Control</summary>
+
+Detects attempts to disable Gatekeeper through the command line. Gatekeeper is a macOS feature designed to ensure that only trusted, signed software can be executed.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Audio Capture via PowerShell</summary>
+
+Detects audio capture via PowerShell Cmdlet
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Autorun Keys Modification</summary>
+
+Detects modification of autostart extensibility point (ASEP) in registry. Prerequisites are Logging for Registry events in the Sysmon configuration (events 12 and 13).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>AzureEdge in Command Line</summary>
+
+Detects use of azureedge in the command line.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>BITSAdmin Download</summary>
+
+Detects command to download file using BITSAdmin, a built-in tool in Windows. This technique is used by several threat actors to download scripts or payloads on infected system.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>BazarLoader Persistence Using Schtasks</summary>
+
+Detects possible BazarLoader persistence using schtasks. BazarLoader will create a Scheduled Task using a specific command line to establish its persistence.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Bloodhound and Sharphound Tools Usage</summary>
+
+Detects default process names and default command line parameters used by Bloodhound and Sharphound tools.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Blue Mockingbird Malware</summary>
+
+Attempts to detect system changes made by Blue Mockingbird
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>CMSTP Execution</summary>
+
+Detects various indicators of Microsoft Connection Manager Profile Installer execution
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>COM Hijack Via Sdclt</summary>
+
+Detects changes to 'HKCU\Software\Classes\Folder\shell\open\command\DelegateExecute', to bypass UAC using 'sdclt.exe'.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>CVE-2017-11882 Microsoft Office Equation Editor Vulnerability</summary>
+
+Detects the exploitation of CVE-2017-11882 vulnerability. The Microsoft Office Equation Editor has no reason to do a network request or drop an executable file. This requires a sysmon configuration with file and network events.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Capture a network trace with netsh.exe</summary>
+
+Detects capture a network trace via netsh.exe trace functionality
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>CertOC Loading Dll</summary>
+
+Detects when a user installs certificates by using CertOC.exe to loads the target DLL file.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Certificate Authority Modification</summary>
+
+Installation of new certificate(s) in the Certificate Authority can be used to trick user when spoofing website or to add trusted destinations.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Certify Or Certipy</summary>
+
+Detects the use of certify and certipy which are two different tools used to enumerate and abuse Active Directory Certificate Services.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Change Default File Association</summary>
+
+When a file is opened, the default program used to open the file (also called the file association or handler) is checked. File association selections are stored in the Windows Registry and can be edited by users, administrators, or programs that have Registry access or by administrators using the built-in assoc utility. Applications can modify the file association for a given file extension to call an arbitrary program when a file with the given extension is opened.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Chflags Hidden</summary>
+
+Detects the use of the hidden flag by the utility chflags to hide files and directories.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Clear EventLogs Through CommandLine</summary>
+
+Detects a command that clears event logs which could indicate an attempt from an attacker to erase its previous traces.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Cmdkey Cached Credentials Recon</summary>
+
+Detects usage of cmdkey to look for cached credentials.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Cobalt Strike Default Beacons Names</summary>
+
+Detects the default names of Cobalt Strike beacons / payloads.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Commonly Used Commands To Stop Services And Remove Backups</summary>
+
+Detects specific commands used regularly by ransomwares to stop services or remove backups
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Component Object Model Hijacking</summary>
+
+Detects component object model hijacking. An attacker can establish persistence with COM objects.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Compress Data for Exfiltration via Archiver</summary>
+
+Detects data compressed by specific tools.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Compression Followed By Suppression</summary>
+
+Detects when a file is compressed and deleted.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Computer Account Deleted</summary>
+
+Detects computer account deletion.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Container Credential Access</summary>
+
+Adversaries could abuse containers tools to obtain credential like Kubernetes secret or Kubernetes service account access token
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Control Panel Items</summary>
+
+Detects the malicious use of a control panel item
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Copy Of Legitimate System32 Executable</summary>
+
+A script has copied a System32 executable.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Copying Browser Files With Credentials</summary>
+
+Detects copy of sensitive data (passwords, cookies, credit cards) included in web browsers files.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Copying Sensitive Files With Credential Data</summary>
+
+Detects copy of files with well-known filenames (sensitive files with credential data) using esentutl. This requires Windows Security event log with the Detailed File Share logging policy enabled.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Correlation Multi Service Disable</summary>
+
+The rule detects a high number of services stopped or de-activated in a short period of time.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Correlation Netcat Infection Chain</summary>
+
+Detect netcat connection to download et execute payload via piped bash
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Correlation Supicious Powershell Drop and Exec</summary>
+
+Detects a PowerShell process that download and exec a payload
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Credential Harvesting Via Vaultcmd.exe</summary>
+
+Detects when the process vaultcmd is used for credential harvesting.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Credentials Extraction</summary>
+
+This rule aims to detect the use of a specific command to access some credentials without using mimikatz or another tool.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Cryptomining</summary>
+
+Detection of domain names potentially related to cryptomining activities.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>DHCP Callout DLL Installation</summary>
+
+Detects the installation of a Callout DLL via CalloutDlls and CalloutEnabled parameter in Registry, which can be used to execute code in context of the DHCP server (restart required).
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>DNS Exfiltration and Tunneling Tools Execution</summary>
+
+Well-known DNS exfiltration tools execution
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>DNS Query For Iplookup</summary>
+
+Detects dns query of observables tagged as iplookup.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>DNS ServerLevelPluginDll Installation</summary>
+
+Detects the installation of a plugin DLL via ServerLevelPluginDll parameter in Windows Registry or in command line, which can be used to execute code in context of the DNS server (restart required). To fully use this rule, prerequesites are logging for Registry events in the Sysmon configuration (events 12, 13 and 14).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Data Compressed With Rar</summary>
+
+An adversary may compress data in order to make it portable and minimize the amount of data sent over the network, this could be done the popular rar command line program.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Data Compressed With Rar With Password</summary>
+
+An adversary may compress data in order to make it portable and minimize the amount of data sent over the network, this could be done the popular rar command line program. This is a more specific one for rar where the arguments allow to encrypt both file data and headers with a given password.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Debugging Software Deactivation</summary>
+
+Deactivation of some debugging softwares using taskkill command. It was observed being used by Ransomware operators.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Default Encoding To UTF-8 PowerShell</summary>
+
+Detects PowerShell encoding to UTF-8, which is used by Sliver implants. The command line just sets the default encoding to UTF-8 in PowerShell.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Disable .NET ETW Through COMPlus_ETWEnabled</summary>
+
+Detects potential adversaries stopping ETW providers recording loaded .NET assemblies. Prerequisites are logging for Registry events or logging command line parameters (both is better). Careful for registry events, if SwiftOnSecurity's SYSMON default configuration is used, you will need to update the configuration to include the .NETFramework registry key path. Same issue with Windows 4657 EventID logging, the registry path must be specified.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Disable Task Manager Through Registry Key</summary>
+
+Detects commands used to disable the Windows Task Manager by modifying the proper registry key in order to impair security tools. This technique is used by the Agent Tesla RAT, among others.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Disable Windows Defender Credential Guard</summary>
+
+Detects registry keys being changed to disable Windows Defender Credential Guard. The rule requires to log Registry Keys modifications or creations, which can be done using Sysmon Event IDs 12,13 and 14.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Disabled IE Security Features</summary>
+
+Detects from the command lines or the registry, changes that indicate unwanted modifications to registry keys that disable important Internet Explorer security features. This has been used by attackers during Operation Ke3chang.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Discovery Commands Correlation</summary>
+
+Detects some frequent discovery commands used by some ransomware operators.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Dism Disabling Windows Defender</summary>
+
+Detects windows defender disabled by dism.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Docker Escape Bind Mount</summary>
+
+Catch Docker escape via mount escape followed by chroot 
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Domain Group And Permission Enumeration</summary>
+
+Detects adversaries attempts to find domain-level groups and permission settings. Commands such as net group /domain of the Net utility can list domain-level groups The knowledge of domain-level permission groups can help adversaries determine which groups exist and which users belong to a particular group. Adversaries may use this information to determine which users have elevated permissions, such as domain administrators. Wizard Spider, FIN6, and other groups used net in their campaigns.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Domain Trust Created Or Removed</summary>
+
+A trust was created or removed to a domain. An attacker could perform that in order to do lateral movement easily between domains or shutdown the ability of two domains to communicate.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Domain Trust Discovery Through LDAP</summary>
+
+Detects attempts to gather information on domain trust relationships that may be used to identify lateral movement opportunities. "trustedDomain" which is detected here is a Microsoft Active Directory ObjectClass Type that represents a domain that is trusted by, or trusting, the local AD DOMAIN. Several tools are using LDAP queries in the end to get the information (DSQuery, sometimes ADFind as well, etc.)
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Dscl Authonly</summary>
+
+Detects the use of the command dscl with authonly used to verify the password of a user and for authentification. An attacker can abuse this command to gain credentials.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Dynamic DNS Contacted</summary>
+
+Detect communication with dynamic dns domain. This kind of domain is often used by attackers. This rule can trigger false positive in non-controlled environment because dynamic dns is not always malicious.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Dynamic Linker Hijacking From Environment Variable</summary>
+
+LD_PRELOAD and LD_LIBRARY_PATH are environment variables used by the Operating System at the runtime to load shared objects (library.ies) when executing a new process, attacker can overwrite this variable to attempts a privileges escalation.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>ETW Tampering</summary>
+
+Detects a command that clears or disables any ETW Trace log which could indicate a logging evasion
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Elevated Msiexec Via Repair Functionality</summary>
+
+Detects when msiexec.exe is used with the repair functionality. The process gains elevated privileges. Attackers can use this to exploit the CVE-2024-38014.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Elise Backdoor</summary>
+
+Detects Elise backdoor activity as used by Lotus Blossom
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Empire Monkey Activity</summary>
+
+Detects EmpireMonkey APT reported Activity
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Enable Root Account With Dsenableroot</summary>
+
+Detects when root is enabled. Attackers can use this as a mean of persistence since root is disabled by default.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Enabling Restricted Admin Mode</summary>
+
+Detects when the restricted admin mode is enabled.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Equation Group DLL_U Load</summary>
+
+Detects a specific tool and export used by EquationGroup
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Erase Shell History</summary>
+
+Malware and attacker try to reduce their fingerprints on compromised host by deleting shell history.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Exchange Mailbox Export</summary>
+
+Detection of a standard Exchange Mailbox export, which stores all mails from a user in a pst file, from command line or PowerShell script.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Exfiltration And Tunneling Tools Execution</summary>
+
+Execution of well known tools for data exfiltration and tunneling
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Exfiltration Domain</summary>
+
+Detects traffic toward a domain flagged as a possible exfiltration vector.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Exfiltration Domain In Command Line</summary>
+
+Detects commands containing a domain linked to http exfiltration.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Exfiltration Via Pscp</summary>
+
+Detects the use of pscp which is a file sharing services.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Explorer Process Executing HTA File</summary>
+
+Detects a suspicious execution of an HTA file by the explorer.exe process. This unusual activity was observed when running IcedID malspam.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Fail2ban Unban IP</summary>
+
+An IP was ubaned by Fail2ban. It could be use to allow malicous traffic.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>FromBase64String Command Line</summary>
+
+Detects suspicious FromBase64String expressions in command line arguments.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Generic-reverse-shell-oneliner</summary>
+
+To bypass some security equipement or for a sack of simplicity attackers can open raw reverse shell using shell commands
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Gpresult Usage</summary>
+
+Detects when an account uses gpresult to get information on gpo.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Grabbing Sensitive Hives Via Reg Utility</summary>
+
+Detects dump of SAM, System or Security hives using reg.exe utility. Adversaries may attempt to dump these Windows Registry to retrieve password hashes and access credentials.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>HTML Smuggling Suspicious Usage</summary>
+
+Based on several samples from different botnets, this rule aims at detecting HTML infection chain by looking for HTML created files followed by suspicious files being executed.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>HackTools Suspicious Names</summary>
+
+Quick-win rule to detect the default process names or file names of several HackTools.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>HackTools Suspicious Process Names In Command Line</summary>
+
+Detects the default process name of several HackTools and also check in command line. This rule is here for quickwins as it obviously has many blind spots.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Hiding Files With Attrib.exe</summary>
+
+Detects usage of attrib.exe to hide files from users.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>High Privileges Network Share Removal</summary>
+
+Detects high privileges shares being deleted with the net share command.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>ICacls Granting Access To All</summary>
+
+Detects suspicious icacls command granting access to all, used by the ransomware Ryuk to delete every access-based restrictions on files and directories. ICacls is a built-in Windows command to interact with the Discretionary Access Control Lists (DACLs) which can grand adversaries higher permissions on specific files and folders.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Inhibit System Recovery Deleting Backups</summary>
+
+Detects adversaries attempts to delete backups or inhibit system recovery. This rule relies on differents known techniques using Windows events logs from Sysmon (ID 1), and PowerShell (ID 4103, 4104).
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Interactive Terminal Spawned via Python</summary>
+
+Identifies when a terminal (tty) is spawned via Python. Attackers may upgrade a simple reverse shell to a fully interactive tty after obtaining initial access to a host.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Invoke-TheHash Commandlets</summary>
+
+Detects suspicious Invoke-TheHash PowerShell commandlet used for performing pass the hash WMI and SMB tasks.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>JS PowerShell Infection Chains</summary>
+
+Detect JS script execution who run a PowerShell download and exec command_line
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>KeePass Config XML In Command-Line</summary>
+
+Detects a command-line interaction with the KeePass Config XML file. It could be used to retrieve informations or to be abused for persistence.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Kernel Module Alteration</summary>
+
+Kernel module installation can be used to configure system settings to automatically execute a program during system boot or logon to maintain persistence or gain higher-level privileges on compromised systems. The prerequisites are to enable monitoring of the finit_module, init_module, delete_module syscalls using Auditbeat.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Lazarus Loaders</summary>
+
+Detects different loaders used by the Lazarus Group APT
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Leviathan Registry Key Activity</summary>
+
+Detects registry key used by Leviathan APT in Malaysian focused campaign.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Linux Bash Reverse Shell</summary>
+
+To bypass some security equipement or for a sack of simplicity attackers can open raw reverse shell using shell commands
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Linux Remove Immutable Attribute</summary>
+
+Adversaries may used chattr utility to alter file and folder attributes to control sudden operations like the deletion and modification of files.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Linux Shared Lib Injection Via Ldso Preload</summary>
+
+Detect ld.so.preload modification for shared lib injection, technique used by attackers to load arbitrary code into process
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Linux Suspicious Nohup Exec</summary>
+
+Detects suspicious usage of nohup which could be leveraged by an attacker to keep a process running or break out from restricted environments
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Linux Suspicious Search</summary>
+
+Adversaries may search for private key on compromised systems
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Listing Systemd Environment</summary>
+
+Detects a listing of systemd environment variables. This command could be used to do reconnaissance on a compromised host.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Logon Scripts (UserInitMprLogonScript)</summary>
+
+Detects creation or execution of UserInitMprLogonScript persistence method. The rule requires to log for process command lines and registry creations or update, which can be done using Sysmon Event IDs 1, 12, 13 and 14.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Malicious Browser Extensions</summary>
+
+Detects browser extensions being loaded with the --load-extension and -base-url options, which works on Chromium-based browsers. We are looking for potentially malicious browser extensions. These extensions can get access to informations.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Malspam Execution Registering Malicious DLL</summary>
+
+Detects the creation of a file in the C:\Datop folder, or DLL registering a file in the C:\Datop folder. Files located in the Datop folder are very characteristic of malspam execution related to Qakbot or SquirrelWaffle. Prerequisites are Logging for File Creation events, which can be done in the Sysmon configuration (events 11), for the first part of the pattern (TargetFilename).
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Malware Persistence Registry Key</summary>
+
+Detects registry key used by several malware, especially Formbook spyware in two ways, either the Sysmon registry events, or the commands line.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>MalwareBytes Uninstallation</summary>
+
+Detects command line being used by attackers to uninstall Malwarebytes.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>MavInject Process Injection</summary>
+
+Detects process injection using the signed Windows tool Mavinject32.exe (which is a LOLBAS)
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Meterpreter or Cobalt Strike Getsystem Service Installation</summary>
+
+Detects the use of getsystem Meterpreter/Cobalt Strike command by detecting some of the techniques being used (technique 1,2 and 5).
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Microsoft Defender Antivirus Disable Scheduled Tasks</summary>
+
+The rule detects attempts to deactivate/disable Windows Defender scheduled tasks via command line or PowerShell scripts.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft Defender Antivirus Disable SecurityHealth</summary>
+
+The rule detects attempts to deactivate/disable Windows Defender SecurityHealth through command line, PowerShell scripts, and registry. To fully use this rule Windows Registry logging is recommended.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft Defender Antivirus Disable Services</summary>
+
+The rule detects attempts to deactivate/disable Windows Defender through command line and registry.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft Defender Antivirus Disable Using Registry</summary>
+
+The rule detects attempts to deactivate/disable Microsoft Defender Antivirus using registry modification via command line or PowerShell scripts.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Microsoft Defender Antivirus Disabled Base64 Encoded</summary>
+
+Detects attempts to deactivate/disable Windows Defender through base64 encoded PowerShell command line or scripts.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft Defender Antivirus History Directory Deleted</summary>
+
+Windows Defender history directory has been deleted. This could be an attempt by an attacker to remove its traces.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Microsoft Defender Antivirus Restoration Abuse</summary>
+
+The rule detects attempts to abuse Windows Defender file restoration tool. The Windows Defender process is allowed to write files in its own protected directory. This functionality can be used by a threat actor to overwrite Windows Defender files in order to prevent it from running correctly or use Windows Defender to execute a malicious DLL.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft Defender Antivirus Set-MpPreference Base64 Encoded</summary>
+
+Detects changes of preferences for Windows Defender through command line or PowerShell scripts. Configure Windows Defender using base64-encoded commands is suspicious and could be related to malicious activities.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft Defender Antivirus Signatures Removed With MpCmdRun</summary>
+
+Detects attempts to remove Windows Defender Signatures using MpCmdRun legitimate Windows Defender executable. No signatures mean Windows Defender will be less effective (or completely useless depending on the option used).
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Microsoft Exchange PowerShell Snap-Ins To Export Exchange Mailbox Data</summary>
+
+Detects PowerShell SnapIn command line or PowerShell script, often used with Get-Mailbox to export Exchange mailbox data.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Microsoft IIS Module Installation</summary>
+
+Detects the installation of a new IIS module from the command line. It can used used to backdoor an IIS/OWA/Sharepoint server.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Microsoft Office Macro Security Registry Modifications</summary>
+
+Detects registry changes allowing an attacker to make Microsoft Office products runs Macros without warning. Events are collected either from ETW/Sysmon/EDR depending of the integration.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Mimikatz Basic Commands</summary>
+
+Detects Mimikatz most popular commands. 
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Msdt (Follina) File Browse Process Execution</summary>
+
+Detects various Follina vulnerability exploitation techniques. This is based on the Compatability Troubleshooter which is abused to do code execution.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Mshta JavaScript Execution</summary>
+
+Identifies suspicious mshta.exe commands that execute JavaScript supplied as a command line argument.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Mustang Panda Dropper</summary>
+
+Detects specific process parameters as used by Mustang Panda droppers
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>NTDS.dit File Interaction Through Command Line</summary>
+
+Detects interaction with the file NTDS.dit through command line. This is usually really suspicious and could indicate an attacker trying copy the file to then look for users password hashes.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Net.exe User Account Creation</summary>
+
+Identifies creation of local users via the net.exe command
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>NetSh Used To Disable Windows Firewall</summary>
+
+Detects NetSh commands used to disable the Windows Firewall
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Netsh Allow Command</summary>
+
+Netsh command line to allow a program to pass through firewall.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Netsh Allowed Python Program</summary>
+
+Detects netsh command that performs modification on Firewall rules to allow the program python.exe. This activity is most likely related to the deployment of a Python server or an application that needs to communicate over a network. Threat actors could use it for data extraction, hosting a webshell or else.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Netsh Port Forwarding</summary>
+
+Detects netsh commands that enable a port forwarding between to hosts. This can be used by attackers to tunnel RDP or SMB shares for example.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Netsh Port Opening</summary>
+
+Detects netsh commands that opens a specific port. Can be used by malware or attackers for lateralisation/exfiltration (e.g. SMB/RDP opening).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Netsh RDP Port Forwarding</summary>
+
+Detects netsh commands that configure a port forwarding of port 3389 used for RDP. This is commonly used by attackers during lateralization on windows environments.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Netsh RDP Port Opening</summary>
+
+Detects netsh commands that opens the port 3389 used for RDP, used in Sarwent Malware.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Network Connection Via Certutil</summary>
+
+Identifies certutil.exe making a network connection. Adversaries could abuse certutil.exe to download a certificate, or malware, from a remote URL.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Network Scanning and Discovery</summary>
+
+Tools and command lines used for network discovery from current system
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Network Share Discovery</summary>
+
+Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement. Networks often contain shared network drives and folders that enable users to access file directories on various systems across a network. File sharing over a Windows network occurs over the SMB protocol. This technique is frequently leveraged by threat actors such as APT32, APT41, Wizard Spider. But also, through the use of some malware such as Cobalt Strike, Empire, PlugX and Ramsay.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Network Sniffing</summary>
+
+List of common tools used for network packages sniffing
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Network Sniffing Windows</summary>
+
+Network sniffing refers to using the network interface on a system to monitor or capture information sent over a wired or wireless connection. An adversary may place a network interface into promiscuous mode to passively access data in transit over the network, or use span ports to capture a larger amount of data.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>New DLL Added To AppCertDlls Registry Key</summary>
+
+Dynamic-link libraries (DLLs) that are specified in the AppCertDLLs value in the Registry key can be abused to obtain persistence and privilege escalation by causing a malicious DLL to be loaded and run in the context of separate processes on the computer. Logging for Registry events is needed in the Sysmon configuration (events 12 and 13).
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>New Service Creation</summary>
+
+Detects creation of a new service from command line
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Ngrok Process Execution</summary>
+
+Detects possible Ngrok execution, which can be used by attacker for RDP tunneling.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>NjRat Registry Changes</summary>
+
+Detects changes for the RUN registry key which happen when a victim is infected by NjRAT. Please note that even if NjRat is well-known for the behavior the rule catches, the rule is a bit larger and could catch other malwares.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Njrat Registry Values</summary>
+
+Detects specifis registry values that are related to njRat usage.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>NlTest Usage</summary>
+
+Detects attempts to gather information on domain trust relationships that may be used to identify lateral movement opportunities. These command lines were observed in numerous attacks, but also sometimes from legitimate administrators for debugging purposes. The rule does not cover very basics commands but rather the ones that are interesting for attackers to gather information on a domain.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Non-Legitimate Executable Using AcceptEula Parameter</summary>
+
+Detects accepteula in command line with non-legitimate executable name. Some attackers are masquerading SysInternals tools with decoy names to prevent detection.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Ntfsinfo Usage</summary>
+
+Detects when the command ntfsinfo is used. An attacker can access to information on the volume from NTFS and have a directory dump of NTFS files.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Office Application Startup Office Test</summary>
+
+Detects the addition of office test registry that allows a user to specify an arbitrary DLL that will be executed everytime an Office application is started. An adversaries may abuse the Microsoft Office "Office Test" Registry key to obtain persistence on a compromised system.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Openfiles Usage</summary>
+
+Detects when the command openfiles, to get information on files opened remotely, is used.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Opening Of a Password File</summary>
+
+Command line detection of common office software opening some password related file. It could be a security breach if an unauthorized user access it.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Outlook Registry Access</summary>
+
+Detection of accesses to Microsoft Outlook registry hive, which might contain sensitive information.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Pandemic Windows Implant</summary>
+
+Detects Pandemic Windows Implant through registry keys or specific command lines. Prerequisites: Logging for Registry events is needed, which can be done in the Sysmon configuration (events 12 and 13).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Password Change On Directory Service Restore Mode (DSRM) Account</summary>
+
+The Directory Service Restore Mode (DSRM) account is a local administrator account on Domain Controllers. Attackers may change the password to gain persistence.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>PasswordDump SecurityXploded Tool</summary>
+
+Detects the execution of the PasswordDump SecurityXploded Tool
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Permission Discovery Via Wmic</summary>
+
+Detects discovery of permission on local groups via the tool wmic.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Phorpiex DriveMgr Command</summary>
+
+Detects specific command used by the Phorpiex botnet to execute a copy of the loader during its self-spreading stage. As described by Microsoft, this behavior is unique and easily identifiable due to the use of folders named with underscores "__" and the PE name "DriveMgr.exe".
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Possible Replay Attack</summary>
+
+This event can be a sign of Kerberos replay attack or, among other things, network device configuration or routing problems.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>PowerCat Function Loading</summary>
+
+Detect a basic execution of PowerCat. PowerCat is a PowerShell function allowing to do basic connections, file transfer, shells, relays, generate payloads.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>PowerShell AMSI Deactivation Bypass Using .NET Reflection</summary>
+
+Detects Request to amsiInitFailed that can be used to disable AMSI (Antimalware Scan Interface) Scanning. More information about Antimalware Scan Interface https://docs.microsoft.com/en-us/windows/win32/amsi/antimalware-scan-interface-portal.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>PowerShell Commands Invocation</summary>
+
+Detects the execution to invoke a powershell command. This was used in an intrusion using Gootloader to access Mimikatz.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>PowerShell Data Compressed</summary>
+
+Detects data compression through a PowerShell command (could be used by an adversary for exfiltration).
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>PowerShell Downgrade Attack</summary>
+
+Detects PowerShell downgrade attack by comparing the host versions with the actually used engine version 2.0
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>PowerShell Download From URL</summary>
+
+Detects a Powershell process that contains download commands in its command line string.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>PowerShell EncodedCommand</summary>
+
+Detects popular file extensions in commands obfuscated in base64 run through the EncodedCommand option.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>PowerShell Execution Via Rundll32</summary>
+
+Detects PowerShell Strings applied to rundll as seen in PowerShdll.dll Rule modified
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>PowerShell Invoke Expression With Registry</summary>
+
+Detects keywords from well-known PowerShell techniques to get registry key values
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>PowerShell Malicious Nishang PowerShell Commandlets</summary>
+
+Detects Commandlet names and arguments from the Nishang exploitation framework.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>PowerView commandlets 1</summary>
+
+Detects PowerView commandlets which perform network and Windows domain enumeration and exploitation. It provides replaces for almost all Windows net commands, letting you query users, machines, domain controllers, user descriptions, share, sessions, and more.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>PowerView commandlets 2</summary>
+
+Detects PowerView commandlets which perform network and Windows domain enumeration and exploitation. It provides replaces for almost all Windows net commands, letting you query users, machines, domain controllers, user descriptions, share, sessions, and more.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Powershell AMSI Bypass</summary>
+
+This rule aims to detect attempts to bypass AMSI in powershell using specific techniques.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Powershell UploadString Function</summary>
+
+Powershell's `uploadXXX` functions are a category of methods which can be used to exfiltrate data through native means on a Windows host.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Powershell Web Request</summary>
+
+Detects the use of various web request methods executed remotely via Windows PowerShell.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Powershell Web Request And Windows Script</summary>
+
+Detects the use of PowerShell web request method combined with Windows Script utilities. This has been observed being used by some malware loaders.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Privilege Escalation Awesome Scripts (PEAS)</summary>
+
+Detect PEAS privileges escalation scripts and binaries
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Process Memory Dump Using Comsvcs</summary>
+
+Detects the use of comsvcs in command line to dump a specific process memory. This technique is used by attackers for privilege escalation and pivot.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Process Memory Dump Using Createdump</summary>
+
+Detects the use of createdump.exe in command line to dump the memory of a process. This technique is used by attackers for privilege escalation and pivot.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Process Memory Dump Using Rdrleakdiag</summary>
+
+Detects the use of rdrleakdiag.exe in command line to dump the memory of a process. This technique is used by attackers for privilege escalation and pivot.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Process Trace Alteration</summary>
+
+PTrace syscall provides a means by which one process ("tracer") may observe and control the execution of another process ("tracee") and examine and change the tracee's memory and registers. Attacker might want to abuse ptrace functionnality to analyse memory process. It requires to be admin or set ptrace_scope to 0 to allow all user to trace any process.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>PsExec Process</summary>
+
+Detects PsExec execution, command line which contains pstools or installation of the PsExec service. PsExec is a SysInternals which can be used to execute a program on another computer. The tool is as much used by attackers as by administrators. 
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Putty Sessions Listing</summary>
+
+Detects attempts to list Putty sessions through registry. To fully work, this rule requires to log registry accesses, which can be done with the Windows Event ID 4656 or 4663 but for that specific configuration is needed.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Python Exfiltration Tools</summary>
+
+Python has some built-in modules or library that could be installed and later be used as exflitration tool by an attacker
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Python HTTP Server</summary>
+
+Detects command used to start a Simple HTTP server in Python. Threat actors could use it for data extraction, hosting a webshell or else.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Python Offensive Tools and Packages</summary>
+
+Track installation and usage of offensive python packages and project that are used for lateral movement.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>QakBot Process Creation</summary>
+
+Detects QakBot like process executions
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Qakbot Persistence Using Schtasks</summary>
+
+Detects possible Qakbot persistence using schtasks.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>RDP Session Discovery</summary>
+
+Detects use of RDP session discovery via qwinsta or quser. Used by some threat actors to know if someone is working via RDP on a server.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>RTLO Character</summary>
+
+Detects RTLO (Right-To-Left character) in file and process names.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Raccine Uninstall</summary>
+
+Detects commands that indicate a Raccine removal from an end system. Raccine is a free ransomware protection tool.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Rclone Process</summary>
+
+Detects Rclone executable or Rclone execution by using the process name, the execution through a command obfuscated or not.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Reconnaissance Commands Activities</summary>
+
+Based on Cynet, Microsoft and Kaspersky analysis of Qakbot, this rule tries to detect some discovery TTPs.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>RedMimicry Winnti Playbook Registry Manipulation</summary>
+
+Detects actions caused by the RedMimicry Winnti playbook. Logging for Registry events is needed in the Sysmon configuration (events 12 and 13).
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Remote Access Tool Domain</summary>
+
+Detects traffic toward a domain flagged as a Remote Administration Tool (RAT).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Remote Monitoring and Management Software - AnyDesk</summary>
+
+Detect artifacts related to the installation or execution of the Remote Monitoring and Management tool AnyDesk.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Remote Monitoring and Management Software - Atera</summary>
+
+Detect artifacts related to the installation or execution of the Remote Monitoring and Management tool Atera.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Remote System Discovery Via Telnet</summary>
+
+Detects use of the protocol telnet to access information.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Rubeus Tool Command-line</summary>
+
+Detects command line parameters used by Rubeus, a toolset to interact with Kerberos and abuse it.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>SEKOIA.IO Intelligence Feed</summary>
+
+Detect threats based on indicators of compromise (IOCs) collected by SEKOIA's Threat and Detection Research team.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>SOCKS Tunneling Tool</summary>
+
+Detects the usage of a SOCKS tunneling tool, often used by threat actors. These tools often use the socks5 commandline argument, however socks4 can sometimes be used as well. Unfortunately, socks alone (without any number) triggered too many false positives. 
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>SSH Reverse Socks</summary>
+
+Detects the usage of the -R option combined with StrictHostKeyChecking, which is an indication of using SSH for reverse socks.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Schtasks Persistence With High Privileges</summary>
+
+Detection of scheduled task with high privileges used by attacker for persistence.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Sekoia.io EICAR Detection</summary>
+
+Detects observables in Sekoia.io CTI tagged as EICAR, which are fake samples meant to test detection.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Shadow Copies</summary>
+
+Detects command line used to create and list shadow copies. An adversary may attempt to get information on shadow volumes to perform deletion or extract password hashes from the ntds.dit file. This rule requires command line logging or Windows PowerShell events (4104).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Shell PID Injection</summary>
+
+Detects when shells PID are listed and injected in another process. It can be performed to reuse sudo token related to shell in order to elevate privilege and maintain persistence.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Sigma Intelligence Windows DRILLAPP Malware</summary>
+
+Sigma RULE to detect DrillAPP or other malicious launch of edge to disable security measures and abuse permissions.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Socat Relaying Socket</summary>
+
+Socat is a linux tool used to relay local socket or internal network connection, this technics is often used by attacker to bypass security equipment such as firewall
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Socat Reverse Shell Detection</summary>
+
+Socat is a linux tool used to relay or open reverse shell that is often used by attacker to bypass security equipment.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Spyware Persistence Using Schtasks</summary>
+
+Detects possible Agent Tesla or Formbook persistence using schtasks. The name of the scheduled task used by these malware is very specific (Updates/randomstring).
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Startup Item Created</summary>
+
+Detects when a item is added to the startup directory. An attacker can use this establish persistence.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Stop Backup Services</summary>
+
+Detects adversaries attempts to stop backups services or disable Windows previous files versions feature. This could be related to ransomware operators or legit administrators. This rule relies Windows command line logging and registry logging, and PowerShell (ID 4103, 4104).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Suncrypt Parameters</summary>
+
+Detects SunCrypt ransomware's parameters, most of which are unique.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Suspicious Cmd File Copy Command To Network Share</summary>
+
+Copy suspicious files through Windows cmd prompt to network share
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious Cmd.exe Command Line</summary>
+
+Detection on suspicious cmd.exe command line seen being used by some attackers (e.g. Lazarus with Word macros). This requires Windows process command line logging.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Suspicious CodePage Switch with CHCP</summary>
+
+Detects a code page switch in command line
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious CommandLine Lsassy Pattern</summary>
+
+Detects the characteristic lsassy loop used to identify lsass PIDs
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious Control Process</summary>
+
+Detects suspicious execution of control.exe process when used to execute a DLL file.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious DLL Loading By Ordinal</summary>
+
+Detects suspicious DLL Loading by ordinal number in a non legitimate or rare folders. For example, Sofacy (APT28) used this technique to load their Trojan in a campaign of 2018.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious Desktopimgdownldr Execution</summary>
+
+Detects a suspicious Desktopimgdownldr execution. Desktopimgdownldr.exe is a Windows binary used to configure lockscreen/desktop image and can be abused to download malicious file.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious Double Extension</summary>
+
+Detects suspicious use of an .exe extension after a non-executable file extension like .pdf.exe, a set of spaces or underlines to cloak the executable file in spearphishing campaigns
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious Finger Usage</summary>
+
+Detects suspicious aged finger.exe tool execution often used in malware attacks nowadays. An attacker can use finger to silently retrieve a command, a script or a payload from a remote server. For example, the tool Darkfinger-C2 uses this technique to download files from the C2 channel.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious Headless Web Browser Execution To Download File</summary>
+
+Detects a suspicious command used to execute a Chromium-based web browser (Chrome or Edge) using the headless mode, meaning that the browser window wouldn't be visible, and the dump mode to download a file. This technique can be used to fingerprint the compromised host, in particular by the Ducktail infostealer.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Suspicious Microsoft Defender Antivirus Exclusion Command</summary>
+
+Detects PowerShell commands aiming to exclude path, process, IP address, or extension from scheduled and real-time scanning. These commands can be used by attackers or malware to avoid being detected by Windows Defender. Depending on the environment and the installed software, this detection rule could raise false positives. We recommend customizing this rule by filtering legitimate processes that use Windows Defender exclusion command in your environment.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Suspicious Mshta Execution</summary>
+
+Detects suspicious mshta.exe execution patterns, either involving file polyglotism, remote file (http, ftp or ldap) or suspicious location. This technique is often used by threat actors.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious Netsh DLL Persistence</summary>
+
+Detects persitence via netsh helper. Netsh interacts with other operating system components using dynamic-link library (DLL) files. Adversaries may establish persistence by executing malicious content triggered by Netsh Helper DLLs.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Suspicious Network Args In Command Line</summary>
+
+Detection on some commonly observed suspicious processes command lines using HTTP schema with port 443.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious PowerShell Invocations - Generic</summary>
+
+Detects suspicious PowerShell invocation command parameters through command line logging or ScriptBlock Logging.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious PowerShell Invocations - Specific</summary>
+
+Detects suspicious PowerShell invocation command parameters.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious PowerShell Keywords</summary>
+
+Detects keywords that could indicate the use of some PowerShell exploitation framework.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious PrinterPorts Creation (CVE-2020-1048)</summary>
+
+Detects new commands that add new printer port which point to suspicious file
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious Regasm Regsvcs Usage</summary>
+
+catch abuse of regsvcs and regasm lolbin by attacker
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious Regsvr32 Execution</summary>
+
+Detects suspicious regsvr32.exe executions, either regsvr32 registering a DLL in an unusual repository (temp/, appdata/ or public/), or regsvr32 executed by an unusual parent process, or regsvr32 executing an unusual process, or regsvr32 registering a media file and not a DLL (as seen in IcedID campaigns), or regsvr32 registering a ocx file in appdata/.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious Rundll32.exe Executions</summary>
+
+The process rundll32.exe executes a newly dropped DLL with update /i in the command line. This specific technic was observed at least being used by the IcedID loading mechanism dubbed Gziploader. Some other detections are related to LOLBAS (Living Off The Land Binaries, Scripts and Libraries) usages (like the COM registering).
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious Taskkill Command</summary>
+
+Detects rare taskkill command being used. It could be related to Baby Shark malware.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious VBS Execution Parameter</summary>
+
+Detects suspicious VBS file execution with a specific parameter by cscript. It was observed in the Operation CloudHopper.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Suspicious Windows Installer Execution</summary>
+
+Detects suspicious execution of the Windows Installer service (msiexec.exe) which could be used to install a malicious MSI package hosted on a remote server.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Suspicious Windows Script Execution</summary>
+
+Detects wscript.exe or cscript.exe executing a script in user directories (C:\ProgramData or C:\Users) with a .txt extension, which is very suspicious. It could strongly correspond to a malware dropper, as seen during SquirrelWaffle maldoc campaign.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Suspicious XOR Encoded PowerShell Command Line</summary>
+
+Detects suspicious powershell process which includes bxor command, alternative obfuscation  method to b64 encoded commands.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Suspicious certutil command</summary>
+
+Detects suspicious certutil command which can be used by threat actors to download and/or decode payload. 
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Sysprep On AppData Folder</summary>
+
+Detects suspicious Sysprep process start with AppData folder as target (as used by Trojan Syndicasec in Thrip report by Symantec). Sysprep is a Windows tool used to change Windows images from a generalized state to a specialized state, and then back to a generalized state. It can be used to remove all system-specific information and reset the computer.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>System Info Discovery</summary>
+
+System info discovery, attempt to detects basic command use to fingerprint a host.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>System Network Connections Discovery</summary>
+
+Detects system network connections discovery via powershell and cmd.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>TOR Usage Generic Rule</summary>
+
+Detects TOR usage globally, whether the IP is a destination or source. TOR is short for The Onion Router, and it gets its name from how it works. TOR intercepts the network traffic from one or more apps on user’s computer, usually the user web browser, and shuffles it through a number of randomly-chosen computers before passing it on to its destination. This disguises user location, and makes it harder for servers to pick him/her out on repeat visits, or to tie together separate visits to different sites, this making tracking and surveillance more difficult. Before a network packet starts its journey, user’s computer chooses a random list of relays and repeatedly encrypts the data in multiple layers, like an onion. Each relay knows only enough to strip off the outermost layer of encryption, before passing what’s left on to the next relay in the list.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Tactical RMM Installation</summary>
+
+Detection of common Tactical RMM installation arguments that could be abused by some attackers.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Tmutil Delete Backups</summary>
+
+Detects when the utility tmutil is used to delete backups. The Time Machine utility is used to restore data from backups, add or remove exclusions, and compare backups.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Tmutil Disabled</summary>
+
+Detects when the utility tmutil is disabled. The Time Machine utility is used to restore data from backups, add or remove exclusions, and compare backups.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Tmutil Exclude File From Backups</summary>
+
+Detects when the utility tmutil is used to exclude paths from backups.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>UAC Bypass Via Sdclt</summary>
+
+Detects changes to HKCU\Software\Classes\exefile\shell\runas\command\isolatedCommand by an attacker in order to bypass User Account Control (UAC)
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Usage Of Procdump With Common Arguments</summary>
+
+Detects the usage of Procdump sysinternals tool with some common arguments and followed by common patterns.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Usage Of Sysinternals Tools</summary>
+
+Detects the usage of Sysinternals Tools due to accepteula key being added to Registry. The rule detects it either from the command line usage or from the regsitry events. For the later prerequisite is logging for registry events in the Sysmon configuration (events 12 and 13).
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>User Account Created</summary>
+
+Detects user creation on windows servers, which shouldn't happen in an Active Directory environment. Apply this on your windows server logs and not on your DC logs. One default account `defaultuser0` is excluded as only used during Windows set-up. This detection use Security Event ID 4720. 
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>User Account Deleted</summary>
+
+Detects local user deletion
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>User Added To Admin Group Via Cmd</summary>
+
+Detects the use of different commands to add a user to an admin group.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Venom Multi-hop Proxy agent detection</summary>
+
+Detects Venom Multi-hop Proxy agent.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>WAF Block Rule</summary>
+
+Detects when one of WAF rule blocked an HTTP request. This rule often needs fine tuning according to the environment.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>WAF Correlation Block actions</summary>
+
+Detection of multiple block actions (more than 30) triggered by the same source by WAF detection rules
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>WMI Fingerprint Commands</summary>
+
+Detects attacker fingerprint activities based on the correlation of specific WMIC commands. This has been observed with Aurora malware.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>WMI Install Of Binary</summary>
+
+Detection of WMI used to install a binary on the host. It is often used by attackers as a signed binary to infect an host.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>WMIC Command To Determine The Antivirus</summary>
+
+Detects WMIC command to determine the antivirus on a system, characteristic of the ZLoader malware (and possibly others)
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>WMIC Uninstall Product</summary>
+
+Detects products being uninstalled using WMIC command.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>WMImplant Hack Tool</summary>
+
+WMImplant is a powershell framework used by attacker for reconnaissance and exfiltration, this rule attempts to detect WMimplant arguments and invokes commands. 
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Wdigest Enable UseLogonCredential</summary>
+
+Detects modification of the Windows Registry value of HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest\UseLogonCredential. This technique is used to extract passwords in clear-text using WDigest. The rule requires to log for Registry Events, which can be done using Sysmon Event IDs 12, 13 and 14.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>WerFaultSecure Abuse</summary>
+
+Detect usage of the software vulnerability of WerFaultSecure to suspend the processes of EDRs, and bypass detection. It has been implemented in the tool EDR-Freeze.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>WiFi Credentials Harvesting Using Netsh</summary>
+
+Detects the harvesting of WiFi credentials using netsh.exe.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Windows Defender Logging Modification Via Registry</summary>
+
+Detects when the logging for defender is disabled in the registry.
+
+- **Effort:** elementary
+
+</details>
+
+<details>
+<summary>Windows Firewall Changes</summary>
+
+Detects changes on Windows Firewall configuration
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Windows Registry Persistence COM Key Linking</summary>
+
+Detects COM object hijacking via TreatAs subkey. Logging for Registry events is needed in the Sysmon configuration with this kind of rule `<TargetObject name="testr12" condition="end with">\TreatAs\(Default)</TargetObject>`.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Windows Sandbox Start</summary>
+
+Detection of Windows Sandbox started from the command line with a config file or interactively using a WSB file.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Wmic Process Call Creation</summary>
+
+The WMI command-line (WMIC) utility provides a command-line interface for Windows Management Instrumentation (WMI). WMIC is compatible with existing shells and utility commands. Although WMI is supposed to be an administration tool, it is wildy abused by threat actors. One of the reasons is WMI is quite stealthy. This rule detects the wmic command line launching a process on a remote or local host.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Wmic Service Call</summary>
+
+Detects either remote or local code execution using wmic tool.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>Wmic Suspicious Commands</summary>
+
+Detects suspicious commands used by the process wmic to get informations on the system.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>XCopy Suspicious Usage</summary>
+
+Detects the usage of xcopy with suspicious command line options (used by Judgment Panda APT in the past). The rule is based on command line only in case xcopy is renamed.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>XSL Script Processing And SquiblyTwo Attack</summary>
+
+Detection of an attack where adversaries may bypass application control and obscure execution of code by embedding scripts inside XSL files. Another variation of this technique, dubbed "Squiblytwo", involves to invoke JScript or VBScript within an XSL file.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
+<summary>ZIP LNK Infection Chain</summary>
+
+Detection of an ZIP download followed by a child-process of explorer, followed by multiple Windows processes.This is widely used as an infection chain mechanism.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>xWizard Execution</summary>
+
+Detects the execution of Xwizard tool with specific arguments which utilized to run custom class properties.
+
+- **Effort:** master
+
+</details>

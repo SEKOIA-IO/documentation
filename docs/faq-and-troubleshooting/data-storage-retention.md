@@ -70,7 +70,7 @@ Sekoia.io cannot retrieve data that exceeds your defined storage thresholds. If 
 {% hint style="info" %}
 **Events attached to an alert or a case**
 
-Events that raised an alert, and events added to a case, are the exception. They are preserved permanently as [eternal events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/eternal_events), whatever your retention subscription, and stay available for investigation after your retention window has elapsed.
+Events that raised an alert, and events added to a case, are the exception. They are preserved permanently as [eternal events](https://docs.sekoia.com/defend/investigate/eternal-events), whatever your retention subscription, and stay available for investigation after your retention window has elapsed.
 {% endhint %}
 
 Retention periods are strictly governed by your contractual agreement.
@@ -97,5 +97,5 @@ To learn more about ExaLog capabilities, see [ExaLog storage engine](exalog-stor
 * [ExaLog storage engine](exalog-storage-engine.md): Learn about ExaLog's capabilities and how it differs from Hot/Cold storage.
 * [Migrate your workspace to ExaLog](migrate-workspace-to-exalog.md): Step-by-step guide to checking your current storage model and requesting a migration to ExaLog.
 * [Restore data from cold storage](restore-data-cold-storage.md): How to rehydrate archived events from cold storage.
-* [Events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events): How to search and filter events in the Sekoia.io investigation interface.
-* [Understand massive event export](https://docs.sekoia.com/sekoia-solutions/defend/investigate/event_export): How to export large volumes of events to an external S3-compatible storage.
+* [Events page](https://docs.sekoia.com/defend/investigate/events): How to search and filter events in the Sekoia.io investigation interface.
+* [Understand massive event export](https://docs.sekoia.com/defend/investigate/massive-event-export/event-export): How to export large volumes of events to an external S3-compatible storage.

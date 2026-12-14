@@ -65,16 +65,16 @@ The Elevate agent is disabled by default. Enabling it starts automatic analysis 
 Enabling auto-analyze triggers analysis of all new incoming alerts across all communities. Each analysis consumes one run from your monthly run pack. Review your run pack before activating.
 {% endhint %}
 
-For step-by-step activation, see [Activate Elevate on a workspace](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_activate).
+For step-by-step activation, see [Activate Elevate on a workspace](https://docs.sekoia.com/elevate/elevate-kick-start-guide/elevate-activate).
 
 ## Go further
 
 Once Elevate is active, explore these guides to tune and get the most out of it:
 
-* [Elevate overview](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Full concept guide covering the investigation method, runbooks, verdicts, and key concepts.
-* [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigate_alert): How to read a verdict, findings, and reasoning questions.
-* [Add custom instructions](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_custom_instructions): Teach the agent about your environment to improve verdict accuracy.
-* [Manage your Elevate runs](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_quota): Monitor consumption and optimize your monthly run pack.
+* [Elevate overview](https://docs.sekoia.com/elevate/overview): Full concept guide covering the investigation method, runbooks, verdicts, and key concepts.
+* [Investigate an alert with Elevate](https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-investigate-alert): How to read a verdict, findings, and reasoning questions.
+* [Add custom instructions](https://docs.sekoia.com/elevate/tune-elevate-agents/elevate-custom-instructions): Teach the agent about your environment to improve verdict accuracy.
+* [Manage your Elevate runs](https://docs.sekoia.com/elevate/manage-elevate/elevate-quota): Monitor consumption and optimize your monthly run pack.
 
 ## Related links
 

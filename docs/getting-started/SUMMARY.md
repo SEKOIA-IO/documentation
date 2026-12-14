@@ -20,6 +20,7 @@
 * [Understand your subscription](subscription/understand-your-subscription.md)
 * [Monitor your usage](subscription/monitor-your-usage.md)
 * [Log volume and fair use](subscription/log-volume-and-fair-use.md)
+* [Product limits](product-limits.md)
 
 ## Set up your workspace (Admin) <a href="#admin" id="admin"></a>
 

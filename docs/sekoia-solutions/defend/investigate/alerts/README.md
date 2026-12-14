@@ -75,7 +75,7 @@ As long as a similar alert exists with a status in the **Open** or **In Progress
 If all similar alerts carry a status in the **Closed** stage, a new alert is created. Those closed similar alerts are then listed in the **Similar alerts** tab of the new alert.
 
 {% hint style="info" %}
-Sekoia adds at most 10 events to the same alert every 60 seconds. During a burst, the **Occurrence** count can be lower than the number of events that matched the rule. See [Why does an alert contain fewer events than the rule matched?](https://docs.sekoia.com/faq-and-troubleshooting/Alerts_qa#why-does-an-alert-contain-fewer-events-than-the-rule-matched).
+Sekoia adds at most 10 events to the same alert every 60 seconds. During a burst, the **Occurrence** count can be lower than the number of events that matched the rule. See [Why does an alert contain fewer events than the rule matched?](https://docs.sekoia.com/faq/alerts-qa#why-does-an-alert-contain-fewer-events-than-the-rule-matched).
 {% endhint %}
 
 ## Alert types and categories

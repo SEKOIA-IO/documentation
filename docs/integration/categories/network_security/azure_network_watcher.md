@@ -1,6 +1,8 @@
+---
 uuid: 340e3bc7-2b76-48e4-9833-e971451b2979
 name: Azure Network Watcher (NSG flow logs)
 type: intake
+---
 
 ## Overview
 Azure Network Watcher provides tools to monitor, diagnose, view metrics, and enable or disable logs for resources in an Azure virtual network. It also allows to log information about IP traffic flowing through a network security group: NSG flow logs.
@@ -44,13 +46,13 @@ A possible solution consists of sharing:
 We will be able to retrieve each **_PT1h.json_** blob which contains the flow logs.
 {% endhint %}
 
-{!_shared_content/operations_center/integrations/generated/340e3bc7-2b76-48e4-9833-e971451b2979_sample.md!}
+{% include "../../.gitbook/includes/intakes/340e3bc7-2b76-48e4-9833-e971451b2979_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_340e3bc7-2b76-48e4-9833-e971451b2979_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_340e3bc7-2b76-48e4-9833-e971451b2979.md" %}
 
-{!_shared_content/operations_center/integrations/generated/340e3bc7-2b76-48e4-9833-e971451b2979.md!}
+{% include "../../.gitbook/includes/intakes/340e3bc7-2b76-48e4-9833-e971451b2979.md" %}
 
 ## Related articles
 - [Azure Network Watcher overview](https://docs.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview)

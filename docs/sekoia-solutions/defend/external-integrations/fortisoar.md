@@ -24,7 +24,7 @@ To install the FortiSOAR integration, you first have to create an API Key in Sek
 
 
 {% hint style="success" %}
-You can find more details on how to create an API Key in this [section.](https://docs.sekoia.com/getting-started/manage_api_keys)
+You can find more details on how to create an API Key in this [section.](https://docs.sekoia.com/getting-started/admin/manage-api-keys)
 {% endhint %}
 
 On the FortiSOAR server, make sure you have the outbound connectivity to app.sekoia.io on the port 443 (HTTPS).

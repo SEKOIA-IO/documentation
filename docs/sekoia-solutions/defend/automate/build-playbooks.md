@@ -95,7 +95,7 @@ A playbook combines the following building blocks:
 
 For more information about the module menu, see [Navigate playbooks](navigate-playbooks.md#module-menu).
 
-You can also refer to the [playbook templates](https://github.com/SEKOIA-IO/Community/tree/main/playbooks/templates) and [playbook use cases](https://docs.sekoia.com/usecases/synchronize_alerts) for examples.
+You can also refer to the [playbook templates](https://github.com/SEKOIA-IO/Community/tree/main/playbooks/templates) and [playbook use cases](https://docs.sekoia.com/use-cases/connect-automate/synchronize-alerts) for examples.
 
 ## Create a meta-playbook
 

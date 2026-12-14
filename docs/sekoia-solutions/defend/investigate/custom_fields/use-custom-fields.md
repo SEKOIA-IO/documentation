@@ -9,7 +9,7 @@ Custom field definitions must exist in your workspace before you can use them. I
 {% hint style="success" %}
 **Definition creation**
 
-[Read more about custom field definition creation in our dedicated article.](https://docs.sekoia.com/xdr/features/investigate/manage_custom_field_definitions/)
+[Read more about custom field definition creation in our dedicated article.](https://docs.sekoia.com/defend/investigate/custom_fields/manage-custom-field-definitions)
 {% endhint %}
 
 ## Add a custom field

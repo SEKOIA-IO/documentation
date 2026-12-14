@@ -434,3 +434,107 @@ def test_gitbook_includes_is_idempotent(shared, docs, capsys):
 def test_inline_and_gitbook_includes_are_exclusive(docs):
     with pytest.raises(SystemExit):
         run(docs, "--inline-includes", "--gitbook-includes")
+
+
+def test_metadata_lines_become_front_matter():
+    text = "uuid: 1234\nname: Akamai WAF\ntype: intake\n\n## Overview\n"
+    assert cm.wrap_metadata(text) == "---\nuuid: 1234\nname: Akamai WAF\ntype: intake\n---\n\n## Overview\n"
+
+
+def test_metadata_value_that_is_not_valid_yaml_is_quoted():
+    text = 'uuid: 1234\nname: Akamai: "WAF"\n\nText'
+    out = cm.wrap_metadata(text)
+    assert out == '---\nuuid: 1234\nname: "Akamai: \\"WAF\\""\n---\n\nText'
+    assert cm.yaml.safe_load(out.split("---")[1]) == {"uuid": 1234, "name": 'Akamai: "WAF"'}
+
+
+def test_front_matter_is_left_as_is():
+    text = "---\nuuid: 1234\n---\n\n## Overview\n"
+    assert cm.wrap_metadata(text) == text
+    assert cm.wrap_metadata(cm.wrap_metadata("uuid: 1\n\nText")) == "---\nuuid: 1\n---\n\nText"
+
+
+def test_page_without_metadata_is_left_as_is():
+    for text in ("# Title\n\nuuid: 1234\n", "Some text\n", "", "[Link](x.md): text\n"):
+        assert cm.wrap_metadata(text) == text
+
+
+def test_invalid_metadata_is_reported_and_left_as_is(capsys):
+    text = "uuid: 1234\nnot a key\n\nText"
+    assert cm.wrap_metadata(text) == text
+    assert "not valid YAML" in capsys.readouterr().err
+
+
+def test_metadata_is_wrapped_by_convert(docs):
+    page = docs / "integration" / "categories" / "page.md"
+    out = cm.convert("uuid: 1234\nname: Page\n\n!!! note\n    Body\n", page, docs, docs.parent, False)
+    assert out.startswith("---\nuuid: 1234\nname: Page\n---\n\n{% hint style=\"info\" %}")
+
+
+@pytest.fixture
+def generated(docs):
+    root = docs.parent / "_shared_content" / "operations_center"
+    (root / "integrations" / "generated").mkdir(parents=True)
+    (root / "integrations" / "generated_assets_documentation").mkdir()
+    (root / "detection" / "generated").mkdir(parents=True)
+    (root / "integrations" / "generated" / "u-1.md").write_text(
+        "### Events { data-search-exclude }\n\n=== \"a.json\"\n\n    Sample\n"
+    )
+    (root / "integrations" / "generated" / "u-1_sample.md").write_text("### Raw\n")
+    (root / "integrations" / "generated_assets_documentation" / "okta_user.md").write_text("## Okta\n")
+    (root / "detection" / "generated" / "suggested_rules_u-1_do_not_edit_manually.md").write_text(
+        '[Navigator](https://x){ .md-button }\n??? abstract "Rule"\n    Text\n'
+    )
+    page = docs / "integration" / "categories" / "page.md"
+    page.write_text(
+        "{!_shared_content/operations_center/integrations/generated/u-1.md!}\n"
+        "{!_shared_content/operations_center/integrations/generated/u-1_sample.md!}\n"
+        "{!_shared_content/operations_center/integrations/generated_assets_documentation/okta_user.md!}\n"
+        "{!_shared_content/operations_center/detection/generated/suggested_rules_u-1_do_not_edit_manually.md!}\n"
+    )
+    return page
+
+
+def test_generated_includes_are_written_where_the_generators_write(generated, docs):
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert generated.read_text() == (
+        '{% include "../.gitbook/includes/intakes/u-1.md" %}\n'
+        '{% include "../.gitbook/includes/intakes/u-1_sample.md" %}\n'
+        '{% include "../.gitbook/includes/asset_connectors/okta_user.md" %}\n'
+        '{% include "../.gitbook/includes/detection/suggested_rules_u-1.md" %}\n'
+    )
+    includes = docs / "integration" / ".gitbook" / "includes"
+    assert (includes / "intakes" / "u-1.md").read_text() == (
+        '### Events\n\n{% tabs %}\n{% tab title="a.json" %}\nSample\n{% endtab %}\n{% endtabs %}\n'
+    )
+    assert (includes / "intakes" / "u-1_sample.md").read_text() == "### Raw\n"
+    assert (includes / "asset_connectors" / "okta_user.md").read_text() == "## Okta\n"
+    rules = (includes / "detection" / "suggested_rules_u-1.md").read_text()
+    assert rules == "[Navigator](https://x)\n<details>\n<summary>Rule</summary>\n\nText\n\n</details>\n"
+    assert cm.stats["generated includes -> GitBook reusable content {% include %}"] == 4
+
+
+def test_generated_includes_are_kept_without_the_option(generated, docs):
+    before = generated.read_text()
+    run(docs, "--only", "integration", "--gitbook-includes", "--write")
+    assert generated.read_text() == before
+    assert not (docs / "integration" / ".gitbook" / "includes" / "intakes").exists()
+
+
+def test_generated_includes_are_refreshed_from_their_source(generated, docs):
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    source = docs.parent / "_shared_content/operations_center/integrations/generated_assets_documentation/okta_user.md"
+    source.write_text("## Okta v2\n")
+    cm.REUSABLE.clear()
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert (docs / "integration/.gitbook/includes/asset_connectors/okta_user.md").read_text() == "## Okta v2\n"
+
+
+def test_generated_includes_need_gitbook_includes(docs):
+    with pytest.raises(SystemExit):
+        run(docs, "--generated-includes")
+
+
+def test_heading_attributes_are_removed_but_not_anchors():
+    out = cm.convert_inline("### Raw { data-search-exclude }\n## Keep {#anchor}\n## B {: .x }\n", Path("x.md"), Path("docs"))
+    assert out == "### Raw\n## Keep {#anchor}\n## B\n"

@@ -71,12 +71,12 @@ Review the Usage page:
 * After enabling detection rules or playbooks that can increase processing or action volume.
 * Before the end of each month, to compare current and projected consumption.
 
-If consumption approaches a limit, review [Investigate overusage](https://docs.sekoia.com/usecases/investigate_overusage), the [Optimization rules overview](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization_rules_overview), and [Log volume reduction strategies](https://docs.sekoia.com/usecases/log_volume_reduction_strategies). Ask your workspace administrator or Customer Success Manager (CSM) about contract-specific limits and options when relevant.
+If consumption approaches a limit, review [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage), the [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview), and [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies). Ask your workspace administrator or Customer Success Manager (CSM) about contract-specific limits and options when relevant.
 
 ## Related links
 
 * [Understand your subscription](understand-your-subscription.md): Identify your license type, retention settings, and limits.
-* [Investigate overusage](https://docs.sekoia.com/usecases/investigate_overusage): Identify the causes of usage above your expected volume.
-* [Optimization rules overview](https://docs.sekoia.com/sekoia-solutions/defend/collect/optimization_rules_overview): Configure rules that reduce unnecessary event processing.
-* [Log volume reduction strategies](https://docs.sekoia.com/usecases/log_volume_reduction_strategies): Review practical ways to control data volume.
+* [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage): Identify the causes of usage above your expected volume.
+* [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview): Configure rules that reduce unnecessary event processing.
+* [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies): Review practical ways to control data volume.
 * [Workspace setup overview](../admin/workspace-setup-overview.md): Complete the administrator setup checklist.

@@ -93,12 +93,12 @@ You can configure a notification when a rule enters a rate-limited state.
 
 #### How it works
 
-* The limit applies to each group of [similar events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alerts#alert-similarity), so each alert has its own counter.
+* The limit applies to each group of [similar events](https://docs.sekoia.com/defend/investigate/alerts#alert-similarity), so each alert has its own counter.
 * The 60-second window starts with the first matching event. The first 10 events are added to the alert, and the following ones are not.
 * After 60 seconds, the counter resets and new matching events are added to the alert again.
 * Events that are not similar go to another alert, with its own counter.
 
-The alert is still created, and its **Occurrence** count only includes the events that were added. The other events are not added later, but they remain available on the [Events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events). No indicator is displayed on these events, and no notification is sent.
+The alert is still created, and its **Occurrence** count only includes the events that were added. The other events are not added later, but they remain available on the [Events page](https://docs.sekoia.com/defend/investigate/events). No indicator is displayed on these events, and no notification is sent.
 
 **Example:** A rule matches 28 similar events within the same second. The first 10 events create the alert, and the other 18 are not added to it. Testing the rule over the same period returns all 28 events.
 
@@ -116,5 +116,5 @@ This limit is different from [Alert Storm Control](alerts-qa.md#alert-storm-cont
 
 **What to do:**
 
-1. To see every event that matched the rule, [test the rule](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog#rule-testing) over the period of the alert. Sigma correlation rules cannot be tested: search their events on the [Events page](https://docs.sekoia.com/sekoia-solutions/defend/investigate/events) instead.
-2. If bursts of similar events are expected and each event must appear in an alert, create a custom rule with a more specific [similarity strategy](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog#custom-similarity-strategy). Events with different similarity values go to different alerts, and each alert has its own limit.
+1. To see every event that matched the rule, [test the rule](https://docs.sekoia.com/defend/detect/rules-catalog#rule-testing) over the period of the alert. Sigma correlation rules cannot be tested: search their events on the [Events page](https://docs.sekoia.com/defend/investigate/events) instead.
+2. If bursts of similar events are expected and each event must appear in an alert, create a custom rule with a more specific [similarity strategy](https://docs.sekoia.com/defend/detect/rules-catalog#custom-similarity-strategy). Events with different similarity values go to different alerts, and each alert has its own limit.

@@ -8,7 +8,7 @@ Local runners were previously called **Playbook runners**. The name changed in t
 
 ### Playbook action requirements
 
-Running eligible playbook actions on-premises with a local runner requires a Defend Advanced or Defend Prime subscription. This feature is not included in Defend Core. See the [Defend plan comparison](https://docs.sekoia.com/getting-started/understand_your_subscription#defend-plan-comparison).
+Running eligible playbook actions on-premises with a local runner requires a Defend Advanced or Defend Prime subscription. This feature is not included in Defend Core. See the [Defend plan comparison](https://docs.sekoia.com/getting-started/subscription/understand-your-subscription#defend-plan-comparison).
 
 ### Asset connector requirements
 

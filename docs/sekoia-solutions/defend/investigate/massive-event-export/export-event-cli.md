@@ -87,4 +87,4 @@ You can skip manual downloads by feeding events directly into your own data lake
 
 * To export with API, follow the [Export events with the API](export-event-api.md) guide
 * To review the exact quotas, processing times, and troubleshooting steps, consult the [Export technical reference](export-reference.md).
-* For practical examples of how to configure fields for specific security investigations, see our [Event export use cases](https://docs.sekoia.com/usecases/massive_export).
+* For practical examples of how to configure fields for specific security investigations, see our [Event export use cases](https://docs.sekoia.com/use-cases/investigate-respond/massive-export).

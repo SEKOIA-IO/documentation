@@ -34,7 +34,7 @@ When possible, we recommend using Sekoia.io Forwarder as it is simple and quick 
 1. Check the field `sekoia.intake.parsing_error` in the events page
 2. Compare events sent with the `Event Samples` of the intake documentation (expected log format)
 3. For most intakes, it is possible to test through `intakes page > + new intake > <intake name>` and click on `See format` ![Intake parser access](.gitbook/assets/Intake_parser_access.png)
-4. Paste log and check the field `sekoia.intake.parsing_error`, please refer to [this section to test your log](https://docs.sekoia.com/xdr/features/collect/intakes/#panel-overview)
+4. Paste log and check the field `sekoia.intake.parsing_error`, please refer to [this section to test your log](https://docs.sekoia.com/defend/collect/intakes#panel-overview)
 
 **Fields to observe**
 

@@ -15,7 +15,7 @@ This integration serves as an extension that leverages the **SEKOIA.IO Defend (X
   * `IoC Collections`
 
 {% hint style="info" %}
-To create your API Key, follow this [documentation](https://docs.sekoia.com/getting-started/manage_api_keys#create-an-api-key).
+To create your API Key, follow this [documentation](https://docs.sekoia.com/getting-started/admin/manage-api-keys#create-an-api-key).
 {% endhint %}
 
 ## Configure

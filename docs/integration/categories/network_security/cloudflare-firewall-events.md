@@ -1,6 +1,8 @@
+---
 uuid: 16676d72-463e-4b8a-b13a-f8dd48cddc8c
 name: Cloudflare WAF / Firewall Events
 type: intake
+---
 
 ## Overview
 
@@ -79,18 +81,18 @@ The command returns:
 {% hint style="warning" %}
 Replace :
 
-- `<YOUR_INTAKE_KEY>` with the Intake key you generated in the [Create the intake on Sekoia.io](#create-the-intake-on-sekoiaio) step.
+- `<YOUR_INTAKE_KEY>` with the Intake key you generated in the [Create the intake on Sekoia.io](#create-the-intake-on-sekoia.io) step.
 - `<CLOUDFLARE_API_TOKEN>` with the API Token you generated
 - `<CLOUDFLARE_ZONE_ID>` with the Zone ID you grabbed
 {% endhint %}
 
 {% include "../../.gitbook/includes/operations_center-integrations-cloudflare_useful_zones_scoped_api_endpoints.md" %}
 
-{!_shared_content/operations_center/integrations/generated/16676d72-463e-4b8a-b13a-f8dd48cddc8c_sample.md!}
+{% include "../../.gitbook/includes/intakes/16676d72-463e-4b8a-b13a-f8dd48cddc8c_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_16676d72-463e-4b8a-b13a-f8dd48cddc8c_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_16676d72-463e-4b8a-b13a-f8dd48cddc8c.md" %}
 
-{!_shared_content/operations_center/integrations/generated/16676d72-463e-4b8a-b13a-f8dd48cddc8c.md!}
+{% include "../../.gitbook/includes/intakes/16676d72-463e-4b8a-b13a-f8dd48cddc8c.md" %}
 

@@ -36,3 +36,4 @@ docs/xdr/usecases/deploy_and_validate_self_hosted_restricted_environment.md	docs
 docs/xdr/usecases/index.md	docs/usecases/use_cases_index.md
 docs/xdr/usecases/investigate_an_incident_from_alert_to_verdict.md	docs/usecases/investigate_an_incident_from_alert_to_verdict.md
 docs/xdr/usecases/securing-microsoft-entra-id-and-hybrid-identity.md	docs/usecases/securing-microsoft-entra-id-and-hybrid-identity.md
+docs/getting_started/product_limits.md	docs/getting-started/product-limits.md

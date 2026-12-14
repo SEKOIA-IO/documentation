@@ -4,7 +4,7 @@ Once your event logs are collected and normalized by Sekoia, you probably want t
 
 All rules are applied to your event stream in real-time, so that you can detect - and respond to - threats as fast as possible.
 
-See the [dedicated FAQ page](https://docs.sekoia.com/faq-and-troubleshooting/detection_rules) related to detection rule strategy.
+See the [dedicated FAQ page](https://docs.sekoia.com/faq/detection/detection-rules) related to detection rule strategy.
 
 ## Detection Rule Types
 
@@ -306,7 +306,7 @@ For example:
 * If the detection rule is disabled, **Test pattern** evaluates events from all communities, even when the Rules Catalog is filtered to one community.
 * If the detection rule is enabled for Communities B and C, **Test pattern** evaluates events from Communities B and C. It does not evaluate Community A unless the detection is also enabled there.
 
-For related answers, see [Questions about detection rules](https://docs.sekoia.com/faq-and-troubleshooting/detection_rules#why-does-test-pattern-show-results-from-other-communities).
+For related answers, see [Questions about detection rules](https://docs.sekoia.com/faq/detection/detection-rules#why-does-test-pattern-show-results-from-other-communities).
 
 **Testing interface**
 
@@ -525,6 +525,6 @@ Back to top
 
 ## Related articles
 
-[Questions about detection rules](https://docs.sekoia.com/faq-and-troubleshooting/detection_rules): Answers to common questions about detection rules and alert filters.
+[Questions about detection rules](https://docs.sekoia.com/faq/detection/detection-rules): Answers to common questions about detection rules and alert filters.
 
 [Sigma rules](sigma.md): Reference for Sigma detection patterns and supported rule behavior.
