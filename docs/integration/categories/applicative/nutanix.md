@@ -82,8 +82,6 @@ The Sekoia.io Forwarder is the officially supported method for collecting syslog
 
 {% include "../../.gitbook/includes/intakes/4b84d5b6-dee1-460a-8595-e9cfaeebf045_sample.md" %}
 
-{!_shared_content/operations_center/integrations/generated/nutanix_sample.md!}
-
 {% include "../../.gitbook/includes/detection/suggested_rules_4b84d5b6-dee1-460a-8595-e9cfaeebf045.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
