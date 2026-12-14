@@ -2,8 +2,6 @@ uuid: c10307ea-5dd1-45c6-85aa-2a6a900df99b
 name: Winlogbeat
 type: intake
 
-# Winlogbeat
-
 ## Overview
 
 Winlogbeat is an open-source log collector from Elastic that reads Windows Event Logs and sends them as JSON events to a Logstash log concentrator. Logstash then forwards the events to Sekoia.io over HTTPS.
