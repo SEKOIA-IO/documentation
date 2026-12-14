@@ -83,7 +83,7 @@ The command returns:
 {% hint style="warning" %}
 Replace :
 
-- `<YOUR_INTAKE_KEY>` with the Intake key you generated in the [Create the intake on Sekoia.io](#create-the-intake-on-sekoiaio) step.
+- `<YOUR_INTAKE_KEY>` with the Intake key you generated in the [Create the intake on Sekoia.io](#create-the-intake-on-sekoia.io) step.
 - `<CLOUDFLARE_ACCOUNT_ID>` with the ACCOUNT_ID found on the overview page
 - `<CLOUDFLARE_API_TOKEN>` with the API Token you generated
 {% endhint %}
