@@ -144,11 +144,11 @@ Log levels follow the taxonomy defined in [RFC 5424](https://datatracker.ietf.or
 !!! tip
     The list of related built-in rules below is generated automatically. To check whether a specific rule applies to Winlogbeat events, search for it in the [built-in detection rule catalog](/xdr/features/detect/rules_catalog.md) before creating a custom rule.
 
-[{!_shared_content/integration/detection_section.md!}
+{!_shared_content/integration/detection_section.md!}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_c10307ea-5dd1-45c6-85aa-2a6a900df99b_do_not_edit_manually.md!}
 
-{!_shared_content/operations_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b.md!}](https://github.com/SekoiaLab/platform/issues/102138)
+{!_shared_content/operations_center/integrations/generated/c10307ea-5dd1-45c6-85aa-2a6a900df99b.md!}
 
 ## Related articles
 
