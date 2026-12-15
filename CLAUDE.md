@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # docs.sekoia.com migration: MkDocs Material -> GitBook
 
 ## Context
