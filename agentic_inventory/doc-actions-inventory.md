@@ -12,9 +12,7 @@ Goal: version in the SEKOIA-IO/documentation repo the documentation actions that
 | Repo, `gitbook` (local branch, up to date) | `CLAUDE.md` (MkDocs to GitBook migration runbook), `.claude/agents/gitbook-migrator.md` (Integrations batch converter). No `mkdocs.yml` (removed on 2026-11-30 as part of the migration). |
 | Repo, other branches | Same two files on `migrate/integration-batch-2/3/4`; `CLAUDE.md` alone on `feat/gitbook-intake-documentation` and `test/gitbook-intake-preview`. Nothing else. |
 | `.vscode/` | Not in the repo (ignored by `.gitignore`). |
-| `~/.claude/` | Memory `github-english` (everything pushed to GitHub in English). Personal skill `sekoia-slides-artifact` (slide decks, not documentation). No global `CLAUDE.md`, no personal commands or agents, no `settings.json`. |
-| `~/.copilot/`, VS Code user settings | No custom instructions, no prompt files, no Copilot or chat setting. |
-| Claude Code sessions (`~/.claude/projects/`) | 9 sessions between 2026-11-10 and 2026-12-15, about 95 user messages. Summary in section 3. |
+| Local setup | No shared agent configuration before this PR. The recurring requests of local Claude Code sessions are summarized in section 3. |
 | Dust (exported files) | `generate-doc` (write and proofread) and `SekoiaUseCaseWriter` (use cases). |
 | GitBook | Style guide `Sekoia documentation style guide` (SG-1 to SG-53). It is not in the repo on any branch. |
 

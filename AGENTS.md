@@ -9,6 +9,7 @@ This version of the file is for the `main` branch, which builds the current MkDo
 - Follow [STYLE_GUIDE.md](STYLE_GUIDE.md) for everything you write, rewrite or review. It is a copy of the GitBook page "Sekoia documentation style guide", which is authoritative.
 - Never restate its rules in a prompt, a skill or a report. Cite them by ID, for example "SG-22: start a UI path with Go to".
 - When this file or a skill disagrees with the style guide on writing, follow the style guide and report the disagreement.
+- One exception: use case pages follow the template of the `write-use-case` skill, which takes precedence over SG-38 for them.
 - Documentation is written in American English (SG-13). Everything pushed to GitHub is in English: branch names, commit messages, PR titles and descriptions, comments and issues.
 
 ### MkDocs conventions not covered by the style guide
@@ -37,7 +38,7 @@ The style guide targets GitBook. Until the cutover, write MkDocs syntax on this 
 | `docs/getting_started/`, `docs/self_hosted/`, `docs/xdr/FAQ/`, `docs/developer/` | Getting started, Self-Hosted, FAQ, developer and API docs | |
 | `docs/integration/`, `_shared_content/integration/` | Integrations | Integrations team. Never edit without asking. |
 | `_shared_content/**/generated*/`, `*do_not_edit*` | Generated content (intakes, asset connectors, detection rules) | Never edit: it comes from the generators. |
-| `mkdocs.yml` | Navigation | Every new page needs a nav entry, otherwise the strict build fails. |
+| `mkdocs.yml` | Navigation | Every new page needs a nav entry. Check it yourself: the strict build ignores pages missing from the nav. |
 | `agentic_inventory/` | Inventory of the AI documentation actions and the archived Dust instructions | History only: don't use the Dust files as instructions. |
 
 ## Migration to GitBook
@@ -45,7 +46,7 @@ The style guide targets GitBook. Until the cutover, write MkDocs syntax on this 
 docs.sekoia.com moves from MkDocs to GitBook. Until the cutover, `main` builds the production site, and a daily workflow (`sync-gitbook.yml`) converts and ports the changes of `docs/` and `_shared_content/` to the `gitbook` branch.
 
 - Write MkDocs syntax on `main`. Never write GitBook syntax here.
-- Files outside `docs/` and `_shared_content/` are not ported. When you change this file, `STYLE_GUIDE.md`, `.claude/` or `.github/prompts/`, make the same change on the `gitbook` branch in a separate pull request.
+- Files outside `docs/` and `_shared_content/` are not ported. When you change this file, `STYLE_GUIDE.md`, `.claude/` or `.github/prompts/`, tell the user that the same change is needed on the `gitbook` branch. Make it only when they ask.
 
 ## Git rules
 
@@ -79,4 +80,4 @@ Run `uv run mkdocs build --strict` (or `mise run doc:check`) and fix every warni
 | `impact-scan` | Find the pages affected by a change (read-only) |
 | `apply-review` | Apply review feedback or a patch to a pull request, then summarize it |
 
-In Claude Code, the skills live in `.claude/skills/<name>/SKILL.md` and run as `/<name>`. In GitHub Copilot, the prompt files in `.github/prompts/` run the same skills.
+In Claude Code, the skills live in `.claude/skills/<name>/SKILL.md` and run as `/<name>`. In GitHub Copilot, the prompt files in `.github/prompts/` run the same skills from VS Code chat; elsewhere, Copilot reads this file and the skills directly.

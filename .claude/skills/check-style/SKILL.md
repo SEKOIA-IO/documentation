@@ -11,7 +11,7 @@ This skill is read-only: fix nothing unless the user asks.
 
 ## Scope
 
-- The files the user names, or the Markdown files changed on the current branch: `git diff --name-only main...HEAD -- '*.md'`.
+- The files the user names, or the changed Markdown pages under `docs/` and `_shared_content/`, committed or not: `git diff --name-only main -- 'docs/*.md' '_shared_content/*.md'` plus `git ls-files --others --exclude-standard -- 'docs/*.md' '_shared_content/*.md'`.
 - Skip generated content (`generated`, `do_not_edit` in the path) and `docs/integration/`: report a problem there as "fix in the generator" or "Integrations team", without detail.
 - Exceptions from the style guide: UI labels, code, commands, third-party names and product error messages are quoted as they are (SG-45, SG-48 and the inclusive language section).
 
@@ -52,6 +52,8 @@ For use case pages, also check the template of the `write-use-case` skill: scena
 ## 3. Judgment checks
 
 Read the page once for the rules a search can't catch: SG-1, SG-6 to SG-9, SG-12 to SG-16, SG-31, SG-35, SG-43 to SG-47, SG-52, SG-53. Report a finding only when you can quote the sentence.
+
+Check every numbered rule of `STYLE_GUIDE.md`: the three groups above are aids, not the full list.
 
 ## On this branch (`main`, MkDocs)
 
