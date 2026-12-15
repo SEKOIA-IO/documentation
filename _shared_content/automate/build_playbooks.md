@@ -87,7 +87,7 @@ To duplicate, rename, replace, or delete a block, use its [block menu](/xdr/feat
 A playbook combines the following building blocks:
 
 1. [Triggers](/xdr/features/automate/triggers.md): Alert-related, manual, and Cron triggers.
-2. [Operators](/xdr/features/automate/operators.md): Condition, Foreach, and Store operators.
+2. [Operators](/xdr/features/automate/operators.md): Condition, Foreach, Store, and Ask for decision operators.
 3. [Actions](/xdr/features/automate/actions.md): Getters, setters, external data enrichers, and notifications.
 
 For more information about the module menu, see [Navigate playbooks](/xdr/features/automate/navigate_playbooks.md#module-menu).

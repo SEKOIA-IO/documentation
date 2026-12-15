@@ -109,7 +109,7 @@ The module menu provides the [triggers](/xdr/features/automate/triggers.md), [ac
 | **Triggers** | A search bar, built-in triggers such as Cron, and triggers grouped by integration. |
 | **Actions** | A search bar and actions grouped by integration. The panel displays the number of actions for each integration. |
 | **Integrations** | Integrations connected to Sekoia.io. Click an integration to view its triggers and actions. |
-| **Operators** | The Condition, Foreach, Store, All, and Any operators. |
+| **Operators** | The Condition, Foreach, Store, All, Any, and Ask for decision operators. |
 
 To add a module to the workflow, click it or drag it to the graph area. The module becomes a block.
 

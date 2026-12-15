@@ -242,6 +242,7 @@ nav:
       - Navigate playbooks: xdr/features/automate/navigate_playbooks.md
       - Keyboard shortcuts in playbooks: xdr/features/investigate/keyboard_shortcuts_playbook.md
       - Build playbooks: xdr/features/automate/build_playbooks.md
+      - Ask an analyst for a decision: xdr/features/automate/ask_an_analyst_for_a_decision.md
       - Organize playbooks with custom fields: xdr/features/automate/organize_playbooks_with_custom_fields.md
       - Local runners: xdr/features/automate/playbooks-on-premises.md
       - Manage accounts in playbooks: xdr/features/automate/manage-accounts.md
