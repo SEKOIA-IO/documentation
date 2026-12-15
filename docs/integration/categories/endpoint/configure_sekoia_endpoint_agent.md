@@ -8,53 +8,57 @@ Most configuration options require editing the agent configuration file and rest
 
 The configuration file is located at:
 
-=== "Windows"
+{% tabs %}
+{% tab title="Windows" %}
+```
+C:\Windows\System32\config\systemprofile\AppData\Local\Sekoia.io\EndpointAgent\config.yaml
+```
+{% endtab %}
+{% tab title="Linux" %}
+```
+/etc/endpoint-agent/config.yaml
+```
+{% endtab %}
+{% tab title="macOS" %}
+```
+/etc/endpoint-agent/config.yaml
+```
+{% endtab %}
+{% endtabs %}
 
-    ```
-    C:\Windows\System32\config\systemprofile\AppData\Local\Sekoia.io\EndpointAgent\config.yaml
-    ```
+{% hint style="warning" %}
+**YAML validity**
 
-=== "Linux"
-
-    ```
-    /etc/endpoint-agent/config.yaml
-    ```
-
-=== "macOS"
-
-    ```
-    /etc/endpoint-agent/config.yaml
-    ```
-
-!!! warning "YAML validity"
-    The configuration file must be valid YAML. An invalid file prevents the agent from starting. If the file is valid YAML but contains invalid optimization rules, the agent logs an error and ignores those rules.
+The configuration file must be valid YAML. An invalid file prevents the agent from starting. If the file is valid YAML but contains invalid optimization rules, the agent logs an error and ignores those rules.
+{% endhint %}
 
 After editing the file, restart the agent:
 
-=== "Windows"
+{% tabs %}
+{% tab title="Windows" %}
+Execute the following command as an administrator:
 
-    Execute the following command as an administrator:
-
-    ```shell
-    Restart-Service SEKOIAEndpointAgent
-    ```
-
-=== "Linux"
-
-    ```shell
-    sudo systemctl restart SEKOIAEndpointAgent.service
-    ```
-
-=== "macOS"
-
-    ```shell
-    sudo /Applications/SekoiaEndpointAgent.app/Contents/MacOs/SekoiaEndpointAgent service restart
-    ```
+```shell
+Restart-Service SEKOIAEndpointAgent
+```
+{% endtab %}
+{% tab title="Linux" %}
+```shell
+sudo systemctl restart SEKOIAEndpointAgent.service
+```
+{% endtab %}
+{% tab title="macOS" %}
+```shell
+sudo /Applications/SekoiaEndpointAgent.app/Contents/MacOs/SekoiaEndpointAgent service restart
+```
+{% endtab %}
+{% endtabs %}
 
 ## Collect logs from files
 
-!!! note
-    Use this feature to monitor application logs such as NGINX access logs. The agent collects all system-related events automatically without extra configuration.
+{% hint style="info" %}
+Use this feature to monitor application logs such as NGINX access logs. The agent collects all system-related events automatically without extra configuration.
+{% endhint %}
 
 The agent can forward logs from specific files to Sekoia. This is useful for applications that write their output to disk.
 
@@ -68,8 +72,11 @@ The agent can forward logs from specific files to Sekoia. This is useful for app
         intakekey: <INTAKE_KEY>               # Intake key matching the log format
     ```
 
-!!! warning "Use a matching intake key"
-    The intake key must correspond to the format of the log file. For example, use an intake key from the NGINX format to collect NGINX access logs.
+{% hint style="warning" %}
+**Use a matching intake key**
+
+The intake key must correspond to the format of the log file. For example, use an intake key from the NGINX format to collect NGINX access logs.
+{% endhint %}
 
 To monitor multiple files, add an entry for each:
 
@@ -89,8 +96,9 @@ The `filepath` attribute supports glob patterns to match multiple files. For exa
 
 To restrict matching, use character ranges. For example, `/var/log/nginx/*[a-z].log` matches `/var/log/nginx/access.log` but not `/var/log/nginx/access.2023-02-14.log`. This is useful when log rotation is enabled.
 
-!!! note
-    The recursive glob pattern `**` is not supported.
+{% hint style="info" %}
+The recursive glob pattern `**` is not supported.
+{% endhint %}
 
 ## Configure proxy support
 
@@ -132,8 +140,9 @@ The default buffer size is 100 MB.
 
 Sysmon provides additional telemetry on Windows. When Sysmon is installed, the Sekoia Endpoint Agent automatically collects Sysmon logs.
 
-!!! warning
-    Sysmon increases the volume of events generated and raises CPU usage. Test it on low-risk assets before deploying broadly.
+{% hint style="warning" %}
+Sysmon increases the volume of events generated and raises CPU usage. Test it on low-risk assets before deploying broadly.
+{% endhint %}
 
 Download Sysmon from [microsoft.com](https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon). A widely used configuration file is available on [Florian Roth's GitHub](https://github.com/Neo23x0/sysmon-config/blob/master/sysmonconfig-export.xml), which is an updated version of the [SwiftOnSecurity configuration](https://github.com/SwiftOnSecurity/sysmon-config.md).
 
@@ -174,7 +183,7 @@ To prevent the agent from computing file hashes for files in a specific director
 
 3. Restart the agent (see [Edit the configuration file](#edit-the-configuration-file)).
 
-### Customize agent log file rotation {#customize-agents-log-file-rotation}
+### Customize agent log file rotation
 
 By default, agent log files are rotated when they reach 100 MB, and up to 5 rotated files are kept in compressed form.
 
@@ -200,8 +209,8 @@ The following options control this behavior:
 
 ## Related articles
 
-[Sekoia Endpoint Agent](/integration/categories/endpoint/sekoiaio.md): Overview of the agent, supported OS versions, prerequisites, and resource footprint.
+[Sekoia Endpoint Agent](sekoiaio.md): Overview of the agent, supported OS versions, prerequisites, and resource footprint.
 
-[Install the Sekoia Endpoint Agent](/integration/categories/endpoint/install_sekoia_endpoint_agent.md): How to create an intake, download, and install the agent on Windows, Linux, and macOS.
+[Install the Sekoia Endpoint Agent](install_sekoia_endpoint_agent.md): How to create an intake, download, and install the agent on Windows, Linux, and macOS.
 
-[Troubleshoot the Sekoia Endpoint Agent](/integration/categories/endpoint/troubleshoot_sekoia_endpoint_agent.md): How to read agent logs and resolve common errors.
+[Troubleshoot the Sekoia Endpoint Agent](troubleshoot_sekoia_endpoint_agent.md): How to read agent logs and resolve common errors.

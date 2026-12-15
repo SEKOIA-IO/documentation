@@ -60,7 +60,7 @@ Select **Set as homepage** to make this Dashboard your default landing page.
 Managing the time range is essential for analyzing trends over specific periods. The Dashboard offers flexible options for configuring the time range for each Widget or the overall view.
 
 {% hint style="info" %}
-You can pin the widget's time filter to the dashboard and apply the new time filter to the whole dashboard. More information in our [Filter data in dashboards article](https://docs.sekoia.com/xdr/features/report/dashboards_filters/)
+You can pin the widget's time filter to the dashboard and apply the new time filter to the whole dashboard. More information in our [Filter data in dashboards article](https://docs.sekoia.com/defend/report/dashboards/dashboards-filters)
 {% endhint %}
 
 ### Dashboard date range

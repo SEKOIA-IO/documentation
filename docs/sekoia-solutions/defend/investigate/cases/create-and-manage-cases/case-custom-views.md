@@ -81,5 +81,5 @@ Two permissions of the **Cases** group control access to custom views. Grant the
 * [Manage cases](manage-cases.md): How to filter, sort and perform bulk actions on cases from the listing page.
 * [Cases](../): Overview of what cases are and how they are structured.
 * [Custom fields](../../custom_fields/): How to extend alerts and cases with structured, typed metadata fields.
-* [Roles and permissions](https://docs.sekoia.com/getting-started/roles_and_permissions): How built-in and custom roles grant access to platform features.
-* [Workspace and communities](https://docs.sekoia.com/getting-started/workspace_and_communities): How workspaces and communities are organized in multi-tenant mode.
+* [Roles and permissions](https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions): How built-in and custom roles grant access to platform features.
+* [Workspace and communities](https://docs.sekoia.com/getting-started/understand-sekoia/workspace-and-communities): How workspaces and communities are organized in multi-tenant mode.

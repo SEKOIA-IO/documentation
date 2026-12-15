@@ -148,5 +148,5 @@ The intake menu is accessible from the intake details page. It exposes all manag
 
 * [Intakes](./): Concept overview of what intakes are, how they connect to Sekoia, and what the different event types mean.
 * [Manage intakes](manage-intakes.md): Step-by-step procedures for creating, configuring, renaming, and deleting intakes.
-* [Turn on notifications](https://docs.sekoia.com/getting-started/create_a_notification): How to configure notification channels and triggers for intake inactivity alerts.
+* [Turn on notifications](https://docs.sekoia.com/getting-started/admin/notifications/create-a-notification): How to configure notification channels and triggers for intake inactivity alerts.
 * [Integrations](https://docs.sekoia.com/integrations/action_library/overview): Full catalog of supported data source integrations and their setup documentation.

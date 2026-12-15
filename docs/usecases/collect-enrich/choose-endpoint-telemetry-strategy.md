@@ -87,7 +87,7 @@ Sekoia parses and normalizes the events received from the different endpoint sou
 
 This means that changing the EDR protecting a group of endpoints does not require you to rebuild all your Sekoia detection and investigation logic.
 
-See [Intake formats overview](https://docs.sekoia.com/integrations/develop_integration/formats/overview), [Parsing and ECS normalization](https://docs.sekoia.com/integrations/develop_integration/formats/parser), and [Querying events](https://docs.sekoia.com/sekoia-solutions/defend/investigate/querying_events).
+See [Intake formats overview](https://docs.sekoia.com/integrations/develop_integration/formats/overview), [Parsing and ECS normalization](https://docs.sekoia.com/integrations/develop_integration/formats/parser), and [Querying events](https://docs.sekoia.com/defend/investigate/querying-events).
 
 #### A.3 Investigate with Sekoia detection, CTI, and Elevate
 
@@ -95,9 +95,9 @@ Once the telemetry is available in Sekoia:
 
 1. Apply Sekoia detection rules in addition to the EDR's native detections.
 2. Match hashes, IP addresses, and domains with Sekoia CTI.
-3. Use [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview) to investigate the alert across endpoint, network, identity, and cloud data.
+3. Use [Sekoia Elevate](https://docs.sekoia.com/elevate/overview) to investigate the alert across endpoint, network, identity, and cloud data.
 
-See [The Elevate investigation method](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigation_method) for more information about how Elevate collects evidence and reaches a verdict.
+See [The Elevate investigation method](https://docs.sekoia.com/elevate/elevate-investigation-method) for more information about how Elevate collects evidence and reaches a verdict.
 
 ### Configure on-demand querying when full export is not practical
 
@@ -133,7 +133,7 @@ For example:
 * Use **Get agent telemetry** with HarfangLab to retrieve process, network, DNS, or authentication telemetry around an alert.
 * Use **List processes** with HarfangLab to inspect the processes running on the affected endpoint.
 
-See the [SentinelOne automation library](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sentinelone) and the [HarfangLab automation library](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/harfanglab) for the available actions.
+See the [SentinelOne automation library](https://docs.sekoia.com/integrations/action_library/endpoint/sentinelone) and the [HarfangLab automation library](https://docs.sekoia.com/integrations/action_library/endpoint/harfanglab) for the available actions.
 
 ### Cover systems outside the EDR perimeter
 
@@ -214,7 +214,7 @@ Examples include:
   * **Download File from Endpoint** with HarfangLab.
   * **Get malwares from threat** with SentinelOne.
 
-See the relevant automation libraries for [CrowdStrike Falcon](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/crowdstrike-falcon), [SentinelOne](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sentinelone), [Microsoft Defender](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/microsoftdefender), and [HarfangLab](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/harfanglab).
+See the relevant automation libraries for [CrowdStrike Falcon](https://docs.sekoia.com/integrations/action_library/endpoint/crowdstrike-falcon), [SentinelOne](https://docs.sekoia.com/integrations/action_library/endpoint/sentinelone), [Microsoft Defender](https://docs.sekoia.com/integrations/action_library/endpoint/microsoftdefenderxdr), and [HarfangLab](https://docs.sekoia.com/integrations/action_library/endpoint/harfanglab).
 
 If your endpoint product is not available in the library, use the [Automation SDK](https://docs.sekoia.com/integrations/develop_integration/automation/create_a_module) to build a custom connector or action.
 
@@ -237,7 +237,7 @@ This gives your SOC one endpoint detection and response workflow, even when the 
 * [Configure the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): Configure optional collectors and agent settings.
 * [Microsoft Defender XDR](https://docs.sekoia.com/integrations/categories/endpoint/microsoft_365_defender): Forward Defender telemetry through Azure Event Hub.
 * [HarfangLab](https://docs.sekoia.com/integrations/categories/endpoint/harfanglab): Forward HarfangLab alerts and endpoint telemetry.
-* [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Understand autonomous alert investigation and analyst validation.
-* [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/investigate-with-elevate/elevate_investigate_alert): Review an Elevate investigation and its findings.
-* [Playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate): Build workflows that query external systems and trigger response actions.
+* [Sekoia Elevate](https://docs.sekoia.com/elevate/overview): Understand autonomous alert investigation and analyst validation.
+* [Investigate an alert with Elevate](https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-investigate-alert): Review an Elevate investigation and its findings.
+* [Playbooks](https://docs.sekoia.com/defend/automate): Build workflows that query external systems and trigger response actions.
 * [Log volume reduction strategies](../operate-optimize/log-volume-reduction-strategies.md): Apply filtering at the source, forwarder, and platform levels.

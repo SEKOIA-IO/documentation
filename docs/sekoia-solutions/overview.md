@@ -57,7 +57,7 @@ layout:
 {% column %}
 ## What's new
 
-<table data-header-hidden><thead><tr><th width="136.265625"></th><th width="302.66015625"></th></tr></thead><tbody><tr><td><i class="fa-burst-new">:burst-new:</i> <mark style="background-color:$secondary;">New</mark></td><td><a href="elevate/manage-elevate/elevate-rule-filter.md">Elevate Activation Settings</a></td></tr><tr><td><i class="fa-burst-new">:burst-new:</i> <mark style="background-color:$secondary;">New</mark></td><td><a href="defend/investigate/sekoia-operating-language/sol-ref-datasources.md#playbooks">Playbooks in SOL</a></td></tr><tr><td><i class="fa-plug">:plug:</i> <mark style="background-color:$success;">Integration</mark></td><td><a href="https://docs.sekoia.com/integration/action_library/urlscan-io/">urlscan.io playbook actions</a></td></tr></tbody></table>
+<table data-header-hidden><thead><tr><th width="136.265625"></th><th width="302.66015625"></th></tr></thead><tbody><tr><td><i class="fa-burst-new">:burst-new:</i> <mark style="background-color:$secondary;">New</mark></td><td><a href="elevate/manage-elevate/elevate-rule-filter.md">Elevate Activation Settings</a></td></tr><tr><td><i class="fa-burst-new">:burst-new:</i> <mark style="background-color:$secondary;">New</mark></td><td><a href="defend/investigate/sekoia-operating-language/sol-ref-datasources.md#playbooks">Playbooks in SOL</a></td></tr><tr><td><i class="fa-plug">:plug:</i> <mark style="background-color:$success;">Integration</mark></td><td><a href="https://docs.sekoia.com/integrations/action_library/overview">urlscan.io playbook actions</a></td></tr></tbody></table>
 {% endcolumn %}
 
 {% column %}

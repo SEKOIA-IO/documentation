@@ -26,16 +26,16 @@ Exports are limited to 500 when no search terms are applied.
 ### Massive export 
  Please read our dedicated documentation: 
  
- - [How bulk export works](https://docs.sekoia.com/sekoia-solutions/defend/investigate/event_export)
- - [CLI massive export (recommended)](https://docs.sekoia.com/sekoia-solutions/defend/investigate/export_event_cli)
- - [API massive export](https://docs.sekoia.com/sekoia-solutions/defend/investigate/export_event_API)
- - [Massive export technical reference](https://docs.sekoia.com/sekoia-solutions/defend/investigate/export_reference)
- - [Use cases](https://docs.sekoia.com/usecases/massive_export)
+ - [How bulk export works](https://docs.sekoia.com/defend/investigate/massive-event-export/event-export)
+ - [CLI massive export (recommended)](https://docs.sekoia.com/defend/investigate/massive-event-export/export-event-cli)
+ - [API massive export](https://docs.sekoia.com/defend/investigate/massive-event-export/export-event-api)
+ - [Massive export technical reference](https://docs.sekoia.com/defend/investigate/massive-event-export/export-reference)
+ - [Use cases](https://docs.sekoia.com/use-cases/investigate-respond/massive-export)
 
 
 ## How to Perform Statistics on Events?
 
-- [**Query Builder**](https://docs.sekoia.com/sekoia-solutions/defend/investigate/query_builder):
+- [**Query Builder**](https://docs.sekoia.com/defend/investigate/query_builder):
     - Create complex queries to visualize event statistics as tables or graphs. These analyses can be integrated into dashboards.
     - **Known Limits:** Maximum of 10,000 rows per query, up to 10 queries per minute, and a 10-minute timeout. If these limits are reached, results may be partial, requiring more restrictive searches.
 

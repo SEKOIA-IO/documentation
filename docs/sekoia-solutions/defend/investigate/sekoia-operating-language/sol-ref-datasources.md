@@ -738,7 +738,7 @@ Querying this data source requires the **View playbooks** permission.
 {% hint style="info" %}
 **Properties available in SOL**
 
-This data source exposes a subset of the properties returned by the [Playbooks API](https://docs.sekoia.com/xdr/develop/rest_api/playbooks/). Properties such as `description`, `custom_fields`, `doctor_status`, `doctor_codes`, or `status_tags` are not available in SOL.
+This data source exposes a subset of the properties returned by the [Playbooks API](https://docs.sekoia.com/api/automation/playbooks). Properties such as `description`, `custom_fields`, `doctor_status`, `doctor_codes`, or `status_tags` are not available in SOL.
 {% endhint %}
 
 {% hint style="success" %}

@@ -1,6 +1,6 @@
 # Troubleshoot application inventory
 
-_**[Reveal module](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_index)**. The Asset application tab is a feature of the Reveal add-on module._
+_**[Reveal module](https://docs.sekoia.com/reveal/overview)**. The Asset application tab is a feature of the Reveal add-on module._
 
 Use this guide when the Asset Applications tab is unavailable, the application list is empty, or an expected application is missing from an asset.
 
@@ -60,7 +60,7 @@ Open the asset's vulnerability list with this path:
 
 > **Asset context panel > Vulnerabilities**
 
-For vulnerability-specific information, see [Vulnerability enrichment](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_vulnerabilities).
+For vulnerability-specific information, see [Vulnerability enrichment](https://docs.sekoia.com/reveal/investigate-assets/reveal-vulnerabilities).
 
 ## Application details are empty
 
@@ -89,7 +89,7 @@ Application data may not change until the source synchronizes again.
 
 The Asset Risk Score is not based on the application count alone. Only open, confirmed vulnerabilities can contribute to the Exposure Score, and the contribution is based on CVSS severity.
 
-The Asset Risk Score also includes recent activity and configured asset criticality. See [Asset risk scoring](https://docs.sekoia.com/sekoia-solutions/reveal/asset_risk_scoring) for the calculation rules.
+The Asset Risk Score also includes recent activity and configured asset criticality. See [Asset risk scoring](https://docs.sekoia.com/reveal/investigate-assets/asset-risk-scoring) for the calculation rules.
 
 ## Information to provide to support
 
@@ -107,10 +107,10 @@ Include the following information when reporting an issue:
 
 ## Related articles
 
-[Application inventory](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_applications): Overview of the Applications tab, its coverage, and its relationship with vulnerability enrichment.
+[Application inventory](https://docs.sekoia.com/reveal/investigate-assets/reveal-applications): Overview of the Applications tab, its coverage, and its relationship with vulnerability enrichment.
 
-[Review applications](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_applications): How to use the Applications tab and inspect application records.
+[Review applications](https://docs.sekoia.com/reveal/investigate-assets/reveal-applications): How to use the Applications tab and inspect application records.
 
-[Vulnerability enrichment](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_vulnerabilities): How Reveal collects and displays vulnerability findings.
+[Vulnerability enrichment](https://docs.sekoia.com/reveal/investigate-assets/reveal-vulnerabilities): How Reveal collects and displays vulnerability findings.
 
-[Asset risk scoring](https://docs.sekoia.com/sekoia-solutions/reveal/asset_risk_scoring): Reference for the Asset Risk Score model and vulnerability contribution.
+[Asset risk scoring](https://docs.sekoia.com/reveal/investigate-assets/asset-risk-scoring): Reference for the Asset Risk Score model and vulnerability contribution.

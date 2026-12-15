@@ -15,9 +15,11 @@ Confirm that the following conditions are met:
 {% hint style="info" %}
 **Run an asset connector with a local runner**
 
-Eligible asset connectors can run through a local runner from inside your environment. The local runner and asset connector must belong to the same community, and that community must have a Reveal subscription.
+**For MSSPs:** Create asset connectors in the customer community, not in the parent MSSP workspace. Use the community selector to switch to the customer community before creating a connector. Selecting a customer community in a filter only changes what you see; it does not switch your active community.
 
-Asset connectors cannot be created in a workspace or parent MSSP community. To collect assets for a customer, create the connector and local runner in that customer's community.
+If you see a prompt to subscribe to Reveal while in the parent workspace, switch to the customer community and try again. If Reveal is already enabled in that community, you do not need an additional subscription to create the connector.
+
+Eligible asset connectors can run through a local runner from inside your environment. The local runner and asset connector must belong to the same community, and that community must have a Reveal subscription.
 
 For local runner setup and connectivity configuration, see [Local runners](../../defend/automate/playbooks-on-premises.md).
 {% endhint %}

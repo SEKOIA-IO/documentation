@@ -25,7 +25,7 @@ A single feed can be consumed simultaneously through all three links.
 
 You can override the output format and template through the **Public API URL**, without changing the feed's saved settings. These parameters apply to the collections API endpoint, not the TAXII URL.
 
-For example, use `format=custom` and the URL-encoded template `$observables # $description`. Replace `BASE_URL` with the [API base URL for your region](https://docs.sekoia.com/api-documentation/quickstart#step-1-find-your-base-url), without a trailing slash: `https://api.sekoia.io` for FRA1, or `https://app.fra2.sekoia.io/api` for FRA2. Use the corresponding table entry for other regions.
+For example, use `format=custom` and the URL-encoded template `$observables # $description`. Replace `BASE_URL` with the [API base URL for your region](https://docs.sekoia.com/api#step-1-find-your-base-url), without a trailing slash: `https://api.sekoia.io` for FRA1, or `https://app.fra2.sekoia.io/api` for FRA2. Use the corresponding table entry for other regions.
 
 ```
 BASE_URL/v2/inthreat/collections/YOUR-FEED-ID/objects?format=custom&template=%24observables%20%23%20%24description&limit=2000

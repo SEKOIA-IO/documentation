@@ -7,7 +7,7 @@ By using the official CLI tool, you can automate the extraction of massive datas
 {% hint style="info" %}
 **Reference documentation**
 
-Read the [Massive event export](https://docs.sekoia.com/sekoia-solutions/defend/investigate/massive-event-export/event_export) overview for platform behavior and limits. For complete CLI documentation, see the [official CLI repository](https://github.com/SEKOIA-IO/sekoia-event-exporter).
+Read the [Massive event export](https://docs.sekoia.com/defend/investigate/massive-event-export/event-export) overview for platform behavior and limits. For complete CLI documentation, see the [official CLI repository](https://github.com/SEKOIA-IO/sekoia-event-exporter).
 {% endhint %}
 
 ## When millions of events need to leave the platform
@@ -333,4 +333,4 @@ The events from your completed search are exported as a compressed JSON Lines fi
 
 ## Related articles
 
-To understand the technical boundaries and monthly data quotas of the system, consult the [Export technical reference](https://docs.sekoia.com/sekoia-solutions/defend/investigate/massive-event-export/export_reference).
+To understand the technical boundaries and monthly data quotas of the system, consult the [Export technical reference](https://docs.sekoia.com/defend/investigate/massive-event-export/export-reference).

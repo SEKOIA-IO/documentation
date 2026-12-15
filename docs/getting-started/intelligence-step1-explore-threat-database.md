@@ -171,7 +171,7 @@ Sekoia rates its intelligence using the Admiralty scale, an industry-standard me
 | E     | Unreliable                   | Lacking in authenticity, trustworthiness, and competency; history of invalid information                            |
 | F     | Reliability cannot be judged | No basis exists for evaluating the reliability of the source                                                        |
 
-See the full [Data model](https://docs.sekoia.com/sekoia-solutions/cti/data_model) reference for more detail on how confidence and reliability apply to Sekoia objects.
+See the full [Data model](https://docs.sekoia.com/intelligence/data-model) reference for more detail on how confidence and reliability apply to Sekoia objects.
 
 ## Search for observables
 
@@ -196,5 +196,5 @@ To refine your search, open the filter panel on the left side of the results tab
 
 * [Step 2: Investigate and disseminate threat intelligence](intelligence-step2-read-threat-reports.md): Find and interpret FLINT reports and disseminate intelligence to your tools.
 * [Step 3: Monitor external exposure](intelligence-step3-monitor-external-exposure.md): Configure Flare, collect exposure events, activate detections, and investigate alerts.
-* [Data model](https://docs.sekoia.com/sekoia-solutions/cti/data_model): Full reference on STIX objects, observables, confidence, and reliability.
+* [Data model](https://docs.sekoia.com/intelligence/data-model): Full reference on STIX objects, observables, confidence, and reliability.
 * [Glossary](glossary.md): Definitions of key CTI terms.

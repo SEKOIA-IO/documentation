@@ -4,13 +4,13 @@ In the current cybersecurity landscape, organizations face significant challenge
 
 ### Rules Configuration
 
-Our extensive catalog of over 900 rules, each [associated with a TTP from the MITRE ATT\&CK framework](https://docs.sekoia.com/sekoia-solutions/defend/detect/built_in_detection_rules), is categorized by four levels of effort. This enables targeted and effective defense against threats. The normalization of events via [intake formats](https://github.com/SEKOIA-IO/intake-formats/blob/main/doc/structured_event.md) and the use of [ECS taxonomy](https://www.elastic.co/guide/en/ecs/current/ecs-reference.html) allows for technology-agnostic integration, facilitating the production of detection rules based on the [SIGMA models](https://docs.sekoia.com/sekoia-solutions/defend/detect/sigma), our specific [anomaly detection engine](https://docs.sekoia.com/sekoia-solutions/defend/detect/anomaly) and even the [IOC Detection](https://docs.sekoia.com/sekoia-solutions/defend/detect/iocdetection) & [Collections](https://docs.sekoia.com/sekoia-solutions/defend/detect/ioccollections).
+Our extensive catalog of over 900 rules, each [associated with a TTP from the MITRE ATT\&CK framework](https://docs.sekoia.com/defend/detect/built_in_detection_rules), is categorized by four levels of effort. This enables targeted and effective defense against threats. The normalization of events via [intake formats](https://github.com/SEKOIA-IO/intake-formats/blob/main/doc/structured_event.md) and the use of [ECS taxonomy](https://www.elastic.co/guide/en/ecs/current/ecs-reference.html) allows for technology-agnostic integration, facilitating the production of detection rules based on the [SIGMA models](https://docs.sekoia.com/defend/detect/sigma), our specific [anomaly detection engine](https://docs.sekoia.com/defend/detect/anomaly) and even the [IOC Detection](https://docs.sekoia.com/defend/detect/iocdetection) & [Collections](https://docs.sekoia.com/defend/detect/ioccollections).
 
 **Recommendations:**
 
-* **Activate all** [**effort level**](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog#effort-level) **1 and 2 rules** during the initial setup of your community.
-* **Configure the Rules Settings** to [enable new rules](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog#automatically) up to the Intermediate level.
-* **Fine-tune detection rules** after each false positive alert through the [available options](https://docs.sekoia.com/sekoia-solutions/defend/detect/rules_catalog#limiting-the-scope-of-a-rule), primarily using alert filters.
+* **Activate all** [**effort level**](https://docs.sekoia.com/defend/detect/rules-catalog#effort-level) **1 and 2 rules** during the initial setup of your community.
+* **Configure the Rules Settings** to [enable new rules](https://docs.sekoia.com/defend/detect/rules-catalog#automatically) up to the Intermediate level.
+* **Fine-tune detection rules** after each false positive alert through the [available options](https://docs.sekoia.com/defend/detect/rules-catalog#limiting-the-scope-of-a-rule), primarily using alert filters.
 * **Activate a new wave of higher effort level rules** after the initial RUN period, representing:
   * 20% of level 3 / "Advanced" rules,
   * 10% of level 4 / "Master" rules.
@@ -43,7 +43,7 @@ The quality of events is crucial for accurate and effective detection. Here are 
 Our product is designed to focus on high-priority threats, enabling expert resources to conduct a manageable number of quality investigations each day. By creating alert filters, you can ensure that alerts are raised for the right reasons, enhancing the efficiency and effectiveness of your security operations.
 
 * **Monitor the average number of Alerts per Intake** to identify intakes generating too many or too few alerts.
-* **Limit the number of Daily New Alerts** at a manageable level for your team (by experience, around 6 to 8 per day per analyst, or 60 per day) and prioritise the [tuning of a rule](https://docs.sekoia.com/xdr/features/investigate/alerts/#create-an-alert-filter) over automating its status change if no defensive action is to be taken.
+* **Limit the number of Daily New Alerts** at a manageable level for your team (by experience, around 6 to 8 per day per analyst, or 60 per day) and prioritise the [tuning of a rule](https://docs.sekoia.com/defend/investigate/alerts#create-an-alert-filter) over automating its status change if no defensive action is to be taken.
 * **Track the Weekly and Monthly volume of New Alerts** to evaluate the evolution of threats and the performance of detection rules.
 * **Assess the number of Daily New Cases** to understand workload and the effectiveness of response processes. In general, the number of case(s) per day does not exceed 1, as it is considered as a very important incident.
 * **Ensure no sleeping alert is older than 1 week** without status "Closed" or "Rejected".
@@ -58,26 +58,26 @@ Playbooks complement operational optimization by automating various types of man
 
 * **Keep the number of playbook executions per day low**: Aim for less than 60 executions per playbook per day, aligning with the number of raised alerts. Each playbook should have a specific objective to meet a particular need.
 * **Design playbooks with simplicity in mind**: On average, each playbook should be composed of less than 15 modules, including:
-  * **1** [**Trigger**](https://docs.sekoia.com/sekoia-solutions/defend/automate/triggers) such as the “Manual trigger” or “Alert created” trigger **with a filter condition** to start the playbook only for relevant cases.
-  * **Some** [**Operator**](https://docs.sekoia.com/sekoia-solutions/defend/automate/operators) **modules** like "[Condition](https://docs.sekoia.com/xdr/features/automate/operators/#condition)" and "[Foreach](https://docs.sekoia.com/sekoia-solutions/defend/automate/operators#foreach)" to halt the playbook execution if new information gathered during the process indicates that the playbook is unnecessary in the current context.
-  * **A majority of** [**Action**](https://docs.sekoia.com/sekoia-solutions/defend/automate/actions) **modules** making it easily understandable for new team members and maintainable over time. To give you more details on the top 10 most used playbook Actions, here is a list:
-    1. [Read JSON File](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/fileutils#read-json-file)
-    2. [Comment Alert](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sekoia-io#comment-alert)
-    3. [Get Alert](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sekoia-io#get-alert)
-    4. [Request URL](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/http#request-url)
-    5. [Update Alert Status](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sekoia-io#update-alert-status)
-    6. [Get Events](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sekoia-io#get-events)
-    7. [VirusTotal Scan URL](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/virustotal#scan-url)
-    8. [Get Event Field Common Values](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sekoia-io#get-event-field-common-values)
-    9. [Edit Alert](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/sekoia-io#edit-alert)
-    10. [VirusTotal Scan Hash](https://docs.sekoia.com/sekoia-solutions/defend/automate/library/virustotal#scan-hash)
+  * **1** [**Trigger**](https://docs.sekoia.com/defend/automate/triggers) such as the “Manual trigger” or “Alert created” trigger **with a filter condition** to start the playbook only for relevant cases.
+  * **Some** [**Operator**](https://docs.sekoia.com/defend/automate/operators) **modules** like "[Condition](https://docs.sekoia.com/defend/automate/operators#condition)" and "[Foreach](https://docs.sekoia.com/defend/automate/operators#foreach)" to halt the playbook execution if new information gathered during the process indicates that the playbook is unnecessary in the current context.
+  * **A majority of** [**Action**](https://docs.sekoia.com/defend/automate/actions) **modules** making it easily understandable for new team members and maintainable over time. To give you more details on the top 10 most used playbook Actions, here is a list:
+    1. [Read JSON File](https://docs.sekoia.com/integrations/action_library/generic/utils#read-json-file)
+    2. [Comment Alert](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#comment-alert)
+    3. [Get Alert](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#get-alert)
+    4. [Request URL](https://docs.sekoia.com/integrations/action_library/generic/http#request-url)
+    5. [Update Alert Status](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#update-alert-status)
+    6. [Get Events](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#get-events)
+    7. [VirusTotal Scan URL](https://docs.sekoia.com/integrations/action_library/threat_intelligence/virustotal#scan-url)
+    8. [Get Event Field Common Values](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#get-event-field-common-values)
+    9. [Edit Alert](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#edit-alert)
+    10. [VirusTotal Scan Hash](https://docs.sekoia.com/integrations/action_library/threat_intelligence/virustotal#scan-hash)
 
-For instance, the following [playbook template](https://docs.sekoia.com/sekoia-solutions/defend/automate/build_playbooks#templates) composed of 9 modules (1 Trigger, 1 Operator, 7 Actions) answers the need of adding a domain in a blocklist (IOC Collection).
+For instance, the following [playbook template](https://docs.sekoia.com/defend/automate/build-playbooks#templates) composed of 9 modules (1 Trigger, 1 Operator, 7 Actions) answers the need of adding a domain in a blocklist (IOC Collection).
 
 ![playbook\_example](.gitbook/assets/playbook_example.png)
 
 * **Ensure the duration of each Action** within playbooks is less than 10 seconds to reduce the chance of a timeout with most third-party tools you interact with.
-* **Track the overall** [**duration of playbook executions**](https://docs.sekoia.com/sekoia-solutions/defend/automate/navigate_playbooks) for each playbook to complete its execution in less than 1 minute.
+* **Track the overall** [**duration of playbook executions**](https://docs.sekoia.com/defend/automate/navigate-playbooks) for each playbook to complete its execution in less than 1 minute.
 * **Ensure no playbook is having an issue** that is visible with the status "Trigger crashed" and "Configuration issues".
 * **Keep a low number of "Ready to start" playbooks**, for instance less than 2, to avoid activation issue after a long period of configuration due to conflict with recent evolutions of your community.
 

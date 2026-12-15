@@ -1,6 +1,8 @@
+---
 uuid: 59991ced-c2a0-4fb0-91f3-49e3993c16f5
 name: Tanium
 type: intake
+---
 
 ## Overview
 Tanium solutions manage and protect networks and endpoints.
@@ -50,13 +52,13 @@ This setup guide will show you how to forward your Tanium logs to Sekoia.io by m
     - Set the syslog-forwarder as the destination of the syslog configuration.
       We recommend to disable TLS and enable TCP octet framing and RFC5424 output format.
 
-{!_shared_content/operations_center/integrations/generated/59991ced-c2a0-4fb0-91f3-49e3993c16f5_sample.md!}
+{% include "../../.gitbook/includes/intakes/59991ced-c2a0-4fb0-91f3-49e3993c16f5_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_59991ced-c2a0-4fb0-91f3-49e3993c16f5_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_59991ced-c2a0-4fb0-91f3-49e3993c16f5.md" %}
 
-{!_shared_content/operations_center/integrations/generated/59991ced-c2a0-4fb0-91f3-49e3993c16f5.md!}
+{% include "../../.gitbook/includes/intakes/59991ced-c2a0-4fb0-91f3-49e3993c16f5.md" %}
 
 ## Related articles
 

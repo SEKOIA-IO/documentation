@@ -78,7 +78,7 @@ With the Reveal add-on module, assets can also be created from telemetry and fro
 
 * [Assets](assets.md): Overview of asset types, categories, criticality, and asset properties.
 * [Investigate assets](../investigate/investigate-assets.md): How to use assets in detection rules, alert filters, and investigations.
-* [Synchronize assets with an Active Directory](https://docs.sekoia.com/usecases/synchronize_asset_with_ad): How to create and update assets from Active Directory with a playbook.
-* [Assets FAQ](https://docs.sekoia.com/faq-and-troubleshooting/Assets_qa): Reference for frequently asked questions about assets.
+* [Synchronize assets with an Active Directory](https://docs.sekoia.com/use-cases/collect-enrich/synchronize-asset-with-ad): How to create and update assets from Active Directory with a playbook.
+* [Assets FAQ](https://docs.sekoia.com/faq/detection/assets-qa): Reference for frequently asked questions about assets.
 * [Understand passive asset discovery](../../reveal/get-started-with-reveal/reveal-asset-discovery.md): Overview of how Reveal creates and enriches assets from telemetry.
 * [Create an asset connector](../../reveal/asset-connectors/reveal-asset-connectors-create.md): How to configure a Reveal asset connector.

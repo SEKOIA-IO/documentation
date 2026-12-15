@@ -13,7 +13,7 @@ This feature is currently in Early Access and is only available for Beta testers
 * The **Manage case custom views** permission to create, edit and delete views.
 * The **View case custom views** permission to list and open views.
 
-For the role setup, see [Roles and permissions](https://docs.sekoia.com/getting-started/roles_and_permissions).
+For the role setup, see [Roles and permissions](https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions).
 
 ## Create a view
 
@@ -158,4 +158,4 @@ Deleting a view cannot be undone. If the view is shared, it is removed for every
 * [Case custom views](case-custom-views.md): What custom views are, visibility, limits and permissions.
 * [Manage cases](manage-cases.md): How to filter, sort and perform bulk actions on cases from the listing page.
 * [Custom fields](../../custom_fields/): How to extend alerts and cases with structured, typed metadata fields.
-* [Roles and permissions](https://docs.sekoia.com/getting-started/roles_and_permissions): How built-in and custom roles grant access to platform features.
+* [Roles and permissions](https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions): How built-in and custom roles grant access to platform features.

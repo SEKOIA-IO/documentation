@@ -19,7 +19,7 @@ Each column represents a data source. Each row represents a Reveal capability.
 
 * [Reveal](../overview.md): Reveal overview and full list of capabilities.
 * [Getting started with Reveal](reveal-getting-started.md): Recommended setup order for all Reveal data sources.
-* [Troubleshoot Reveal](https://docs.sekoia.com/faq-and-troubleshooting/reveal_troubleshoot): General troubleshooting for missing Reveal data.
+* [Troubleshoot Reveal](https://docs.sekoia.com/faq/reveal-troubleshooting/reveal-troubleshoot): General troubleshooting for missing Reveal data.
 * [Create an asset connector](../asset-connectors/reveal-asset-connectors-create.md): How to configure a connector from the integration catalog.
 * [Understand passive asset discovery](reveal-asset-discovery.md): Overview of the asset records created from supported telemetry.
 * [Map asset connector data to asset categories](../asset-connectors/reveal-asset-connector-category-mapping.md): Reference for the categories and properties assigned by asset connectors.

@@ -40,7 +40,7 @@ Group alerts when they share a meaningful connection, such as an account, host, 
 
 Each alert can be analyzed before you group it: an analyst can review it manually, or Sekoia Elevate can provide a verdict, findings, and reasoning questions.
 
-For more information, see [Alerts](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alerts) and [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/investigate-with-elevate/elevate_investigate_alert).
+For more information, see [Alerts](https://docs.sekoia.com/defend/investigate/alerts) and [Investigate an alert with Elevate](https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-investigate-alert).
 
 ## Create a case and attach alerts in one bulk action
 
@@ -63,7 +63,7 @@ The selected alerts are attached to the case in one operation. Use this workflow
 The **Select all XX alerts** action applies to all alerts matching the active filters, not only to the alerts visible on the current page. Review the filters carefully before confirming the bulk action. In multi-tenant communities, alerts can only be added to cases in the same community.
 {% endhint %}
 
-For more information, see [Alerts listing](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alerts/alerts_listing).
+For more information, see [Alerts listing](https://docs.sekoia.com/defend/investigate/alerts/alerts-listing).
 
 ## Alternative: create the case first
 
@@ -73,7 +73,7 @@ If you need to define the case and its ownership before selecting alerts, create
 2. Open the alert that started the investigation, click **Add to case**, and select the case you created.
 3. In the case, go to the **Alerts** tab, click **Add alerts**, and select the related alerts.
 
-For more information, see [Create a case](https://docs.sekoia.com/sekoia-solutions/defend/investigate/cases/create-and-manage-cases/create_a_case) and [Investigate case details](https://docs.sekoia.com/sekoia-solutions/defend/investigate/cases/investigate-cases/case_details).
+For more information, see [Create a case](https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases/create-a-case) and [Investigate case details](https://docs.sekoia.com/defend/investigate/cases/investigate-cases/case-details).
 
 ## Investigate the case as a team
 
@@ -95,7 +95,7 @@ Use the **Tasks** tab to assign follow-up actions, such as checking an endpoint,
 
 Use comments to keep a timestamped record of analyst observations and decisions. Use custom fields to capture structured information such as the incident category, impacted mailbox, or campaign ID. Use the notebook to organize the analysis and document the conclusion.
 
-Cases provide a shared investigation record that can be reviewed by other analysts and shared with end-users when appropriate. For an overview of the available case elements, see [Cases](https://docs.sekoia.com/sekoia-solutions/defend/investigate/cases).
+Cases provide a shared investigation record that can be reviewed by other analysts and shared with end-users when appropriate. For an overview of the available case elements, see [Cases](https://docs.sekoia.com/defend/investigate/cases).
 
 ## Automate case enrichment and response with playbooks
 
@@ -162,7 +162,7 @@ Use the **Manual Trigger for Case** when an analyst must approve the action. The
 
 The playbook runs against the case that triggered it, so you can continue working without copying case information into another tool. To check the result, open **View last runs performed** under the playbook name. Review the run status, duration, and full result on the **Runs** tab.
 
-For more information, see [Run a playbook from a case](https://docs.sekoia.com/sekoia-solutions/defend/investigate/cases/investigate-cases/run_playbook_case), [Triggers](https://docs.sekoia.com/sekoia-solutions/defend/automate/triggers), and [Build playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate/build_playbooks).
+For more information, see [Run a playbook from a case](https://docs.sekoia.com/defend/investigate/cases/investigate-cases/run-playbook-case), [Triggers](https://docs.sekoia.com/defend/automate/triggers), and [Build playbooks](https://docs.sekoia.com/defend/automate/build-playbooks).
 
 ## Record the outcome
 
@@ -176,7 +176,7 @@ When the team has reviewed the alerts, evidence, tasks, and playbook results, re
 
 The verdict from an individual alert, including an Elevate verdict, does not replace the case decision. The case records the conclusion for the broader investigation.
 
-For more information, see [Custom statuses](https://docs.sekoia.com/sekoia-solutions/defend/investigate/custom_statuses) and [Custom verdicts](https://docs.sekoia.com/sekoia-solutions/defend/investigate/custom_statuses/custom_verdicts).
+For more information, see [Custom statuses](https://docs.sekoia.com/defend/investigate/custom_statuses) and [Custom verdicts](https://docs.sekoia.com/defend/investigate/custom_statuses/custom-verdicts).
 
 ## Result
 
@@ -186,14 +186,14 @@ Your team can use manual analysis or Elevate to assess individual alerts, then u
 
 ## Related articles
 
-- [Cases](https://docs.sekoia.com/sekoia-solutions/defend/investigate/cases): Overview of the case workspace and its investigation elements.
-- [Create a case](https://docs.sekoia.com/sekoia-solutions/defend/investigate/cases/create-and-manage-cases/create_a_case): How to create a case and attach alerts to it.
-- [Investigate case details](https://docs.sekoia.com/sekoia-solutions/defend/investigate/cases/investigate-cases/case_details): Reference for the alerts, tasks, events, and graph views in a case.
-- [Run a playbook from a case](https://docs.sekoia.com/sekoia-solutions/defend/investigate/cases/investigate-cases/run_playbook_case): How to make a playbook available from a case and run it during an investigation.
-- [Triggers](https://docs.sekoia.com/sekoia-solutions/defend/automate/triggers): Reference for alert, case, manual, and scheduled playbook triggers.
-- [Manage cases](https://docs.sekoia.com/sekoia-solutions/defend/investigate/cases/create-and-manage-cases/manage_cases): How to filter, sort, and manage cases from the listing page.
-- [Alerts](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alerts): How alerts are created and managed before they are grouped into cases.
-- [Alerts listing](https://docs.sekoia.com/sekoia-solutions/defend/investigate/alerts/alerts_listing): How to filter alerts and create or populate a case with a bulk action.
-- [Playbooks](https://docs.sekoia.com/sekoia-solutions/defend/automate): Overview of playbooks and the automation engine.
-- [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Overview of the Elevate investigation agent.
-- [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/investigate-with-elevate/elevate_investigate_alert): How to review an Elevate analysis for an individual alert.
+- [Cases](https://docs.sekoia.com/defend/investigate/cases): Overview of the case workspace and its investigation elements.
+- [Create a case](https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases/create-a-case): How to create a case and attach alerts to it.
+- [Investigate case details](https://docs.sekoia.com/defend/investigate/cases/investigate-cases/case-details): Reference for the alerts, tasks, events, and graph views in a case.
+- [Run a playbook from a case](https://docs.sekoia.com/defend/investigate/cases/investigate-cases/run-playbook-case): How to make a playbook available from a case and run it during an investigation.
+- [Triggers](https://docs.sekoia.com/defend/automate/triggers): Reference for alert, case, manual, and scheduled playbook triggers.
+- [Manage cases](https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases/manage-cases): How to filter, sort, and manage cases from the listing page.
+- [Alerts](https://docs.sekoia.com/defend/investigate/alerts): How alerts are created and managed before they are grouped into cases.
+- [Alerts listing](https://docs.sekoia.com/defend/investigate/alerts/alerts-listing): How to filter alerts and create or populate a case with a bulk action.
+- [Playbooks](https://docs.sekoia.com/defend/automate): Overview of playbooks and the automation engine.
+- [Sekoia Elevate](https://docs.sekoia.com/elevate/overview): Overview of the Elevate investigation agent.
+- [Investigate an alert with Elevate](https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-investigate-alert): How to review an Elevate analysis for an individual alert.

@@ -16,7 +16,7 @@ Use Sekoia Elevate to investigate relevant alerts before an analyst opens them. 
 * You have administrator access to the workspace.
 * At least one intake is configured and sending events to Sekoia.
 * Your detection rules and alert sources are producing the alerts you want Elevate to analyze.
-* You have reviewed [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview) and understand that each analysis consumes one run from your monthly run pack.
+* You have reviewed [Sekoia Elevate](https://docs.sekoia.com/elevate/overview) and understand that each analysis consumes one run from your monthly run pack.
 
 {% hint style="warning" %}
 **Run consumption starts when you enable auto-analysis**
@@ -37,7 +37,7 @@ The agent is disabled by default, so you can choose when to start consuming runs
 
 New incoming alerts are now sent to the Elevate investigation agent. The **Verdict** column in the alert list is updated when each investigation completes.
 
-For the complete activation procedure, see [Activate Sekoia Elevate on a workspace](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_activate).
+For the complete activation procedure, see [Activate Sekoia Elevate on a workspace](https://docs.sekoia.com/elevate/elevate-kick-start-guide/elevate-activate).
 
 ## Limit which alerts Elevate analyzes
 
@@ -58,7 +58,7 @@ Filters are evaluated when the alert is raised. An alert that does not match the
 When you configure several filters, an alert must match all of them before Elevate analyzes it. With no filter configured, Elevate analyzes every new alert.
 {% endhint %}
 
-For the available filters and their behavior, see [Scope auto-analysis with filters](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_rule_filter).
+For the available filters and their behavior, see [Scope auto-analysis with filters](https://docs.sekoia.com/elevate/manage-elevate/elevate-rule-filter).
 
 ## Add context from your environment
 
@@ -72,7 +72,7 @@ Elevate uses detection-specific runbooks to investigate alerts. You can also pro
 
 Keep instructions specific and verifiable. Describe the behavior, account, host group, or operating window that analysts should consider during triage.
 
-For examples and writing guidance, see [Add custom instructions for an Elevate agent](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_custom_instructions) and [Write effective instructions for Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_instructions_best_practices).
+For examples and writing guidance, see [Add custom instructions for an Elevate agent](https://docs.sekoia.com/elevate/tune-elevate-agents/elevate-custom-instructions) and [Write effective instructions for Elevate](https://docs.sekoia.com/elevate/tune-elevate-agents/elevate-instructions-best-practices).
 
 ## Review an automated investigation
 
@@ -89,9 +89,9 @@ After Elevate completes an analysis, use the alert details page to decide which 
 
 Each finding is a discrete observation drawn from your telemetry. The alert details page also lets you inspect the query or action that produced a finding. This gives analysts a way to verify the result instead of treating the verdict as an unexplained label.
 
-The investigation follows a runbook associated with the detection rule. The runbook contains the detection rationale, legitimate scenarios, and investigation questions. To understand how these parts produce a verdict, see [The Elevate investigation method](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigation_method).
+The investigation follows a runbook associated with the detection rule. The runbook contains the detection rationale, legitimate scenarios, and investigation questions. To understand how these parts produce a verdict, see [The Elevate investigation method](https://docs.sekoia.com/elevate/elevate-investigation-method).
 
-For the alert review procedure, see [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigate_alert).
+For the alert review procedure, see [Investigate an alert with Elevate](https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-investigate-alert).
 
 ![Findings section showing expandable evidence cards](../.gitbook/assets/alert-timeline.png)
 
@@ -105,7 +105,7 @@ If the evidence supports the Elevate verdict, leave it unchanged. If your invest
 
 Your verdict takes precedence over the AI verdict. The alert list then displays the analyst-set verdict without the AI attribution icon.
 
-For more information, see [Override an Elevate verdict](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_validate_verdict).
+For more information, see [Override an Elevate verdict](https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-validate-verdict).
 
 ## Result
 
@@ -113,9 +113,9 @@ Elevate now investigates the alert types that match your policy and provides ana
 
 ## Related articles
 
-* [Sekoia Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_overview): Overview of the Elevate investigation agent, runbooks, findings, verdicts, and run packs.
-* [Activate Sekoia Elevate on a workspace](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_activate): How to enable automatic alert analysis.
-* [Investigate an alert with Elevate](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigate_alert): How to read the verdict, findings, and reasoning questions.
-* [The Elevate investigation method](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_investigation_method): Overview of how runbooks and evidence produce a verdict.
-* [Override an Elevate verdict](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_validate_verdict): How to replace an AI verdict with an analyst verdict.
-* [Manage your Elevate runs](https://docs.sekoia.com/sekoia-solutions/elevate/elevate_quota): How to monitor run consumption and optimize the monthly run pack.
+* [Sekoia Elevate](https://docs.sekoia.com/elevate/overview): Overview of the Elevate investigation agent, runbooks, findings, verdicts, and run packs.
+* [Activate Sekoia Elevate on a workspace](https://docs.sekoia.com/elevate/elevate-kick-start-guide/elevate-activate): How to enable automatic alert analysis.
+* [Investigate an alert with Elevate](https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-investigate-alert): How to read the verdict, findings, and reasoning questions.
+* [The Elevate investigation method](https://docs.sekoia.com/elevate/elevate-investigation-method): Overview of how runbooks and evidence produce a verdict.
+* [Override an Elevate verdict](https://docs.sekoia.com/elevate/investigate-with-elevate/elevate-validate-verdict): How to replace an AI verdict with an analyst verdict.
+* [Manage your Elevate runs](https://docs.sekoia.com/elevate/manage-elevate/elevate-quota): How to monitor run consumption and optimize the monthly run pack.

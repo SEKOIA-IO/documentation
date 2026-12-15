@@ -48,10 +48,10 @@ You do not need every source to start. Reveal becomes more capable as you add so
 
 The full setup guide covers telemetry onboarding, asset connector configuration, and Sekoia Endpoint Agent deployment.
 
-Follow the complete guide: [Getting started with Reveal](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_getting_started)
+Follow the complete guide: [Getting started with Reveal](https://docs.sekoia.com/reveal/get-started-with-reveal/reveal-getting-started)
 
 ## Related links
 
-* [Getting started with Reveal](https://docs.sekoia.com/sekoia-solutions/reveal/reveal_getting_started): Full step-by-step setup guide for all data source types.
+* [Getting started with Reveal](https://docs.sekoia.com/reveal/get-started-with-reveal/reveal-getting-started): Full step-by-step setup guide for all data source types.
 * [Workspace setup overview](admin/workspace-setup-overview.md): Admin checklist for enabling modules and preparing your workspace.
 * [Glossary](glossary.md): Definitions for asset, point of interest, and vulnerability enrichment.
