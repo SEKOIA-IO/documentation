@@ -18,5 +18,6 @@ Protection solution for user and technical messaging.
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
+{% include "../../.gitbook/includes/detection/suggested_rules_46fe3905-9e38-4fb2-be09-44d31626b694.md" %}
 
 {% include "../../.gitbook/includes/intakes/46fe3905-9e38-4fb2-be09-44d31626b694.md" %}

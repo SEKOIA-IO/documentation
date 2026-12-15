@@ -21,7 +21,7 @@ This guide explains how to forward Microsoft IIS logs to Sekoia.io using NXLog a
 {% hint style="warning" %}
 To avoid time offset issues when events are parsed by Sekoia.io, configure your server timezone to **UTC**.
 
-For more information, see the [Sekoia.io timezone requirements](https://docs.sekoia.com/xdr/FAQ/datetime/) documentation.
+For more information, see the [Sekoia.io timezone requirements](https://docs.sekoia.com/faq/ingestion/datetime) documentation.
 {% endhint %}
 
 ### Create an intake
@@ -212,7 +212,7 @@ For more information, see the [NXLog syslog documentation](https://docs.nxlog.co
 {% hint style="info" %}
 The `iso8859-1` character encoding supports only 256 characters. It does not include some French characters, such as `é`, `è`, `ê`, and `ë`.
 
-To process these characters correctly, use the [Sekoia.io agent](https://docs.sekoia.com/integration/integrations/endpoint/sekoiaio/), which is designed to provide secure and accurate endpoint event collection.
+To process these characters correctly, use the [Sekoia.io agent](../endpoint/sekoiaio.md), which is designed to provide secure and accurate endpoint event collection.
 {% endhint %}
 
 5. Restart the NXLog service:

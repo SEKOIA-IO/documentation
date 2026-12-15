@@ -72,7 +72,7 @@ In Azure Web Portal:
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format Azure Activity Logs. 
 2. Set up the intake configuration with the Subscription ID, Tenant ID, Client ID and Client Secret.
 
-{% include "../../.gitbook/includes/intakes/39280bac-34d7-4fa2-a6b5-c43791eed1bc.md" %}
+{% include "../../.gitbook/includes/intakes/39280bac-34d7-4fa2-a6b5-c43791eed1bc_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 

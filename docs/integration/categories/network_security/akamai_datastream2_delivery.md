@@ -61,7 +61,7 @@ This integration allows you to ingest Akamai DataStream 2 delivery telemetry int
     ![Custom HTTPS destination](../../assets/operation_center/integration_catalog/network_security/akamai_datastream2_delivery/custom_https_destination.jpg)
 
     {% hint style="warning" %}
-    The URL above works for the FRA1 region. For any other region, replace `https://intake.sekoia.io` with the HTTP intake endpoint of your region, listed on the [Regions page](https://docs.sekoia.com/getting_started/regions/).
+    The URL above works for the FRA1 region. For any other region, replace `https://intake.sekoia.io` with the HTTP intake endpoint of your region, listed on the [Regions page](https://docs.sekoia.com/settings/advanced-configuration/reference/regions).
     {% endhint %}
 
 7. In the `Summary` step, review the configuration, check `Activate stream upon saving`, and save the stream.

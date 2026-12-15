@@ -82,7 +82,7 @@ According to the solution you use, the procedure will change:
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{% include "../../.gitbook/includes/intakes/46ca6fc8-3d30-434c-92ff-0e1cde564161_sample.md" %}
+{% include "../../.gitbook/includes/intakes/2e9d87ed-6606-445a-90d1-9c7695b28335_sample.md" %}
 
 {% include "../../.gitbook/includes/integration-detection_section.md" %}
 
