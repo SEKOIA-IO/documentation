@@ -1,8 +1,10 @@
+---
 uuid: 13159f29-0a58-49bb-98ae-78e02852e1b3
 name: EasyVista Devices
 type: asset
+---
 
-_**[Reveal module](/xdr/features/modules/reveal_index.md)**  — This feature requires the Reveal add-on module._
+_**[Reveal module](https://docs.sekoia.com/reveal/overview)**  — This feature requires the Reveal add-on module._
 
 ## Overview
 
@@ -14,10 +16,11 @@ EasyVista Service Manager is an IT service management (ITSM) platform. Its asset
 
 The asset connector calls `GET /api/v1/{account}/assets` on the EasyVista REST API, paginates through the inventory, and transforms each asset into an OCSF Device Inventory Info object.
 
-!!! note
-    - The inventory also holds assets that are not devices, such as licenses and contracts: only the assets with a network identifier usable as a hostname are collected.
-    - Removed or recycled assets are skipped.
-    - Each cycle lists the whole inventory and sends only the devices that are new or changed since the previous cycle.
+{% hint style="info" %}
+- The inventory also holds assets that are not devices, such as licenses and contracts: only the assets with a network identifier usable as a hostname are collected.
+- Removed or recycled assets are skipped.
+- Each cycle lists the whole inventory and sends only the devices that are new or changed since the previous cycle.
+{% endhint %}
 
 ## Configure
 
@@ -39,8 +42,9 @@ Follow the EasyVista [user profile procedure](https://docs.easyvista.com/docs/pr
 6. Select the `assets` route and enable the `GET` method.
 7. Save the permissions and the profile.
 
-!!! note
-    If you also use the EasyVista Service Manager playbook actions with the same account, add the routes and methods these actions need to the profile.
+{% hint style="info" %}
+If you also use the EasyVista Service Manager playbook actions with the same account, add the routes and methods these actions need to the profile.
+{% endhint %}
 
 ### Assign the profile to a dedicated user
 
@@ -61,9 +65,10 @@ Follow the EasyVista [access token procedure](https://docs.easyvista.com/docs/ac
 3. Enter a name, such as `Sekoia.io asset connector`, and select the user dedicated to Sekoia.io.
 4. Click `Generate` and store the value in a safe place: it is copied to the clipboard.
 
-!!! warning
-    - The token is displayed only once upon creation. If it is lost, generate a new one.
-    - If the token has an expiry date, replace it in Sekoia.io before it expires. A revoked token must also be replaced.
+{% hint style="warning" %}
+- The token is displayed only once upon creation. If it is lost, generate a new one.
+- If the token has an expiry date, replace it in Sekoia.io before it expires. A revoked token must also be replaced.
+{% endhint %}
 
 ### Find the server URL and the account number
 
@@ -78,11 +83,11 @@ To start getting your EasyVista devices into Sekoia.io, you need to create an as
 
 1. Click the **Asset connectors** button to create a new connector.
 
-    ![Asset connectors button highlighted](/assets/operation_center/asset_connectors/device/common/create_asset_connector_button.png)
+    ![Asset connectors button highlighted](../../assets/operation_center/asset_connectors/device/common/create_asset_connector_button.png)
 
 2. Click the **+ New connector** button.
 
-    ![New connector button highlighted](/assets/operation_center/asset_connectors/device/common/create_asset_connector_1.png)
+    ![New connector button highlighted](../../assets/operation_center/asset_connectors/device/common/create_asset_connector_1.png)
 
 3. Choose **EasyVista Devices**, give it a name, and fill the fields of the account:
 
@@ -99,9 +104,9 @@ To start getting your EasyVista devices into Sekoia.io, you need to create an as
 
 6. Click the **Create asset connector** button.
 
-{!_shared_content/operations_center/integrations/generated_assets_documentation/easyvista-service-manager_device.md!}
+{% include "../../.gitbook/includes/asset_connectors/easyvista-service-manager_device.md" %}
 
 ## Related articles
 
 - [EasyVista REST API documentation](https://docs.easyvista.com/docs/webservice-rest)
-- [EasyVista Service Manager playbook actions](/integration/action_library/easyvista-service-manager.md)
+- [EasyVista Service Manager playbook actions](../../action_library/easyvista-service-manager.md)
