@@ -19,7 +19,7 @@ Microsoft Active Directory (AD) is a directory service developed by Microsoft fo
 This connector can run in two ways:
 
 - **Cloud**: Sekoia.io connects to your Active Directory server over LDAPS. Your server must accept inbound connections from the Sekoia.io IP addresses of your region.
-- **On premise**: a [local runner](https://docs.sekoia.com/sekoia-solutions/defend/automate/playbooks-on-premises) installed in your environment runs the connector and connects to your Active Directory server from inside your network. No inbound access from Sekoia.io is required. The local runner must belong to the same community as the asset connector, and that community must have a Reveal subscription.
+- **On premise**: a [local runner](https://docs.sekoia.com/defend/automate/playbooks-on-premises) installed in your environment runs the connector and connects to your Active Directory server from inside your network. No inbound access from Sekoia.io is required. The local runner must belong to the same community as the asset connector, and that community must have a Reveal subscription.
 
 ### Prerequisites
 
@@ -60,7 +60,7 @@ To connect your on-premise Active Directory to Sekoia.io, ensure the following r
     | SGP1 (Singapore)            | [https://api.sgp1.sekoia.io/outgoing-ips](https://api.sgp1.sekoia.io/outgoing-ips) |
 
     {% hint style="info" %}
-    These IP addresses are published per region and may change. Sekoia.io provides at least two weeks' advance notice of any change. For details, see [Outgoing IP addresses](https://docs.sekoia.com/faq-and-troubleshooting#outgoing-ip-addresses-for-playbooks-runs-and-connectors).
+    These IP addresses are published per region and may change. Sekoia.io provides at least two weeks' advance notice of any change. For details, see [Outgoing IP addresses](https://docs.sekoia.com/faq#outgoing-ip-addresses-for-playbooks-runs-and-connectors).
     {% endhint %}
 
 

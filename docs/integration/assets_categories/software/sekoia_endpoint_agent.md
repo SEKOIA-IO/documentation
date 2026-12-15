@@ -1,6 +1,6 @@
 # Sekoia Endpoint Agent
 
-_**[Reveal module](https://docs.sekoia.com/sekoia-solutions/reveal/overview)**. This feature requires the Reveal add-on module._
+_**[Reveal module](https://docs.sekoia.com/reveal/overview)**. This feature requires the Reveal add-on module._
 
 ## Overview
 
@@ -41,5 +41,5 @@ For each installed application, the agent reports its name, version, vendor, ins
 
 ## Related articles
 
-- [Application inventory](https://docs.sekoia.com/sekoia-solutions/reveal/investigate-assets/reveal-applications): use the Applications tab of a host asset.
-- [Troubleshoot application inventory](https://docs.sekoia.com/faq-and-troubleshooting/troubleshoot-application-inventory): the Applications tab is empty or unavailable.
+- [Application inventory](https://docs.sekoia.com/reveal/investigate-assets/reveal-applications): use the Applications tab of a host asset.
+- [Troubleshoot application inventory](https://docs.sekoia.com/faq/reveal-troubleshooting/troubleshoot-application-inventory): the Applications tab is empty or unavailable.

@@ -4,7 +4,7 @@ name: HarfangLab Software Assets
 type: asset
 ---
 
-_**[Reveal module](https://docs.sekoia.com/sekoia-solutions/reveal/overview)**  — This feature requires the Reveal add-on module._
+_**[Reveal module](https://docs.sekoia.com/reveal/overview)**  — This feature requires the Reveal add-on module._
 
 ## Overview
 

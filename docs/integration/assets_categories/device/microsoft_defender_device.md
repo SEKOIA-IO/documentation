@@ -4,7 +4,7 @@ name: Microsoft Defender for Endpoint Device
 type: asset
 ---
 
-_**[Reveal module](https://docs.sekoia.com/sekoia-solutions/reveal/overview)**  — This feature requires the Reveal add-on module._
+_**[Reveal module](https://docs.sekoia.com/reveal/overview)**  — This feature requires the Reveal add-on module._
 
 {% hint style="info" %}
 This article describes the **device** integration, which collects the inventory of your devices (hostname, OS, IP addresses, risk and exposure levels, Intune management data...) from Microsoft Defender for Endpoint.
