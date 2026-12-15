@@ -51,6 +51,9 @@ A target is a destination that DataStream sends events to.
 
 4. Paste the intake key into **Intake key**.
 5. To check the intake key, click **Send test event**. VirtualMetric sends one test event to the intake and shows whether Sekoia accepted it. In Sekoia, the test event has `virtualmetric.test` in `event.dataset`.
+
+    !!! note
+        A new intake key can take a few minutes to start working. If Sekoia refuses a key you have just created, wait a few minutes and send the test event again.
 6. Go to the next step, **Sekoia settings**. Keep **Format** set to **Events in ECS, for an intake with the VirtualMetric DataStream format**. This is the default.
 7. Go on to the review and click **Create target**.
 
