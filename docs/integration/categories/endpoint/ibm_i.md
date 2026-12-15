@@ -1,6 +1,8 @@
+---
 uuid: fc03f783-5039-415e-915a-a4b010d9a872
 name: IBM iSeries (AS/400)
 type: intake
+---
 
 ## Overview
 
@@ -11,8 +13,9 @@ IBM iSeries (AS/400) is a robust, scalable family of midrange business computers
 - **Version Compatibility**: 7.5
 - **Detection based on**: Telemetry
 
-!!! warning
-	Important - This integration requires the installation of Syslog Reporting Manager on IBM i, for which a fee is charged.
+{% hint style="warning" %}
+Important - This integration requires the installation of Syslog Reporting Manager on IBM i, for which a fee is charged.
+{% endhint %}
 
 ## Supported versions
 
@@ -67,12 +70,12 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 ## Send logs to Sekoia.io
 
-Please consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/fc03f783-5039-415e-915a-a4b010d9a872_sample.md!}
+{% include "../../.gitbook/includes/intakes/fc03f783-5039-415e-915a-a4b010d9a872_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_fc03f783-5039-415e-915a-a4b010d9a872_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/fc03f783-5039-415e-915a-a4b010d9a872.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_fc03f783-5039-415e-915a-a4b010d9a872.md" %}
+{% include "../../.gitbook/includes/intakes/fc03f783-5039-415e-915a-a4b010d9a872.md" %}

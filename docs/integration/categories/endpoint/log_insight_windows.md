@@ -1,6 +1,8 @@
+---
 uuid: ee54dd8e-4bd4-4fe8-9d9d-1a018cd8c4bb
 name: Log Insight Windows
 type: intake
+---
 
 ## Overview
 - **Vendor**:
@@ -25,13 +27,13 @@ As of now, the main solution to collect Windows logs with Log Insight leverages 
 
 ### Rsyslog
 
-Please refer to the documentation of Linux to forward events to your rsyslog server. The reader can consult the [Rsyslog Transport](/integration/ingestion_methods/syslog/overview.md) documentation to forward these logs to Sekoia.io.
+Please refer to the documentation of Linux to forward events to your rsyslog server. The reader can consult the [Rsyslog Transport](../../ingestion_methods/syslog/overview.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/ee54dd8e-4bd4-4fe8-9d9d-1a018cd8c4bb_sample.md!}
+{% include "../../.gitbook/includes/intakes/ee54dd8e-4bd4-4fe8-9d9d-1a018cd8c4bb_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ee54dd8e-4bd4-4fe8-9d9d-1a018cd8c4bb_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/ee54dd8e-4bd4-4fe8-9d9d-1a018cd8c4bb.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ee54dd8e-4bd4-4fe8-9d9d-1a018cd8c4bb.md" %}
+{% include "../../.gitbook/includes/intakes/ee54dd8e-4bd4-4fe8-9d9d-1a018cd8c4bb.md" %}
 

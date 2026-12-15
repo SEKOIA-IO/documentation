@@ -87,9 +87,9 @@ logfiles:
 
 3. Once the configuration file is modified, restart the agent:Once the configuration file is modified, restart the agent.
 
-{!_shared_content/operations_center/integrations/generated/4a3bb630-951a-40d9-be5e-5c712b37248e_sample.md!}
+{% include "../../.gitbook/includes/intakes/4a3bb630-951a-40d9-be5e-5c712b37248e_sample.md" %}
 
-{!_shared_content/operations_center/integrations/generated/4a3bb630-951a-40d9-be5e-5c712b37248e.md!}
+{% include "../../.gitbook/includes/intakes/4a3bb630-951a-40d9-be5e-5c712b37248e.md" %}
 
 ## Support
 

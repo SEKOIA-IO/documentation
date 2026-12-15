@@ -1,6 +1,8 @@
+---
 uuid: c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8
 name: Bitwarden Event Logs
 type: intake
+---
 
 
 ## Overview
@@ -16,10 +18,10 @@ Bitwarden Event Logs provide an audit trail of authentication, vault usage, orga
 
 ### Create the intake in Sekoia.io
 
-1. Log in to the Sekoia.io workspace of your [region](/getting_started/regions.md), go to **Intakes** (for FRA1: [intake page](https://app.sekoia.io/operations/intakes)), and create a new intake from the format `Bitwarden Event Logs`.
+1. Log in to the Sekoia.io workspace of your [region](https://docs.sekoia.com/settings/advanced-configuration/reference/regions), go to **Intakes** (for FRA1: [intake page](https://app.sekoia.io/operations/intakes)), and create a new intake from the format `Bitwarden Event Logs`.
 2. Copy the **intake key** displayed in the intake details (for example, `ExAmPlEiNtAkEkEy0123456789abcdef`), not the intake page URL or the UUID it contains.
 
-    ![Intake key in the intake details](/assets/integration/iam/bitwarden_event_logs/intake_key.png){: style="max-width:100%"}
+    ![Intake key in the intake details](../../assets/integration/iam/bitwarden_event_logs/intake_key.png)
 
 ### Connect Generic HEC in Bitwarden
 
@@ -39,11 +41,12 @@ Bitwarden Event Logs provide an audit trail of authentication, vault usage, orga
     | **HTTP Event Collector URL** | `https://intake.sekoia.io/jsons?intake_key=ExAmPlEiNtAkEkEy0123456789abcdef` | `https://intake.usa1.sekoia.io/api/v1/intake-http/jsons?intake_key=ExAmPlEiNtAkEkEy0123456789abcdef` |
     | **HTTP Event Collector Token** | `ExAmPlEiNtAkEkEy0123456789abcdef` | `ExAmPlEiNtAkEkEy0123456789abcdef` |
 
-    ![Generic HEC connection filled in for FRA1](/assets/integration/iam/bitwarden_event_logs/generic_hec_connect.png){: style="max-width:100%"}
+    ![Generic HEC connection filled in for FRA1](../../assets/integration/iam/bitwarden_event_logs/generic_hec_connect.png)
 
-    !!! warning
-        - The intake key must be in the URL: Bitwarden sends the token in an `Authorization: Splunk <token>` header, which Sekoia.io does not read. The token field is mandatory in Bitwarden but not used by Sekoia.io.
-        - For regions other than FRA1, use `https://intake.<region>.sekoia.io/api/v1/intake-http/jsons?intake_key=<YOUR_INTAKE_KEY>`. See [Regions](/getting_started/regions.md).
+    {% hint style="warning" %}
+    - The intake key must be in the URL: Bitwarden sends the token in an `Authorization: Splunk <token>` header, which Sekoia.io does not read. The token field is mandatory in Bitwarden but not used by Sekoia.io.
+    - For regions other than FRA1, use `https://intake.<region>.sekoia.io/api/v1/intake-http/jsons?intake_key=<YOUR_INTAKE_KEY>`. See [Regions](https://docs.sekoia.com/settings/advanced-configuration/reference/regions).
+    {% endhint %}
 
 4. Select **Save**.
 
@@ -55,13 +58,13 @@ For details on the Bitwarden side, see [Bitwarden documentation - Generic HEC In
 2. In Sekoia.io, open your intake and verify incoming events are received.
 3. Confirm normalized fields are populated, including event.code, event.action, user.id, and source.ip.
 
-{!_shared_content/operations_center/integrations/generated/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8_sample.md!}
+{% include "../../.gitbook/includes/intakes/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8.md!}
+{% include "../../.gitbook/includes/intakes/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8.md" %}
 
 ## Related articles
 

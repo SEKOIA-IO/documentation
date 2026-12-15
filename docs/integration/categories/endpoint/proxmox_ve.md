@@ -1,6 +1,8 @@
+---
 uuid: 8fad985c-bb61-4f96-8244-56ea8f625ac5
 name: Proxmox VE
 type: intake
+---
 
 ## Overview
 
@@ -12,9 +14,12 @@ type: intake
 
 Proxmox VE is an open-source virtualization platform combining KVM virtual machines, LXC containers, cluster orchestration, integrated networking, and firewall capabilities.
 
-!!! warning "Beta"
-	This integration is currently in beta. Features, field names and suggested rules may change.
-	Validate parsing and detection rules before deploying to production.
+{% hint style="warning" %}
+**Beta**
+
+This integration is currently in beta. Features, field names and suggested rules may change.
+Validate parsing and detection rules before deploying to production.
+{% endhint %}
 
 ## Configure
 
@@ -28,7 +33,7 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 ### Mount Sekoia forwarder
 
-Please consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 ### Configure Proxmox node
 Create a new configuration file:
@@ -97,9 +102,9 @@ logger -t pvedaemon "Sekoia Test Log from Proxmox VE 9.2 Node"
 Verify that the message appears under Events in your Sekoia workspace.
 
 
-{!_shared_content/operations_center/integrations/generated/8fad985c-bb61-4f96-8244-56ea8f625ac5_sample.md!}
+{% include "../../.gitbook/includes/intakes/8fad985c-bb61-4f96-8244-56ea8f625ac5_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_8fad985c-bb61-4f96-8244-56ea8f625ac5_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/8fad985c-bb61-4f96-8244-56ea8f625ac5.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_8fad985c-bb61-4f96-8244-56ea8f625ac5.md" %}
+{% include "../../.gitbook/includes/intakes/8fad985c-bb61-4f96-8244-56ea8f625ac5.md" %}

@@ -43,14 +43,14 @@ If the container does not exist yet, it is created when the intake starts.
 
 Two ways are suggested in order to set up everything you need to forward your events on Sekoia.io.
 
-If you are not an expert and want an easy way to configure the ressources on Azure, we recommend to use to **Automatic** way as it is easier to set up.
+If you are not an expert and want an easy way to configure the resources on Azure, we recommend to use to **Automatic** way as it is easier to set up.
 
 These two ways will create an Azure Event Hub and a Storage Account.
 
 
 === "Automatic"
 
-    ** Use the template to create the ressources**
+    **Use the template to create the resources**
 
     To get started, click on the button below and fill the form on Azure to set up the required environment for Sekoia [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw%2Egithubusercontent%2Ecom%2FSEKOIA%2DIO%2Fdocumentation%2Fmain%2Fdocs%2Fassets%2Fintegration%2Fcloud%5Fand%5Fsaas%2Fazure%2Feventhub%5Ftemplate%2Ejson)
 
@@ -66,7 +66,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
     - **Region**: select the appropriated region
     - **Project Name**: give a name for this project. Here is how the names of the resources will be affected by this project name
 
-    | Ressource | Name |
+    | Resource | Name |
     | :---: | :---: |
     | Event Hub Namespace | <project_name\>ehns |
     | Event Hub | <project_name\>eh |
@@ -75,8 +75,8 @@ These two ways will create an Azure Event Hub and a Storage Account.
     | Storage Account | <project_name\>sa |
 
     - **Event Hub Sku**: Select the messaging tier for Event Hub Namespace between `Basic` , `Standard` or `Premium`. We do not recommend `Basic` model due to its limitation. Please follow [this Microsoft web page](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-quotas#basic-vs-standard-vs-premium-vs-dedicated-tiers) to get more information avec the different messaging tier.
-    - **Troughput Unit**: A **unit** gives you up to **1 MB/s or 1,000 events per second** (whichever comes first) per Event Hub Namespace. Please adapt it to your need.
-    - **Enable Auto Inflate**: When checked, the Auto-inflate feature of Event Hubs *automatically scales up by increasing the number of troughput units, to meet usage needs*.
+    - **Throughput Unit**: A **unit** gives you up to **1 MB/s or 1,000 events per second** (whichever comes first) per Event Hub Namespace. Please adapt it to your need.
+    - **Enable Auto Inflate**: When checked, the Auto-inflate feature of Event Hubs *automatically scales up by increasing the number of throughput units, to meet usage needs*.
     - **Auto Inflate Maximum Throughput Unit**: When Enable Auto Inflate is checked, you can specify the maximum throughput units you allow.
     - **Partition Count**: The number of event hub partitions. Microsoft recommends a maximum throughput of 1 MB/s per partition. ***Unless you plan to add more Event hubs to the Event Hub Namespace, the Partition Count and Throughput Unit variables should have the same values.***
     - **Retention Time**: How long you will keep events in the Event hub in days.
@@ -120,7 +120,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
     | --- | --- | --- | --- |
     | hub_name | **To be completed at step 3** | Name of the Event Hub | sekoia_event_hub |
     | hub_connection_string | **To be completed at step 4** | Connection string–primary key | Endpoint=sb://company-eventhub.servicebus.windows.net/;SharedAccessKeyName=sekoiaio;SharedAccessKey=XXXXXX;EntityPath=sekoia_event_hub |
-    | hub_consumer_group | **To be completed at step 5** | Name of the comsumer group | consumergroup_sekoiaio |
+    | hub_consumer_group | **To be completed at step 5** | Name of the consumer group | consumergroup_sekoiaio |
     | storage_container_name | **To be completed at step 6** | Name of your container | sekoiaio |
     | storage_connection_string | **To be completed at step 7** | Storage connection string | DefaultEndpointsProtocol=https;AccountName=sekoiaiocheckpoint;AccountKey=XXXXX |
 
@@ -208,7 +208,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
         !!! info
             You must choose the Region used during the **Event Hub Namespace** creation.
 
-    6. Select your perfomance and redundancy parameters.
+    6. Select your performance and redundancy parameters.
 
         !!! info
             We advise at least the following values:
@@ -224,7 +224,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
     1. Navigate to [Home > Storage accounts](https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.Storage%2FStorageAccounts) > storageaccoutname | containers.
     2. Create an container.
 
-    Keep the Public Acces Level to Private.
+    Keep the Public Access Level to Private.
 
     !!! info
         The container name should be the same as the **Event Hub** name.

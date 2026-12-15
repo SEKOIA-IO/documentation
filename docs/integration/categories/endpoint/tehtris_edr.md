@@ -1,6 +1,8 @@
+---
 uuid: 8d8f040d-6a75-4bf4-bf1d-772e9a30f0dd
 name: TEHTRIS Endpoint Detection & Response
 type: intake
+---
 
 ## Overview
 
@@ -29,8 +31,9 @@ For both methods, start by creating the intake in Sekoia.io:
 2. Note the **Intake key** that is generated — you will need it in the configuration steps below.
 
 ---
-!!! note
-    The PULL method is currently being deprecated by Tehtris, we recommend using the PUSH method for a long term configuration.
+{% hint style="info" %}
+The PULL method is currently being deprecated by Tehtris, we recommend using the PUSH method for a long term configuration.
+{% endhint %}
 ### Method 1: API Pull
 
 #### Prerequisites
@@ -55,8 +58,9 @@ In the intake you created, set up the configuration with your API key and your t
 
 In this method, TEHTRIS Level 3 support configures their platform to push logs directly to Sekoia.io's intake endpoint over syslog with TLS. No intermediate log forwarder is required.
 
-!!! note
-    This method is recommended when the volume of logs is important and the TEHTRIS API experiences regular timeouts.
+{% hint style="info" %}
+This method is recommended when the volume of logs is important and the TEHTRIS API experiences regular timeouts.
+{% endhint %}
 
 #### Request syslog activation from TEHTRIS
 
@@ -74,10 +78,10 @@ In this method, TEHTRIS Level 3 support configures their platform to push logs d
       Replace `YOUR_INTAKE_KEY` with the intake key you noted earlier.
     - **Log filter**: define the severity levels and the products to send (e.g. `Severity 4 to 9`, `Products: EDR`)
 
-{!_shared_content/operations_center/integrations/generated/8d8f040d-6a75-4bf4-bf1d-772e9a30f0dd_sample.md!}
+{% include "../../.gitbook/includes/intakes/8d8f040d-6a75-4bf4-bf1d-772e9a30f0dd_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_8d8f040d-6a75-4bf4-bf1d-772e9a30f0dd_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_8d8f040d-6a75-4bf4-bf1d-772e9a30f0dd.md" %}
 
-{!_shared_content/operations_center/integrations/generated/8d8f040d-6a75-4bf4-bf1d-772e9a30f0dd.md!}
+{% include "../../.gitbook/includes/intakes/8d8f040d-6a75-4bf4-bf1d-772e9a30f0dd.md" %}

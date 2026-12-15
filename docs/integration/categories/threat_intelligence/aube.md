@@ -1,6 +1,8 @@
+---
 uuid: 491233f5-5491-4690-9344-fdfcf77a29f1
 name: AUBE
 type: intake
+---
 
 ## Overview
 
@@ -76,18 +78,19 @@ Events wait in a queue in AUBE Portal and are retried while Sekoia.io cannot be 
 4. Tick `Enable Sekoia.io integration` and click `Save`.
 5. Click `Send test event`.
 
-!!! note
-    The `Delivery` line of the card shows the events pending and failed, the last delivery and the last error. `Retry failed` sends the failed events again.
+{% hint style="info" %}
+The `Delivery` line of the card shows the events pending and failed, the last delivery and the last error. `Retry failed` sends the failed events again.
+{% endhint %}
 
 ### Check the events
 
 1. In Sekoia.io, open the [Events page](https://app.sekoia.io/operations/events) and search for the events of your AUBE intake.
 2. The test event appears within a minute, with its smart description.
 
-{!_shared_content/operations_center/integrations/generated/491233f5-5491-4690-9344-fdfcf77a29f1_sample.md!}
+{% include "../../.gitbook/includes/intakes/491233f5-5491-4690-9344-fdfcf77a29f1_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_491233f5-5491-4690-9344-fdfcf77a29f1_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_491233f5-5491-4690-9344-fdfcf77a29f1.md" %}
 
-{!_shared_content/operations_center/integrations/generated/491233f5-5491-4690-9344-fdfcf77a29f1.md!}
+{% include "../../.gitbook/includes/intakes/491233f5-5491-4690-9344-fdfcf77a29f1.md" %}
