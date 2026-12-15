@@ -237,7 +237,7 @@ nav:
         - Share dashboards: xdr/features/report/share_dashboards.md
         - Built-in widgets reference: xdr/features/report/built_in_widget_reference.md
       - Threat Landscape: xdr/features/report/threat_landscape.md
-    - Automate:
+    - Orchestrate:
       - Playbooks: xdr/features/automate/index.md
       - Navigate playbooks: xdr/features/automate/navigate_playbooks.md
       - Keyboard shortcuts in playbooks: xdr/features/investigate/keyboard_shortcuts_playbook.md

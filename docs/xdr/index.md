@@ -47,7 +47,7 @@ Defend supports:
 - **Event history and threat hunting:** Search historical [events](features/investigate/events.md) and drill down into relevant activity.
 - **Case management:** Centralize observations, evidence, and investigation results around an incident with [Case Management](features/investigate/cases.md).
 
-### Automate response
+### Orchestrate response
 
 Sekoia Defend includes Security Orchestration, Automation and Response (SOAR) capabilities for repeatable response actions. Teams can use [Playbooks](features/automate/index.md) to automate parts of their SOC workflows, coordinate actions across security tools, and maintain an auditable record of what happened.
 
