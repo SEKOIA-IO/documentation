@@ -1,0 +1,5 @@
+# Temporary rule, during the migration of the integrations documentation to GitBook:
+# changes to the integration pages and their shared content need a review from the
+# Integrations team. To be removed once the Integrations team confirms batch 4 is merged.
+/docs/integration/ @yanhemba-95 @TOUFIKIzakarya @tfanouillere-sekoia @mchupeau-sk
+/_shared_content/integration/ @yanhemba-95 @TOUFIKIzakarya @tfanouillere-sekoia @mchupeau-sk
