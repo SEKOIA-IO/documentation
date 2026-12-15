@@ -11,7 +11,7 @@
 |---|---|
 | Skills | Discover Knowledge, Reword |
 | Tools | Ask user question, Search (Search in documentation) |
-| Knowledge | docs.sekoia.io, Spaces and pods, Company Data |
+| Knowledge | docs.sekoia.io and internal sources |
 | Model | Standard |
 
 ## Instructions

@@ -9,6 +9,7 @@ This version of the file is for the `gitbook` branch, connected to GitBook throu
 - Follow [STYLE_GUIDE.md](STYLE_GUIDE.md) for everything you write, rewrite or review. It is a copy of the GitBook page "Sekoia documentation style guide", which is authoritative.
 - Never restate its rules in a prompt, a skill or a report. Cite them by ID, for example "SG-22: start a UI path with Go to".
 - When this file or a skill disagrees with the style guide on writing, follow the style guide and report the disagreement.
+- One exception: use case pages follow the template of the `write-use-case` skill, which takes precedence over SG-38 for them.
 - Documentation is written in American English (SG-13). Everything pushed to GitHub is in English: branch names, commit messages, PR titles and descriptions, comments and issues.
 
 ### GitBook conventions not covered by the style guide
@@ -38,6 +39,7 @@ One folder per GitBook space. Each space has a `SUMMARY.md` (table of contents) 
 | `docs/usecases/` | Use cases, grouped by folder (`collect-enrich/`, `detect-prioritize/`, `investigate-respond/`, `connect-automate/`, `operate-optimize/`, `deploy-validate/`) | See the `write-use-case` skill |
 | `docs/getting-started/`, `docs/faq-and-troubleshooting/`, `docs/self-hosted/`, `docs/developer/` | Getting started, FAQ, Self-Hosted, API | |
 | `docs/integration/` | Integrations | Integrations team. Never edit without asking. Some pages are generated. |
+| `_shared_content/**/generated*/`, `*do_not_edit*` | Generated content (intakes, asset connectors, detection rules) | Never edit: it comes from the generators. |
 | `docs/*/SUMMARY.md` | Navigation, driven from GitBook | Don't edit unless asked. Never edit the `<a href="#..." id="..."></a>` group anchors. |
 | `migration/`, `scripts/` | Migration tooling | See [CLAUDE.md](CLAUDE.md). |
 | `agentic_inventory/` | Inventory of the AI documentation actions and the archived Dust instructions | History only: don't use the Dust files as instructions. |
@@ -46,7 +48,7 @@ One folder per GitBook space. Each space has a `SUMMARY.md` (table of contents) 
 
 Until the cutover, the production site is still built from `main`, and a daily sync ports the changes of `docs/` from `main` to `gitbook`. A content change made only on `gitbook` isn't published before the cutover, and a page changed on both branches causes a sync conflict. When the request doesn't name the branch, ask.
 
-Files outside `docs/` and `_shared_content/` are not ported by the sync. When you change this file, `STYLE_GUIDE.md`, `.claude/skills/` or `.github/prompts/`, make the matching change on `main` in a separate pull request, until the cutover.
+Files outside `docs/` and `_shared_content/` are not ported by the sync. When you change this file, `STYLE_GUIDE.md`, `.claude/skills/` or `.github/prompts/`, tell the user that the matching change is needed on `main`, until the cutover. Make it only when they ask.
 
 ## Git rules
 
@@ -68,7 +70,7 @@ Files outside `docs/` and `_shared_content/` are not ported by the sync. When yo
 
 ## Validation
 
-Run `python3 scripts/check_links.py` (or `--section <space>` for one space). It must report zero broken links and zero out-of-section links for the pages you changed.
+Run `python3 scripts/check_links.py` (or `--section <space>` for one space). It must report zero broken links and zero out-of-section links for the pages you changed. It doesn't check `developer` and `integration` (`skip: true` in `migration/sections.yaml`): for those, say that links were not checked.
 
 ## Skills
 
@@ -81,4 +83,4 @@ Run `python3 scripts/check_links.py` (or `--section <space>` for one space). It 
 | `impact-scan` | Find the pages affected by a change (read-only) |
 | `apply-review` | Apply review feedback or a patch to a pull request, then summarize it |
 
-In Claude Code, the skills live in `.claude/skills/<name>/SKILL.md` and run as `/<name>`. In GitHub Copilot, the prompt files in `.github/prompts/` run the same skills. The `gitbook-migrator` agent in `.claude/agents/` is reserved for the Integrations migration batches.
+In Claude Code, the skills live in `.claude/skills/<name>/SKILL.md` and run as `/<name>`. In GitHub Copilot, the prompt files in `.github/prompts/` run the same skills from VS Code chat; elsewhere, Copilot reads this file and the skills directly. The `gitbook-migrator` agent in `.claude/agents/` is reserved for the Integrations migration batches.

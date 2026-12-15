@@ -23,10 +23,11 @@ Skip the scan for a style-only change that doesn't touch facts, terminology, anc
 
 ## 3. On this branch (`gitbook`, GitBook)
 
-- Search `docs/`, including the `SUMMARY.md` files and the `.gitbook/includes/` folders, for example `grep -rn "<term>" docs`.
+- Search `docs/`, including the `SUMMARY.md` files and the `.gitbook/includes/` folders, and `_shared_content/`, for example `grep -rn "<term>" docs _shared_content`.
 - Links inside a space are relative: search the file name (`assets.md`), not a full path, and the anchor on its own.
 - Links between spaces are published URLs: look up the page in `migration/gitbook_urls.csv` and search its URL, for example `docs.sekoia.com/defend/collect/assets`.
 - A renamed or moved page needs a redirect: report it, since redirects are managed in GitBook.
+- A match in `.gitbook/includes/` or `_shared_content/` affects every page that includes it: search its file name in the `{% include "..." %}` and `<!-- include:... -->` lines, and report each page.
 - For generated content, included content and `docs/integration/`, report the match without proposing a direct edit (see `AGENTS.md`).
 
 ## 4. Report

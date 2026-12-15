@@ -1,6 +1,6 @@
 ---
 name: apply-review
-description: Apply reviewer or SME feedback, or a patch file, to an existing documentation pull request, then summarize the changes in English for the PR and the linked issue. Use it for "apply the review on PR #...", "apply this patch to the doc", "fix the review comments", "update the PR with this feedback".
+description: 'Apply reviewer or SME feedback, or a patch file, to an existing documentation pull request, then summarize the changes in English for the PR and the linked issue. Use it for "apply the review on PR #...", "apply this patch to the doc", "fix the review comments", "update the PR with this feedback".'
 ---
 
 # Apply a review or a patch to a pull request
