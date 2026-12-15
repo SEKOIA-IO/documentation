@@ -66,13 +66,13 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: 500102` | `type_uid` | OCSF type UID | `integer` | Constant |
 | `asset.created_at` | `time` | OCSF event timestamp | `timestamp` | Convert epoch-milliseconds string to Unix epoch seconds; falls back to now() if missing |
 | `asset.id` | `device.uid` | Unique device identifier | `string` | Direct mapping |
-| `asset.name || asset.id` | `device.hostname` | Device hostname | `string` | Use asset name, fall back to id (hostname is required) |
+| `asset.name \|\| asset.id` | `device.hostname` | Device hostname | `string` | Use asset name, fall back to id (hostname is required) |
 | `asset.name` | `device.name` | Device name | `string` | Direct mapping |
 | `asset.type` | `device.type / device.type_id` | OCSF device type | `string` | Map Nozomi asset type to OCSF DeviceTypeId (server->1, desktop/workstation->2, mobile->5, virtual->6, firewall->9, switch->10, unknown type->OTHER 99, missing->UNKNOWN 0) |
 | `asset.os` | `device.os.name / device.os.type / device.os.type_id` | Operating system | `string` | Normalize os string to OCSF OSTypeStr/OSTypeId; unknown value->OTHER; empty->os omitted |
 | `asset.ip[0]` | `device.ip` | Primary IP address | `string` | First IP address of the asset |
 | `asset.ip[] + asset.mac_address[]` | `device.network_interfaces[]` | Network interfaces | `object` | The API gives no IP/MAC relationship. Single MAC: one wired interface per IP, each with that MAC (MAC-only interface if no IP). No MAC or several MACs: one IP-only interface per IP plus one MAC-only interface per MAC, so no MAC is dropped and no pairing is invented. Duplicates and empty values are removed |
-| `asset.vendor || asset.mac_vendor[0]` | `device.vendor_name` | Device vendor | `string` | Use vendor, fall back to first mac_vendor |
+| `asset.vendor \|\| asset.mac_vendor[0]` | `device.vendor_name` | Device vendor | `string` | Use vendor, fall back to first mac_vendor |
 | `asset.product_name` | `device.model` | Device model / product name | `string` | Direct mapping |
 | `asset.created_at` | `device.created_time / device.first_seen_time` | Creation / first seen time | `timestamp` | Convert epoch-milliseconds string to Unix epoch seconds |
 | `asset.last_activity_time` | `device.last_seen_time` | Last seen time | `timestamp` | Convert epoch-milliseconds string to Unix epoch seconds |

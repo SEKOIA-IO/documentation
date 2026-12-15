@@ -535,6 +535,26 @@ def test_generated_includes_need_gitbook_includes(docs):
         run(docs, "--generated-includes")
 
 
+def test_empty_inline_code_cell_becomes_an_empty_cell():
+    out = cm.convert_inline("| Kind | `` |\n| Type | `info` |\n", Path("x.md"), Path("docs"))
+    assert out == "| Kind |  |\n| Type | `info` |\n"
+
+
+def test_pipe_in_inline_code_in_a_table_is_escaped():
+    out = cm.convert_inline("| `a || b` | `c` | d |\n", Path("x.md"), Path("docs"))
+    assert out == "| `a \\|\\| b` | `c` | d |\n"
+
+
+def test_escaped_pipe_in_inline_code_is_kept():
+    text = "| `a \\| b` | c |\n"
+    assert cm.convert_inline(text, Path("x.md"), Path("docs")) == text
+
+
+def test_pipes_outside_tables_and_in_code_blocks_are_kept():
+    text = "Use `a | b` here.\n\n```\n| `a | b` | `` |\n```\n"
+    assert cm.convert_inline(text, Path("x.md"), Path("docs")) == text
+
+
 def test_heading_attributes_are_removed_but_not_anchors():
     out = cm.convert_inline("### Raw { data-search-exclude }\n## Keep {#anchor}\n## B {: .x }\n", Path("x.md"), Path("docs"))
     assert out == "### Raw\n## Keep {#anchor}\n## B\n"

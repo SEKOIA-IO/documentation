@@ -18,7 +18,7 @@ In details, the following table denotes the type of events produced by this inte
 | ---- | ------ |
 | Kind | `event` |
 | Category | `['authentication']`, `['web']` |
-| Type | `` |
+| Type |  |
 
 
 

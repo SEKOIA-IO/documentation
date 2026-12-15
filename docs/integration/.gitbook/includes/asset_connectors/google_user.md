@@ -109,7 +109,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `name.fullName` | `user.full_name` | Full name of the user | `string` | Direct mapping |
 | `name.displayName` | `user.display_name` | Display name of the user | `string` | Direct mapping |
 | `isEnrolledIn2Sv` | `user.has_mfa` | Whether the user is enrolled in 2-step verification | `boolean` | Direct mapping |
-| `isAdmin || isDelegatedAdmin` | `user.type_id / user.type` | OCSF user type | `integer / string` | Super administrator or delegated administrator → 2 / Admin, otherwise 1 / User |
+| `isAdmin \|\| isDelegatedAdmin` | `user.type_id / user.type` | OCSF user type | `integer / string` | Super administrator or delegated administrator → 2 / Admin, otherwise 1 / User |
 | `id + primaryEmail` | `user.account` | Google Workspace account of the user | `object` | uid=id, name=primaryEmail, type_id=15 / type=Google Workspace |
 | `groups.list + members.list` | `user.groups[]` | Google Workspace group memberships | `array` | Groups the user is a direct member of (member type USER), plus the groups whose member is the whole customer (member type CUSTOMER): uid=group id, name=group name (fallback: group email), desc=group description (omitted when empty). Sorted by uid; omitted when the user has no group. EXTERNAL and GROUP members are ignored |
 | `organizations[primary].name (fallback: user.domain)` | `user.org.name` | Organization of the user | `string` | Name of the primary organization, or the first one when none is flagged primary; the email domain when the user has no organization |

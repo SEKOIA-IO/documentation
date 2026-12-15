@@ -92,7 +92,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `machine.computerDnsName` | `device.hostname` | Fully qualified DNS name | `string` | Direct mapping |
 | `machine.lastIpAddress` | `device.ip` | Last known local IP address | `string` | Direct mapping |
 | `machine.osPlatform` | `device.os.type` | Operating system type | `string` | Map to OCSF OSTypeStr: windows→WINDOWS, linux→LINUX, macos→MACOS, android→ANDROID, ios→IOS |
-| `machine.osPlatform + machine.osBuild || managedDevice.os_version` | `device.os.name` | OS version string | `string` | Use Intune os_version when available, else '{osPlatform} (Build {osBuild})' |
+| `machine.osPlatform + machine.osBuild \|\| managedDevice.os_version` | `device.os.name` | OS version string | `string` | Use Intune os_version when available, else '{osPlatform} (Build {osBuild})' |
 | `managedDevice.model` | `device.model` | Device hardware model | `string` | From Intune if machine has aadDeviceId |
 | `managedDevice.manufacturer` | `device.vendor_name` | Device manufacturer | `string` | From Intune if machine has aadDeviceId |
 | `machine.firstSeen` | `device.first_seen_time` | First seen time (also used as checkpoint) | `timestamp` | Convert ISO 8601 to Unix epoch |
@@ -108,7 +108,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `machine.rbacGroupName` | `enrichments[].value` | RBAC group name | `string` | Stored as enrichment name='rbac_group_name' |
 | `managedDevice.user_principal_name` | `enrichments[].value` | User principal name from Intune | `string` | Stored as enrichment name='user_principal_name' |
 | `managedDevice.management_agent` | `enrichments[].value` | Management agent type from Intune | `string` | Stored as enrichment name='management_agent' |
-| `machine.lastSeen || machine.firstSeen` | `time` | OCSF event timestamp | `timestamp` | Use lastSeen if available, fallback to firstSeen, then current time |
+| `machine.lastSeen \|\| machine.firstSeen` | `time` | OCSF event timestamp | `timestamp` | Use lastSeen if available, fallback to firstSeen, then current time |
 
 
 

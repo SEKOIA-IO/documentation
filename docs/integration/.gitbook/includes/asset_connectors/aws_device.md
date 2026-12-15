@@ -151,7 +151,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: Server` | `device.type` | OCSF device type | `string` | Always 'Server' for EC2 instances |
 | `static: 1` | `device.type_id` | OCSF device type ID | `integer` | Always 1 for Server type |
 | `InstanceId` | `device.uid` | Unique EC2 instance identifier | `string` | Direct mapping of EC2 instance ID |
-| `PublicDnsName || PrivateDnsName || InstanceId` | `device.hostname` | Device hostname or DNS name | `string` | One of Public DNS, Private DNS, or Instance ID (in that order) as hostname |
+| `PublicDnsName \|\| PrivateDnsName \|\| InstanceId` | `device.hostname` | Device hostname or DNS name | `string` | One of Public DNS, Private DNS, or Instance ID (in that order) as hostname |
 | `Tags[Key='Name'].Value` | `device.name` | Device name from tags | `string` | Extract 'Name' tag value; if absent, use InstanceId |
 | `PlatformDetails` | `device.os.name` | Operating system name | `string` | Direct mapping (e.g., 'Linux/UNIX', 'Windows', 'macOS') |
 | `PlatformDetails` | `device.os.type` | Operating system type | `string` | Parse OS: 'windows'→Windows, 'linux'/'unix'→Linux, 'mac'→macOS, else→Unknown |
@@ -166,7 +166,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: 1` | `device.network_interfaces[].type_id` | Interface type ID | `integer` | Always 1 for Wired interface type |
 | `SecurityGroups[].GroupId` | `device.groups[].uid` | Security group unique ID | `string` | Direct mapping of security group ID |
 | `SecurityGroups[].GroupName` | `device.groups[].name` | Security group name | `string` | Direct mapping of security group name |
-| `PublicIpAddress || PrivateIpAddress` | `device.ip` | Primary device IP address | `ip` | Prefer public IP; fallback to private IP |
+| `PublicIpAddress \|\| PrivateIpAddress` | `device.ip` | Primary device IP address | `ip` | Prefer public IP; fallback to private IP |
 | `Placement.AvailabilityZone` | `device.region` | AWS availability zone (region) | `string` | Extract availability zone (e.g., 'us-east-1a') |
 | `SubnetId` | `device.subnet` | VPC subnet ID | `string` | Direct mapping of subnet ID |
 | `VpcId` | `device.domain` | VPC ID for network domain | `string` | Direct mapping of VPC ID (mapped as domain) |
@@ -174,7 +174,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: Amazon Web Services` | `device.vendor_name` | Device vendor name | `string` | Always 'Amazon Web Services' |
 | `InstanceType` | `device.model` | EC2 instance type | `string` | Direct mapping (e.g., 't3.medium', 'm5.large') |
 | `LaunchTime` | `device.boot_time` | Instance launch/boot time | `timestamp` | Convert ISO 8601 to string (ISO format preferred) |
-| `BlockDeviceMappings[0].Ebs.AttachTime || LaunchTime` | `device.created_time` | Device creation timestamp | `timestamp` | Use EBS attachment time if available; fallback to launch time; convert to Unix epoch |
+| `BlockDeviceMappings[0].Ebs.AttachTime \|\| LaunchTime` | `device.created_time` | Device creation timestamp | `timestamp` | Use EBS attachment time if available; fallback to launch time; convert to Unix epoch |
 | `IamInstanceProfile` | `device.is_managed` | Whether instance has IAM role (managed by policies) | `boolean` | true if IamInstanceProfile is present and not empty; false otherwise |
 | `Tags[Key='aws:autoscaling:groupName'].Value` | `device.autoscale_uid` | Auto Scaling group name | `string` | Extract 'aws:autoscaling:groupName' tag value if present |
 | `ImageId + State.Name` | `device.desc` | Device description with image and state | `string` | Concatenate as 'AMI: <ImageId>, State: <State.Name>' |

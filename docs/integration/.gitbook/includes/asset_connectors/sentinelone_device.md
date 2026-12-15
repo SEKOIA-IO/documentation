@@ -146,7 +146,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: SentinelOne` | `metadata.product.vendor_name` | Source product vendor name | `string` | Always 'SentinelOne' |
 | `agentVersion` | `metadata.product.version` | SentinelOne agent version stored in metadata.product.version | `string` | Direct mapping of agent version; fallback to 'N/A' if absent |
 | `static: 1.6.0` | `metadata.version` | OCSF schema version | `string` | Fixed OCSF schema version |
-| `uuid || id` | `device.uid` | Device unique identifier (UUID preferred, id as fallback) | `string` | Use uuid as primary UID if present, otherwise fall back to id |
+| `uuid \|\| id` | `device.uid` | Device unique identifier (UUID preferred, id as fallback) | `string` | Use uuid as primary UID if present, otherwise fall back to id |
 | `id` | `device.uid_alt` | Alternate device identifier (SentinelOne agent id) | `string` | Set to id only when uuid is used as primary uid; null otherwise |
 | `externalId` | `device.eid` | External identifier for the device | `string` | Direct mapping of external/third-party identifier |
 | `computerName` | `device.hostname` | Device hostname | `string` | Direct mapping of computer name |
@@ -170,7 +170,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `isUpToDate` | `device.is_compliant` | Whether device agent is up to date (compliance proxy) | `boolean` | Direct mapping of isUpToDate as compliance status; null if absent |
 | `siteName` | `device.region` | Device region (mapped from siteName) | `string` | Direct mapping of site name as region |
 | `groupName` | `device.groups[].name` | Device group name (Group.name) | `string` | Create a single Group with name=groupName; omit if both groupName and groupId are absent |
-| `groupId || groupName` | `device.groups[].uid` | Device group UID (Group.uid) | `string` | Use groupId as uid; fallback to groupName if groupId absent |
+| `groupId \|\| groupName` | `device.groups[].uid` | Device group UID (Group.uid) | `string` | Use groupId as uid; fallback to groupName if groupId absent |
 | `locations[0].name` | `device.location.city` | Device location city (GeoLocation.city from locations[0].name) | `string` | Use first location name as GeoLocation.city; null if locations list is absent or empty |
 | `accountName / accountId` | `device.org` | SentinelOne account mapped as the device's organization | `object` | Build Organization(name=accountName or accountId, uid=accountId) when either field is present |
 | `infected + activeThreats` | `device.risk_level / device.risk_level_id` | Risk level derived from infection state and active threat count | `string / integer` | Derived: infected=True → Critical (4);
