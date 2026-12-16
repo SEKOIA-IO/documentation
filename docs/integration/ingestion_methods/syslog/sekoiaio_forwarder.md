@@ -318,7 +318,9 @@ Version 3.0 builds the forwarder on the official rsyslog image, with the latest 
 | The templates of the Sekoia repository moved from `docker-compose/` to `deploy/`. | Update the scripts that download `docker-compose.yml` or `intakes.yaml` from GitHub. |
 | The image runs another rsyslog version and no longer contains `wget`. | If you add rsyslog files in `/extended_conf` or build your own image from this one, test them on 3.0 first. |
 
-[TO CONFIRM: the disk queues written by 2.7.13 are read by 3.0.0 after the upgrade.]
+You can upgrade while events wait in the disk queue: version 3.0.0 sends the events that version 2.7.13 saved in `./disk_queue`.
+
+To go back to 2.7.13, wait until the disk queue is empty first. Version 2.7.13 does not read the queue files written by version 3.0.0, so it does not send those events.
 
 To upgrade, set the image tag to `3.0.0` in `docker-compose.yml` and recreate the container with `sudo docker compose up -d`. To go back to the previous version, set the tag to `2.7.13` and recreate the container.
 
