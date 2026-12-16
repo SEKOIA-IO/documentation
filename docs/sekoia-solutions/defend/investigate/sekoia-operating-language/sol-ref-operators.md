@@ -1447,7 +1447,7 @@ The following constructs are **not supported**. Using them will return no result
 Some characters are reserved as operators: `.` `?` `+` `*` `|` `{` `}` `[` `]` `(` `)` `"` `\` .\
 Escape reserved operators with a preceding backslash `\` or surround them with double quotes `""`.\
 `\@` renders as a literal '@'.\
-`\\` renders as a literal ''.\
+`\\` renders as a literal '\\'.\
 `"john@smith.com"` renders as 'john@smith.com'.
 {% endhint %}
 
