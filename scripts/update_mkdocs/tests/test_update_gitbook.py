@@ -163,6 +163,40 @@ class GitBookGenerationTests(unittest.TestCase):
             self.assertIn(f"Field 'custom.field' has no 'type'", message)
             self.assertIn(str(untyped_field), message)
 
+    def _make_intake(self, root, parser=None, fields=None, tests=None, uuid="example"):
+        intake = root / "intakes" / "Example" / uuid
+        (intake / "_meta").mkdir(parents=True, exist_ok=True)
+        (intake / "_meta" / "manifest.yml").write_text(yaml.safe_dump({"uuid": uuid}))
+        if parser is not None:
+            (intake / "ingest").mkdir(exist_ok=True)
+            (intake / "ingest" / "parser.yml").write_text(yaml.safe_dump(parser))
+        if fields is not None:
+            (intake / "_meta" / "fields.yml").write_text(yaml.safe_dump(fields))
+        if tests:
+            (intake / "tests").mkdir(exist_ok=True)
+            for name, message in tests.items():
+                (intake / "tests" / name).write_text(
+                    json.dumps({"expected": {"message": message}})
+                )
+        return intake
+
+    def test_empty_event_values_give_an_empty_cell(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._make_intake(
+                root,
+                parser={"stages": {"main": {"actions": [{"set": {"event.category": "network"}}]}}},
+            )
+            update_doc(str(root / "intakes"), str(root / "documentation"), "docs/integration")
+            content = (
+                root / "documentation" / "docs" / "integration" / ".gitbook" / "includes"
+                / "intakes" / "example.md"
+            ).read_text()
+            self.assertIn("| Kind |  |", content)
+            self.assertIn("| Type |  |", content)
+            self.assertIn("| Category | `network` |", content)
+            self.assertNotIn("``", content)
+
 
 if __name__ == "__main__":
     unittest.main()
