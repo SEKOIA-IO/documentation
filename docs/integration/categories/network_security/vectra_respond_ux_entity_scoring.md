@@ -1,6 +1,8 @@
+---
 uuid: 48146ba4-4c79-4aa9-8eb3-660e984bda95
 name: Vectra Response UX Entity Scoring
 type: intake
+---
 
 ## Overview
 Vectra Respond UX delivers an intuitive, AI-driven interface for seamless threat investigation and response. It provides real-time visibility, guided workflows and automated remediation actions to accelerate incident resolution.
@@ -26,14 +28,14 @@ This setup guide will show you how to forward logs produced by your Vectra Appli
 2. Set up the intake configuration with the base URL of the API, your client id and your client secret.
 
 
-{!_shared_content/operations_center/integrations/generated/48146ba4-4c79-4aa9-8eb3-660e984bda95_sample.md!}
+{% include "../../.gitbook/includes/intakes/48146ba4-4c79-4aa9-8eb3-660e984bda95_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_48146ba4-4c79-4aa9-8eb3-660e984bda95_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_48146ba4-4c79-4aa9-8eb3-660e984bda95.md" %}
 
-{!_shared_content/operations_center/integrations/generated/48146ba4-4c79-4aa9-8eb3-660e984bda95.md!}
+{% include "../../.gitbook/includes/intakes/48146ba4-4c79-4aa9-8eb3-660e984bda95.md" %}
 
 
-## Further Readings
+## Related articles
 - [Vectra Platform API Quick Start Tutorial](https://support.vectra.ai/vectra/article/KB-VS-1572)

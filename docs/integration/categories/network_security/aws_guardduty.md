@@ -1,6 +1,8 @@
+---
 uuid: 3e060900-4004-4754-a597-d2944a601930
 name: Amazon GuardDuty
 type: intake
+---
 
 ## Overview
 AWS GuardDuty is a service that detects potential security issues within your network.
@@ -12,7 +14,7 @@ AWS GuardDuty is a service that detects potential security issues within your ne
 
 ## Configure
 
-{!_shared_content/operations_center/integrations/aws_create_s3_sqs_notification.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-aws_create_s3_sqs_notification.md" %}
 
 #### Forward findings to S3
 
@@ -26,7 +28,7 @@ You have to:
 4. Select or create a key for the KMS encryption
 6. Click the button `Save`
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Pull events
 #### Create your intake
@@ -38,15 +40,15 @@ You have to:
 3. Set up the intake configuration with the name of the SQS queue.
 
 
-{!_shared_content/operations_center/integrations/generated/3e060900-4004-4754-a597-d2944a601930_sample.md!}
+{% include "../../.gitbook/includes/intakes/3e060900-4004-4754-a597-d2944a601930_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_3e060900-4004-4754-a597-d2944a601930_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_3e060900-4004-4754-a597-d2944a601930.md" %}
 
-{!_shared_content/operations_center/integrations/generated/3e060900-4004-4754-a597-d2944a601930.md!}
+{% include "../../.gitbook/includes/intakes/3e060900-4004-4754-a597-d2944a601930.md" %}
 
-## Further Readings
+## Related articles
 - [AWS GuardDuty Overview](https://aws.amazon.com/guardduty/)
 - [AWS GuardDuty Documentation](https://docs.aws.amazon.com/guardduty/)
 - [AWS GuardDuty - Exporting findings](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_exportfindings.html)

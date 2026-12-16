@@ -18,11 +18,11 @@ jobs:
       with:
         path: main
 
-    - name: Checkout `automation-module` repository under `asset_connectors/`
+    - name: Checkout `automation-library` repository under `automation-library/`
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        repository: SEKOIA-IO/automation-module
-        path: asset_connectors
+        repository: SEKOIA-IO/automation-library
+        path: automation-library
 
     - name: Install uv
       uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
@@ -35,20 +35,24 @@ jobs:
       with:
         python-version: '3.14'
 
-    - name: Refresh assets connectors documentation
+    - name: Refresh GitBook asset connectors documentation
       run: |
-        rm -rf ../../_shared_content/operations_center/integrations/generated_assets_documentation/*.md
-        uv run python update_mkdocs_asset_connectors.py "$GITHUB_WORKSPACE/asset_connectors" "$GITHUB_WORKSPACE/main"
+        uv run python update_gitbook_asset_connectors.py "$GITHUB_WORKSPACE/automation-library" "$GITHUB_WORKSPACE/main" --section-root docs/integration
+      working-directory: ./main/scripts/update_mkdocs
+
+    - name: Run asset connectors documentation tests
+      run: |
+        uv run python -m unittest discover -s tests -v
       working-directory: ./main/scripts/update_mkdocs
 
     - name: Create Pull Request
       uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
       with:
-        commit-message: Refresh assets connectors documentation
+        commit-message: Refresh assets connectors documentation (GitBook)
         delete-branch: true
-        title: Refresh assets connectors documentation
+        title: Refresh assets connectors documentation (GitBook)
         base: main
         path: ./main
         branch: update-assets-documentation
         body: |
-          Refresh assets connectors documentation
+          Refresh assets connectors documentation (GitBook)

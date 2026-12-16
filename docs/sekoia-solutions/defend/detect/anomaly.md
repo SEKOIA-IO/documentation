@@ -26,7 +26,7 @@ For a complete configuration, you need to set:
 *
   * a filter query (to aggregate events from a specific area)
 *
-  * a filter query written in the [Events Query Language](../investigate/events_query_language.md), to aggregate events from a specific area. The query supports field filters and logical operators such as `AND`, `OR`, and `NOT`.
+  * a filter query written in the [Events Query Language](../investigate/events-query-language.md), to aggregate events from a specific area. The query supports field filters and logical operators such as `AND`, `OR`, and `NOT`.
 *
 * For example: `event.dialect:windows AND action.id:4697`
 

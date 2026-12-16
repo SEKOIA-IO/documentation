@@ -1,6 +1,8 @@
+---
 uuid: 57eda191-2f93-4fd9-99a2-fd8ffbcdff50
 name: Bitsight SPM
 type: intake
+---
 
 ## Overview
 
@@ -29,7 +31,7 @@ To collect the events from the Cato Networks platform, an API token is required:
 3. Go to `Settings` -> `Account` -> `API Token`  -> `Generate New Token (API Key)`
 4. Create new API Token
 
-    ![Personal settings](/assets/instructions/bitsight/new_token.png)
+    ![Personal settings](../../assets/instructions/bitsight/new_token.png)
 
 
 ### Create an intake
@@ -37,13 +39,13 @@ To collect the events from the Cato Networks platform, an API token is required:
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Bitsight SPM`.
 2. Set up the intake configuration with the Api Token and Company UUIds. 
 
-{!_shared_content/operations_center/integrations/generated/57eda191-2f93-4fd9-99a2-fd8ffbcdff50_sample.md!}
+{% include "../../.gitbook/includes/intakes/57eda191-2f93-4fd9-99a2-fd8ffbcdff50_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_57eda191-2f93-4fd9-99a2-fd8ffbcdff50_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/57eda191-2f93-4fd9-99a2-fd8ffbcdff50.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_57eda191-2f93-4fd9-99a2-fd8ffbcdff50.md" %}
+{% include "../../.gitbook/includes/intakes/57eda191-2f93-4fd9-99a2-fd8ffbcdff50.md" %}
 
-## Further readings
+## Related articles
 - [Bitsight API Token Management](https://help.bitsighttech.com/hc/en-us/articles/115014888388-API-Token-Management)

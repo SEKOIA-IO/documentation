@@ -1,6 +1,8 @@
+---
 uuid: 890207d2-4878-440d-9079-3dd25d472e0a
 name: ManageEngine ADAudit Plus
 type: intake
+---
 
 
 ## Overview
@@ -43,17 +45,17 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 ## Forward logs to Sekoia.io
 
-Please consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 
 
 
-## Further Readings
+## Related articles
 
 - [SIEM Integration](https://www.manageengine.com/products/active-directory-audit/help/admin-settings/siem-integration.html)
 - [Collected logs in CEF format](https://pitstop.manageengine.com/portal/en/community/topic/collected-syslog-files-in-cef-format)
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_890207d2-4878-440d-9079-3dd25d472e0a_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/890207d2-4878-440d-9079-3dd25d472e0a.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_890207d2-4878-440d-9079-3dd25d472e0a.md" %}
+{% include "../../.gitbook/includes/intakes/890207d2-4878-440d-9079-3dd25d472e0a.md" %}

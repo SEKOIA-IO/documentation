@@ -1,5 +1,5 @@
 root: ./
 
 structure:
-  readme: index.md
+  readme: overview.md
   summary: SUMMARY.md

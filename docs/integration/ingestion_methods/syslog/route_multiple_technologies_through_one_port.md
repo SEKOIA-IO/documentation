@@ -8,14 +8,16 @@ This procedure adds a shared listener, identifies each source from its syslog pr
 
 Before you start, make sure that:
 
-- The Sekoia.io Forwarder is deployed. See [Configure the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md).
+- The Sekoia.io Forwarder is deployed. See [Configure the Sekoia.io Forwarder](sekoiaio_forwarder.md).
 - You have an intake key for each technology.
 - You can inspect the syslog messages sent by each source.
 - You have access to the forwarder host with `sudo` privileges.
 
-!!! warning "Do not declare the shared port twice"
+{% hint style="warning" %}
+**Do not declare the shared port twice**
 
-    If a custom `.conf` file handles port `514`, do not declare port `514` in `intakes.yaml`. Declaring the same listener in both places prevents the container from starting.
+If a custom `.conf` file handles port `514`, do not declare port `514` in `intakes.yaml`. Declaring the same listener in both places prevents the container from starting.
+{% endhint %}
 
 ## Add the shared port
 
@@ -109,13 +111,17 @@ The supported string comparison operators are:
 
 Create `extended_conf/port514.conf`. Define a template for each intake, an input and ruleset for each protocol, and a fallback action for unmatched messages.
 
-!!! warning "Do not load the input modules"
+{% hint style="warning" %}
+**Do not load the input modules**
 
-    The forwarder already loads `imtcp` and `imudp`. Do not add `module(load="imtcp")` or `module(load="imudp")` to this file.
+The forwarder already loads `imtcp` and `imudp`. Do not add `module(load="imtcp")` or `module(load="imudp")` to this file.
+{% endhint %}
 
-!!! note "Use unique action names"
+{% hint style="info" %}
+**Use unique action names**
 
-    Add a protocol suffix such as `_tcp` or `_udp` to every action name. This prevents name collisions between rulesets.
+Add a protocol suffix such as `_tcp` or `_udp` to every action name. This prevents name collisions between rulesets.
+{% endhint %}
 
 The following example routes Palo Alto, Cisco ASA, and Cisco switch events. Replace the example intake keys and source conditions with values from your environment.
 
@@ -262,19 +268,24 @@ Read the file from the host:
 sudo docker compose exec rsyslog tail -f /tmp/debug-paloalto.log
 ````
 
-!!! warning "Remove temporary file outputs"
+{% hint style="warning" %}
+**Remove temporary file outputs**
 
-    The file is stored inside the container, is not persistent, and continues to consume disk space until you remove the action.
+The file is stored inside the container, is not persistent, and continues to consume disk space until you remove the action.
+{% endhint %}
 
-!!! tip "Use Forwarder debug logs"
-    For a regular intake declared in `intakes.yaml`, temporarily add `debug: True` to the intake configuration. Then inspect the container logs:
+{% hint style="success" %}
+**Use Forwarder debug logs**
 
-    ````bash
-    sudo docker compose logs -f
-    ````
+For a regular intake declared in `intakes.yaml`, temporarily add `debug: True` to the intake configuration. Then inspect the container logs:
 
-    The debug output includes `[Input INTAKE_KEY]` and `[Output INTAKE_KEY]` messages. Use these messages to confirm that the Forwarder receives and forwards events.
-    For a shared port managed through `extended_conf`, keep the temporary file output described below to verify that the routing rule matches the expected source.
+````bash
+sudo docker compose logs -f
+````
+
+The debug output includes `[Input INTAKE_KEY]` and `[Output INTAKE_KEY]` messages. Use these messages to confirm that the Forwarder receives and forwards events.
+For a shared port managed through `extended_conf`, keep the temporary file output described below to verify that the routing rule matches the expected source.
+{% endhint %}
 
 ### The container does not start
 
@@ -293,6 +304,6 @@ sudo docker compose logs rsyslog | head -100
 
 ## Related articles
 
-- [Configure the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md): How to deploy the standard port-to-intake configuration.
-- [Secure forwarder inputs with TLS](/integration/ingestion_methods/syslog/secure_forwarder_inputs_with_tls.md): How to encrypt traffic between sources and the forwarder.
-- [Troubleshoot the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/troubleshoot_the_sekoiaio_forwarder.md): How to investigate missing events and connection failures.
+- [Configure the Sekoia.io Forwarder](sekoiaio_forwarder.md): How to deploy the standard port-to-intake configuration.
+- [Secure forwarder inputs with TLS](secure_forwarder_inputs_with_tls.md): How to encrypt traffic between sources and the forwarder.
+- [Troubleshoot the Sekoia.io Forwarder](troubleshoot_the_sekoiaio_forwarder.md): How to investigate missing events and connection failures.

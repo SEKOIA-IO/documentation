@@ -5,10 +5,12 @@ Shared link rules after the section split (one folder = one GitBook space):
   - page in another section -> absolute site URL (a space cannot see the others);
   - old path (before the section split or a GitBook rename) -> followed through the Git history.
 """
+import csv
 import os
 import re
 import shutil
 import subprocess
+import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -16,7 +18,9 @@ import yaml
 
 CONFIG = Path("migration/sections.yaml")
 PORTED = Path("migration/ported_pages.tsv")   # source path -> page created by the sync
+RENAMED = Path("migration/renamed_on_port.tsv")   # source path -> new page renamed by the sync
 BASELINE = "gitbook-baseline"
+URLS = Path("migration/gitbook_urls.csv")   # real URLs of the pages (scripts/export_gitbook_urls.py)
 
 
 @lru_cache(maxsize=1)
@@ -80,11 +84,12 @@ def rename_map():
 
     # Pages added by the sync: their source path never existed on this branch, so Git history
     # cannot link it to the page; the sync records it (later moves are followed below)
-    if PORTED.exists():
-        for line in PORTED.read_text(encoding="utf-8").splitlines():
-            if "\t" in line:
-                src, dest = line.split("\t")
-                files[src] = dest
+    for manifest in (PORTED, RENAMED):
+        if manifest.exists():
+            for line in manifest.read_text(encoding="utf-8").splitlines():
+                if "\t" in line and not line.startswith("#"):
+                    src, dest = line.split("\t")
+                    files[src] = dest
     follow(subprocess.run(["git", "log", "--reverse", "-M", "-l0", "--name-status", "--format=",
                            f"{BASELINE}..HEAD"], capture_output=True, text=True).stdout)
     # --cached: moves staged but not committed yet (during the section split)
@@ -117,6 +122,13 @@ def _dir_destination(d):
 
 
 def map_path(path):
+    dest = _map_path(path)
+    if dest.endswith(".md") and not Path(dest).exists() and (path in rename_map()[0] or path in _premigration()):
+        dest = _same_page(dest) or dest
+    return dest
+
+
+def _map_path(path):
     files, _ = rename_map()
     if path in files:
         return files[path]
@@ -127,6 +139,36 @@ def map_path(path):
             return dest + path[len(d):]
         d = os.path.dirname(d)
     return path
+
+
+def _page_key(path):
+    """Name of a page whatever GitBook did to it: x_y.md, x-y.md and x_y/README.md give x-y."""
+    d, b = os.path.split(path)
+    return (os.path.basename(d) if b == "README.md" else b[:-3]).lower().replace("_", "-")
+
+
+@lru_cache(maxsize=1)
+def _premigration():
+    out = subprocess.run(["git", "ls-tree", "-r", "--name-only", "pre-migration", "docs"],
+                         capture_output=True, text=True).stdout.split()
+    return set(out)
+
+
+@lru_cache(maxsize=1)
+def _pages_by_key():
+    pages = {}
+    for f in subprocess.run(["git", "ls-files", "docs"], capture_output=True, text=True).stdout.split():
+        if f.endswith(".md") and "/.gitbook/" not in f and os.path.basename(f) != "SUMMARY.md":
+            pages.setdefault(_page_key(f), []).append(f)
+    return pages
+
+
+def _same_page(dest):
+    """Page moved by GitBook below Git's rename threshold (moved and reformatted in one commit,
+    seen as deleted + added): the only page of the same section with the same name, if any."""
+    section = "/".join(dest.split("/")[:2]) + "/"
+    found = [f for f in _pages_by_key().get(_page_key(dest), []) if f.startswith(section)]
+    return found[0] if len(found) == 1 else None
 
 
 @lru_cache(maxsize=None)
@@ -148,11 +190,32 @@ def _layout(sec_dir):
     return files, {k.strip("/"): v for k, v in redirects.items()}, sec.get("fallback")
 
 
+@lru_cache(maxsize=1)
+def real_urls():
+    """Markdown file (relative to docs/) -> URL of the page on the GitBook site, as exported from the
+    GitBook API by scripts/export_gitbook_urls.py."""
+    if not URLS.exists():
+        return {}
+    with URLS.open(encoding="utf-8", newline="") as f:
+        return {r["md_file"][len("docs/"):]: r["final_url"] for r in csv.DictReader(f) if r["md_file"]}
+
+
+_warned = set()
+
+
 def url_of(target_rel):
-    """Public GitBook URL of a page (path relative to docs/), or None outside any section."""
+    """Public GitBook URL of a page (path relative to docs/), or None outside any section.
+    The real URL from migration/gitbook_urls.csv; otherwise (page missing from the export) the URL
+    is built from the folders and sections.yaml, with a warning."""
+    if target_rel in real_urls():
+        return real_urls()[target_rel]
     sec = section_of(target_rel)
     if not sec or "/" not in target_rel:
         return None
+    if target_rel.endswith(".md") and target_rel not in _warned:
+        _warned.add(target_rel)
+        print(f"  ! {target_rel} is not in {URLS}: URL built from the folders "
+              f"(re-run scripts/export_gitbook_urls.py)", file=sys.stderr, flush=True)
     inner = target_rel.split("/", 1)[1]
     layout = _layout(sec["dir"])
     if layout:
@@ -162,16 +225,28 @@ def url_of(target_rel):
             # flat path -> category (the team's redirects), otherwise fallback page
             key_tail = key.split("/", 1)[1] if key.count("/") else key
             inner = redirects.get(key) or redirects.get(f"{key.split('/')[0]}/{key_tail}") or fallback or inner
+    if inner == _readme(sec["dir"]):
+        inner = ""   # the space home page is served at the root of the space
     inner = re.sub(r"(^|/)(README|index)$", "", inner[:-3] if inner.endswith(".md") else inner)
-    return f"{config()['site_url'].rstrip('/')}/{sec['url']}/{inner}".rstrip("/")
+    return "/".join(p for p in (config()["site_url"].rstrip("/"), sec["url"].strip("/"), inner) if p)
 
 
-def link_for(target_rel, from_rel, docs_root, copy_from=None):
-    """target_rel, from_rel: paths relative to docs/ (current locations)."""
+@lru_cache(maxsize=None)
+def _readme(sec_dir):
+    """Home page of a space (structure.readme of its .gitbook.yaml), relative to the section folder."""
+    gb = Path(f"docs/{sec_dir}/.gitbook.yaml")
+    if not gb.exists():
+        return None
+    return ((yaml.safe_load(gb.read_text(encoding="utf-8")) or {}).get("structure") or {}).get("readme")
+
+
+def link_for(target_rel, from_rel, docs_root, copy_from=None, copy=True):
+    """target_rel, from_rel: paths relative to docs/ (current locations).
+    copy=False (dry run): the link to the section's copy of an image is returned, nothing is copied."""
     here = section_of(from_rel)
     if here and target_rel.startswith("assets/"):
         dest = f"{here['dir']}/{target_rel}"
-        if not (docs_root / dest).exists():
+        if copy and not (docs_root / dest).exists():
             for src_root in (copy_from, docs_root):
                 if src_root and (src_root / target_rel).exists():
                     (docs_root / dest).parent.mkdir(parents=True, exist_ok=True)

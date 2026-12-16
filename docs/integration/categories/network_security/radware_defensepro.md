@@ -1,13 +1,16 @@
+---
 uuid: 47c9021d-4add-435a-a9db-68e8dc053b6b
 name: Radware DefensePro [Beta]
 type: intake
+---
 
 ## Overview
 
 Radware is a leading provider of cybersecurity and application-delivery solutions that keep enterprise applications fast, available and secure across on-premises, cloud and hybrid environments. The platform offers real-time DDoS protection, a web application firewall, application delivery controllers, bot management and API security, all unified under centralized management with advanced analytics and automation. By combining multi-layered defenses with performance optimization, Radware enables organizations to mitigate attacks, accelerate traffic and ensure continuous service availability.
 
-!!! Warning
-    Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% endhint %}
 
 - **Vendor**: Radware
 - **Supported environment**: On-premises
@@ -74,18 +77,18 @@ There are two ways to configure syslog on Radware DefensePro: through the Web UI
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/47c9021d-4add-435a-a9db-68e8dc053b6b_sample.md!}
+{% include "../../.gitbook/includes/intakes/47c9021d-4add-435a-a9db-68e8dc053b6b_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_47c9021d-4add-435a-a9db-68e8dc053b6b_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_47c9021d-4add-435a-a9db-68e8dc053b6b.md" %}
 
-{!_shared_content/operations_center/integrations/generated/47c9021d-4add-435a-a9db-68e8dc053b6b.md!}
+{% include "../../.gitbook/includes/intakes/47c9021d-4add-435a-a9db-68e8dc053b6b.md" %}
 
-## Further readings
+## Related articles
 
 - [Radware Syslog configuration](https://support.radware.com/app/answers/answer_view/a_id/19907/related/1)

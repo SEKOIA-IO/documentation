@@ -1,6 +1,8 @@
+---
 uuid: cf5c916e-fa26-11ed-a844-f7f4d7348199
 name: OGO Shield WAF
 type: intake
+---
 
 ## Overview
 
@@ -21,7 +23,7 @@ This setup guide describes how to forward security events from OGO to Sekoia.io.
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 ### Instructions on the 3rd Party Solution
 
@@ -38,13 +40,13 @@ In the general configuration tab of desired sites, in the `Organization Owner/Ad
 For `OGO Shield Satellite` owners, go to `Admin Cluster > Maintenance` and activate the `Log export`.
 
 
-{!_shared_content/operations_center/integrations/generated/cf5c916e-fa26-11ed-a844-f7f4d7348199_sample.md!}
+{% include "../../.gitbook/includes/intakes/cf5c916e-fa26-11ed-a844-f7f4d7348199_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_cf5c916e-fa26-11ed-a844-f7f4d7348199_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/cf5c916e-fa26-11ed-a844-f7f4d7348199.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_cf5c916e-fa26-11ed-a844-f7f4d7348199.md" %}
+{% include "../../.gitbook/includes/intakes/cf5c916e-fa26-11ed-a844-f7f4d7348199.md" %}
 
-## Further Readings
+## Related articles
 
 - [OGO Log Export](https://help.ogosecurity.com/help/log-export)

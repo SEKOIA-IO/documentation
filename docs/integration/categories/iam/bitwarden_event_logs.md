@@ -1,6 +1,8 @@
+---
 uuid: c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8
 name: Bitwarden Event Logs
 type: intake
+---
 
 
 ## Overview
@@ -14,28 +16,41 @@ Bitwarden Event Logs provide an audit trail of authentication, vault usage, orga
 
 ## Configure
 
-### Generic HEC integration setup in Bitwarden
-
-Follow the official Bitwarden guide to configure Event Management forwarding with Generic HEC.
-
-[Bitwarden documentation - HTTP Event Collector](https://bitwarden.com/help/http-event-collector/)
-
 ### Create the intake in Sekoia.io
 
-1. Open your Sekoia.io workspace for your region, then go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Bitwarden Event Logs`.
-2. Copy the generated Sekoia intake URL and intake key.
+1. Log in to the Sekoia.io workspace of your [region](https://docs.sekoia.com/settings/advanced-configuration/reference/regions), go to **Intakes** (for FRA1: [intake page](https://app.sekoia.io/operations/intakes)), and create a new intake from the format `Bitwarden Event Logs`.
+2. Copy the **intake key** displayed in the intake details (for example, `ExAmPlEiNtAkEkEy0123456789abcdef`), not the intake page URL or the UUID it contains.
 
-    !!! warning
-        The intake URL depends on your region. For the FRA1 region, the domain is `intake.sekoia.io`. For any other region, replace it with your region's HTTP-intake domain—for example:
+    ![Intake key in the intake details](../../assets/integration/iam/bitwarden_event_logs/intake_key.png)
 
-        https://app.usa1.sekoia.io/api/v1/intake-http
+### Connect Generic HEC in Bitwarden
 
-        You can find your region's domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+1. In the Bitwarden **Admin Console**, go to **Integrations** > **Event management**.
+2. On the **Generic HEC** card, select **Connect**.
+3. Fill in the fields:
 
-3. In Bitwarden Admin Console, open Integrations > Event Management, select Generic HEC, then paste:
-   - Endpoint URL: the Sekoia intake URL
-   - Token: the Sekoia intake key
-4. Save the integration.
+    | Bitwarden field | Value |
+    |---|---|
+    | **HTTP Event Collector URL** | `https://intake.sekoia.io/jsons?intake_key=<YOUR_INTAKE_KEY>` |
+    | **HTTP Event Collector Token** | `<YOUR_INTAKE_KEY>` |
+
+    Example with the intake key `ExAmPlEiNtAkEkEy0123456789abcdef`:
+
+    | Bitwarden field | FRA1 | USA1 |
+    |---|---|---|
+    | **HTTP Event Collector URL** | `https://intake.sekoia.io/jsons?intake_key=ExAmPlEiNtAkEkEy0123456789abcdef` | `https://intake.usa1.sekoia.io/api/v1/intake-http/jsons?intake_key=ExAmPlEiNtAkEkEy0123456789abcdef` |
+    | **HTTP Event Collector Token** | `ExAmPlEiNtAkEkEy0123456789abcdef` | `ExAmPlEiNtAkEkEy0123456789abcdef` |
+
+    ![Generic HEC connection filled in for FRA1](../../assets/integration/iam/bitwarden_event_logs/generic_hec_connect.png)
+
+    {% hint style="warning" %}
+    - The intake key must be in the URL: Bitwarden sends the token in an `Authorization: Splunk <token>` header, which Sekoia.io does not read. The token field is mandatory in Bitwarden but not used by Sekoia.io.
+    - For regions other than FRA1, use `https://intake.<region>.sekoia.io/api/v1/intake-http/jsons?intake_key=<YOUR_INTAKE_KEY>`. See [Regions](https://docs.sekoia.com/settings/advanced-configuration/reference/regions).
+    {% endhint %}
+
+4. Select **Save**.
+
+For details on the Bitwarden side, see [Bitwarden documentation - Generic HEC Integration](https://bitwarden.com/help/http-event-collector/).
 
 ### Validate event ingestion
 
@@ -43,15 +58,15 @@ Follow the official Bitwarden guide to configure Event Management forwarding wit
 2. In Sekoia.io, open your intake and verify incoming events are received.
 3. Confirm normalized fields are populated, including event.code, event.action, user.id, and source.ip.
 
-{!_shared_content/operations_center/integrations/generated/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8_sample.md!}
+{% include "../../.gitbook/includes/intakes/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8.md" %}
 
-{!_shared_content/operations_center/integrations/generated/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8.md!}
+{% include "../../.gitbook/includes/intakes/c9aba2bc-245e-4c66-b3fd-9bf1546bb1e8.md" %}
 
-## Further readings
+## Related articles
 
 - [Bitwarden Help Center - Event Logs](https://bitwarden.com/help/event-logs/)
 - [Bitwarden Help Center - HTTP Event Collector](https://bitwarden.com/help/http-event-collector/)

@@ -16,11 +16,13 @@ The taxonomy of [structured events](structured_event.md) is based on the [ECS](h
 - `email.to.address`, `email.from.address` and `email.cc.address` are arrays
 - As documented in the ECS specification, [`host.hostname`](https://www.elastic.co/guide/en/ecs/current/ecs-host.html#field-host-hostname) must contain the hostname as return by the command **hostname** on the host. [`host.name`](https://www.elastic.co/guide/en/ecs/current/ecs-host.html#field-host-name) is more permissive
 
-!!! note
-    The `related` field aggregate various pieces of information, like IP addresses, into an array to facilitate searching, regardless of their location within an ECS event. With our custom module called `ingest`, additional fields like `source.user.name` or `user.target.name` can also be included in this field.
+{% hint style="info" %}
+The `related` field aggregate various pieces of information, like IP addresses, into an array to facilitate searching, regardless of their location within an ECS event. With our custom module called `ingest`, additional fields like `source.user.name` or `user.target.name` can also be included in this field.
+{% endhint %}
 
-!!! note
-    We recommend defining `event.kind` only when its value is not `event`. The absence of `event.kind` is considered `event.kind: event`.
+{% hint style="info" %}
+We recommend defining `event.kind` only when its value is not `event`. The absence of `event.kind` is considered `event.kind: event`.
+{% endhint %}
 
 ## Custom Taxonomy
 
@@ -30,15 +32,17 @@ The custom taxonomy is defined in the directory `_meta/fields.yml` in the format
 
 ### Custom field
 
-!!! warning
-	Please ensure that no field from the ECS taxonomy is suitable before creating a new field.
+{% hint style="warning" %}
+Please ensure that no field from the ECS taxonomy is suitable before creating a new field.
+{% endhint %}
 
 A custom field consists of three elements:
 
 - name: The name of the field. It corresponds to the path (dot-notation) of the field in the [structured event](structured_event.md).
 
-!!! note
-    We recommend prefixing the field with the vendor and the name of the product (e.g for AWS cloud trail, custom taxonomy is prefixing with `aws.cloudtrail`).
+{% hint style="info" %}
+We recommend prefixing the field with the vendor and the name of the product (e.g for AWS cloud trail, custom taxonomy is prefixing with `aws.cloudtrail`).
+{% endhint %}
 
 - type: The type of the field.
 
@@ -53,8 +57,9 @@ A custom field consists of three elements:
 
 - description: a short description to understand the value of the field
 
-!!! note
-    Unless specific naming conventions are defined for a product (like [AWS terminology](https://github.com/SEKOIA-IO/intake-formats/blob/develop/AWS/aws-cloudtrail/_meta/fields.yml#L131-L134) or [Windows Event Data names](https://github.com/SEKOIA-IO/intake-formats/blob/develop/Windows/windows/_meta/fields.yml#L6-L134)), we strongly recommend using `snake_case` for the name of custom fields.
+{% hint style="info" %}
+Unless specific naming conventions are defined for a product (like [AWS terminology](https://github.com/SEKOIA-IO/intake-formats/blob/develop/AWS/aws-cloudtrail/_meta/fields.yml#L131-L134) or [Windows Event Data names](https://github.com/SEKOIA-IO/intake-formats/blob/develop/Windows/windows/_meta/fields.yml#L6-L134)), we strongly recommend using `snake_case` for the name of custom fields.
+{% endhint %}
 
 ### Example
 

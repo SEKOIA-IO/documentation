@@ -1,6 +1,8 @@
+---
 uuid: bb71a257-e2cc-419c-b210-ab23cf731b3a
 name: Prodaft USTA
 type: intake
+---
 
 ## Overview
 
@@ -47,15 +49,15 @@ Before configuring the integration, ensure that you have:
 
 ### Instruction on Sekoia
 
-{!_shared_content/operations_center/integrations/generated/bb71a257-e2cc-419c-b210-ab23cf731b3a_sample.md!}
+{% include "../../.gitbook/includes/intakes/bb71a257-e2cc-419c-b210-ab23cf731b3a_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_bb71a257-e2cc-419c-b210-ab23cf731b3a_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_bb71a257-e2cc-419c-b210-ab23cf731b3a.md" %}
 
-{!_shared_content/operations_center/integrations/generated/bb71a257-e2cc-419c-b210-ab23cf731b3a.md!}
+{% include "../../.gitbook/includes/intakes/bb71a257-e2cc-419c-b210-ab23cf731b3a.md" %}
 
-## Further readings
+## Related articles
 
 - [USTA API](https://usta-backend.prodaft.com/threat-stream-docs)
 - [USTA User Manual](https://usta-backend.prodaft.com/s/manuals/USER-MANUAL-EN.pdf)

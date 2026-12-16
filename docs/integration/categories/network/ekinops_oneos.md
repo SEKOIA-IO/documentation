@@ -1,6 +1,8 @@
+---
 uuid: 4760d0bc-2194-44e5-a876-85102b18d832
 name: Ekinops OneOS
 type: intake
+---
 
 ## Overview
 
@@ -48,12 +50,12 @@ Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a n
 
 ### Forward logs to Sekoia.io
 
-Please consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
-{!_shared_content/operations_center/integrations/generated/4760d0bc-2194-44e5-a876-85102b18d832_sample.md!}
+{% include "../../.gitbook/includes/intakes/4760d0bc-2194-44e5-a876-85102b18d832_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_4760d0bc-2194-44e5-a876-85102b18d832_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/4760d0bc-2194-44e5-a876-85102b18d832.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_4760d0bc-2194-44e5-a876-85102b18d832.md" %}
+{% include "../../.gitbook/includes/intakes/4760d0bc-2194-44e5-a876-85102b18d832.md" %}

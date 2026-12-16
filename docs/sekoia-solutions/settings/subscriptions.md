@@ -71,5 +71,5 @@ For details about each action, see the task articles below.
 
 ## Related articles
 
-* [Create a subscription](create_a_subscription.md): How to configure and confirm a new subscription with the Self-Service wizard.
-* [Assign a subscription](assign_a_subscription.md): How to attach an existing trial or purchased subscription to a community.
+* [Create a subscription](create-a-subscription.md): How to configure and confirm a new subscription with the Self-Service wizard.
+* [Assign a subscription](assign-a-subscription.md): How to attach an existing trial or purchased subscription to a community.

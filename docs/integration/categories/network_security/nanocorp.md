@@ -1,6 +1,8 @@
+---
 uuid: 48121ba7-6091-4bbc-accd-50e7c286e7af
 name: Nanocorp
 type: intake
+---
 
 ## Overview
 Nanocorp provides network observability and security events, offering centralized visibility and enhanced detection capabilities across the infrastructure.
@@ -11,8 +13,9 @@ Nanocorp provides network observability and security events, offering centralize
 - **Detection based on**: Telemetry
 - **Supported application or feature**: Network events
 
-!!! Warning
-	Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% endhint %}
 
 ## Configure
 
@@ -49,10 +52,10 @@ Before starting, ensure you have:
 3. Verify that events are successfully forwarded to Sekoia.
 
 
-{!_shared_content/operations_center/integrations/generated/48121ba7-6091-4bbc-accd-50e7c286e7af_sample.md!}
+{% include "../../.gitbook/includes/intakes/48121ba7-6091-4bbc-accd-50e7c286e7af_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_48121ba7-6091-4bbc-accd-50e7c286e7af_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_48121ba7-6091-4bbc-accd-50e7c286e7af.md" %}
 
-{!_shared_content/operations_center/integrations/generated/48121ba7-6091-4bbc-accd-50e7c286e7af.md!}
+{% include "../../.gitbook/includes/intakes/48121ba7-6091-4bbc-accd-50e7c286e7af.md" %}

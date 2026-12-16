@@ -1,6 +1,8 @@
+---
 uuid: 5cac7207-1711-4654-9932-929fe619f6ea
 name: Cisco Catalyst SD-WAN
 type: intake
+---
 
 ## Overview
 
@@ -116,19 +118,19 @@ See [documentation](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configur
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/netflow_forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-netflow_forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/5cac7207-1711-4654-9932-929fe619f6ea_sample.md!}
+{% include "../../.gitbook/includes/intakes/5cac7207-1711-4654-9932-929fe619f6ea_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_5cac7207-1711-4654-9932-929fe619f6ea_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_5cac7207-1711-4654-9932-929fe619f6ea.md" %}
 
-{!_shared_content/operations_center/integrations/generated/5cac7207-1711-4654-9932-929fe619f6ea.md!}
+{% include "../../.gitbook/includes/intakes/5cac7207-1711-4654-9932-929fe619f6ea.md" %}
 
-## Further readings
+## Related articles
 
 - [Cisco - Traffic Flow Monitoring](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/traffic-flow-monitor.html)
 - [YouTube - Configure SNMP and Netflow on Cisco SD-WAN](https://www.youtube.com/watch?v=a1Tw1xANgsU)

@@ -12,7 +12,7 @@ Configuration keys and CLI commands change between releases. Running a procedure
 
 | Version | Latest patch | Status  | Documentation                          |
 | :------ | :----------- | :------ | :------------------------------------- |
-| 1.0     | 1.0.2        | Current | [Read the documentation](1.0/index.md) |
+| 1.0     | 1.0.2        | Current | [Read the documentation](1.0/overview.md) |
 
 The current version is the one shown in the navigation menu. Superseded versions stay published and reachable from this page, but they are no longer updated and are excluded from the site search.
 
@@ -20,12 +20,12 @@ The current version is the one shown in the navigation menu. Superseded versions
 
 | Version | Release notes |
 | :--- | :--- |
-| 1.0 | [Release notes v1.0](1.0/release_notes.md), with the fixes of each patch release in [Patch releases](1.0/release_notes.md#patch-releases) |
+| 1.0 | [Release notes v1.0](1.0/release-notes.md), with the fixes of each patch release in [Patch releases](1.0/release-notes.md#patch-releases) |
 
 ## Upgrading
 
-Sekoia Self-Hosted 1.0.1 is the first generally available release: you deploy it with a fresh installation. Sekoia Self-Hosted 1.0.2 is a patch release of 1.0: see [Patch releases](1.0/release_notes.md#patch-releases).
+Sekoia Self-Hosted 1.0.1 is the first generally available release: you deploy it with a fresh installation. Sekoia Self-Hosted 1.0.2 is a patch release of 1.0: see [Patch releases](1.0/release-notes.md#patch-releases).
 
-To move an installed platform to a later patch release of the same minor version, for example from 1.0.1 to 1.0.2, see [Apply a patch release](1.0/operations/apply_patch_release.md).
+To move an installed platform to a later patch release of the same minor version, for example from 1.0.1 to 1.0.2, see [Apply a patch release](1.0/operations/apply-patch-release.md).
 
 A fresh installation deploys a release on servers that do not run the platform. An upgrade moves a running deployment to a later release and keeps its data. The release notes of each later version describe its upgrade path and the breaking changes to handle before you upgrade.

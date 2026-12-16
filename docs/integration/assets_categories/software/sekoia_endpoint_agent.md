@@ -1,6 +1,6 @@
 # Sekoia Endpoint Agent
 
-_**[Reveal module](/xdr/features/modules/reveal_index.md)**. This feature requires the Reveal add-on module._
+_**[Reveal module](https://docs.sekoia.com/reveal/overview)**. This feature requires the Reveal add-on module._
 
 ## Overview
 
@@ -15,11 +15,11 @@ Unlike the other software connectors, there is no asset connector to create: the
 ## Prerequisites
 
 - The Reveal module on your community.
-- The Sekoia Endpoint Agent, version 1.12.0 or later, installed with an intake key. See [Install the Sekoia Endpoint Agent](/integration/categories/endpoint/install_sekoia_endpoint_agent.md).
+- The Sekoia Endpoint Agent, version 1.12.0 or later, installed with an intake key. See [Install the Sekoia Endpoint Agent](../../categories/endpoint/install_sekoia_endpoint_agent.md).
 
 ## Configure
 
-Enable the `software-collector` role on the agent, either with the `--software-collector` option at installation or in the agent configuration file afterwards. See [Collect additional host asset context](/integration/categories/endpoint/install_sekoia_endpoint_agent.md#collect-additional-host-asset-context).
+Enable the `software-collector` role on the agent, either with the `--software-collector` option at installation or in the agent configuration file afterwards. See [Collect additional host asset context](../../categories/endpoint/install_sekoia_endpoint_agent.md#collect-additional-host-asset-context).
 
 `software-collector` is the only role the Applications tab needs. The `event-collector` and `compliance-collector` roles are recommended for the other Reveal features.
 
@@ -39,7 +39,7 @@ For each installed application, the agent reports its name, version, vendor, ins
 - An application the agent no longer reports for 14 days is considered uninstalled: it leaves the Applications tab, and its vulnerabilities are marked as remediated. An agent that stops reporting, for instance on a host that is turned off, keeps its last inventory.
 - Only the sources above are read. Software installed another way, such as a portable executable, an archive extracted by hand, or a Snap or Flatpak package, is not reported.
 
-## Further reading
+## Related articles
 
-- [Application inventory](/xdr/features/modules/reveal_applications.md): use the Applications tab of a host asset.
-- [Troubleshoot application inventory](/xdr/FAQ/troubleshoot_application_inventory.md): the Applications tab is empty or unavailable.
+- [Application inventory](https://docs.sekoia.com/reveal/investigate-assets/reveal-applications): use the Applications tab of a host asset.
+- [Troubleshoot application inventory](https://docs.sekoia.com/faq/reveal-troubleshooting/troubleshoot-application-inventory): the Applications tab is empty or unavailable.

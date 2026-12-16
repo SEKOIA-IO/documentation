@@ -1,6 +1,8 @@
+---
 uuid: ce4ab9ba-4ed7-420d-af30-f144229f37ee
 name: Olfeo SAAS
 type: intake
+---
 
 ## Overview
 
@@ -62,30 +64,33 @@ To create a Sekoia-type Log Connector in your SaaS  interface, follow these step
 1.  Use the Sekoia documentation to locate and copy the public URL: [https://intake.sekoia.io/jsons](https://intake.sekoia.io/jsons)
 2.  In the designated field, insert the endpoint URL.
 
-!!!important
-    Specify the sending data formats by adding /jsons to the end of the URL. 
-    Follow the instructions provided on the Sekoia website.
+{% hint style="warning" %}
+Specify the sending data formats by adding /jsons to the end of the URL. 
+Follow the instructions provided on the Sekoia website.
+{% endhint %}
 
 #### Add a token authentication token
 
-!!!important  
-    The following programming code runs on Linux. You can perform the same task on Windows or macOS with few adjustments.
+{% hint style="warning" %}
+The following programming code runs on Linux. You can perform the same task on Windows or macOS with few adjustments.
+{% endhint %}
 
 8. In your computer operating terminal:
     1. Paste your character strings.
     ```
     echo -n ":REPLACE_BY_INTAKE_KEY" | base64
     ```
-    !!!note  
-        Swap `REPLACE_BY_INTAKE_KEY` with your Sekoia-generated intake key.
+    {% hint style="info" %}
+    Swap `REPLACE_BY_INTAKE_KEY` with your Sekoia-generated intake key.
+    {% endhint %}
     For example:
     Let's assume that:
     - **intake key**: 78Guihid-9ZE456Z-ghjk213
     
     Then, the terminal command in this scenario would be:
-        ```
-        echo -n ":78Guihid-9ZE456Z-ghjk213" | base64
-        ```
+    ```
+    echo -n ":78Guihid-9ZE456Z-ghjk213" | base64
+    ```
    
     2. Copy the result.
 9. In the Olfeo SaaS interface:
@@ -97,18 +102,19 @@ To create a Sekoia-type Log Connector in your SaaS  interface, follow these step
 10. Choose the data options you want to send.
 11. Click `Save`
 
-!!!note  
-    Do not forget to activate the Log Connector in the list (`Configuration > Log connector`). 
+{% hint style="info" %}
+Do not forget to activate the Log Connector in the list (`Configuration > Log connector`). 
+{% endhint %}
 
 ### Create an intake
 
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Olfeo SAAS`.
 2. Set up the intake configuration. 
 
-{!_shared_content/operations_center/integrations/generated/ce4ab9ba-4ed7-420d-af30-f144229f37ee_sample.md!}
+{% include "../../.gitbook/includes/intakes/ce4ab9ba-4ed7-420d-af30-f144229f37ee_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ce4ab9ba-4ed7-420d-af30-f144229f37ee_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ce4ab9ba-4ed7-420d-af30-f144229f37ee.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ce4ab9ba-4ed7-420d-af30-f144229f37ee.md!}
+{% include "../../.gitbook/includes/intakes/ce4ab9ba-4ed7-420d-af30-f144229f37ee.md" %}

@@ -1,6 +1,8 @@
+---
 uuid: 021e9def-5a55-4369-941e-af269b45bef1
 name: Linux AuditBeat
 type: intake
+---
 
 ## Overview
 
@@ -16,7 +18,7 @@ Auditbeat communicates directly with the Linux audit framework, collects the sam
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![linux_auditbeat_architecture](/assets/integration/linux_auditbeat_architecture.png){: style="max-width:100%"}
+![linux_auditbeat_architecture](../../assets/integration/linux_auditbeat_architecture.png)
 
 ## Specification
 
@@ -40,8 +42,9 @@ Auditbeat communicates directly with the Linux audit framework, collects the sam
 - **Supported type(s) of structure**: JSON
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -260,23 +263,24 @@ ruleset(name="auditbeatSekoia") {
 sudo systemctl restart rsyslog.service
 ```
 
-!!! Note
-    If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% hint style="info" %}
+If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% endhint %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/021e9def-5a55-4369-941e-af269b45bef1_sample.md!}
+{% include "../../.gitbook/includes/intakes/021e9def-5a55-4369-941e-af269b45bef1_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_021e9def-5a55-4369-941e-af269b45bef1_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_021e9def-5a55-4369-941e-af269b45bef1.md" %}
 
-{!_shared_content/operations_center/integrations/generated/021e9def-5a55-4369-941e-af269b45bef1.md!}
+{% include "../../.gitbook/includes/intakes/021e9def-5a55-4369-941e-af269b45bef1.md" %}
 
-## Further readings
+## Related articles
 
 - [Configure a remote Syslog server](https://docs.cyberwatch.fr/help/en/administration/remote_syslog_configuration/)

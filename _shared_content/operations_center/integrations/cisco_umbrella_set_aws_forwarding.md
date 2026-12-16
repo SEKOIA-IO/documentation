@@ -160,7 +160,7 @@ To create a new AWS S3 Bucket, please refer to [this guide](https://docs.aws.ama
 1. On the AWS S3, go to `Buckets` and select our bucket.
 2. Select `Permissions` tab and go to `Bucket Policy` section
 3. Click `Edit` and paste [the JSON Bucket policy from Cisco Umbrella](https://docs.umbrella.com/deployment-umbrella/docs/setting-up-an-amazon-s3-bucket#json-bucket-policy)
-4. In the Policy, replace the `bucketname` placeholde by the name of our bucket.
+4. In the Policy, replace the `bucketname` placeholder by the name of our bucket.
 5. Click `Save changes`.
 
 !!! Important

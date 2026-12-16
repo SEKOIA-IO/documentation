@@ -7,17 +7,17 @@ In this documentation, we will dive into the different parts that constitute the
 * The [Search bar](events.md#search-bar) and its filtering and sharing options
 * The [list of events](events.md#log-listing) and the detailed view of your parsed events
 * The mechanism behind [events enrichment](events.md#events-enrichment) or how events are contextualized in Sekoia.io
-* The [aggregation](events.md#aggregation) feature and how to create an [anomaly detection rule](events.md#create-anomaly-detection-rule-from-the-aggregation-view) from your query
+* The [aggregation](events.md#aggregation) feature and how to create an [anomaly detection rule](events.md#create-an-anomaly-detection-rule-from-an-aggregation) from your query
 
 {% hint style="info" %}
-To send your logs to Sekoia.io, please refer to this [section](https://docs.sekoia.com/integration/ingestion_methods/).
+To send your logs to Sekoia.io, please refer to this [section](https://docs.sekoia.com/integrations/ingestion_methods/index).
 {% endhint %}
 
 ## Search bar
 
-You can search among the list of events by using the dedicated query language. A complete documentation on how to use this language is available [here](events_query_language.md).
+You can search among the list of events by using the dedicated query language. A complete documentation on how to use this language is available [here](events-query-language.md).
 
-Fields you can use to narrow down your events search are listed [here](https://docs.sekoia.com/xdr/features/investigate/querying_events/).
+Fields you can use to narrow down your events search are listed [here](https://docs.sekoia.com/defend/investigate/querying-events).
 
 ![search-bar-events](../../.gitbook/assets/events-search.png)
 
@@ -26,11 +26,7 @@ Fields you can use to narrow down your events search are listed [here](https://d
 It is possible to further restrict the scope of your events search by using filters. Filters are combined together and with the search query with a logical AND.
 
 {% hint style="info" %}
-There is one exception: multiple equality (`=`) filters on the **dialect**
-field (`sekoiaio.intake.dialect`) are combined with a logical `OR`. This
-lets you show events from technology A or technology B in the same search.
-The dialect filters are combined with the rest of your filters and query
-using `AND`.
+There is one exception: multiple equality (`=`) filters on the **dialect** field (`sekoiaio.intake.dialect`) are combined with a logical `OR`. This lets you show events from technology A or technology B in the same search. The dialect filters are combined with the rest of your filters and query using `AND`.
 {% endhint %}
 
 You can easily add filters by using the icon buttons provided when hovering over a value inside a `Smart Description` or an event's `Details`:
@@ -64,30 +60,20 @@ To clear current filters, you can use the `Clear all` button at the end of the f
 
 ### Filter by dialect
 
-Use the **All dialects** dropdown above the event list to filter events by the
-technologies, or dialects, available in the selected community. You do not need
-to know an intake key, intake UUID, or the events query language.
+Use the **All dialects** dropdown above the event list to filter events by the technologies, or dialects, available in the selected community. You do not need to know an intake key, intake UUID, or the events query language.
 
-![All dialects filter](../../assets/dialect_filter.png)
+![All dialects filter](../../.gitbook/assets/dialect_filter.png)
 
-The dropdown includes a search field to help you find a dialect. Select one or
-more dialects:
+The dropdown includes a search field to help you find a dialect. Select one or more dialects:
 
-- Each selection adds a filter badge below the search bar.
-- When you select multiple dialects, the search returns events matching any of
-  them. The equality filters on the dialect field are combined with a logical
-  `OR`.
-- Selecting a dialect includes events from all intakes associated with that
-  dialect.
+* Each selection adds a filter badge below the search bar.
+* When you select multiple dialects, the search returns events matching any of them. The equality filters on the dialect field are combined with a logical `OR`.
+* Selecting a dialect includes events from all intakes associated with that dialect.
 
-The filter badges created from the dropdown work like other filter badges. You
-can edit, invert, temporarily disable, re-enable, or remove them. To remove all
-filters, click **Clear all**.
+The filter badges created from the dropdown work like other filter badges. You can edit, invert, temporarily disable, re-enable, or remove them. To remove all filters, click **Clear all**.
 
 {% hint style="info" %}
-In a Managed Security Service Provider (MSSP) context, the dialect list
-follows the selected community scope. When you select several child
-communities, the dropdown displays a consolidated list for that scope.
+In a Managed Security Service Provider (MSSP) context, the dialect list follows the selected community scope. When you select several child communities, the dropdown displays a consolidated list for that scope.
 {% endhint %}
 
 ### Save search query
@@ -156,7 +142,7 @@ You can select a date range by clicking on the histogram and dragging the cursor
 The columns by default are:
 
 * `Timestamp`: Event date
-* `Event.dialect`: Type of intake that sent the event. To filter on one or more technologies by name, use the [All dialects filter](#filter-by-dialect).
+* `Event.dialect`: Type of intake that sent the event. To filter on one or more technologies by name, use the [All dialects filter](events.md#filter-by-dialect).
 * `Description`: Smart description with clickable links formatted by Sekoia.io to show the most important elements and make them easily accessible, such as IP address, type or entity
 
 {% hint style="info" %}
@@ -252,7 +238,7 @@ You can toggle values in your logs by clicking on the button `Toggle value selec
 
 Go through your events and click on values of interest. All similar values will be selected and highlighted in the events list.
 
-Once you’ve selected these values, you can either perform a search on these values OR create a [Sigma Rule](https://docs.sekoia.com/xdr/features/detect/sigma/) with a pattern based on selected values.
+Once you’ve selected these values, you can either perform a search on these values OR create a [Sigma Rule](https://docs.sekoia.com/defend/detect/sigma) with a pattern based on selected values.
 
 ![toggle-value-selection](../../.gitbook/assets/toggle-value.png)
 
@@ -260,7 +246,7 @@ Once you’ve selected these values, you can either perform a search on these va
 
 Event enrichment consists of adding contextualization data to the standardized event. The objective is to increase the reliability of detection and qualification.
 
-Two sources are used by Sekoia.io XDR to systematically enrich each event: [Observables](https://docs.sekoia.com/cti/features/consume/observables/) and [Assets](https://docs.sekoia.com/xdr/features/collect/assets/).
+Two sources are used by Sekoia.io XDR to systematically enrich each event: [Observables](https://docs.sekoia.com/intelligence/consume/observables) and [Assets](https://docs.sekoia.com/defend/collect/assets).
 
 The first source gathers all the technical artefacts, also called observables, collected by Sekoia.io analysts during their investigations. Consisting of tens of millions of objects, this database allows us to provide legitimate and/or malicious context to each event. For example, observables are used to geolocate public IP addresses and recognize all legitimate binaries according to Microsoft Windows.
 
@@ -282,13 +268,13 @@ Aggregation is a new (beta) feature on Sekoia.io!
 
 By using line charts, you can now visualize change in your logs over a continuous range. Visualizing change with a line chart allows the overall trend to be displayed at once, and multiple trends to be compared simultaneously. This new view on the events page can be useful to visualize events during a hunting phase or incident response.
 
-The aggregation-based hunting feature is often the first step in the journey path taken by the user to [create an anomaly detection rule.](https://docs.sekoia.com/xdr/features/detect/anomaly/)
+The aggregation-based hunting feature is often the first step in the journey path taken by the user to [create an anomaly detection rule.](https://docs.sekoia.com/defend/detect/anomaly)
 
 Users can now compute aggregations on the results of any search query in the events list. The aggregated values will be displayed over time, depending on the date range chosen.
 
 To compute aggregations on a list of events, you’ll have to:
 
-1. Search in your log list by following this [documentation](https://docs.sekoia.com/xdr/features/investigate/events/)
+1. Search in your log list by following this [documentation](https://docs.sekoia.com/defend/investigate/events)
 2. Open the new tab `Aggregation (Beta)` that is accessible on the upper left of the page
 3. Select an aggregation method from the list
 4. Select an aggregation field if needed
@@ -317,19 +303,19 @@ For each aggregate the chart displays the first value, last value, minimum, and 
 
 You can hover on the line graph to see the actual value of each point as well as the exact date of the point.
 
-### Create Anomaly Detection rule from the aggregation view
+### Create an anomaly detection rule from an aggregation
 
-![create-rule](../../.gitbook/assets/create-rule.png)
+Use the aggregation view to test a query and an aggregation method before you turn them into an anomaly detection rule:
 
-You can create anomaly detection rules directly from this view.
+1. Copy your query and note the aggregation method (and field, if any).
+2. Go to **Rules Catalog** and click **+ New rule**.
+3. In **Specify your detection patterns**, select the **Anomaly** tab, paste the query and choose the same aggregation method.
 
-If you select `count` as aggregation method, a `Create new rule` button shows up next to the fields and the Rule Creation panel opens up with detection patterns automatically set to Anomaly, and with your events’ query and the chosen aggregation method.
-
-Learn more about Anomaly Detection rules in [this section](https://docs.sekoia.com/xdr/features/detect/anomaly/).
+Learn more in [Anomaly detection rules](../detect/anomaly.md).
 
 ## Related articles
 
-- [Querying events](querying_events.md): Learn about the fields available for event searches and queries.
-- [Events query language](events_query_language.md): Learn how to write queries for event searches.
-- [Case details](case_details.md): Review events associated with a case.
-- [Alert details](alert_details.md): Review events that triggered an alert.
+* [Querying events](querying-events.md): Learn about the fields available for event searches and queries.
+* [Events query language](events-query-language.md): Learn how to write queries for event searches.
+* [Case details](cases/investigate-cases/case-details.md): Review events associated with a case.
+* [Alert details](alerts/alert-details.md): Review events that triggered an alert.

@@ -145,6 +145,12 @@ Further fields might be required depending on the correlation type.
 
 Sigma correlation can group events that arrive in Sekoia less than three hours apart. This tolerance is based on the events' reception time, not on their timestamps. For example, events that all arrive together 15 days after they occurred can still be correlated.
 
+More precisely, a correlation keeps its state for the rule's `timespan` plus three hours, counted from when Sekoia receives the first event of the correlation. An event received after that period is not correlated with the previous ones.
+
+{% hint style="info" %}
+A correlation alert keeps at most 1,000 events, the earliest by `@timestamp`, and only the events of its first occurrence. See [What are the limits on events attached to an alert?](https://docs.sekoia.com/faq/alerts-qa#what-are-the-limits-on-events-attached-to-an-alert).
+{% endhint %}
+
 ### Correlation Types
 
 #### Event Count (`event_count`)

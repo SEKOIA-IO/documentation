@@ -2,9 +2,11 @@
 
 The Sekoia.io Forwarder is a Docker-based collector that receives events from multiple sources and forwards them to the matching Sekoia intake. It maps each listening port to an intake key, so each technology normally requires its own port.
 
-!!! warning "Use a distinct port for each intake"
+{% hint style="warning" %}
+**Use a distinct port for each intake**
 
-    Configure every technology to send its logs to a distinct forwarder port. The forwarder uses the port-to-intake mapping to route events correctly. If several technologies must use the same port, follow [Route multiple technologies through one port](/integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md).
+Configure every technology to send its logs to a distinct forwarder port. The forwarder uses the port-to-intake mapping to route events correctly. If several technologies must use the same port, follow [Route multiple technologies through one port](route_multiple_technologies_through_one_port.md).
+{% endhint %}
 
 ## Prerequisites
 
@@ -146,9 +148,11 @@ By default, the forwarder divides `MEMORY_MESSAGES` between all configured intak
 
 Intakes without an explicit `queue_size` keep the default calculated from `MEMORY_MESSAGES`.
 
-!!! note "Enable debug logging only while investigating"
+{% hint style="info" %}
+**Enable debug logging only while investigating**
 
-    Add `debug: True` to the relevant intake when you need to confirm that the forwarder receives and forwards events. Disable it after testing because the output can be large.
+Add `debug: True` to the relevant intake when you need to confirm that the forwarder receives and forwards events. Disable it after testing because the output can be large.
+{% endhint %}
 
 ### Configure `docker-compose.yml`
 
@@ -187,9 +191,11 @@ Adjust the port ranges to match the ports in `intakes.yaml`.
 
 Each entry in the `ports` section follows the `HOST_PORT:CONTAINER_PORT` format. Add `/udp` for UDP traffic.
 
-!!! warning "Keep the port mappings synchronized"
+{% hint style="warning" %}
+**Keep the port mappings synchronized**
 
-    Every port in `intakes.yaml` must be exposed by the matching `ports` entry in `docker-compose.yml`. A mismatch prevents the forwarder from receiving traffic on that port.
+Every port in `intakes.yaml` must be exposed by the matching `ports` entry in `docker-compose.yml`. A mismatch prevents the forwarder from receiving traffic on that port.
+{% endhint %}
 
 #### Persist the queues
 
@@ -199,8 +205,8 @@ Use the following additional mounts for advanced configurations:
 
 | Mount | Use |
 | --- | --- |
-| `./certs:/certs` | Certificates for [TLS input](/integration/ingestion_methods/syslog/secure_forwarder_inputs_with_tls.md). |
-| `./extended_conf:/extended_conf` | Custom rsyslog configuration for [shared-port routing](/integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md). |
+| `./certs:/certs` | Certificates for [TLS input](secure_forwarder_inputs_with_tls.md). |
+| `./extended_conf:/extended_conf` | Custom rsyslog configuration for [shared-port routing](route_multiple_technologies_through_one_port.md). |
 
 The `restart: always` option restarts the container after a failure, Docker restart, or host reboot. The `pull_policy: always` option checks for a newer image each time you run `docker compose up`.
 
@@ -261,9 +267,11 @@ sudo docker compose up -d
 
 The available image versions are listed in the [GitHub Container Registry](https://github.com/SEKOIA-IO/sekoiaio-docker-concentrator/pkgs/container/sekoiaio-docker-concentrator/versions?filters%5Bversion_type%5D=tagged).
 
-!!! warning "Pin the image version in production"
+{% hint style="warning" %}
+**Pin the image version in production**
 
-    The `latest` tag resolves to the newest image. A major version change can affect an existing configuration. Pin a tested version in production and recreate the container regularly to receive the security updates included in that version.
+The `latest` tag resolves to the newest image. A major version change can affect an existing configuration. Pin a tested version in production and recreate the container regularly to receive the security updates included in that version.
+{% endhint %}
 
 ## Use the Debian setup script
 
@@ -306,8 +314,8 @@ The forwarder is running as a Docker container, accepts events on the configured
 
 ## Related articles
 
-- [Route multiple technologies through one port](/integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md): How to route several technologies that use the same input port.
-- [Secure forwarder inputs with TLS](/integration/ingestion_methods/syslog/secure_forwarder_inputs_with_tls.md): How to encrypt traffic between log sources and the forwarder.
-- [Monitor the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/monitor_the_sekoiaio_forwarder.md): How to send forwarder health metrics to Sekoia.
-- [Troubleshoot the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/troubleshoot_the_sekoiaio_forwarder.md): How to investigate missing events and connectivity issues.
-- [Sekoia.io forwarder logs](/integration/categories/applicative/sekoiaio_forwarder_logs.md): Overview of the forwarder health intake.
+- [Route multiple technologies through one port](route_multiple_technologies_through_one_port.md): How to route several technologies that use the same input port.
+- [Secure forwarder inputs with TLS](secure_forwarder_inputs_with_tls.md): How to encrypt traffic between log sources and the forwarder.
+- [Monitor the Sekoia.io Forwarder](monitor_the_sekoiaio_forwarder.md): How to send forwarder health metrics to Sekoia.
+- [Troubleshoot the Sekoia.io Forwarder](troubleshoot_the_sekoiaio_forwarder.md): How to investigate missing events and connectivity issues.
+- [Sekoia.io forwarder logs](../../categories/applicative/sekoiaio_forwarder_logs.md): Overview of the forwarder health intake.

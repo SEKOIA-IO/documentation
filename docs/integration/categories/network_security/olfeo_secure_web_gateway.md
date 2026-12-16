@@ -1,6 +1,8 @@
+---
 uuid: a2915a14-d1e9-4397-86fc-8f8b2c617466
 name: Olfeo Secure Web Gateway
 type: intake
+---
 
 ## Overview
 
@@ -34,8 +36,9 @@ Olfeo Secure Web Gateway is a suite of cybersecurity features for analyzing, fil
 - **Supported type(s) of structure**: Plain text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -53,19 +56,20 @@ To enable syslog forwarding:
 4. Add `label, description and server address`.
 5. Click on `Create`.
 
-!!! Note
-    Olfeo forward syslogs in UDP on port 514. You must setup your internal log concentrator to listen on this port and forward logs to Sekoia.io.
+{% hint style="info" %}
+Olfeo forward syslogs in UDP on port 514. You must setup your internal log concentrator to listen on this port and forward logs to Sekoia.io.
+{% endhint %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/a2915a14-d1e9-4397-86fc-8f8b2c617466_sample.md!}
+{% include "../../.gitbook/includes/intakes/a2915a14-d1e9-4397-86fc-8f8b2c617466_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a2915a14-d1e9-4397-86fc-8f8b2c617466_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a2915a14-d1e9-4397-86fc-8f8b2c617466.md" %}
 
-{!_shared_content/operations_center/integrations/generated/a2915a14-d1e9-4397-86fc-8f8b2c617466.md!}
+{% include "../../.gitbook/includes/intakes/a2915a14-d1e9-4397-86fc-8f8b2c617466.md" %}

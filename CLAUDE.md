@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # docs.sekoia.com migration: MkDocs Material -> GitBook
 
 ## Context
@@ -7,13 +9,21 @@
 - `main` keeps feeding the production MkDocs site until the cutover.
 - The Integrations team works on `gitbook-migration-tooling`, scope `docs/integration/`.
   NEVER modify `docs/integration/` or `_shared_content/integration/` without asking me.
+  Exception: the `gitbook-migrator` agent (`.claude/agents/`), when asked to migrate given paths,
+  runs the converter with `--write` on those paths and fixes the `_shared_content/integration/`
+  sources it reports, on a migration branch (never `main` nor `gitbook`), without committing.
 - `gitbook` branch: connected to GitBook through Git Sync. The structure (renames, page order,
   SUMMARY.md) is driven FROM GITBOOK. Planned example: `xdr` renamed to `defend`.
 
 ## Mandatory rules
 
 - Always `git pull` the `gitbook` branch before doing anything: GitBook pushes its own commits there.
-- Never move or rename a file locally on `gitbook`: it is done in GitBook.
+- Do not move or rename files locally on `gitbook` unless explicitly asked, and only when no change
+  request is open in GitBook. Never rename the README.md files of parent pages: this is GitBook's
+  convention, and their URL uses the folder name.
+- Never edit or remove the `<a href="#..." id="..."></a>` anchors on group headings in SUMMARY.md:
+  they hold the group slugs set in GitBook, which are part of the published URLs.
+  GitBook may also move files (pages with children become `<folder>/README.md`): this is expected.
 - Never convert syntax by hand: use `scripts/convert_mkdocs.py`.
 - Do not modify the content between `<!-- include:... -->` and `<!-- endinclude:... -->`:
   it is regenerated from `_shared_content` on every sync.
@@ -32,6 +42,12 @@
   Integrations generators and branch only (`SKIP` variable of `sync_from_branch.sh`).
   A daily GitHub workflow on `main` (`sync-gitbook.yml`) runs the sync from `main` and opens or
   comments on the `gitbook-sync` issue when a conflict or a manual action needs me.
+  An issue that reports a manual update (`manual:` line: the source of a page listed in
+  `migration/detached_includes.tsv` changed on main) stays open after clean syncs: close it by
+  hand once the page is updated in GitBook.
+  New pages ported from main are renamed to lowercase with hyphens by the sync; this is a standing request.
+- Whenever the structure changes in GitBook (slugs, pages moved), re-run export_gitbook_urls.py before
+  regenerating cross-space links or redirects.
 
 On a sync conflict: explain each conflict to me file by file and propose a resolution.
 Default rule: structure and location = `gitbook` version; text = source version.
@@ -43,6 +59,10 @@ Default rule: structure and location = `gitbook` version; text = source version.
 - All open PRs on `main` are merged or closed.
 - The Integrations content is merged into `gitbook` (converted pages, `action_library`, SUMMARY.md)
   and their generators point to `gitbook`.
+- After the last Integrations batch is merged: re-run export_gitbook_urls.py, then rewrite_site_links.py --write,
+  so that links to the Integrations space use their real URLs.
+- Remove the temporary integration entries from .github/CODEOWNERS on main once the Integrations team
+  confirms batch 4 is merged.
 - The GitBook equivalent of the UUID redirects (`plugins/integration_by_uuid.py`) is ready.
 
 ### At the freeze (no more merges on `main` from then on)
@@ -88,5 +108,33 @@ Any change to these pages must go through the Integrations team's generators.
 
 - `!!!` -> `{% hint style="info|success|warning|danger" %}` ... `{% endhint %}`
 - `???` -> `<details><summary>...</summary>` ... `</details>`
+  (`???+` -> `<details open>`; the `inline` / `inline end` modifiers are ignored)
 - `===` -> `{% tabs %}{% tab title="..." %}` ... `{% endtab %}{% endtabs %}`
+- `++ctrl+c++` -> `` `Ctrl+C` ``
+- Code block `title="..."` / `linenums` -> `{% code title="..." lineNumbers="true" %}` ... `{% endcode %}`; `hl_lines` is dropped.
+- Code annotations (`# (1)` at the end of a line): marker removed, the list below the block is kept.
 - Internal links: relative, to the `.md` file.
+- Hand-written `{!_shared_content/a/x.md!}` -> `{% include "../.gitbook/includes/a-x.md" %}` (`--gitbook-includes`
+  option): the converted file is written to the section's `.gitbook/includes/`, which GitBook reads as
+  reusable content. Generated includes (`generated`, `do_not_edit`) are left as is, nested ones too,
+  unless `--generated-includes` is given: then the intakes, samples, asset connectors and suggested rules
+  already generated in `_shared_content/` are converted and written where the GitBook generators write them
+  (`.gitbook/includes/intakes/<uuid>.md` and `<uuid>_sample.md` (#3383), `asset_connectors/<name>.md` (#3413),
+  `detection/suggested_rules_<uuid>.md`), so the generators overwrite the same files once they run.
+- Attributes at the end of a heading (`### Title { data-search-exclude }`) are removed; `{#id}` anchors are kept.
+  `{!...!}` inside code blocks and inline code is never replaced.
+- `src="/assets/..."` in HTML tags (`<img>`, `<video>`): made relative like Markdown images. With
+  `--write`, images are copied into the section (`docs/integration/assets/`), to be committed with the pages.
+- Relative links to a missing `.md` page are reported, never changed.
+- Metadata lines at the top of a page (`uuid:`, `name:`, `type:` until the first blank line, hidden by MkDocs)
+  are wrapped in `---`: GitBook only hides a YAML front matter.
+- Table rows: an empty inline code cell (` `` `) becomes an empty cell (GitBook fails to parse the rest of the
+  page after it), and a `|` inside inline code is escaped as `\|` (GitBook splits the cell on it, MkDocs does not).
+- Line endings (LF/CRLF) are preserved.
+- The rest (HTML with style, `<br>`, `<table>`, `<iframe>`/`<video>`) is not converted:
+  `--report` lists it file by file, to be fixed by hand.
+
+The Integrations team uses the same script on its scope:
+`python3 scripts/convert_mkdocs.py docs --only integration --exclude integration/action_library --gitbook-includes --generated-includes --report`
+(without `--inline-includes`; `--generated-includes` converts the content already generated, at the paths of the
+intakes generator (#3383) and the asset connectors generator (#3413), which take these files over once they run on GitBook).
