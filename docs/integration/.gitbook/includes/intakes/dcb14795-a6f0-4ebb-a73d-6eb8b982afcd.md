@@ -4,9 +4,10 @@
 
 The following table lists the data source offered by this integration.
 
-| Data Source | Description |
-| --- | --- |
+| Data Source | Description                          |
+| ----------- | ------------------------------------ |
 | `Authentication logs` | Privileged Access Management mechanism |
+
 
 
 
@@ -14,7 +15,7 @@ The following table lists the data source offered by this integration.
 In details, the following table denotes the type of events produced by this integration.
 
 | Name | Values |
-| --- | --- |
+| ---- | ------ |
 | Kind |  |
 | Category | `process`, `session` |
 | Type | `end`, `info`, `start` |
@@ -24,14 +25,12 @@ In details, the following table denotes the type of events produced by this inte
 
 ### Transformed Events Samples after Ingestion
 
-{% hint style="info" %}
 This section demonstrates how the raw logs will be transformed by our parsers. It shows the extracted fields that will be available for use in the [built-in detection rules](https://docs.sekoia.com/defend/detect/rules-catalog) and hunting activities in the [events page](https://docs.sekoia.com/defend/investigate/events). Understanding these transformations is essential for analysts to create effective detection mechanisms with [custom detection rules](https://docs.sekoia.com/defend/detect/sigma) and to leverage the full potential of the collected data.
-{% endhint %}
 
 {% tabs %}
-
 {% tab title="connexion1.json" %}
 ```json
+
 {
     "message": "Connexion au portail web org:example, user:jdoe@example.com, ip:1.2.3.4",
     "event": {
@@ -68,11 +67,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "jdoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="connexion2.json" %}
 ```json
+
 {
     "message": "Connexion d'un plugin utilisateur org:example, user:jdoe@example.com, ip:1.2.3.4",
     "event": {
@@ -109,11 +109,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "jdoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="connexion3.json" %}
 ```json
+
 {
     "message": "Connexion au portail web org:example, user:user1@example.com, ip:1.1.1.1",
     "event": {
@@ -150,11 +151,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "user1"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="connexion4.json" %}
 ```json
+
 {
     "message": "Connexion d&#39;une passerelle org:example, user:@local, ip:1.1.1.1",
     "event": {
@@ -183,19 +185,20 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "ip": "1.1.1.1"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="deconnexion1.json" %}
 ```json
+
 {
-    "message": "Déconnexion du portail web org:example, user:jdoe@EXAMPLE, ip:1.2.3.4",
+    "message": "D\u00e9connexion du portail web org:example, user:jdoe@EXAMPLE, ip:1.2.3.4",
     "event": {
         "category": [
             "session"
         ],
         "outcome": "success",
-        "reason": "Déconnexion du portail web",
+        "reason": "D\u00e9connexion du portail web",
         "type": [
             "end"
         ]
@@ -224,19 +227,20 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "jdoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="deconnexion2.json" %}
 ```json
+
 {
-    "message": "Déconnexion d'un plugin utilisateur org:example, user:jdoe@example.com, ip:10.48.178.33",
+    "message": "D\u00e9connexion d'un plugin utilisateur org:example, user:jdoe@example.com, ip:10.48.178.33",
     "event": {
         "category": [
             "session"
         ],
         "outcome": "success",
-        "reason": "Déconnexion d'un plugin utilisateur",
+        "reason": "D\u00e9connexion d'un plugin utilisateur",
         "type": [
             "end"
         ]
@@ -265,19 +269,20 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "jdoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="deconnexion3.json" %}
 ```json
+
 {
-    "message": "Déconnexion du portail web org:example, user:user1@example.com, ip:1.1.1.1",
+    "message": "D\u00e9connexion du portail web org:example, user:user1@example.com, ip:1.1.1.1",
     "event": {
         "category": [
             "session"
         ],
         "outcome": "success",
-        "reason": "Déconnexion du portail web",
+        "reason": "D\u00e9connexion du portail web",
         "type": [
             "end"
         ]
@@ -306,11 +311,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "user1"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="deconnexion4.json" %}
 ```json
+
 {
     "message": "D&#233;connexion d&#39;une passerelle org:example, user:@local, ip:1.1.1.1",
     "event": {
@@ -340,11 +346,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "ip": "1.1.1.1"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="echec1.json" %}
 ```json
+
 {
     "message": "Echec de la connexion &#224; la console d&#39;administration org:example, user:user1@example, ip:1.1.1.1 17b82585-3f88-4500-baf4-bb95ca7c3344",
     "event": {
@@ -381,11 +388,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "user1"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="fermeture1.json" %}
 ```json
+
 {
     "message": "Fermeture d'une application SSH (Secure Shell) : MultiTOTOAPP org:example, user:user1@example.com, ip:1.1.1.1",
     "event": {
@@ -422,11 +430,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "user1"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="lancement1.json" %}
 ```json
+
 {
     "message": "Lancement d'une application Web : MultiTOTOAPP org:example, user:user1@example.com, ip:1.1.1.1",
     "event": {
@@ -463,11 +472,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "user1"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="process1.json" %}
 ```json
+
 {
     "message": "Fermeture d'une application  RDS  : DETECTION CENTRAL (RDP) AGENT CLIENT org:example, user:jdoe@EXAMPLE, ip:1.2.3.4",
     "event": {
@@ -504,11 +514,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "jdoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="process2.json" %}
 ```json
+
 {
     "message": "Lancement d'une application RDS  : DETECTION CENTRAL (RDP) AGENT CLIENT org:example, user:jdoe@EXAMPLE, ip:1.2.3.4",
     "event": {
@@ -545,11 +556,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "jdoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="recording_test.json" %}
 ```json
+
 {
     "message": "Recording in progress user1@example.com",
     "event": {
@@ -575,11 +587,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "user1"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="session.json" %}
 ```json
+
 {
     "message": "Echec de la connexion au portail web : erreur d'authentification d'un utilisateur org:example, user:jdoe@EXAMPLE, ip:1.2.3.4",
     "event": {
@@ -616,11 +629,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "jdoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="user_first_new_process.json" %}
 ```json
+
 {
     "message": "johndoe@example.com New process: \"C:\\Windows\\System32\\RuntimeBroker.exe\"",
     "event": {
@@ -650,11 +664,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "johndoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="user_first_other_1.json" %}
 ```json
+
 {
     "message": "john.doe@example.com SSO idle saved.",
     "event": {
@@ -680,11 +695,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "john.doe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="user_first_other_2.json" %}
 ```json
+
 {
     "message": "john.doe@example.com SSO Window closed: \"G:\\ - TreeSize Professional\"",
     "event": {
@@ -710,11 +726,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "john.doe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="user_first_other_3.json" %}
 ```json
+
 {
     "message": "john.doe@example.com SSO key sequence :\"<BACK<BACK\"",
     "event": {
@@ -740,11 +757,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "john.doe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="user_first_process_end_1.json" %}
 ```json
+
 {
     "message": "johndoe@example.com Process end: \"dllhost.exe\"",
     "event": {
@@ -774,11 +792,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "johndoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="user_first_process_end_2.json" %}
 ```json
+
 {
     "message": "johndoe@example.com Process end: \"backgroundTaskHost.exe\"",
     "event": {
@@ -808,32 +827,34 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "johndoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% endtabs %}
+
+
 
 
 
 ### Extracted Fields
 
-The following table lists the fields extracted, normalized under ECS, and indexed by the parser. Inferred fields are not listed.
+The following table lists the fields that are extracted, normalized under the ECS format, analyzed and indexed by the parser. It should be noted that infered fields are not listed.
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `event.action` | `keyword` | The action captured by the event. |
-| `event.category` | `keyword` | Event category. The second categorization field in the hierarchy. |
-| `event.outcome` | `keyword` | The outcome of the event. The lowest level categorization field in the hierarchy. |
-| `event.reason` | `keyword` | Reason why this event happened, according to the source |
-| `event.type` | `keyword` | Event type. The third categorization field in the hierarchy. |
-| `observer.product` | `keyword` | The product name of the observer. |
-| `observer.vendor` | `keyword` | Vendor name of the observer. |
-| `organization.name` | `keyword` | Organization name. |
-| `process.executable` | `keyword` | Absolute path to the process executable. |
-| `source.ip` | `ip` | IP address of the source. |
-| `user.domain` | `keyword` | Name of the directory the user is a member of. |
-| `user.name` | `keyword` | Short name or login of the user. |
+| Name | Type | Description                |
+| ---- | ---- | ---------------------------|
+|`event.action` | `keyword` | The action captured by the event. |
+|`event.category` | `keyword` | Event category. The second categorization field in the hierarchy. |
+|`event.outcome` | `keyword` | The outcome of the event. The lowest level categorization field in the hierarchy. |
+|`event.reason` | `keyword` | Reason why this event happened, according to the source |
+|`event.type` | `keyword` | Event type. The third categorization field in the hierarchy. |
+|`observer.product` | `keyword` | The product name of the observer. |
+|`observer.vendor` | `keyword` | Vendor name of the observer. |
+|`organization.name` | `keyword` | Organization name. |
+|`process.executable` | `keyword` | Absolute path to the process executable. |
+|`source.ip` | `ip` | IP address of the source. |
+|`user.domain` | `keyword` | Name of the directory the user is a member of. |
+|`user.name` | `keyword` | Short name or login of the user. |
 
 
 
-For more information on the Intake Format, see the parser, smart descriptions, and supported events [on GitHub](https://github.com/SEKOIA-IO/intake-formats/tree/main/Systancia/cleanroom).
+For more information on the Intake Format, please find the code of the Parser, Smart Descriptions, and Supported Events [here](https://github.com/SEKOIA-IO/intake-formats/tree/main/Systancia/cleanroom).

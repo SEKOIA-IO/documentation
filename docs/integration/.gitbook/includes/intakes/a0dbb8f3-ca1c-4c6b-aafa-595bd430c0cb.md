@@ -4,9 +4,10 @@
 
 The following table lists the data source offered by this integration.
 
-| Data Source | Description |
-| --- | --- |
+| Data Source | Description                          |
+| ----------- | ------------------------------------ |
 | `Web logs` | Squid logs provide information about the connected client and the requested resource |
+
 
 
 
@@ -14,7 +15,7 @@ The following table lists the data source offered by this integration.
 In details, the following table denotes the type of events produced by this integration.
 
 | Name | Values |
-| --- | --- |
+| ---- | ------ |
 | Kind |  |
 | Category | `network`, `web` |
 | Type | `connection`, `denied`, `error` |
@@ -24,14 +25,12 @@ In details, the following table denotes the type of events produced by this inte
 
 ### Transformed Events Samples after Ingestion
 
-{% hint style="info" %}
 This section demonstrates how the raw logs will be transformed by our parsers. It shows the extracted fields that will be available for use in the [built-in detection rules](https://docs.sekoia.com/defend/detect/rules-catalog) and hunting activities in the [events page](https://docs.sekoia.com/defend/investigate/events). Understanding these transformations is essential for analysts to create effective detection mechanisms with [custom detection rules](https://docs.sekoia.com/defend/detect/sigma) and to leverage the full potential of the collected data.
-{% endhint %}
 
 {% tabs %}
-
 {% tab title="common_log_format_1.json" %}
 ```json
+
 {
     "message": "1.2.3.4 - johndoe [05/02/2025 11:30:29] \"GET https://sub.example.com/1.png HTTP/1.1\" 200 - - 1000 Business Services",
     "event": {
@@ -84,11 +83,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "johndoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="common_log_format_2.json" %}
 ```json
+
 {
     "message": "5.6.7.8 - janedoe [05/02/2025 11:31:06] \"CONNECT https://example.com:443 HTTP/1.1\" 200 -",
     "event": {
@@ -140,11 +140,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "name": "janedoe"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="connect.json" %}
 ```json
+
 {
     "message": "1564655684.277   3387 192.168.0.1 TCP_TUNNEL/200 19131 CONNECT example.org:443 - HIER_DIRECT/example.org -",
     "event": {
@@ -199,11 +200,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "hierarchy_code": "HIER_DIRECT"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="connect2.json" %}
 ```json
+
 {
     "message": "1564576741.982   5756 192.168.0.1 TCP_TUNNEL/200 6295 CONNECT api42-api.example.com:443 - HIER_DIRECT/api42-api.example.com -",
     "event": {
@@ -259,11 +261,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "hierarchy_code": "HIER_DIRECT"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="connect3.json" %}
 ```json
+
 {
     "message": "1587042596.494   1717 192.168.224.39 TCP_TUNNEL/200 3512 CONNECT 193-164-229-102_s-2-18-244-11_ts-1587042594-clienttons-s.example.net:443 - HIER_DIRECT/193-164-229-102_s-2-18-244-11_ts-1587042594-clienttons-s.example.net -",
     "event": {
@@ -319,11 +322,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "hierarchy_code": "HIER_DIRECT"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="connect4.json" %}
 ```json
+
 {
     "message": "1737983758.627 207 1.2.3.4 TCP_TUNNEL/200 4047 CONNECT test.example.org:443 - HIER_DIRECT/5.6.7.8 - ",
     "event": {
@@ -380,11 +384,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "hierarchy_code": "HIER_DIRECT"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="connect5.json" %}
 ```json
+
 {
     "message": "1737983750.078 61 1.2.3.4 TCP_TUNNEL/200 8811 CONNECT safebrowsing.example.com:443 - HIER_DIRECT/5.6.7.8 -",
     "event": {
@@ -441,11 +446,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "hierarchy_code": "HIER_DIRECT"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="connect_ip.json" %}
 ```json
+
 {
     "message": "1642667037.129      0 10.0.4.4 TCP_DENIED/403 3868 CONNECT 1.2.3.4:80 - HIER_NONE/- text/html \"-\" \"-\"",
     "event": {
@@ -500,11 +506,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "hierarchy_code": "HIER_NONE"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="content_type.json" %}
 ```json
+
 {
     "message": "1565598801.353     24 10.16.12.86 TCP_MISS/200 394 GET http://dt.example.com/dt123456 - HIER_DIRECT/dt.example.com image/gif",
     "event": {
@@ -569,11 +576,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "top_level_domain": "com"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="error.json" %}
 ```json
+
 {
     "message": "1761121144.919      0 1.2.3.4 NONE_NONE/000 0 - error:transaction-end-before-headers - HIER_NONE/- - \"-\" \"-\"",
     "event": {
@@ -612,11 +620,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "hierarchy_code": "HIER_NONE"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="get.json" %}
 ```json
+
 {
     "message": "1564670112.892   5007 192.168.95.17 TCP_HIT_ABORTED/000 0 GET http://smex10-2-en.url.example.com/T/152/oiCEKI6Xe7maaxpSHK-gvDyUEBfC6_avSkwxG5MiT4-LQlujnVUK3SbBFHZKimvaG-TwxeMEqOnp0BelYbpVeMfVAZU85B8kltUSjYiidio-IBs_8MdCCFayLkMpM2lboKcOX-RrnDx2oFrUco0cMA== - HIER_DIRECT/smex10-2-en.url.example.com -",
     "event": {
@@ -684,11 +693,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "top_level_domain": "com"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="get2.json" %}
 ```json
+
 {
     "message": "1565600128.411      0 192.168.0.1 TCP_DENIED/407 3980 GET http://api.example.org/api/v2/check - HIER_NONE/- text/html",
     "event": {
@@ -748,11 +758,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "top_level_domain": "org"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="get_dalid.json" %}
 ```json
+
 {
     "message": "1628084203.491     82 192.168.2.2 TCP_MISS/200 318399 GET http://download.example.com/c/msdownload/update/others/2019/07/29477140_324519a81d0af914f765c56a1dc7141a5759ad4c.cab - HIER_DIRECT/1.2.3.4 application/vnd.ms-cab-compressed",
     "event": {
@@ -812,11 +823,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "top_level_domain": "com"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="get_tcp_hit.json" %}
 ```json
+
 {
     "message": "1628150510.448    549 192.168.0.1 TCP_HIT/206 2055995 GET http://edgedl.me.example.com/edgedl/release2/chrome_component/adbzvrjxj3ir3yvy5lknhgbxo6tq_92.267.200/gkmgaooipdjhmangpemjhigmamcehddo_92.267.200_win64_ac37t7snjqk4qthomil6kwgo54hq.crx3 - HIER_NONE/- application/octet-stream",
     "event": {
@@ -871,11 +883,12 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "top_level_domain": "com"
     }
 }
+
 ```
 {% endtab %}
-
 {% tab title="get_user_agent.json" %}
 ```json
+
 {
     "message": "1564670112.892   5007 192.168.95.17 TCP_HIT_ABORTED/000 0 GET http://smex10-2-en.url.example.com/T/152/oiCEKI6Xe7maaxpSHK-gvDyUEBfC6_avSkwxG5MiT4-LQlujnVUK3SbBFHZKimvaG-TwxeMEqOnp0BelYbpVeMfVAZU85B8kltUSjYiidio-IBs_8MdCCFayLkMpM2lboKcOX-RrnDx2oFrUco0cMA== - HIER_DIRECT/smex10-2-en.url.example.com - \"http://www.example.org\" \"TMUFE\"",
     "event": {
@@ -954,47 +967,49 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         }
     }
 }
+
 ```
 {% endtab %}
-
 {% endtabs %}
+
+
 
 
 
 ### Extracted Fields
 
-The following table lists the fields extracted, normalized under ECS, and indexed by the parser. Inferred fields are not listed.
+The following table lists the fields that are extracted, normalized under the ECS format, analyzed and indexed by the parser. It should be noted that infered fields are not listed.
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `@timestamp` | `date` | Date/time when the event originated. |
-| `destination.domain` | `keyword` | The domain name of the destination. |
-| `destination.ip` | `ip` | IP address of the destination. |
-| `destination.port` | `long` | Port of the destination. |
-| `event.category` | `keyword` | Event category. The second categorization field in the hierarchy. |
-| `event.duration` | `long` | Duration of the event in nanoseconds. |
-| `event.reason` | `keyword` | Reason why this event happened, according to the source |
-| `event.type` | `keyword` | Event type. The third categorization field in the hierarchy. |
-| `http.request.method` | `keyword` | HTTP request method. |
-| `http.request.referrer` | `keyword` | Referrer for this HTTP request. |
-| `http.response.bytes` | `long` | Total size in bytes of the response (body and headers). |
-| `http.response.mime_type` | `keyword` | Mime type of the body of the response. |
-| `http.response.status_code` | `long` | HTTP response status code. |
-| `network.direction` | `keyword` | Direction of the network traffic. |
-| `network.transport` | `keyword` | Protocol Name corresponding to the field `iana_number`. |
-| `observer.product` | `keyword` | The product name of the observer. |
-| `observer.type` | `keyword` | The type of the observer the data is coming from. |
-| `observer.vendor` | `keyword` | Vendor name of the observer. |
-| `server.domain` | `keyword` | The domain name of the server. |
-| `server.ip` | `ip` | IP address of the server. |
-| `source.ip` | `ip` | IP address of the source. |
-| `squid.cache_status` | `keyword` | Cache status for the request |
-| `squid.hierarchy_code` | `keyword` | Hierarchy used by Squid for this connection. |
-| `url.full` | `wildcard` | Full unparsed URL. |
-| `url.original` | `wildcard` | Unmodified original url as seen in the event source. |
-| `user.name` | `keyword` | Short name or login of the user. |
-| `user_agent.original` | `keyword` | Unparsed user_agent string. |
+| Name | Type | Description                |
+| ---- | ---- | ---------------------------|
+|`@timestamp` | `date` | Date/time when the event originated. |
+|`destination.domain` | `keyword` | The domain name of the destination. |
+|`destination.ip` | `ip` | IP address of the destination. |
+|`destination.port` | `long` | Port of the destination. |
+|`event.category` | `keyword` | Event category. The second categorization field in the hierarchy. |
+|`event.duration` | `long` | Duration of the event in nanoseconds. |
+|`event.reason` | `keyword` | Reason why this event happened, according to the source |
+|`event.type` | `keyword` | Event type. The third categorization field in the hierarchy. |
+|`http.request.method` | `keyword` | HTTP request method. |
+|`http.request.referrer` | `keyword` | Referrer for this HTTP request. |
+|`http.response.bytes` | `long` | Total size in bytes of the response (body and headers). |
+|`http.response.mime_type` | `keyword` | Mime type of the body of the response. |
+|`http.response.status_code` | `long` | HTTP response status code. |
+|`network.direction` | `keyword` | Direction of the network traffic. |
+|`network.transport` | `keyword` | Protocol Name corresponding to the field `iana_number`. |
+|`observer.product` | `keyword` | The product name of the observer. |
+|`observer.type` | `keyword` | The type of the observer the data is coming from. |
+|`observer.vendor` | `keyword` | Vendor name of the observer. |
+|`server.domain` | `keyword` | The domain name of the server. |
+|`server.ip` | `ip` | IP address of the server. |
+|`source.ip` | `ip` | IP address of the source. |
+|`squid.cache_status` | `keyword` | Cache status for the request |
+|`squid.hierarchy_code` | `keyword` | Hierarchy used by Squid for this connection. |
+|`url.full` | `wildcard` | Full unparsed URL. |
+|`url.original` | `wildcard` | Unmodified original url as seen in the event source. |
+|`user.name` | `keyword` | Short name or login of the user. |
+|`user_agent.original` | `keyword` | Unparsed user_agent string. |
 
 
 
-For more information on the Intake Format, see the parser, smart descriptions, and supported events [on GitHub](https://github.com/SEKOIA-IO/intake-formats/tree/main/Squid/squid).
+For more information on the Intake Format, please find the code of the Parser, Smart Descriptions, and Supported Events [here](https://github.com/SEKOIA-IO/intake-formats/tree/main/Squid/squid).
