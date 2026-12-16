@@ -47,7 +47,7 @@ To add a decision to a playbook:
 5. In **Title**, enter the question asked to the analyst. You can insert values from the previous blocks, such as the name of the host.
 6. In **Message**, enter the context that helps the analyst decide, such as the rule, the urgency, and the user. This field is optional.
 7. In **Approval options**, enter the label of each of the two options, for example **Isolate** and **Don't isolate**.
-8. In **Timeout**, enter a duration and select its **Timeout unit**: seconds, minutes, or hours. The timeout can range from 5 minutes to 8 hours. If you leave it empty, the timeout is 1 hour.
+8. In **Timeout**, enter a duration and select its **Timeout unit**: seconds, minutes, or hours. The timeout can range from 5 minutes to 7 days, that is 168 hours. If you leave it empty, the timeout is 1 hour.
 9. Connect a block to each output of the operator: one output for each option, and one for **Timeout**.
 
 !!! tip "Handle the timeout"
@@ -125,7 +125,7 @@ The results of the **Ask for decision** block are available to the next blocks, 
 ## Limits
 
 - The operator offers exactly two options.
-- The timeout ranges from 5 minutes to 8 hours.
+- The timeout ranges from 5 minutes to 7 days.
 - A decision is not assigned to a specific analyst: every user of the community with the required permissions can make it.
 - A run that waits for a decision keeps the version of the playbook it started with, even if you edit the playbook in the meantime.
 
