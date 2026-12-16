@@ -8,10 +8,10 @@
 
 ## What is your usecase?
 
-- **You want to ingest data from a product not supported by Sekoia, go to this [section](#usecase-1-you-want-to-ingest-data-from-a-product-not-supported-by-sekoia)**
-- **You want to modify an existing intake, go to this [section](#usecase-2-you-want-to-modify-an-existing-intake)**
-- **You want to create a new automation, go to this [section](#usecase-3-you-want-to-create-a-new-automation)**
-- **You want to collect assets from a product not supported by Sekoia, go to this [section](#usecase-4-you-want-to-collect-assets-from-a-product-not-supported-by-sekoia)**
+- **You want to ingest data from a product not supported by Sekoia, go to this [section](#usecase-1.-you-want-to-ingest-data-from-a-product-not-supported-by-sekoia)**
+- **You want to modify an existing intake, go to this [section](#usecase-2.-you-want-to-modify-an-existing-intake)**
+- **You want to create a new automation, go to this [section](#usecase-3.-you-want-to-create-a-new-automation)**
+- **You want to collect assets from a product not supported by Sekoia, go to this [section](#usecase-4.-you-want-to-collect-assets-from-a-product-not-supported-by-sekoia)**
 
 ## List of development usecases
 
@@ -93,7 +93,7 @@ You would like to parse additional fields in an existing intake or modify the wa
 4. Click on the `Duplicate` button at the top right of the custom parser editor
 5. Modify the parser by using this [guide](formats/parser.md)
 
-Once you have finished your modifications, [create a custom intake](#step-2-create-your-custom-intake) based on this new custom format.
+Once you have finished your modifications, [create a custom intake](#step-2.-create-your-custom-intake) based on this new custom format.
 
 ### Usecase 3. You want to create a new automation
 
