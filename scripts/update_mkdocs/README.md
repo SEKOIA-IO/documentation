@@ -11,9 +11,8 @@ The generator writes one GitBook reusable content block per asset connector to
 `docs/integration/.gitbook/includes/asset_connectors/<slug>_<type>.md` and removes the blocks
 of connectors that no longer exist. The generator owns this folder: any other
 Markdown file in it is deleted, so keep hand-written reusable content elsewhere
-in `.gitbook/includes/`. `docs/integration/` is the root of the Integrations GitBook space
-(see `.gitbook.yaml` on the `gitbook` branch), so no `--section-root` is needed. Use `--section-root` only
-to select another root.
+in `.gitbook/includes/`. `docs/integration/` is the root of the Integrations GitBook space,
+so no `--section-root` is needed. Use `--section-root` only to select another root.
 
 It also rewrites the legacy MkDocs includes in the pages of that space
 (`{!_shared_content/.../generated_assets_documentation/<slug>_<type>.md!}`,
