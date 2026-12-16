@@ -58,6 +58,8 @@ If there are no compatible methods in Sekoia to collect events from your product
 Sekoia will trigger this connector on a recurring basis to connect to your product and collect new events.
 
 {% hint style="info" %}
+**Prerequisites**
+
 A custom connector requires Python development skills, as connectors are custom Python code developed using sekoia-automation SDK.
 {% endhint %}
 

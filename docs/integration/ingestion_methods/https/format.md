@@ -320,4 +320,4 @@ print(response.text)
 ```
 
 - `timestamp`: Optional.
-- `print(response.text)`: Will print `{"event_ids":["ba2098cc-5fcf-4ad1-8d1d-af55750220ec","921b214c-fb89-4e27-a1fd-266f1837ea31"]}`
+- `print(response.text)`: The script prints `{"event_ids":["ba2098cc-5fcf-4ad1-8d1d-af55750220ec","921b214c-fb89-4e27-a1fd-266f1837ea31"]}`.
