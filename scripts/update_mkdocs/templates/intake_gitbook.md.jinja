@@ -26,7 +26,7 @@ In details, the following table denotes the type of events produced by this inte
 ### Transformed Events Samples after Ingestion
 
 {% raw %}{% hint style="info" %}{% endraw %}
-This section demonstrates how the raw logs are transformed by our parsers. It shows the extracted fields available for built-in detection rules and event investigation.
+This section demonstrates how the raw logs will be transformed by our parsers. It shows the extracted fields that will be available for use in the [built-in detection rules](https://docs.sekoia.com/defend/detect/rules-catalog) and hunting activities in the [events page](https://docs.sekoia.com/defend/investigate/events). Understanding these transformations is essential for analysts to create effective detection mechanisms with [custom detection rules](https://docs.sekoia.com/defend/detect/sigma) and to leverage the full potential of the collected data.
 {% raw %}{% endhint %}{% endraw %}
 
 {% raw %}{% tabs %}{% endraw %}
@@ -41,7 +41,7 @@ This section demonstrates how the raw logs are transformed by our parsers. It sh
 {% if parser['fields'] %}
 ### Extracted Fields
 
-The following table lists the fields extracted, normalized under ECS, and indexed by the parser.
+The following table lists the fields extracted, normalized under ECS, and indexed by the parser. Inferred fields are not listed.
 
 | Name | Type | Description |
 | --- | --- | --- |

@@ -197,6 +197,37 @@ class GitBookGenerationTests(unittest.TestCase):
             self.assertIn("| Category | `network` |", content)
             self.assertNotIn("``", content)
 
+    def test_intro_links_and_inferred_fields_note(self):
+        intro = (
+            "This section demonstrates how the raw logs will be transformed by our parsers. "
+            "It shows the extracted fields that will be available for use in the "
+            "[built-in detection rules](https://docs.sekoia.com/defend/detect/rules-catalog) "
+            "and hunting activities in the "
+            "[events page](https://docs.sekoia.com/defend/investigate/events). "
+            "Understanding these transformations is essential for analysts to create effective "
+            "detection mechanisms with "
+            "[custom detection rules](https://docs.sekoia.com/defend/detect/sigma) "
+            "and to leverage the full potential of the collected data."
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._make_intake(
+                root,
+                parser={"stages": {"main": {"actions": [{"set": {"event.category": "network"}}]}}},
+                tests={"a.json": "hello"},
+            )
+            update_doc(str(root / "intakes"), str(root / "documentation"), "docs/integration")
+            content = (
+                root / "documentation" / "docs" / "integration" / ".gitbook" / "includes"
+                / "intakes" / "example.md"
+            ).read_text()
+            self.assertIn(
+                '{% hint style="info" %}\n' + intro + "\n{% endhint %}", content
+            )
+            lines = content.splitlines()
+            heading = lines.index("### Extracted Fields")
+            self.assertTrue(lines[heading + 2].endswith("Inferred fields are not listed."))
+
 
 if __name__ == "__main__":
     unittest.main()
