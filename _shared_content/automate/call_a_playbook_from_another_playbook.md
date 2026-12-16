@@ -27,7 +27,7 @@ If the on-demand playbook declares no input, the panel shows "This playbook need
 
 If the selected playbook does not start with the **On-demand** trigger, the panel shows "This playbook does not start with an "On-demand" trigger: it cannot be called."
 
-> 📸 [SCREENSHOT SUGGESTION: A calling playbook with a Call a playbook block selected, and its panel showing the Playbook select and the input fields of the on-demand playbook. | ALT TEXT: Panel of the Call a playbook operator.]
+![Call a playbook block selected in a calling playbook, with its panel showing the Playbook select and the Value input of the on-demand playbook](/assets/operation_center/playbooks/call_a_playbook_panel.png)
 
 ## Use the returned values
 

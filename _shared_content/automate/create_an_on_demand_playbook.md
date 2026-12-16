@@ -32,7 +32,7 @@ To add the trigger:
 
 After its creation, the configuration saves itself each time you change it.
 
-> 📸 [SCREENSHOT SUGGESTION: Configuration panel of the On-demand trigger, with the Configuration select, the Inputs form, the External checkbox selected, the collapsed Advanced section, the Webhook URL field, and the collapsed cURL command. | ALT TEXT: Configuration panel of the On-demand trigger.]
+![Configuration panel of the On-demand trigger, with the Configuration select, four declared inputs, the External option selected, the Advanced section, the Webhook URL field, and the cURL command](/assets/operation_center/playbooks/on_demand_panel.png)
 
 ## Declare the inputs
 
