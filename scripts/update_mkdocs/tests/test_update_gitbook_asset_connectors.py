@@ -184,6 +184,9 @@ class GenerateConnectorDocTests(unittest.TestCase):
         self.assertEqual(generator.escape_table_cell(" a|b\nc \n"), "a\\|b<br/>c")
         self.assertEqual(generator.escape_table_cell(5003), "5003")
 
+    def test_intro_names_the_connector(self):
+        self.assertIn("The Okta Users connector fetches comprehensive information", self.render(name="Okta Users"))
+
     def test_front_matter_has_title(self):
         content = self.render()
         self.assertTrue(content.startswith("---\n"))
@@ -202,7 +205,7 @@ class GenerateConnectorDocTests(unittest.TestCase):
         }
         content = self.render(mapping, name="A {{x}} <b>")
         self.assertIn("## OCSF Mapping for A \\{\\{x}} \\<b>\n", content)
-        self.assertIn("The A \\{\\{x}} \\<b> fetches", content)
+        self.assertIn("The A \\{\\{x}} \\<b> connector fetches", content)
         self.assertIn("#### Sample \\{% x %} \\<b>\n", content)
         self.assertIn("#### OCSF \\{\\{ y }}\n", content)
 
@@ -212,7 +215,7 @@ class GenerateConnectorDocTests(unittest.TestCase):
                 content = generator.generate_connector_doc({**make_connector(MAPPING["mapping"]), "config": config})
                 self.assertEqual(front_matter(content), {"title": "okta OCSF mapping"})
                 self.assertIn("## OCSF Mapping for okta\n", content)
-                self.assertIn("The okta fetches", content)
+                self.assertIn("The okta connector fetches", content)
                 self.assertNotIn("None", content)
 
     def test_ocsf_header(self):
