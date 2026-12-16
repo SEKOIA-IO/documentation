@@ -25,7 +25,8 @@ The `sekoia-event-exporter` is the official command-line tool for automating the
     - Re-runs your exact search query
     - Uses the same time range and filters
     - Streams results directly to storage
-    This means **exported results may include new or late-arriving events **that weren't in your original search.
+
+    This means **exported results may include new or late-arriving events** that weren't in your original search.
 
 ## Basic export procedure
 1.  Open your terminal and set your API key:
