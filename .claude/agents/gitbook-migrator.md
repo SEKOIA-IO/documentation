@@ -146,10 +146,11 @@ that remain must all be items you chose to keep and will list in your report.
 
 ## Do not touch
 
-- The generated content (`_shared_content/…/generated…/`, `do_not_edit`) and the files the converter writes from it
-  under `.gitbook/includes/intakes/`, `asset_connectors/` and `detection/`: they belong to the generators
-  (intakes: #3383, asset connectors: #3413). Never edit them by hand; a generated inclusion the converter
-  left as is stays as is.
+- The generated content (`_shared_content/…/generated…/`, `do_not_edit`) and the generated files under
+  `.gitbook/includes/`: `intakes/` and `asset_connectors/` are written only by their generators
+  (`update_gitbook.py`, `update_gitbook_asset_connectors.py`; the converter only links them), `detection/`
+  (suggested rules) is written by the converter from its generated source. Never edit them by hand; a
+  generated inclusion the converter left as is stays as is.
 - `_shared_content/` outside `_shared_content/integration/`, and anything under `_shared_content/` other than
   the hand-written files the converter reported: they belong to other teams or to the generators.
 - `docs/integration/action_library/` and any generated content: it is fixed in the generators.
