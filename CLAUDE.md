@@ -140,4 +140,4 @@ The Integrations team uses the same script on its scope:
 `python3 scripts/convert_mkdocs.py docs --only integration --exclude integration/action_library --gitbook-includes --generated-includes --report`
 (without `--inline-includes`; `--generated-includes` links the intakes and asset blocks their generators already
 wrote and writes the suggested rules). A page whose intake or asset block is missing is ported only after the
-intake exists upstream and the generator ran: "include not found, run the generator" is not fixed by hand.
+intake exists upstream and the generator ran: "include not found, run the generator" is not fixed by hand. If the intake has no samples upstream, there is no `_sample` include to wait for: drop that line from the page.

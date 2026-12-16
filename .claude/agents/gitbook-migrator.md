@@ -75,7 +75,7 @@ the intakes and asset blocks: `intakes/<uuid>.md` and `intakes/<uuid>_sample.md`
 links such an include only if it already exists; otherwise it keeps the `{!…!}` line and warns
 `include not found, run the generator` (counter `generated includes not produced yet (run the generator)`).
 That warning is not an error to fix by hand: port the page only after the intake exists upstream and the
-generator ran. `detection/suggested_rules_<uuid>.md` (suggested rules) is still written by the converter.
+generator ran. If the intake has no samples upstream, there is no `_sample` include to wait for: drop that line from the page. `detection/suggested_rules_<uuid>.md` (suggested rules) is still written by the converter.
 Other generated inclusions are left as they are.
 
 ### 4. Convert
