@@ -50,7 +50,7 @@ Deploy Sekoia in infrastructure that you control and validate the platform befor
 Use cases explain how to reach an outcome. The product sections contain the configuration steps, field references, permissions, and troubleshooting information behind each workflow.
 
 - [Alerts overview](/xdr/features/investigate/alerts.md): Investigate alerts, events, and cases.
-- [Automate](/xdr/features/automate/index.md): Build and run playbooks.
+- [Orchestrate](/xdr/features/automate/index.md): Build and run playbooks.
 - [IOC Collections](/cti/features/consume/ioccollections.md): Create collections, import indicators, and expose feeds.
 - [Sekoia Elevate](/xdr/features/modules/elevate_overview.md): Understand Elevate investigations, runbooks, findings, and verdicts.
 - [Sekoia Self-Hosted](/self_hosted/index.md): Overview of the self-hosted deployment model.
@@ -58,6 +58,6 @@ Use cases explain how to reach an outcome. The product sections contain the conf
 ## Related articles
 
 - [Alerts overview](/xdr/features/investigate/alerts.md): Overview of investigation workflows.
-- [Automate](/xdr/features/automate/index.md): Overview of playbook automation.
+- [Orchestrate](/xdr/features/automate/index.md): Overview of playbook automation.
 - [IOC Collections](/cti/features/consume/ioccollections.md): Reference for managing indicators and feeds.
 - [Sekoia Self-Hosted](/self_hosted/index.md): Overview of the self-hosted deployment model.

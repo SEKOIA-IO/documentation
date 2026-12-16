@@ -3,7 +3,7 @@
 The **Ask for decision** operator pauses a playbook run until an analyst chooses between two options. The run then continues on the branch of the chosen option, or on the **Timeout** branch if nobody decides in time.
 
 !!! note "Early Access"
-    This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
+    This feature is currently in Early Access and is only available for Beta testers.
 
 ## What the Ask for decision operator is for
 
@@ -63,6 +63,9 @@ Each option and the timeout get their own branch in the graph area:
 
 A decision waits in Sekoia.io until an analyst makes it or the timeout is reached. To be told as soon as a playbook asks for one, create a notification rule. Notification rules are personal: each analyst who handles decisions creates their own.
 
+!!! note "Required permission"
+    To create this rule, you need a role with the **View playbooks** permission. Without it, you cannot select the trigger and you do not receive the notification.
+
 To create the rule:
 
 1. Navigate to **Playbooks**.
@@ -106,19 +109,23 @@ You can also make the decision from the **Runs** tab of the playbook: open the r
 
 The results of the **Ask for decision** block are available to the next blocks, for example `{{ node.3.decision.label }}`, where `3` is the ID of the block.
 
-| Result | Description |
-| --- | --- |
-| `decision.label` | Label of the chosen option. |
-| `decision.uuid` | Identifier of the chosen option. |
-| `decided_by` | Identifier of the user who decided. |
-| `decided_at` | Date of the decision. |
-| `expires_at` | Deadline of the decision. |
-| `timed_out_at` | Date when the timeout was reached, if nobody decided. |
+The results depend on the branch that the run takes:
+
+| Result | Description | Available on |
+| --- | --- | --- |
+| `decision.label` | Label of the chosen option. | Option branches |
+| `decision.uuid` | Identifier of the chosen option. | Option branches |
+| `decided_by` | Identifier of the user who decided. | Option branches |
+| `decided_at` | Date of the decision. | Option branches |
+| `expires_at` | Deadline of the decision. | Every branch |
+| `timed_out_at` | Date when the timeout was reached. | **Timeout** branch |
+
+On the **Timeout** branch, only `expires_at` and `timed_out_at` are available. Do not use `decision.label` or `decided_by` in the blocks of this branch.
 
 ??? example "Comment the alert with the decision"
     In the **Comment alert** action that follows the **Isolate** branch, enter the following comment:
 
-    ```
+    ```jinja
     Host isolated after approval. Decision: {{ node.3.decision.label }}, made on {{ node.3.decided_at }}.
     ```
 
@@ -131,5 +138,5 @@ The results of the **Ask for decision** block are available to the next blocks, 
 
 ## Related articles
 
-* [Operators](/xdr/features/automate/operators.md): The operators available in a playbook.
+* [Operators](/xdr/features/automate/operators.md): Reference for the operators available in a playbook.
 * [Navigate the playbooks interface](/xdr/features/automate/navigate_playbooks.md): Reference for the playbooks list, the runs, and the run results.
