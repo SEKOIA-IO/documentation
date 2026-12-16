@@ -39,6 +39,35 @@ When you reuse a Storage Account:
 
 If the container does not exist yet, it is created when the intake starts.
 
+**Network access requirements**
+
+Sekoia.io collects the events from its own cloud infrastructure, over the Internet. It cannot use a private endpoint in your virtual network. Both the **Event Hub Namespace** and the **Storage Account** must therefore accept connections from the Sekoia.io outgoing IP addresses.
+
+In the **Networking** page of the **Event Hub Namespace** and of the **Storage Account**, set **Public network access** to one of the following values:
+
+- **All networks** (`Enabled`): the default value. The **Automatic** template below keeps it.
+- **Selected networks** (`Enabled from selected virtual networks and IP addresses`): add the Sekoia.io outgoing IP addresses of your region to the firewall allowlist of **both** resources. For sources that stream logs through Azure Monitor diagnostic settings, also enable **Allow trusted Microsoft services to bypass this firewall** on the **Event Hub Namespace**, so that Azure Monitor can send events.
+
+!!! info "UAE1 region"
+    Azure ignores the IP rules of a Storage Account for requests that come from the same Azure region. The UAE1 region is hosted in Azure UAE North: if your Storage Account is also in UAE North, the Sekoia.io outgoing IP addresses are not enough to authorize the connector. In this case, keep **Public network access** set to **All networks** on the Storage Account. It only holds the checkpoints, and the access remains protected by its access key. The Event Hub Namespace is not affected by this limitation.
+
+!!! warning
+    Do not set **Public network access** to **Disabled** on the Event Hub Namespace or on the Storage Account. With this value, Azure only accepts connections through private endpoints: Sekoia.io can no longer read the Event Hub or save its checkpoints, and the collection stops.
+
+The Sekoia.io outgoing IP addresses are published per region:
+
+| Region                      | Outgoing IP address list                                                           |
+|-----------------------------|------------------------------------------------------------------------------------|
+| FRA1 (France)               | [https://api.sekoia.io/outgoing-ips](https://api.sekoia.io/outgoing-ips)           |
+| FRA2 (France SecNumCloud)   | [https://api.fra2.sekoia.io/outgoing-ips](https://api.fra2.sekoia.io/outgoing-ips) |
+| MCO1 (Monaco)               | [https://api.mco1.sekoia.io/outgoing-ips](https://api.mco1.sekoia.io/outgoing-ips) |
+| UAE1 (United Arab Emirates) | [https://api.uae1.sekoia.io/outgoing-ips](https://api.uae1.sekoia.io/outgoing-ips) |
+| USA1 (United States)        | [https://api.usa1.sekoia.io/outgoing-ips](https://api.usa1.sekoia.io/outgoing-ips) |
+| SGP1 (Singapore)            | [https://api.sgp1.sekoia.io/outgoing-ips](https://api.sgp1.sekoia.io/outgoing-ips) |
+
+!!! note
+    These IP addresses may change. Sekoia.io provides at least two weeks' advance notice of any change. For details, see [Outgoing IP addresses](/xdr/FAQ.md#outgoing-ip-addresses-for-playbooks-runs-and-connectors).
+
 **Create the Azure resources**
 
 Two ways are suggested in order to set up everything you need to forward your events on Sekoia.io.
