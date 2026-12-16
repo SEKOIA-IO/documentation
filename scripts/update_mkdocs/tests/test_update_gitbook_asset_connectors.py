@@ -263,6 +263,33 @@ class GenerateConnectorDocTests(unittest.TestCase):
             content,
         )
 
+    def row_for(self, field: dict) -> str:
+        content = self.render({**MAPPING["mapping"], "fields": [field]})
+        return content.split("|-------|\n")[1].split("\n")[0]
+
+    def test_whitespace_only_value_renders_as_dash(self):
+        field = {"source": " ", "target": "user.uid", "description": "  ", "type": "string", "logic": "\n"}
+        row = self.row_for(field)
+        self.assertEqual(row, "| `-` | `user.uid` | - | `string` | - |")
+        self.assertNotIn("``", row)
+
+    def test_zero_and_false_are_shown(self):
+        field = {"source": "id", "target": "user.uid", "description": 0, "type": "string", "logic": False}
+        row = self.row_for(field)
+        self.assertIn("| 0 |", row)
+        self.assertIn("| False |", row)
+        self.assertNotIn("| - |", row)
+
+    def test_newline_in_code_column_is_a_space(self):
+        row = self.row_for({"source": "a\nb", "target": "x", "description": "d", "type": "string", "logic": "l"})
+        self.assertIn("| `a b` |", row)
+        self.assertNotIn("<br/>", row)
+
+    def test_backslash_in_text_is_kept(self):
+        logic = "Split on '" + "\\" + "'"
+        row = self.row_for({"source": "a", "target": "x", "description": "d", "type": "string", "logic": logic})
+        self.assertIn("Split on '" + "\\\\" + "'", row)
+
     def test_missing_cell_values_render_as_dash(self):
         fields = [{"source": "id", "target": "user.uid", "type": None, "logic": None}]
         self.assertIn("| `id` | `user.uid` | - | `-` | - |", self.render({**MAPPING["mapping"], "fields": fields}))
