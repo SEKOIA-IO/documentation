@@ -35,8 +35,11 @@ class TesthttpConnector(Connector):
             time.sleep(60)
 ```
 
-!!! note "Connector behavior"
-    A connector collects and forwards events. Use a [trigger](/integration/develop_integration/automation/trigger.md) when the component must start a playbook run by calling `send_event`.
+{% hint style="info" %}
+**Connector behavior**
+
+A connector collects and forwards events. Use a [trigger](trigger.md) when the component must start a playbook run by calling `send_event`.
+{% endhint %}
 
 ## Entrypoint registration
 
@@ -55,10 +58,10 @@ if __name__ == "__main__":
 
 ## Related articles
 
-[Automation modules](/integration/develop_integration/automation/overview.md): Overview of module structure and automation components.
+[Automation modules](overview.md): Overview of module structure and automation components.
 
-[Module](/integration/develop_integration/automation/module.md): Reference for the files and entrypoint in an automation module.
+[Module](module.md): Reference for the files and entrypoint in an automation module.
 
-[Create a module](/integration/develop_integration/automation/create_a_module.md): How to create a module with an action, connector, or trigger.
+[Create a module](create_a_module.md): How to create a module with an action, connector, or trigger.
 
-[Integrations](/xdr/features/collect/integrations_hub.md): Overview of integrations and custom connectors.
+[Integrations](https://docs.sekoia.com/defend/collect/integrations-hub): Overview of integrations and custom connectors.

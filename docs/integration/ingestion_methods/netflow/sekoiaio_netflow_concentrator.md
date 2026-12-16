@@ -70,8 +70,9 @@ port=10514
 intake_key=<intake_key>
 ```
 
-!!! Important
-    Replace `<intake_key>` with your actual Sekoia.io intake key and set the `host` according to your Sekoia.io region.
+{% hint style="warning" %}
+Replace `<intake_key>` with your actual Sekoia.io intake key and set the `host` according to your Sekoia.io region.
+{% endhint %}
 
 #### Configuration Parameters
 
@@ -105,8 +106,9 @@ services:
     pull_policy: always
 ```
 
-!!! Note
-    Feel free to copy paste it and adapt it to your needs.
+{% hint style="info" %}
+Feel free to copy paste it and adapt it to your needs.
+{% endhint %}
 
 The following sections will describe each element of this file above.
 
@@ -133,8 +135,9 @@ As specified in the Overview section, the concentrator will be run in an isolate
 
 `2055:2055/udp` means that every UDP packets coming through port `2055` to the host will be forwarded to the concentrator container on port `2055`.
 
-!!! Important
-    The port must match the port specified in the `configuration.ini` file. If you change the port in the configuration file, you must also update it in the docker-compose.yml file.
+{% hint style="warning" %}
+The port must match the port specified in the `configuration.ini` file. If you change the port in the configuration file, you must also update it in the docker-compose.yml file.
+{% endhint %}
 
 #### Volumes
 
@@ -212,18 +215,19 @@ docker compose restart
 
 Ensure that the UDP port specified in `configuration.ini` (default: `2055`) is open and accessible from your network devices:
 
-=== "Debian, Ubuntu"
-
-    ```bash
-    sudo ufw allow 2055/udp
-    ```
-
-=== "Fedora, Red Hat, CentOS (firewalld)"
-
-    ```bash
-    sudo firewall-cmd --permanent --add-port=2055/udp
-    sudo firewall-cmd --reload
-    ```
+{% tabs %}
+{% tab title="Debian, Ubuntu" %}
+```bash
+sudo ufw allow 2055/udp
+```
+{% endtab %}
+{% tab title="Fedora, Red Hat, CentOS (firewalld)" %}
+```bash
+sudo firewall-cmd --permanent --add-port=2055/udp
+sudo firewall-cmd --reload
+```
+{% endtab %}
+{% endtabs %}
 
 ### Configure Network Devices
 
@@ -239,8 +243,9 @@ Example configurations vary by vendor:
 * **Juniper**: Configure `flow-export destination <host> port 2055`
 * Consult your device documentation for specific NetFlow export configuration
 
-!!! Note
-    The NetFlow concentrator supports multiple NetFlow versions. Ensure your network devices are configured to export NetFlow v5, v9, or IPFIX (NetFlow v10).
+{% hint style="info" %}
+The NetFlow concentrator supports multiple NetFlow versions. Ensure your network devices are configured to export NetFlow v5, v9, or IPFIX (NetFlow v10).
+{% endhint %}
 
 ## Troubleshooting
 
@@ -303,25 +308,23 @@ docker compose up -d
 
 To install the latest version of Docker Engine on your Linux host, please follow the official Docker documentation:
 
-=== "Debian"
-
-    [Install Docker Engine on Debian](https://docs.docker.com/engine/install/debian/)
-
-=== "Ubuntu"
-
-    [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
-
-=== "Fedora"
-
-    [Install Docker Engine on Fedora](https://docs.docker.com/engine/install/fedora/)
-
-=== "Red Hat Enterprise Linux (RHEL)"
-
-    [Install Docker Engine on RHEL](https://docs.docker.com/engine/install/rhel/)
-
-=== "CentOS"
-
-    [Install Docker Engine on CentOS](https://docs.docker.com/engine/install/centos/)
+{% tabs %}
+{% tab title="Debian" %}
+[Install Docker Engine on Debian](https://docs.docker.com/engine/install/debian/)
+{% endtab %}
+{% tab title="Ubuntu" %}
+[Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
+{% endtab %}
+{% tab title="Fedora" %}
+[Install Docker Engine on Fedora](https://docs.docker.com/engine/install/fedora/)
+{% endtab %}
+{% tab title="Red Hat Enterprise Linux (RHEL)" %}
+[Install Docker Engine on RHEL](https://docs.docker.com/engine/install/rhel/)
+{% endtab %}
+{% tab title="CentOS" %}
+[Install Docker Engine on CentOS](https://docs.docker.com/engine/install/centos/)
+{% endtab %}
+{% endtabs %}
 
 After installation, ensure Docker Compose is available (it's included with Docker Engine v2.0+):
 

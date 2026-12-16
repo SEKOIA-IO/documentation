@@ -6,13 +6,15 @@
 
 Before you start, make sure that:
 
-- The Sekoia.io Forwarder is deployed. See [Configure the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md).
+- The Sekoia.io Forwarder is deployed. See [Configure the Sekoia.io Forwarder](sekoiaio_forwarder.md).
 - You have access to the forwarder host with `sudo` privileges.
 - The source can send syslog over TLS to the selected port.
 
-!!! note "TLS scope"
+{% hint style="info" %}
+**TLS scope**
 
-    Setting `protocol: tls` encrypts the connection between the source and the forwarder. The forwarder-to-Sekoia connection remains encrypted with TLS regardless of the input protocol.
+Setting `protocol: tls` encrypts the connection between the source and the forwarder. The forwarder-to-Sekoia connection remains encrypted with TLS regardless of the input protocol.
+{% endhint %}
 
 ## Generate a certificate
 
@@ -56,9 +58,11 @@ Before you start, make sure that:
     chmod 600 server.key server.crt
     ````
 
-!!! warning "Use a certificate trusted by your sources"
+{% hint style="warning" %}
+**Use a certificate trusted by your sources**
 
-    The example creates a self-signed certificate. Confirm that every log source trusts it before using this configuration in production.
+The example creates a self-signed certificate. Confirm that every log source trusts it before using this configuration in production.
+{% endhint %}
 
 ## Mount the certificate directory
 
@@ -108,5 +112,5 @@ The selected input accepts syslog over TLS, and the forwarder continues to send 
 
 ## Related articles
 
-- [Configure the Sekoia.io Forwarder](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md): How to deploy and configure the forwarder.
-- [Route multiple technologies through one port](/integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md): How to route shared-port syslog traffic with custom rsyslog rules.
+- [Configure the Sekoia.io Forwarder](sekoiaio_forwarder.md): How to deploy and configure the forwarder.
+- [Route multiple technologies through one port](route_multiple_technologies_through_one_port.md): How to route shared-port syslog traffic with custom rsyslog rules.

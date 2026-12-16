@@ -9,8 +9,9 @@ The "Custom format" feature allows you to easily develop your own Intake. It giv
 ## Create a Custom format
 ### Custom format creation on the platform
 
-!!!note
-    In order to use this feature, you need to have the `SIC_WRITE_INTAKE` permission associated to your Sekoia.io account. This permission also allows you to create an existing Intake.
+{% hint style="info" %}
+In order to use this feature, you need to have the `SIC_WRITE_INTAKE` permission associated to your Sekoia.io account. This permission also allows you to create an existing Intake.
+{% endhint %}
 
 The creation of an empty Custom format is the first step to develop your own Intake.
 
@@ -34,7 +35,7 @@ The custom format panel is structured like this:
 4. A button to display the `Fields manager`
 5. An area to test your Intake with an event sample.
 
-![Sekoia.io Custom format Panel Overview](/assets/operation_center/intakes/custom_intake_header-1.png){: style="max-width:100%"}
+![Sekoia.io Custom format Panel Overview](../../assets/operation_center/intakes/custom_intake_header-1.png)
 
 ### Custom format creation with the github repository
 #### Technical Requirements

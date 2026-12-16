@@ -5,15 +5,19 @@ In this section we will see how to develop a simple module from scratch.
 A module can contain several components of the following types:
 
 * **Action**: custom code executed by Sekoia in a Playbook.
-* **Connector**: custom code executed by Sekoia to collect and ingest events.
+* **Event connector**: custom code executed by Sekoia to collect events and send them to an intake.
+* **Asset connector**: custom code executed by Sekoia to collect assets (devices, users, software, vulnerabilities) and send them to the asset inventory.
 * **Trigger**: custom code executed by Sekoia as an entrypoint of a Playbook.
+
+To choose between an event connector and an asset connector, see [Connectors](connectors.md).
 
 
 ## Technical Requirements
 
-!!! note
-    The SDK needs a Python version equal or newer to 3.11.
-    You can check the installed version on your system with the command `python -V`.
+{% hint style="info" %}
+The SDK needs a Python version equal or newer to 3.11.
+You can check the installed version on your system with the command `python -V`.
+{% endhint %}
 
 If not already done, install the Sekoia's automation SDK. This SDK contains various command line utilities that will help us manage modules. Simply run the following command:
 ```shell
@@ -66,8 +70,9 @@ cd TestHTTP
 uv add requests
 ```
 
-!!! note
-    If you are using an older project scaffolded with Poetry, you can use `poetry add requests` instead.
+{% hint style="info" %}
+If you are using an older project scaffolded with Poetry, you can use `poetry add requests` instead.
+{% endhint %}
 
 As a result you should see the `requests` package added in the dependencies section of the `pyproject.toml` file.
 
@@ -88,8 +93,9 @@ In this documentation we give examples with GitHub, but this can be easily adapt
 
 First, you'll need a new repository on GitHub to push your code to. Go to github.com, log in, and click the **"+"** icon in the top right corner, then select New repository.
 Give your repository a name and an optional description.
-!!! note
-    Do not initialize it with a README, .gitignore, or license file. A blank repository is crucial for this method.
+{% hint style="info" %}
+Do not initialize it with a README, .gitignore, or license file. A blank repository is crucial for this method.
+{% endhint %}
 
 Once created, GitHub will show you a page with instructions on how to connect your local repository.
 
@@ -132,562 +138,571 @@ You may be prompted to enter your GitHub username and password or a Personal Acc
 
 ## Create your component
 
-Depending on your needs, you can choose to create an **Action**, a **Connector**, or a **Trigger**. Each section below provides detailed instructions for implementing the respective component. Select the one that best fits your use case and follow the steps provided.
+Depending on your needs, you can choose to create an **Action**, an **Event connector**, an **Asset connector**, or a **Trigger**. Each section below provides detailed instructions for implementing the respective component. Select the one that best fits your use case and follow the steps provided.
 
-=== "Action"
-    Our action will take three arguments:
+{% tabs %}
+{% tab title="Action" %}
+Our action will take three arguments:
 
-    * The URL to query
-    * The HTTP method to use
-    * The HTTP headers to provide
+* The URL to query
+* The HTTP method to use
+* The HTTP headers to provide
 
-    Two of those arguments will be required, the URL and the method.
+Two of those arguments will be required, the URL and the method.
 
-    The result of our action will contain:
+The result of our action will contain:
 
-    * The status code
-    * The response body as text
-    * The response headers
+* The status code
+* The response body as text
+* The response headers
 
-    **Add the code**
+**Add the code**
 
-    Now that we have a manifest describing our action we can add the code!
+Now that we have a manifest describing our action we can add the code!
 
-    Inside our Python package `testhttp_modules` we can create a new file `action_request.py` that will contain the logic of our action:
+Inside our Python package `testhttp_modules` we can create a new file `action_request.py` that will contain the logic of our action:
 
-    ```python
-    from typing import Literal
+```python
+from typing import Literal
 
-    from pydantic import BaseModel, HttpUrl
-    import requests
-    from sekoia_automation.action import Action  # (1)!
-
-
-    class RequestArguments(BaseModel):  # (2)!
-        url: HttpUrl
-        headers: dict | None = None
-        method: Literal["get", "post", "put", "patch", "delete"]
-
-    class Response(BaseModel):  # (3)!
-      status_code: int
-      headers: dict
-      text: str
+from pydantic import BaseModel, HttpUrl
+import requests
+from sekoia_automation.action import Action
 
 
-    class Request(Action):  # (4)!
-        """
-        Action to request an HTTP resource
-        """
+class RequestArguments(BaseModel):
+    url: HttpUrl
+    headers: dict | None = None
+    method: Literal["get", "post", "put", "patch", "delete"]
 
-        results_model = Response
+class Response(BaseModel):
+  status_code: int
+  headers: dict
+  text: str
 
-        def run(self, arguments: RequestArguments) -> Response:  # (5)!
-            self.log(  # (6)!
-              message=f"Request URL module started. Target URL: {arguments.url}", level="info"
+
+class Request(Action):
+    """
+    Action to request an HTTP resource
+    """
+
+    results_model = Response
+
+    def run(self, arguments: RequestArguments) -> Response:
+        self.log(
+          message=f"Request URL module started. Target URL: {arguments.url}", level="info"
+          )
+
+        response = requests.request(
+            method=arguments.method,
+            url=arguments.url,
+            headers=arguments.headers,
+        )
+
+        if not response.ok:
+            # Will end action as in error
+            self.error(
+              f"HTTP Request failed: {arguments.url} with {response.status_code}"
               )
 
-            response = requests.request(
-                method=arguments.method,
-                url=arguments.url,
-                headers=arguments.headers,
-            )
+        return Response(
+          status_code=response.status_code,
+          headers=dict(response.headers),
+          text=response.text,
+        )
+```
 
-            if not response.ok:
-                # Will end action as in error
-                self.error(  # (7)!
-                  f"HTTP Request failed: {arguments.url} with {response.status_code}"
-                  )
+- `from sekoia_automation.action import Action`: We import the base `Action` class from the Sekoia.io automation SDK
+- `class RequestArguments(BaseModel)`: Define the expected arguments using the `Pydantic` lib
+- `class Response(BaseModel)`: Define the format of the response using the `Pydantic` lib
+- `class Request(Action)`: Our action is a class that inherit from `Action`, a base class from Sekoia.io's automation SDK.
+- `def run(self, arguments: RequestArguments)`: The child actions must define the `run` method that will be passed the arguments provided to the action
+- `self.log(...)`: The base `Action` class provides few helpers like the `log` method. This method makes sure the log is sent to the API so when checking the run of the action we can see a trace of what happened.
+- `self.error(...)`: The `error` method will mark the action as failed and send back the error to the API.
+- `return Response(...)`: Finally, if everything went well we can return the results. The base action will take care of sending it back to the playbook API.
 
-            return Response(  # (8)!
-              status_code=response.status_code,
-              headers=dict(response.headers),
-              text=response.text,
-            )
-    ```
+**Generate the manifest and entrypoint**
 
-    1. We import the base `Action` class from the Sekoia.io automation SDK
-    2. Define the expected arguments using the `Pydantic` lib
-    3. Define the format of the response using the `Pydantic` lib
-    4. Our action is a class that inherit from `Action`, a base class from Sekoia.io's automation SDK.
-    5. The child actions must define the `run` method that will be passed the arguments provided to the action
-    6. The base `Action` class provides few helpers like the `log` method. This method makes sure the log is sent to the API so when checking the run of the action we can see a trace of what happened.
-    7. The `error` method will mark the action as failed and send back the error to the API.
-    8. Finally, if everything went well we can return the results. The base action will take care of sending it back to the playbook API.
+Now that the code has been created, generate the manifest and update the entrypoint by calling
 
-    **Generate the manifest and entrypoint**
+```shell
+sekoia-automation generate-files-from-code
+```
 
-    Now that the code has been created, generate the manifest and update the entrypoint by calling
+**Generated manifest**
 
-    ```shell
-    sekoia-automation generate-files-from-code
-    ```
+The previous step generated the following manifest file for us:
 
-    **Generated manifest**
+* `action_request.json` describing the action
 
-    The previous step generated the following manifest file for us:
+We can edit the manifest to add a description:
 
-    * `action_request.json` describing the action
-
-    We can edit the manifest to add a description:
-
-    ```json
-    {
-      "name": "Request URL",
-      "uuid": "429e8715-fdde-4064-b8e8-96e408917d25",
-      "description": "Requests a resource at a specified URL and returns the response",
-      "slug": "Request",
-      "docker_parameters": "Request",
-      "arguments": {  // (1)!
-        "title": "RequestArguments",
-        "type": "object",
-        "properties": {
-          "url": {
-            "title": "Url",
-            "minLength": 1,
-            "maxLength": 2083,
-            "format": "uri",
-            "type": "string"
-          },
-          "headers": {
-            "title": "Headers",
-            "type": "object"
-          },
-          "method": {
-            "title": "Method",
-            "enum": [
-              "get",
-              "post",
-              "put",
-              "patch",
-              "delete"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [  // (2)!
-          "url",
-          "method"
-        ]
+```json
+{
+  "name": "Request URL",
+  "uuid": "429e8715-fdde-4064-b8e8-96e408917d25",
+  "description": "Requests a resource at a specified URL and returns the response",
+  "slug": "Request",
+  "docker_parameters": "Request",
+  "arguments": {
+    "title": "RequestArguments",
+    "type": "object",
+    "properties": {
+      "url": {
+        "title": "Url",
+        "minLength": 1,
+        "maxLength": 2083,
+        "format": "uri",
+        "type": "string"
       },
-      "results": {  // (3)!
-        "title": "Response",
-        "type": "object",
-        "properties": {
-          "status_code": {
-            "title": "Status Code",
-            "type": "integer"
-          },
-          "headers": {
-            "title": "Headers",
-            "type": "object"
-          },
-          "text": {
-            "title": "Text",
-            "type": "string"
-          }
-        },
-        "required": [
-          "status_code",
-          "headers",
-          "text"
-        ]
-      }
-    }
-    ```
-
-    1.  Arguments is a JSON Schema that describes the expected arguments.
-        It was generated based on the `RequestArguments` class we defined
-    2.  Required arguments have been specified in the schema
-    3.  Results is a JSON Schema describing the output of the action.
-        It was generated based on the `Response` class we defined
-
-
-
-    **Generated entrypoint**
-
-    The `main.py` entrypoint file has been updated as well. It now contains our action.
-
-    ```python
-    from testhttp_modules import TesthttpModule
-
-    from testhttp_modules.action_request import Request  # (1)!
-
-
-    if __name__ == "__main__":
-        module = TesthttpModule()
-        module.register(Request, "Request")    # (2)!
-        module.run()
-
-    ```
-
-    1. Our action is imported.
-    2. Action is registered.
-
-
-=== "Connector"
-    A connector is a Python code file executed by Sekoia to collect and ingest events.
-    In this example the connector will regularly pull an external API and ingest the received events in Sekoia.
-
-    The main logic is presented here:
-
-    ```python
-    import time
-    from sekoia_automation.connector import Connector
-
-    # Our connector inherits from the Connector class of the sekoia automation sdk
-    class TesthttpConnector(Connector):
-
-        # The run method is called by Sekoia when launching the connector
-        def run(self) -> None:
-            # The log method is used to trace logs in the Connector logs of the Sekoia interface
-            self.log(message="Start fetching events", level="info")
-
-            # Iterate until the Connector is shut down by Sekoia
-            while self.running:
-                # Complete with your custom code collecting events
-                collected_events = []
-                ...
-
-                # Ingest the collected events in Sekoia
-                self.push_events_to_intakes(events=collected_events)
-
-                # Wait 60s before collecting the next batch of events
-                time.sleep(60)
-    ```
-
-    Additionally, you can define parameters that will be set during the instantiation of the Intake in Sekoia. For that you have 2 options depending of the type of parameter you want to define.
-
-    * **Option 1**: Define parameters in the Module
-
-    Defining a parameter in the module is useful if the parameter is reused between several components of the module, such as between the connector and other actions.
-    This is where we typically define *API credentials* and *API Base URLs*.
-
-    Once set these parameters can be seen and modified in the `Connected accounts` menu of the Integration and Playbooks pages in Sekoia.
-
-    * **Option 2**: Define parameters in the Connector
-
-    In that case the parameter is only accessible by the connector, and not by the other components of the module. This is where we define connector specific settings, such as the *connector polling frequency*.
-
-    Once set these parameters can be seen and modified in the `Configure` option in the Intake page in Sekoia.
-
-    In the next example we will use both options for our connector.
-
-    **Add the example code**
-
-    To create the parameter `api_key` in the module, modify the file named `models.py` located in the  `testhttp_modules` directory with the following content:
-    ```python
-    from pydantic import BaseModel, Field
-
-
-    class TesthttpModuleConfiguration(BaseModel):
-        api_key: str = Field(..., description="API Key", secret=True)
-    ```
-
-    The `api_key` parameter is a required string. The `...` (ellipsis) signifies that a value for this field must be provided. `secret=True` ensures its value isn't exposed in logs,
-    and `description` provides a helpful explanation.
-
-    To create the connector, create a new file named `connector.py` in the `testhttp_modules` directory.
-
-    Copy and paste in this file the following code:
-    ```python
-    import json
-    import time
-    from pydantic import Field
-    from sekoia_automation.connector import Connector, DefaultConnectorConfiguration
-    import requests
-
-    from . import TesthttpModule
-
-
-    class TesthttpConnectorConfiguration(DefaultConnectorConfiguration):
-        polling_interval: int = Field(5, description="Polling interval in minutes")
-
-
-    class TesthttpConnector(Connector):
-        module: TesthttpModule
-        configuration: TesthttpConnectorConfiguration
-
-        def run(self):
-            self.log(message="Start fetching events", level="info")
-
-            while self.running:
-                self.log("Polling Testhttp API...", level="info")
-
-                # Fetch data from the Testhttp API
-                data = []
-                try:
-                    response = requests.get(
-                        "https://jsonplaceholder.typicode.com/posts",
-                        headers={"Authorization": f"Bearer {self.module.configuration.api_key}"},
-                    )
-                    response.raise_for_status()
-                    data = response.json()
-                except requests.RequestException as error:
-                    self.log_exception(error, message="Error fetching data from Testhttp API")
-
-                # Process collected data (if needed)
-                batch_of_events = []
-                for item in data:
-                    item["source"] = "testhttp"
-                    batch_of_events.append(json.dumps(item))
-
-                # Push events to Sekoia platform
-                if batch_of_events:
-                    self.log(
-                        message=f"{len(batch_of_events)} events collected",
-                        level="info",
-                    )
-                    self.push_events_to_intakes(events=batch_of_events)
-
-                # Wait for the next polling interval
-                time.sleep(self.configuration.polling_interval * 60)
-    ```
-
-    **Generate the manifest and entrypoint**
-
-    Now that the code has been created, generate the manifest and update the entrypoint by calling
-
-    ```shell
-    sekoia-automation generate-files-from-code
-    ```
-
-    **Generated manifest**
-
-    The previous step generated the following manifest file for us:
-
-    * `connector_testhttpconnector.json` describing the connector
-
-    We can edit the manifest to customize the description:
-
-    ```json
-    {
-      "name": "TesthttpConnector",
-      "description": "TesthttpConnector",
-      "uuid": "8a7acb0b-0004-5e17-9ab0-4c110cea795b",
-      "docker_parameters": "TesthttpConnector",
-      "arguments": {  // (1)!
-        "title": "TesthttpConnectorConfiguration",
-        "type": "object",
-        "properties": {
-          "intake_server": {
-            "title": "Intake Server",
-            "type": "string"
-          },
-          "intake_key": {
-            "title": "Intake Key",
-            "type": "string"
-          },
-          "polling_interval": {
-            "title": "Polling Interval",
-            "description": "Polling interval in minutes",
-            "default": 5,
-            "type": "integer"
-          }
-        },
-        "required": [  // (2)!
-          "intake_key"
-        ]
-      }
-    }
-    ```
-
-    1.  Arguments is a JSON Schema that describes the expected arguments.
-        It was generated based on the `TesthttpConnectorConfiguration` class we defined
-    2.  Required arguments have been specified in the schema
-
-
-    **Generated entrypoint**
-
-    The `main.py` entrypoint file has been updated as well. It now contains our connector.
-
-    ```python
-    from testhttp_modules import TesthttpModule
-
-    from testhttp_modules.connector import TesthttpConnector  # (1)!
-
-
-    if __name__ == "__main__":
-        module = TesthttpModule()
-        module.register(TesthttpConnector, "TesthttpConnector")  # (2)!
-        module.run()
-
-    ```
-
-    1. Our connector is imported.
-    2. The connector is registered.
-
-
-=== "Trigger"
-    Our trigger will take one argument, the URL that exposed the objects we want to handle with our module.
-    This argument will be required.
-
-    **Add the code**
-
-    Inside our Python package `testhttp_modules` we can create a new file `trigger_new_entries.py` that will contain the logic of our trigger:
-
-    ```python
-    import time
-
-    from pydantic import BaseModel, HttpUrl
-    import requests
-    from requests import HTTPError
-    from sekoia_automation.trigger import Trigger  # (1)!
-
-
-    class TriggerConfiguration(BaseModel):
-        url: HttpUrl
-
-
-    class Entry(BaseModel):
-        id: int
-        value: str
-        timestamp: int
-
-
-    class NewEntries(BaseModel):
-        entries: list[Entry]
-
-
-    class NewEntriesTrigger(Trigger):
-        configuration: TriggerConfiguration  # (2)!
-        results_model = NewEntries  # (3)!
-
-        def run(self):  # (4)!
-            while True:
-                try:
-                    response = requests.get(self.configuration.url)
-                    response.raise_for_status()
-
-                    entries = response.json()
-                    self.send_event(  # (5)!
-                        event_name=f"Pushing {len(entries)} new entries",
-                        event=NewEntries(entries=entries),
-                    )
-                except HTTPError:
-                    self.log(  # (6)!
-                        f"HTTP Request failed: {self.configuration.url} with {response.status_code}",
-                        level="error",
-                    )
-                time.sleep(3600)
-    ```
-
-    1. We import the base `Trigger` class from the Sekoia.io automation SDK
-    2. Define the expected configuration using the `Pydantic` lib
-    3. Define the format of the results using the `Pydantic` lib
-    4. The child triggers must define the `run` method that runs the trigger.
-      This method must run forever
-      It must handle all the expected errors
-    1. The base `Trigger` class provides a `send_event` method that allows to trigger a new event. For each playbook having this trigger a new run will be started with `event` as argument.
-    2. The `log` method allows to log errors and information. Those logs are visible in the UI.
-
-    **Generate the manifest and entrypoint**
-
-    Now that the code has been created, generate the manifest and update the entrypoint by calling
-
-    ```shell
-    sekoia-automation generate-files-from-code
-    ```
-
-    **Generated manifest**
-
-    The previous step generated the following manifest file for us:
-
-    * `trigger_newentriestrigger.json` describing the trigger
-
-    We can edit the manifests to add a description:
-
-    ```json
-    {
-      "name": "NewEntriesTrigger",
-      "description": "Fetch new entries from the remote URL",
-      "uuid": "acc45c1f-f203-55c2-96e7-87c534e7d2e4",
-      "docker_parameters": "NewEntriesTrigger",
-      "arguments": {  // (1)!
-        "title": "TriggerConfiguration",
-        "type": "object",
-        "properties": {
-          "url": {
-            "title": "Url",
-            "minLength": 1,
-            "maxLength": 2083,
-            "format": "uri",
-            "type": "string"
-          }
-        },
-        "required": [  // (2)!
-          "url"
-        ]
+      "headers": {
+        "title": "Headers",
+        "type": "object"
       },
-      "results": {  // (3)!
-        "title": "NewEntries",
-        "type": "object",
-        "properties": {
-          "entries": {
-            "title": "Entries",
-            "type": "array",
-            "items": {
-              "$ref": "#/definitions/Entry"
-            }
-          }
-        },
-        "required": [
-          "entries"
+      "method": {
+        "title": "Method",
+        "enum": [
+          "get",
+          "post",
+          "put",
+          "patch",
+          "delete"
         ],
-        "definitions": {
-          "Entry": {
-            "title": "Entry",
-            "type": "object",
-            "properties": {
-              "id": {
-                "title": "Id",
-                "type": "integer"
-              },
-              "value": {
-                "title": "Value",
-                "type": "string"
-              },
-              "timestamp": {
-                "title": "Timestamp",
-                "type": "integer"
-              }
-            },
-            "required": [
-              "id",
-              "value",
-              "timestamp"
-            ]
-          }
+        "type": "string"
+      }
+    },
+    "required": [
+      "url",
+      "method"
+    ]
+  },
+  "results": {
+    "title": "Response",
+    "type": "object",
+    "properties": {
+      "status_code": {
+        "title": "Status Code",
+        "type": "integer"
+      },
+      "headers": {
+        "title": "Headers",
+        "type": "object"
+      },
+      "text": {
+        "title": "Text",
+        "type": "string"
+      }
+    },
+    "required": [
+      "status_code",
+      "headers",
+      "text"
+    ]
+  }
+}
+```
+
+- `arguments`: Arguments is a JSON Schema that describes the expected arguments.
+  It was generated based on the `RequestArguments` class we defined
+- `required`: Required arguments have been specified in the schema
+- `results`: Results is a JSON Schema describing the output of the action.
+  It was generated based on the `Response` class we defined
+
+
+
+**Generated entrypoint**
+
+The `main.py` entrypoint file has been updated as well. It now contains our action.
+
+```python
+from testhttp_modules import TesthttpModule
+
+from testhttp_modules.action_request import Request
+
+
+if __name__ == "__main__":
+    module = TesthttpModule()
+    module.register(Request, "Request")
+    module.run()
+
+```
+
+- `from testhttp_modules.action_request import Request`: Our action is imported.
+- `module.register(Request, "Request")`: Action is registered.
+{% endtab %}
+{% tab title="Event connector" %}
+An event connector is a Python code file executed by Sekoia to collect and ingest events.
+In this example the connector will regularly pull an external API and ingest the received events in Sekoia.
+For how the SDK runs an event connector, checkpoints and error handling, see [Build an event connector](event_connector.md).
+
+The main logic is presented here:
+
+```python
+import time
+from sekoia_automation.connector import Connector
+
+# Our connector inherits from the Connector class of the sekoia automation sdk
+class TesthttpConnector(Connector):
+
+    # The run method is called by Sekoia when launching the connector
+    def run(self) -> None:
+        # The log method is used to trace logs in the Connector logs of the Sekoia interface
+        self.log(message="Start fetching events", level="info")
+
+        # Iterate until the Connector is shut down by Sekoia
+        while self.running:
+            # Complete with your custom code collecting events
+            collected_events = []
+            ...
+
+            # Ingest the collected events in Sekoia
+            self.push_events_to_intakes(events=collected_events)
+
+            # Wait 60s before collecting the next batch of events
+            time.sleep(60)
+```
+
+Additionally, you can define parameters that will be set during the instantiation of the Intake in Sekoia. For that you have 2 options depending of the type of parameter you want to define.
+
+* **Option 1**: Define parameters in the Module
+
+Defining a parameter in the module is useful if the parameter is reused between several components of the module, such as between the connector and other actions.
+This is where we typically define *API credentials* and *API Base URLs*.
+
+Once set these parameters can be seen and modified in the `Connected accounts` menu of the Integration and Playbooks pages in Sekoia.
+
+* **Option 2**: Define parameters in the Connector
+
+In that case the parameter is only accessible by the connector, and not by the other components of the module. This is where we define connector specific settings, such as the *connector polling frequency*.
+
+Once set these parameters can be seen and modified in the `Configure` option in the Intake page in Sekoia.
+
+In the next example we will use both options for our connector.
+
+**Add the example code**
+
+To create the parameter `api_key` in the module, modify the file named `models.py` located in the  `testhttp_modules` directory with the following content:
+```python
+from pydantic import BaseModel, Field
+
+
+class TesthttpModuleConfiguration(BaseModel):
+    api_key: str = Field(..., description="API Key", secret=True)
+```
+
+The `api_key` parameter is a required string. The `...` (ellipsis) signifies that a value for this field must be provided. `secret=True` ensures its value isn't exposed in logs,
+and `description` provides a helpful explanation.
+
+To create the connector, create a new file named `connector.py` in the `testhttp_modules` directory.
+
+Copy and paste in this file the following code:
+```python
+import json
+import time
+from pydantic import Field
+from sekoia_automation.connector import Connector, DefaultConnectorConfiguration
+import requests
+
+from . import TesthttpModule
+
+
+class TesthttpConnectorConfiguration(DefaultConnectorConfiguration):
+    polling_interval: int = Field(5, description="Polling interval in minutes")
+
+
+class TesthttpConnector(Connector):
+    module: TesthttpModule
+    configuration: TesthttpConnectorConfiguration
+
+    def run(self):
+        self.log(message="Start fetching events", level="info")
+
+        while self.running:
+            self.log("Polling Testhttp API...", level="info")
+
+            # Fetch data from the Testhttp API
+            data = []
+            try:
+                response = requests.get(
+                    "https://jsonplaceholder.typicode.com/posts",
+                    headers={"Authorization": f"Bearer {self.module.configuration.api_key}"},
+                )
+                response.raise_for_status()
+                data = response.json()
+            except requests.RequestException as error:
+                self.log_exception(error, message="Error fetching data from Testhttp API")
+
+            # Process collected data (if needed)
+            batch_of_events = []
+            for item in data:
+                item["source"] = "testhttp"
+                batch_of_events.append(json.dumps(item))
+
+            # Push events to Sekoia platform
+            if batch_of_events:
+                self.log(
+                    message=f"{len(batch_of_events)} events collected",
+                    level="info",
+                )
+                self.push_events_to_intakes(events=batch_of_events)
+
+            # Wait for the next polling interval
+            time.sleep(self.configuration.polling_interval * 60)
+```
+
+**Generate the manifest and entrypoint**
+
+Now that the code has been created, generate the manifest and update the entrypoint by calling
+
+```shell
+sekoia-automation generate-files-from-code
+```
+
+**Generated manifest**
+
+The previous step generated the following manifest file for us:
+
+* `connector_testhttpconnector.json` describing the connector
+
+We can edit the manifest to customize the description:
+
+```json
+{
+  "name": "TesthttpConnector",
+  "description": "TesthttpConnector",
+  "uuid": "8a7acb0b-0004-5e17-9ab0-4c110cea795b",
+  "docker_parameters": "TesthttpConnector",
+  "arguments": {
+    "title": "TesthttpConnectorConfiguration",
+    "type": "object",
+    "properties": {
+      "intake_server": {
+        "title": "Intake Server",
+        "type": "string"
+      },
+      "intake_key": {
+        "title": "Intake Key",
+        "type": "string"
+      },
+      "polling_interval": {
+        "title": "Polling Interval",
+        "description": "Polling interval in minutes",
+        "default": 5,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "intake_key"
+    ]
+  }
+}
+```
+
+- `arguments`: Arguments is a JSON Schema that describes the expected arguments.
+  It was generated based on the `TesthttpConnectorConfiguration` class we defined
+- `required`: Required arguments have been specified in the schema
+
+
+**Generated entrypoint**
+
+The `main.py` entrypoint file has been updated as well. It now contains our connector.
+
+```python
+from testhttp_modules import TesthttpModule
+
+from testhttp_modules.connector import TesthttpConnector
+
+
+if __name__ == "__main__":
+    module = TesthttpModule()
+    module.register(TesthttpConnector, "TesthttpConnector")
+    module.run()
+
+```
+
+- `from testhttp_modules.connector import TesthttpConnector`: Our connector is imported.
+- `module.register(TesthttpConnector, "TesthttpConnector")`: The connector is registered.
+{% endtab %}
+{% tab title="Asset connector" %}
+An asset connector is a Python code file executed by Sekoia to collect assets, such as machines, user accounts, applications and vulnerability findings, and send them to the asset inventory. Unlike an event connector, it sends structured [OCSF](https://schema.ocsf.io) items, not raw events.
+
+To declare, write and test one in your module, follow [Build an asset connector](asset_connector.md). It gives a complete example, and the practices that keep the asset inventory reliable.
+
+Once your integration is imported, configure the asset connector from the integration catalog. See [Create asset connectors](https://docs.sekoia.com/reveal/asset-connectors/reveal-asset-connectors-create).
+{% endtab %}
+{% tab title="Trigger" %}
+Our trigger will take one argument, the URL that exposed the objects we want to handle with our module.
+This argument will be required.
+
+**Add the code**
+
+Inside our Python package `testhttp_modules` we can create a new file `trigger_new_entries.py` that will contain the logic of our trigger:
+
+```python
+import time
+
+from pydantic import BaseModel, HttpUrl
+import requests
+from requests import HTTPError
+from sekoia_automation.trigger import Trigger
+
+
+class TriggerConfiguration(BaseModel):
+    url: HttpUrl
+
+
+class Entry(BaseModel):
+    id: int
+    value: str
+    timestamp: int
+
+
+class NewEntries(BaseModel):
+    entries: list[Entry]
+
+
+class NewEntriesTrigger(Trigger):
+    configuration: TriggerConfiguration
+    results_model = NewEntries
+
+    def run(self):
+        while True:
+            try:
+                response = requests.get(self.configuration.url)
+                response.raise_for_status()
+
+                entries = response.json()
+                self.send_event(
+                    event_name=f"Pushing {len(entries)} new entries",
+                    event=NewEntries(entries=entries),
+                )
+            except HTTPError:
+                self.log(
+                    f"HTTP Request failed: {self.configuration.url} with {response.status_code}",
+                    level="error",
+                )
+            time.sleep(3600)
+```
+
+- `from sekoia_automation.trigger import Trigger`: We import the base `Trigger` class from the Sekoia.io automation SDK
+- `configuration: TriggerConfiguration`: Define the expected configuration using the `Pydantic` lib
+- `results_model = NewEntries`: Define the format of the results using the `Pydantic` lib
+- `def run(self)`: The child triggers must define the `run` method that runs the trigger.
+  This method must run forever
+  It must handle all the expected errors
+- `self.send_event(...)`: The base `Trigger` class provides a `send_event` method that allows to trigger a new event. For each playbook having this trigger a new run will be started with `event` as argument.
+- `self.log(...)`: The `log` method allows to log errors and information. Those logs are visible in the UI.
+
+**Generate the manifest and entrypoint**
+
+Now that the code has been created, generate the manifest and update the entrypoint by calling
+
+```shell
+sekoia-automation generate-files-from-code
+```
+
+**Generated manifest**
+
+The previous step generated the following manifest file for us:
+
+* `trigger_newentriestrigger.json` describing the trigger
+
+We can edit the manifests to add a description:
+
+```json
+{
+  "name": "NewEntriesTrigger",
+  "description": "Fetch new entries from the remote URL",
+  "uuid": "acc45c1f-f203-55c2-96e7-87c534e7d2e4",
+  "docker_parameters": "NewEntriesTrigger",
+  "arguments": {
+    "title": "TriggerConfiguration",
+    "type": "object",
+    "properties": {
+      "url": {
+        "title": "Url",
+        "minLength": 1,
+        "maxLength": 2083,
+        "format": "uri",
+        "type": "string"
+      }
+    },
+    "required": [
+      "url"
+    ]
+  },
+  "results": {
+    "title": "NewEntries",
+    "type": "object",
+    "properties": {
+      "entries": {
+        "title": "Entries",
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/Entry"
         }
       }
+    },
+    "required": [
+      "entries"
+    ],
+    "definitions": {
+      "Entry": {
+        "title": "Entry",
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "value",
+          "timestamp"
+        ]
+      }
     }
-    ```
+  }
+}
+```
 
-    1. Arguments is a JSON Schema that describes the expected arguments.
-        It was generated based on the `TriggerConfiguration` class we defined
-    2. Required arguments have been specified in the schema
-    3. Results is a JSON Schema describing the output of the trigger.
-        It was generated based on the `NewEntries` class we defined
-
-
-    **Generated entrypoint**
-
-    The `main.py` entrypoint file has been updated as well. It now contains our trigger.
-
-    ```python
-    from testhttp_modules import TesthttpModule
-
-    from testhttp_modules.trigger_new_entries import NewEntriesTrigger  # (1)!
+- `arguments`: Arguments is a JSON Schema that describes the expected arguments.
+  It was generated based on the `TriggerConfiguration` class we defined
+- `required`: Required arguments have been specified in the schema
+- `results`: Results is a JSON Schema describing the output of the trigger.
+  It was generated based on the `NewEntries` class we defined
 
 
-    if __name__ == "__main__":
-        module = TesthttpModule()
-        module.register(NewEntriesTrigger, "NewEntriesTrigger")  # (2)!
-        module.run()
+**Generated entrypoint**
 
-    ```
+The `main.py` entrypoint file has been updated as well. It now contains our trigger.
 
-    1. Our trigger is imported.
-    2. Trigger is registered. The first argument of `module.register` is our action class and the second is the `docker_parameter` that is specified in our trigger's manifest.
+```python
+from testhttp_modules import TesthttpModule
+
+from testhttp_modules.trigger_new_entries import NewEntriesTrigger
+
+
+if __name__ == "__main__":
+    module = TesthttpModule()
+    module.register(NewEntriesTrigger, "NewEntriesTrigger")
+    module.run()
+
+```
+
+- `from testhttp_modules.trigger_new_entries import NewEntriesTrigger`: Our trigger is imported.
+- `module.register(NewEntriesTrigger, "NewEntriesTrigger")`: Trigger is registered. The first argument of `module.register` is our action class and the second is the `docker_parameter` that is specified in our trigger's manifest.
+{% endtab %}
+{% endtabs %}
 
 
 
@@ -743,8 +758,9 @@ uv run pytest -v -s tests/
 ```
 For more detailed information, you can look at the tests in the existing module.
 
-!!! note
-    If you are using an older project scaffolded with Poetry, you can use `poetry run pytest -v -s tests/` instead. See the [Poetry documentation](https://python-poetry.org/docs/) for more details.
+{% hint style="info" %}
+If you are using an older project scaffolded with Poetry, you can use `poetry run pytest -v -s tests/` instead. See the [Poetry documentation](https://python-poetry.org/docs/) for more details.
+{% endhint %}
 
 ## Lint and format your code (optional)
 

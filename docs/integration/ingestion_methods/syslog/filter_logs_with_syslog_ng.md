@@ -2,17 +2,23 @@
 
 If you forward logs to Sekoia using a standalone Syslog-ng instance that you manage directly, you can add filter rules to drop unwanted events before they leave your infrastructure. Filtering here reduces both network bandwidth and the volume counted against your license allowance.
 
-!!! note "This article is for standalone Syslog-ng deployments"
-    If you use the Sekoia Forwarder Docker image, see [Reduce volume in the Sekoia Forwarder](/integration/ingestion_methods/syslog/filter_logs_with_sekoia_forwarder.md) instead. The Forwarder does not use Syslog-ng.
+{% hint style="info" %}
+**This article is for standalone Syslog-ng deployments**
+
+If you use the Sekoia Forwarder Docker image, see [Reduce volume in the Sekoia Forwarder](filter_logs_with_sekoia_forwarder.md) instead. The Forwarder does not use Syslog-ng.
+{% endhint %}
 
 ## Prerequisites
 
-- A standalone Syslog-ng instance forwarding logs to Sekoia, as described in [Syslog-ng](/integration/ingestion_methods/syslog/syslog-ng.md).
+- A standalone Syslog-ng instance forwarding logs to Sekoia, as described in [Syslog-ng](syslog-ng.md).
 - Root or sudo access to the host running Syslog-ng.
 - Familiarity with the event structure of the log source you want to filter.
 
-!!! warning "Dropped events are unrecoverable"
-    Events discarded at the Syslog-ng level are gone permanently. Test your filter on a non-production source or with a sample of recent logs before applying it to a live pipeline.
+{% hint style="warning" %}
+**Dropped events are unrecoverable**
+
+Events discarded at the Syslog-ng level are gone permanently. Test your filter on a non-production source or with a sample of recent logs before applying it to a live pipeline.
+{% endhint %}
 
 ## Identify what to filter
 
@@ -22,7 +28,7 @@ Before writing any configuration, identify the events you want to drop. Good can
 - Events from specific processes or hosts that are known-safe and generate no actionable alerts.
 - Debug or informational log levels from firewalls and cloud services that cannot be disabled at the source.
 
-Use **Events > Search** in Sekoia, filter by the intake you want to optimize, and sort by event count to find the highest-volume event types. The [investigate overusage playbook](/xdr/usecases/playbook/investigate_overusage.md) describes this process in detail.
+Use **Events > Search** in Sekoia, filter by the intake you want to optimize, and sort by event count to find the highest-volume event types. The [investigate overusage playbook](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage) describes this process in detail.
 
 ## Add a filter to an existing log path
 
@@ -83,21 +89,24 @@ Syslog-ng uses `filter` blocks to define matching conditions, and `log` path con
 
 6. Verify that events matching your filter no longer appear in **Events > Search** for the affected intake after a few minutes.
 
-??? example "Filter for a list of program names"
+<details>
+<summary>Filter for a list of program names</summary>
 
-    ```
-    filter f_drop_known_safe_programs {
-        match("monitoring-agent" value("PROGRAM"))
-        or match("health-check" value("PROGRAM"))
-        or match("backup-agent" value("PROGRAM"));
-    };
+```
+filter f_drop_known_safe_programs {
+    match("monitoring-agent" value("PROGRAM"))
+    or match("health-check" value("PROGRAM"))
+    or match("backup-agent" value("PROGRAM"));
+};
 
-    log {
-        source(s_servers);
-        filter(!f_drop_known_safe_programs);
-        destination(d_sekoia_intake);
-    };
-    ```
+log {
+    source(s_servers);
+    filter(!f_drop_known_safe_programs);
+    destination(d_sekoia_intake);
+};
+```
+
+</details>
 
 ## Validate the impact
 
@@ -113,8 +122,8 @@ After applying a filter:
 
 ## Related articles
 
-- [Syslog-ng](/integration/ingestion_methods/syslog/syslog-ng.md): How to set up a standalone Syslog-ng instance to forward logs to Sekoia.
-- [Log volume reduction strategies](/xdr/usecases/playbook/log_volume_reduction_strategies.md): How to choose the right filtering level for your situation.
-- [Reduce volume in the Sekoia Forwarder](/integration/ingestion_methods/syslog/filter_logs_with_sekoia_forwarder.md): How to add pre-transmission filtering to the Sekoia Forwarder Docker image.
-- [Create an optimization rule](/xdr/features/collect/create_optimization_rule.md): How to filter events at the platform level when forwarder-level filtering is not applicable.
-- [Investigate overusage](/xdr/usecases/playbook/investigate_overusage.md): How to identify which sources and event types are driving unexpected volume.
+- [Syslog-ng](syslog-ng.md): How to set up a standalone Syslog-ng instance to forward logs to Sekoia.
+- [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies): How to choose the right filtering level for your situation.
+- [Reduce volume in the Sekoia Forwarder](filter_logs_with_sekoia_forwarder.md): How to add pre-transmission filtering to the Sekoia Forwarder Docker image.
+- [Create an optimization rule](https://docs.sekoia.com/defend/collect/optimization-rules/create-optimization-rule): How to filter events at the platform level when forwarder-level filtering is not applicable.
+- [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage): How to identify which sources and event types are driving unexpected volume.
