@@ -31,7 +31,17 @@ def _escape_tab_title(value: object) -> str:
     return str(value).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
 
 
+_JSON_INVISIBLE_CHARS = re.compile("[\u0080-\u009f\u2028\u2029]")
+
+
+def _escape_json_invisible_chars(text: str) -> str:
+    return _JSON_INVISIBLE_CHARS.sub(lambda match: f"\\u{ord(match.group()):04x}", text)
+
+
 def _build_code_block(content: str, language: str) -> str:
+    content = content.replace("\r\n", "\n").replace("\r", "\n")
+    if language == "json":
+        content = _escape_json_invisible_chars(content)
     longest_run = max((len(run) for run in re.findall(r"`+", content)), default=0)
     fence = "`" * max(3, longest_run + 1)
     return f"{fence}{language}\n{content}\n{fence}"

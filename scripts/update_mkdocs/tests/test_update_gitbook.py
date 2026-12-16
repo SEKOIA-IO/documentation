@@ -11,7 +11,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from intake_common import IntakeLoadingError
-from update_gitbook import update_doc
+from update_gitbook import _escape_json_invisible_chars, update_doc
 
 
 class GitBookGenerationTests(unittest.TestCase):
@@ -356,6 +356,46 @@ class GitBookGenerationTests(unittest.TestCase):
             self.assertIn(
                 "| `custom.x` | `keyword` | a \\| b<br/>c |", (includes / "example.md").read_text()
             )
+
+    def test_code_blocks_use_lf_line_endings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            includes = self._generate(root, tests={"a.json": "line 1\r\nline 2\rline 3"})
+            sample = (includes / "example_sample.md").read_bytes()
+            self.assertNotIn(b"\r", sample)
+            self.assertIn("line 1\nline 2\nline 3", sample.decode("utf-8"))
+            self.assertNotIn(b"\r", (includes / "example.md").read_bytes())
+
+    def test_json_blocks_escape_c1_controls_and_line_separators(self):
+        value = "a\u0080b\u0099c\u2028d\u2029e \u00e9 \u2019"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            intake = self._make_intake(root)
+            (intake / "tests").mkdir()
+            (intake / "tests" / "a.json").write_text(
+                json.dumps({"expected": {"message": json.dumps({"m": value}), "custom": value}})
+            )
+            update_doc(str(root / "intakes"), str(root / "documentation"))
+            includes = (
+                root / "documentation" / "docs" / "integration" / ".gitbook" / "includes"
+                / "intakes"
+            )
+            for name in ("example.md", "example_sample.md"):
+                text = (includes / name).read_text(encoding="utf-8")
+                for raw in ("\u0080", "\u0099", "\u2028", "\u2029"):
+                    self.assertNotIn(raw, text, name)
+                for escaped in ("\\u0080", "\\u0099", "\\u2028", "\\u2029"):
+                    self.assertIn(escaped, text, name)
+                self.assertIn("\u00e9", text, name)
+                self.assertIn("\u2019", text, name)
+
+    def test_json_escape_keeps_the_value(self):
+        value = {"m": "a\u0080b\u009fc\u2028d\u2029e \u00e9 \u2019 \U0001f600"}
+        escaped = _escape_json_invisible_chars(json.dumps(value, ensure_ascii=False, indent=4))
+        self.assertEqual(json.loads(escaped), value)
+        self.assertFalse(
+            any("\u0080" <= char <= "\u009f" or char in "\u2028\u2029" for char in escaped)
+        )
 
 
 if __name__ == "__main__":
