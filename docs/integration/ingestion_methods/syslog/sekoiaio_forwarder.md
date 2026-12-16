@@ -177,7 +177,7 @@ Create a Compose file similar to the following example:
 ````yaml
 services:
   rsyslog:
-    image: ghcr.io/sekoia-io/sekoiaio-docker-concentrator:2.7.13
+    image: ghcr.io/sekoia-io/sekoiaio-docker-concentrator:3.0.0
     hostname: sekoia-forwarder
     environment:
       - MEMORY_MESSAGES=2000000
@@ -226,6 +226,18 @@ Use the following additional mounts for advanced configurations:
 | --- | --- |
 | `./certs:/certs` | Certificates for [TLS input](/integration/ingestion_methods/syslog/secure_forwarder_inputs_with_tls.md). |
 | `./extended_conf:/extended_conf` | Custom rsyslog configuration for [shared-port routing](/integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md). |
+| `./my-ca-bundle.pem:/etc/ssl/certs/ca-certificates.crt:ro` | Certificate authorities the forwarder trusts for the Sekoia endpoint. See [Trust other certificate authorities](#trust-other-certificate-authorities). |
+
+#### Trust other certificate authorities
+
+The forwarder checks the certificate of the Sekoia regional endpoint against the certificate authorities of the image, `/etc/ssl/certs/ca-certificates.crt`, which each image build updates. If the forwarder reaches Sekoia through a proxy that inspects TLS, mount a bundle that also contains the certificate authority of the proxy over that file:
+
+````yaml
+volumes:
+  - ./my-ca-bundle.pem:/etc/ssl/certs/ca-certificates.crt:ro
+````
+
+The mounted bundle replaces the one of the image, so it must also contain the public root certificate authorities.
 
 #### Set the other options
 
@@ -284,7 +296,7 @@ On the first startup, Docker downloads the image from `ghcr.io/sekoia-io/sekoiai
 The image version is defined in the `image` field of `docker-compose.yml`.
 
 ````yaml
-image: ghcr.io/sekoia-io/sekoiaio-docker-concentrator:2.7.13
+image: ghcr.io/sekoia-io/sekoiaio-docker-concentrator:3.0.0
 ````
 
 To update the image, replace the version tag with the required one and recreate the container:
@@ -294,6 +306,21 @@ sudo docker compose up -d
 ````
 
 The available image versions are listed in the [GitHub Container Registry](https://github.com/SEKOIA-IO/sekoiaio-docker-concentrator/pkgs/container/sekoiaio-docker-concentrator/versions?filters%5Bversion_type%5D=tagged).
+
+### Upgrade from 2.x to 3.0
+
+Version 3.0 builds the forwarder on the official rsyslog image, with the latest rsyslog and RELP releases. Check the following points before you change the image tag:
+
+| Change in 3.0 | Action |
+| --- | --- |
+| The forwarder stops with an error when no `intakes.yaml` is mounted at `/intakes.yaml`. | Keep the `./intakes.yaml:/intakes.yaml` volume. |
+| The forwarder no longer reads `/SEKOIA-IO-intake.pem`. | If you mounted a file at this path, mount it over `/etc/ssl/certs/ca-certificates.crt` instead. See [Trust other certificate authorities](#trust-other-certificate-authorities). |
+| The templates of the Sekoia repository moved from `docker-compose/` to `deploy/`. | Update the scripts that download `docker-compose.yml` or `intakes.yaml` from GitHub. |
+| The image runs another rsyslog version and no longer contains `wget`. | If you add rsyslog files in `/extended_conf` or build your own image from this one, test them on 3.0 first. |
+
+[TO CONFIRM: the disk queues written by 2.7.13 are read by 3.0.0 after the upgrade.]
+
+To upgrade, set the image tag to `3.0.0` in `docker-compose.yml` and recreate the container with `sudo docker compose up -d`. To go back to the previous version, set the tag to `2.7.13` and recreate the container.
 
 !!! warning "Pin the image version in production"
 
