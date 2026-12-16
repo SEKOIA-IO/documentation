@@ -16,6 +16,7 @@ In this documentation, you will learn how to:
 - Set up your playbooks using templates
 - Create a playbook from scratch
 - Learn more about the different types of triggers, operators and actions
+- Make a playbook callable from other playbooks, from Slack and Microsoft Teams, or from any tool of your stack
 - Ask an analyst for a decision before a sensitive action
 - Troubleshoot with playbook runs
 - Create a `Meta-playbook` that works across many communities
