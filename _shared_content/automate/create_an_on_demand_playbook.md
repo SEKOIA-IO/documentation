@@ -1,22 +1,23 @@
-# Make a playbook callable
+# Create an on-demand playbook
 
-To make a playbook callable, start it with the **On-demand** trigger, declare its inputs, and end every path with a **Return** operator. You also choose whether only other playbooks can call it, or external tools too.
+To create an on-demand playbook, start it with the **On-demand** trigger, declare its inputs, and end every path with a **Return** operator. You also choose whether only other playbooks can call it, or external tools too.
 
 !!! note "Early Access"
-    This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
+    This feature is currently in Early Access and is only available for Beta testers.
 
-For an overview of internal and external calls, see [Callable playbooks](/xdr/features/automate/callable_playbooks.md).
+For an overview of internal and external calls, see [On-demand playbooks](/xdr/features/automate/on_demand_playbooks.md).
 
 ## Prerequisites
 
 - A role with the permissions related to playbooks, such as the built-in `Analyst` or `Admin` role.
+- A playbook that is not a meta-playbook. The **On-demand** trigger is currently not supported in meta-playbooks.
 
 ## Add the On-demand trigger
 
 The configuration of the trigger holds the inputs, the **External** option, the authentication, and the URL of the playbook.
 
 !!! tip "One configuration per playbook"
-    Every active playbook that uses a configuration starts on each call. Create a new configuration for each callable playbook rather than selecting the configuration of another playbook in **Configuration**.
+    Every active playbook that uses a configuration starts on each call. Create a new configuration for each on-demand playbook rather than selecting the configuration of another playbook in **Configuration**.
 
 To add the trigger:
 
@@ -82,7 +83,7 @@ To configure the URL and its authentication, see [Call a playbook from an extern
 
 ## End every path with a Return
 
-The **Return** operator ends the callable playbook and defines the values returned to the calling playbook.
+The **Return** operator ends the on-demand playbook and defines the values returned to the calling playbook.
 
 !!! warning "Every path ends on a Return"
     Every path from the **On-demand** trigger must end on a **Return**, including the **Else** case of a condition and each branch of an **Ask for decision** operator. Otherwise, the editor shows "Every path from this trigger must end on a Return node", and the playbook does not appear in the list of the **Call a playbook** operator.
@@ -115,7 +116,7 @@ Other playbooks of the community can now call it with the **Call a playbook** op
 
 ## Related articles
 
-* [Callable playbooks](/xdr/features/automate/callable_playbooks.md): What callable playbooks are, and when to use internal or external calls.
-* [Call a playbook from another playbook](/xdr/features/automate/call_a_playbook_from_another_playbook.md): How to call a callable playbook with the Call a playbook operator and use its returned values.
-* [Call a playbook from an external tool](/xdr/features/automate/call_a_playbook_from_an_external_tool.md): How to get the URL of a callable playbook, choose its authentication, and read the responses.
-* [Operators](/xdr/features/automate/operators.md): The operators available in a playbook, including Call a playbook and Return.
+* [On-demand playbooks](/xdr/features/automate/on_demand_playbooks.md): Overview of on-demand playbooks and of internal and external calls.
+* [Call a playbook from another playbook](/xdr/features/automate/call_a_playbook_from_another_playbook.md): How to call an on-demand playbook with the Call a playbook operator and use its returned values.
+* [Call a playbook from an external tool](/xdr/features/automate/call_a_playbook_from_an_external_tool.md): How to get the URL of an on-demand playbook, choose its authentication, and read the responses.
+* [Operators](/xdr/features/automate/operators.md): Reference for the operators, including Call a playbook and Return.

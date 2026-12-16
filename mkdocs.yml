@@ -249,9 +249,9 @@ nav:
         - Operators: xdr/features/automate/operators.md
         - Actions: xdr/features/automate/actions.md
       - Ask an analyst for a decision: xdr/features/automate/ask_an_analyst_for_a_decision.md
-      - Callable playbooks:
-        - Callable playbooks overview: xdr/features/automate/callable_playbooks.md
-        - Make a playbook callable: xdr/features/automate/make_a_playbook_callable.md
+      - On-demand playbooks:
+        - On-demand playbooks overview: xdr/features/automate/on_demand_playbooks.md
+        - Create an on-demand playbook: xdr/features/automate/create_an_on_demand_playbook.md
         - Call a playbook from another playbook: xdr/features/automate/call_a_playbook_from_another_playbook.md
         - Call a playbook from an external tool: xdr/features/automate/call_a_playbook_from_an_external_tool.md
         - Start a playbook from Slack or Microsoft Teams: xdr/features/automate/start_a_playbook_from_slack_or_microsoft_teams.md

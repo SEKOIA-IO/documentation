@@ -118,12 +118,12 @@ To configure it and make a decision, see [Ask an analyst for a decision](/xdr/fe
 
 ### Call a playbook
 
-The `Call a playbook` operator runs a callable playbook with the inputs you set, waits for it to end, and passes its returned values to the next blocks.
+The `Call a playbook` operator runs an on-demand playbook with the inputs you set, waits for it to end, and passes its returned values to the next blocks.
 
 To call a playbook, see [Call a playbook from another playbook](/xdr/features/automate/call_a_playbook_from_another_playbook.md).
 
 ### Return
 
-The `Return` operator ends a callable playbook. Its output variables are the values returned to the calling playbook. Every path from the `On-demand` trigger ends on a `Return`.
+The `Return` operator ends an on-demand playbook. Its output variables are the values returned to the calling playbook. Every path from the `On-demand` trigger ends on a `Return`.
 
-To end a callable playbook, see [Make a playbook callable](/xdr/features/automate/make_a_playbook_callable.md#end-every-path-with-a-return).
+To end an on-demand playbook, see [Create an on-demand playbook](/xdr/features/automate/create_an_on_demand_playbook.md#end-every-path-with-a-return).

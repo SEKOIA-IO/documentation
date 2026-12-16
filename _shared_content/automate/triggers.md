@@ -58,9 +58,9 @@ The **Cron** trigger starts a playbook on a recurring schedule. You define and c
 
 ### On-demand trigger
 
-The **On-demand** trigger makes a playbook callable: other playbooks call it with the **Call a playbook** operator, and, when its **External** option is selected, any external tool calls it through its URL, such as Slack, Microsoft Teams, an ITSM, or an EDR. The trigger declares the inputs that every caller fills in, and every path of the playbook ends on a **Return** operator.
+The **On-demand** trigger starts a playbook each time it is called: other playbooks call it with the **Call a playbook** operator, and, when its **External** option is selected, any external tool calls it through its URL, such as Slack, Microsoft Teams, an ITSM, or an EDR. The trigger declares the inputs that every caller fills in, and every path of the playbook ends on a **Return** operator. The **On-demand** trigger is currently not supported in meta-playbooks.
 
-To set it up, see [Make a playbook callable](/xdr/features/automate/make_a_playbook_callable.md). For an overview of internal and external calls, see [Callable playbooks](/xdr/features/automate/callable_playbooks.md).
+To set it up, see [Create an on-demand playbook](/xdr/features/automate/create_an_on_demand_playbook.md). For an overview of internal and external calls, see [On-demand playbooks](/xdr/features/automate/on_demand_playbooks.md).
 
 ## Logs and errors
 
@@ -104,7 +104,7 @@ Logs are retained for different durations depending on their severity:
 
 [Run a playbook from a case](/xdr/features/investigate/run_playbook_case.md): How to start a playbook directly from a case and read the run results.
 
-[Callable playbooks](/xdr/features/automate/callable_playbooks.md): How to call a playbook from other playbooks or from the tools of your stack.
+[On-demand playbooks](/xdr/features/automate/on_demand_playbooks.md): Overview of the playbooks that other playbooks and the tools of your stack call.
 
 [Playbooks](/xdr/features/automate/build_playbooks.md): Overview of the playbook builder, including operators and actions.
 

@@ -1,9 +1,9 @@
 # Call a playbook from an external tool
 
-When the **External** option of its **On-demand** trigger is selected, a callable playbook has its own URL. Any tool that can send an HTTP `POST` request, such as an ITSM, an EDR, a chat tool, or a script, starts the playbook by calling this URL with the inputs in the body of the request.
+When the **External** option of its **On-demand** trigger is selected, an on-demand playbook has its own URL. Any tool that can send an HTTP `POST` request, such as an ITSM, an EDR, a chat tool, or a script, starts the playbook by calling this URL with the inputs in the body of the request.
 
 !!! note "Early Access"
-    This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
+    This feature is currently in Early Access and is only available for Beta testers.
 
 ## Use cases
 
@@ -19,7 +19,7 @@ Call a playbook from an external tool when a tool outside Sekoia.io must start a
 ## Prerequisites
 
 - A role with the permissions related to playbooks, such as the built-in `Analyst` or `Admin` role. Only users who can edit playbooks can copy the URL with its token.
-- A callable playbook with the **External** option selected. See [Make a playbook callable](/xdr/features/automate/make_a_playbook_callable.md).
+- An on-demand playbook with the **External** option selected. See [Create an on-demand playbook](/xdr/features/automate/create_an_on_demand_playbook.md).
 - A tool that can send HTTP `POST` requests with a JSON or form-urlencoded body.
 
 ## Get the URL of the playbook
@@ -31,7 +31,7 @@ When **External** is selected, the panel of the **On-demand** trigger displays:
 
 The URL has the following format:
 
-```
+```text
 https://<your Sekoia.io URL>/api/v1/symphony/webhooks/<configuration ID>/trigger?token=<token>
 ```
 
@@ -74,7 +74,17 @@ The body is checked against the inputs of the trigger:
 - When the trigger declares inputs, a body that does not match them is refused with the `400` status code.
 - When the trigger declares no input, any body is accepted.
 - If the body is not a JSON object, such as a list, the playbook receives it in a `payload` field.
-- A form-urlencoded body becomes a list of text fields.
+- A form-urlencoded body becomes an object with one text value for each field of the form. When a field appears several times, the playbook receives its first value.
+
+??? example "Form-urlencoded body"
+    The body `text=203.0.113.7&user_name=jane` reaches the playbook as the following object. The next blocks read its fields with expressions such as `{{ node.0.text }}`, where `0` is the ID of the trigger block.
+
+    ```json
+    {
+      "text": "203.0.113.7",
+      "user_name": "jane"
+    }
+    ```
 
 !!! note "Body only"
     Only the body reaches the playbook. The query string and the headers of the request are not available to the next blocks.
@@ -131,10 +141,11 @@ For the step-by-step configuration in Slack and Microsoft Teams, see [Start a pl
 - Every active playbook that uses the configuration starts on each call. A duplicated playbook keeps the configuration of the original playbook: select a new configuration in the copy.
 - When you deactivate or delete the last playbook that uses the configuration, the URL answers with the `409` status code.
 - A playbook template does not carry the configuration of its trigger. When you start from a template, create the configuration again and copy the inputs described in the template.
+- The **On-demand** trigger is currently not supported in meta-playbooks.
 
 ## Related articles
 
-* [Callable playbooks](/xdr/features/automate/callable_playbooks.md): What callable playbooks are, and when to use internal or external calls.
-* [Make a playbook callable](/xdr/features/automate/make_a_playbook_callable.md): How to add the On-demand trigger, declare the inputs, and select the External option.
+* [On-demand playbooks](/xdr/features/automate/on_demand_playbooks.md): Overview of on-demand playbooks and of internal and external calls.
+* [Create an on-demand playbook](/xdr/features/automate/create_an_on_demand_playbook.md): How to add the On-demand trigger, declare the inputs, and select the External option.
 * [Start a playbook from Slack or Microsoft Teams](/xdr/features/automate/start_a_playbook_from_slack_or_microsoft_teams.md): How to start a playbook with a Slack slash command or a Teams outgoing webhook.
 * [Debug playbooks](/xdr/features/automate/debug-playbooks.md): How to investigate failed runs and trigger errors.

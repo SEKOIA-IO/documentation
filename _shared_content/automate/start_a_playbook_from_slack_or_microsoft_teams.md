@@ -1,9 +1,9 @@
 # Start a playbook from Slack or Microsoft Teams
 
-You can let analysts start a playbook from the chat tool they already use: a slash command in Slack, or a mention of a bot in a Microsoft Teams channel. Both call the URL of a callable playbook, and Sekoia.io answers in the conversation.
+You can let analysts start a playbook from the chat tool they already use: a slash command in Slack, or a mention of a bot in a Microsoft Teams channel. Both call the URL of an on-demand playbook, and Sekoia.io answers in the conversation.
 
 !!! note "Early Access"
-    This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
+    This feature is currently in Early Access and is only available for Beta testers.
 
 ## Use cases
 
@@ -28,7 +28,7 @@ You can let analysts start a playbook from the chat tool they already use: a sla
 
 ## Start a playbook from a Slack slash command
 
-### Make the playbook callable from Slack
+### Create the on-demand playbook for Slack
 
 Slack sends slash commands as a form. The content type is chosen when you create the configuration and cannot be changed afterwards.
 
@@ -46,7 +46,7 @@ To create the configuration that Slack calls:
 10. Click **Create**. The panel shows the configuration.
 11. Leave the **Inputs** empty. Slack sends many fields, and a trigger without inputs accepts them all.
 12. Next to **Webhook URL**, click the copy button. The copied URL carries the token.
-13. Build the rest of the playbook, and end every path with a **Return**. See [End every path with a Return](/xdr/features/automate/make_a_playbook_callable.md#end-every-path-with-a-return).
+13. Build the rest of the playbook, and end every path with a **Return**. See [End every path with a Return](/xdr/features/automate/create_an_on_demand_playbook.md#end-every-path-with-a-return).
 14. Save the playbook, then set it to **On**.
 
 !!! warning "Content type"
@@ -80,7 +80,26 @@ The playbook receives the fields of the slash command as the results of the trig
 | `team_id` | ID of the Slack workspace | Check that the call comes from your workspace. |
 | `response_url` | Temporary URL to answer in the conversation | Send the result of the playbook. |
 
-`0` is the ID of the trigger block. Every value is a string.
+`0` is the ID of the trigger block. Slack sends the fields as a form: the playbook receives them as an object with named fields, and every value is a string.
+
+??? example "Fields of a slash command"
+    When an analyst types `/block-ip 203.0.113.7` in the `#soc` channel, the results of the trigger include the following fields:
+
+    ```json
+    {
+      "team_id": "T0001",
+      "team_domain": "example",
+      "channel_id": "C2147483705",
+      "channel_name": "soc",
+      "user_id": "U2147483697",
+      "user_name": "jane",
+      "command": "/block-ip",
+      "text": "203.0.113.7",
+      "response_url": "https://hooks.slack.com/commands/T0001/1234/5678"
+    }
+    ```
+
+    In this example, `{{ node.0.text }}` returns `203.0.113.7`.
 
 ### What the analyst sees
 
@@ -95,7 +114,7 @@ If the call is refused, for example because the playbook is not active, Slack di
 
 Microsoft Teams calls Sekoia.io through an outgoing webhook: a bot that analysts mention in a channel of the team.
 
-### Make the playbook callable from Teams
+### Create the on-demand playbook for Teams
 
 To create the configuration that Teams calls:
 
@@ -111,7 +130,7 @@ To create the configuration that Teams calls:
 10. Click **Create**. The panel shows the configuration.
 11. Leave the **Inputs** empty. Teams sends nested objects, and a trigger without inputs accepts them all.
 12. Next to **Webhook URL**, click the copy button. The copied URL carries the token.
-13. Build the rest of the playbook, and end every path with a **Return**. See [End every path with a Return](/xdr/features/automate/make_a_playbook_callable.md#end-every-path-with-a-return).
+13. Build the rest of the playbook, and end every path with a **Return**. See [End every path with a Return](/xdr/features/automate/create_an_on_demand_playbook.md#end-every-path-with-a-return).
 14. Save the playbook, then set it to **On**.
 
 ### Create the outgoing webhook in Teams
@@ -205,11 +224,12 @@ The first answer only confirms that the playbook started, and the output variabl
 - Slack expects an answer within 3 seconds, and Teams within 5 seconds. Sekoia.io answers as soon as the run starts, without waiting for the end of the playbook.
 - The URL accepts up to 15 accepted calls per minute.
 - Sekoia.io does not check the Slack signature or the Teams security token. See [Secure the playbook](#secure-the-playbook).
+- The **On-demand** trigger is currently not supported in meta-playbooks.
 
 ## Related articles
 
-* [Callable playbooks](/xdr/features/automate/callable_playbooks.md): What callable playbooks are, and when to use internal or external calls.
-* [Make a playbook callable](/xdr/features/automate/make_a_playbook_callable.md): How to add the On-demand trigger, declare the inputs, and end every path with a Return.
+* [On-demand playbooks](/xdr/features/automate/on_demand_playbooks.md): Overview of on-demand playbooks and of internal and external calls.
+* [Create an on-demand playbook](/xdr/features/automate/create_an_on_demand_playbook.md): How to add the On-demand trigger, declare the inputs, and end every path with a Return.
 * [Call a playbook from an external tool](/xdr/features/automate/call_a_playbook_from_an_external_tool.md): How to choose the authentication of the URL and read the responses.
 * [Ask an analyst for a decision](/xdr/features/automate/ask_an_analyst_for_a_decision.md): How to pause a playbook until an analyst approves an action.
-* [Operators](/xdr/features/automate/operators.md): Reference of the operators, including the Condition operator.
+* [Operators](/xdr/features/automate/operators.md): Reference for the operators, including the Condition operator.
