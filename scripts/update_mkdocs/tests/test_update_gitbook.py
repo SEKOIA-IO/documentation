@@ -1,8 +1,10 @@
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 import yaml
@@ -245,8 +247,15 @@ class GitBookGenerationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             includes = self._dangling_fixture(root, "missing.md")
-            problems = update_doc(
-                str(root / "intakes"), str(root / "documentation"), "docs/integration"
+            output = io.StringIO()
+            with redirect_stdout(output):
+                problems = update_doc(
+                    str(root / "intakes"), str(root / "documentation"), "docs/integration"
+                )
+            self.assertIn(
+                "Error: include of an intake that is not generated: "
+                "categories/x.md -> ../.gitbook/includes/intakes/missing.md",
+                output.getvalue(),
             )
             self.assertEqual(len(problems), 1)
             self.assertIn("categories/x.md -> ../.gitbook/includes/intakes/missing.md", problems[0])
@@ -257,9 +266,10 @@ class GitBookGenerationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             includes = self._dangling_fixture(root, "example.md")
-            problems = update_doc(
-                str(root / "intakes"), str(root / "documentation"), "docs/integration"
-            )
+            with redirect_stdout(io.StringIO()):
+                problems = update_doc(
+                    str(root / "intakes"), str(root / "documentation"), "docs/integration"
+                )
             self.assertEqual(problems, [])
             self.assertTrue((includes / "example.md").exists())
             self.assertFalse((includes / "old.md").exists())
