@@ -28,21 +28,20 @@ Sekoia does not create the intake in the following cases:
 
 - The community received its Defend subscription before 9 December 2026 and none since. A change to an existing subscription does not create the intake.
 - The subscription is a Self-Hosted trial.
-- The `Sekoia platform` entity of the community was deleted. See [Stop collecting activity logs](#stop-collecting-activity-logs).
+- The `Sekoia.io activity logs` intake or the `Sekoia platform` entity of the community was deleted. See [Stop collecting activity logs](#stop-collecting-activity-logs).
 
 To collect activity logs in such a community without waiting, create the intake as described in [Manage intakes](/xdr/features/collect/manage_intakes.md#create-an-intake). Once the intake is created, activities appear in your events after about two minutes.
 
 ### Stop collecting activity logs
 
-!!! warning "Deleting the intake alone is not enough"
-    If you delete only the intake, the next Defend subscription created for your community creates it again. To opt out for good, also delete the `Sekoia platform` entity.
+!!! warning "Activity logs stay off after a deletion"
+    Once the intake or the `Sekoia platform` entity is deleted, Sekoia never creates the intake again in this community, even when the community receives a new Defend subscription.
 
-To stop collecting activity logs in a community:
+To stop collecting activity logs in a community, delete the `Sekoia.io activity logs` intake, as described in [Manage intakes](/xdr/features/collect/manage_intakes.md#delete-an-intake).
 
-1. Delete the `Sekoia.io activity logs` intake, as described in [Manage intakes](/xdr/features/collect/manage_intakes.md#delete-an-intake).
-2. Delete the `Sekoia platform` entity from its details page, as described in [Entities](/xdr/features/collect/entities.md#entity-details).
+You can also delete the `Sekoia platform` entity from its details page, as described in [Entities](/xdr/features/collect/entities.md#entity-details). The intake it holds is deleted with it.
 
-Sekoia no longer creates the intake in this community. To collect activity logs again, create the intake by hand.
+To collect activity logs again, create the intake by hand.
 
 {!_shared_content/operations_center/integrations/generated/41e3ca4e-a714-41aa-ad69-684a0b3835fc_sample.md!}
 
