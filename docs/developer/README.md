@@ -47,7 +47,7 @@ To create a key:
 
 1.  In Sekoia, go to **Settings > Workspace > API Keys**.
 
-    ![API Keys entry in the Settings menu](.gitbook/assets/api_keys_menu.png)
+    <img src=".gitbook/assets/api_keys_menu.png" alt="API Keys entry in the Settings menu" width="240">
 2. Click **+ API key**.
 3. Give your key a name and a description.
 4. Set an expiration date (30 days, 180 days, 365 days, or custom up to 1 year).
