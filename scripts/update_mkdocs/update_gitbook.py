@@ -84,7 +84,7 @@ def _prepare_intake(intake: dict) -> dict:
 
 def generate_intake_doc(intake: dict) -> str:
     file_loader = FileSystemLoader(SCRIPT_DIR / "templates")
-    env = Environment(loader=file_loader)
+    env = Environment(loader=file_loader, keep_trailing_newline=True)
 
     template = env.get_template("intake_gitbook.md.jinja")
     return template.render(
@@ -100,7 +100,7 @@ def generate_intake_doc(intake: dict) -> str:
 
 def generate_sample_intake_doc(intake: dict) -> str:
     file_loader = FileSystemLoader(SCRIPT_DIR / "templates")
-    env = Environment(loader=file_loader)
+    env = Environment(loader=file_loader, keep_trailing_newline=True)
 
     template = env.get_template("sample_gitbook.md.jinja")
     return template.render(
@@ -116,7 +116,7 @@ def _resolve_section_root(
 
     config_path = Path(documentation_repository) / ".gitbook.yaml"
     if not config_path.exists():
-        return "docs"
+        return "docs/integration"
 
     with open(config_path, "r", encoding="utf-8") as fd:
         config = yaml.safe_load(fd) or {}

@@ -32,7 +32,7 @@ class GitBookGenerationTests(unittest.TestCase):
 
             destination = root / "documentation"
             update_doc(str(source), str(destination))
-            includes = destination / "docs" / ".gitbook" / "includes" / "intakes"
+            includes = destination / "docs" / "integration" / ".gitbook" / "includes" / "intakes"
             content = (includes / "example.md").read_text()
             samples = (includes / "example_sample.md").read_text()
             self.assertIn('{% tab title="json.json" %}', content)
@@ -82,7 +82,7 @@ class GitBookGenerationTests(unittest.TestCase):
 
             destination = root / "documentation"
             update_doc(str(source), str(destination))
-            includes = destination / "docs" / ".gitbook" / "includes" / "intakes"
+            includes = destination / "docs" / "integration" / ".gitbook" / "includes" / "intakes"
             content = (includes / "example.md").read_text()
             samples = (includes / "example_sample.md").read_text()
 
@@ -99,7 +99,7 @@ class GitBookGenerationTests(unittest.TestCase):
             metadata = root / "intakes" / "Example" / "example" / "_meta"
             metadata.mkdir(parents=True)
             (metadata / "manifest.yml").write_text("uuid: example\n")
-            includes = root / "documentation" / "docs" / ".gitbook" / "includes" / "intakes"
+            includes = root / "documentation" / "docs" / "integration" / ".gitbook" / "includes" / "intakes"
             includes.mkdir(parents=True)
             (includes / "stale.md").write_text("stale")
 
@@ -293,6 +293,59 @@ class GitBookGenerationTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertIn("missing.md", result.stdout)
+
+    def _generate(self, root, **kwargs):
+        self._make_intake(root, **kwargs)
+        update_doc(str(root / "intakes"), str(root / "documentation"))
+        includes = (
+            root / "documentation" / "docs" / "integration" / ".gitbook" / "includes" / "intakes"
+        )
+        return includes
+
+    def test_default_section_root_is_integration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            includes = self._generate(root)
+            self.assertTrue((includes / "example.md").is_file())
+
+    def test_files_end_with_a_newline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            includes = self._generate(root, tests={"a.json": "hello"})
+            for name in ("example.md", "example_sample.md"):
+                self.assertTrue((includes / name).read_text().endswith("\n"), name)
+
+    def test_tabs_and_fences_are_balanced(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            includes = self._generate(
+                root,
+                tests={'dangerous"a.log.json': "before ``` inside {% dangerous %}", "b.json": "x"},
+            )
+            for name in ("example.md", "example_sample.md"):
+                text = (includes / name).read_text()
+                self.assertEqual(text.count("{% tabs %}"), text.count("{% endtabs %}"))
+                self.assertEqual(text.count("{% tab "), text.count("{% endtab %}"))
+                open_fence = None
+                for line in text.splitlines():
+                    stripped = line.strip("`")
+                    if open_fence is None and line.startswith("```"):
+                        open_fence = len(line) - len(line.lstrip("`"))
+                    elif open_fence is not None and not stripped and len(line) == open_fence:
+                        open_fence = None
+                self.assertIsNone(open_fence, name)
+
+    def test_field_description_is_escaped(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            includes = self._generate(
+                root,
+                parser={"stages": {"main": {"actions": [{"set": {"custom.x": "v"}}]}}},
+                fields={"custom.x": {"type": "keyword", "short": "a | b\nc"}},
+            )
+            self.assertIn(
+                "| `custom.x` | `keyword` | a \\| b<br/>c |", (includes / "example.md").read_text()
+            )
 
 
 if __name__ == "__main__":
