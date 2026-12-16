@@ -419,6 +419,7 @@ nav:
       - Azure Files: integration/categories/applicative/azure_files.md
       - Azure MySQL: integration/categories/applicative/azure_mysql.md
       - Cloudflare Audit Logs: integration/categories/applicative/cloudflare-audit-logs.md
+      - Commvault CommCell: integration/categories/applicative/commvault_commcell.md
       - Fastly WAF Audit logs: integration/categories/applicative/fastly_audit_waf.md
       - Github Audit Logs: integration/categories/applicative/github_audit_logs.md
       - Google Workspace / ChromeOS: integration/categories/applicative/google_reports.md
