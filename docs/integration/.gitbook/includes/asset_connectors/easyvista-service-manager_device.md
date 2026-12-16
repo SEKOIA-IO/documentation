@@ -1,21 +1,18 @@
-## OCSF Mapping for EasyVista Devices
+---
+title: EasyVista Devices OCSF mapping
+---
 
+## OCSF Mapping for EasyVista Devices
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
-
-
 
 **OCSF Version:** `1.5.0`
 
-
 ## Information Collected
 
-The EasyVista Devices fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The EasyVista Devices connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -43,12 +40,7 @@ Single asset record from GET /api/v1/{account}/assets, with the fields requested
   "EMPLOYEE": {"E_MAIL": "jane.doe@example.com", "LAST_NAME": "Doe"},
   "CATALOG_ASSET": {"ARTICLE_MODEL": "PowerEdge 860", "SMBIOS_NAME": "PowerEdge 860", "CATALOG_ID": "3544"}
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -80,9 +72,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: hygiene` | `enrichments.value` | Enrichment value | `string` | Value of the enrichment holding the users and the FQDN |
 | `static: EasyVista Service Manager` | `metadata.product.name` | Product that reported the device | `string` | Product name |
 | `static: EasyVista` | `metadata.product.vendor_name` | Vendor of the product | `string` | Product vendor |
-
-
-
 
 ### OCSF Model Structure
 
@@ -133,5 +122,4 @@ OCSF output of the asset sample
     }
   ]
 }
-
 ```

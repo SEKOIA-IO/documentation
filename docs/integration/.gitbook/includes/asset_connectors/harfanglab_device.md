@@ -1,21 +1,18 @@
-## OCSF Mapping for Harfanglab Devices
+---
+title: Harfanglab Devices OCSF mapping
+---
 
+## OCSF Mapping for Harfanglab Devices
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
-
-
 
 **OCSF Version:** `1.6.0`
 
-
 ## Information Collected
 
-The Harfanglab Devices fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Harfanglab Devices connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -332,12 +329,7 @@ Agent data sample for harfanglab api response.
   "effective_driver_blocklists_revision": 31,
   "telemetry_last_update": "2025-06-11T00:26:31.974049Z"
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -381,12 +373,9 @@ The following table shows how source data is mapped to OCSF model fields:
 | `has_valid_password` | `device.is_trusted` | Whether device has valid credentials/password | `boolean` | Direct mapping of password validity; indicates trust status |
 | `producttype` | `device.model` | Model of the device | `string` | Direct mapping of device model |
 | `policy.windows_self_protection_feature_firewall` | `enrichments[0].data.Firewall_status` | Firewall protection status | `string` | Extract firewall status from policy; true→'Enabled', false→'Disabled', null→null |
-| `encrypted_disk_count && disk_count` | `enrichments[0].data.Storage_encryption.partitions` | Storage partition encryption status | `object` | Build partition encryption map: for each disk i in range(disk_count), set 'disk_i' to 'Enabled' if i < encrypted_disk_count, else 'Disabled' |
+| `encrypted_disk_count && disk_count` | `enrichments[0].data.Storage_encryption.partitions` | Storage partition encryption status | `object` | Build partition encryption map: for each disk i in range(disk_count), set 'disk_i' to 'Enabled' if i \< encrypted_disk_count, else 'Disabled' |
 | `static: compliance` | `enrichments[0].name` | Enrichment object name | `string` | Always 'compliance' for enrichment type |
 | `static: hygiene` | `enrichments[0].value` | Enrichment object value | `string` | Always 'hygiene' for compliance enrichment |
-
-
-
 
 ### OCSF Model Structure
 
@@ -419,7 +408,6 @@ Transformed HarfangLab api response to OCSF Device Inventory Info event
     "hostname": "testhostaname1",
     "type": "Desktop",
     "type_id": 1,
-    "vendor_name": "HarfangLab",
     "ip": "1.2.2.5",
     "domain": "TestGROUP",
     "subnet": "255.255.255.0",
@@ -446,5 +434,4 @@ Transformed HarfangLab api response to OCSF Device Inventory Info event
     ]
   }
 }
-
 ```

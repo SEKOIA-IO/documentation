@@ -1,19 +1,18 @@
-## OCSF Mapping for Microsoft Active Directory Users
+---
+title: Microsoft Active Directory Users OCSF mapping
+---
 
+## OCSF Mapping for Microsoft Active Directory Users
 
 **OCSF Class:** `User Inventory Info`
 
-
-
 **Class UID:** `5003`
 
-
-
+**OCSF Version:** `1.6.0`
 
 ## Information Collected
 
-The Microsoft Active Directory Users fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Microsoft Active Directory Users connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -23,6 +22,7 @@ Active Directory user with console access and group membership
 ```json
 {
   "objectSid": "S-1-5-21-3623811015-3361044348-30300820-1013",
+  "sAMAccountName": "mjones",
   "userPrincipalName": "mary.jones@example.com",
   "displayName": "Mary Jones",
   "givenName": "Mary",
@@ -50,7 +50,6 @@ Active Directory user with console access and group membership
   "badPwdCount": 0,
   "logonCount": 156
 }
-
 ```
 
 #### Active Directory Disabled User
@@ -59,6 +58,7 @@ Active Directory user with account disabled and expired
 ```json
 {
   "objectSid": "S-1-5-21-3623811015-3361044348-30300820-1014",
+  "sAMAccountName": "rsmith",
   "userPrincipalName": "robert.smith@example.com",
   "displayName": "Robert Smith",
   "givenName": "Robert",
@@ -85,12 +85,7 @@ Active Directory user with account disabled and expired
   "badPwdCount": 3,
   "logonCount": 89
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -113,29 +108,26 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: Microsoft` | `metadata.product.vendor_name` | Source product vendor name | `string` | Always 'Microsoft' |
 | `static: N/A` | `metadata.product.version` | Product version | `string` | Always 'N/A' (PRODUCT_VERSION constant) |
 | `static: 1.6.0` | `metadata.version` | OCSF schema version | `string` | Fixed OCSF schema version |
-| `objectSid` | `user.uid` | Active Directory user unique identifier (SID) | `string` | Direct mapping of user SID (Security Identifier) |
-| `givenName + ' ' + sn` | `user.name` | User full name built from first and last name | `string` | Concatenate givenName and sn; fallback to givenName only, sn only, or 'Unknown' if both absent |
-| `displayName` | `user.full_name` | User full name (from displayName attribute) | `string` | Direct mapping of display name as full name |
-| `displayName` | `user.display_name` | User display name (User.display_name) | `string` | Direct mapping of display name |
+| `objectSid` | `user.uid` | Active Directory user unique identifier (SID, or objectGUID when the user has no SID) | `string` | User SID (Security Identifier); objectGUID without braces when the SID is missing; the user is skipped when both are missing |
+| `sAMAccountName` | `user.name` | User login, as events carry it | `string` | The login (sAMAccountName); fallback to userPrincipalName, then to the full name; the user is skipped when all are missing |
+| `displayName` | `user.full_name` | User full name | `string` | Display name; fallback to givenName and sn; null when absent |
+| `displayName` | `user.display_name` | User display name (User.display_name) | `string` | Display name; null when absent |
 | `mail` | `user.email_addr` | User email address | `string` | Direct mapping of email address |
-| `distinguishedName` | `user.domain` | User domain (stored as full DN) | `string` | Direct mapping of distinguished name as domain reference |
+| `distinguishedName` | `user.domain` | User domain | `string` | DNS domain built from the DC= components of the distinguished name (CN=x,DC=corp,DC=example,DC=com -> corp.example.com); null when there is none |
 | `objectGUID` | `user.uid_alt` | Active Directory user GUID (alternative UID) | `string` | Direct mapping of GUID; strip surrounding curly braces if present |
 | `memberOf` | `user.type` | User type (UserTypeStr): Admin if in an admin group, else User | `string` | Iterate memberOf DNs; if any contains 'admin' (case-insensitive) -> UserTypeStr.ADMIN ('Admin'), else -> UserTypeStr.USER ('User') |
 | `memberOf` | `user.type_id` | OCSF user type ID (UserTypeId) | `integer` | Derive from type: Admin -> UserTypeId.ADMIN (2), User -> UserTypeId.USER (1) |
-| `objectSid` | `user.account.uid` | Account UID (objectSid) | `string` | Direct mapping of objectSid as account UID |
-| `userPrincipalName` | `user.account.name` | User principal name (UPN) as account name | `string` | Direct mapping of user principal name |
+| `objectSid` | `user.account.uid` | Account UID (objectSid) | `string` | objectSid; null when absent |
+| `userPrincipalName` | `user.account.name` | User principal name (UPN) as account name | `string` | User principal name; fallback to user.name |
 | `static: LDAP Account` | `user.account.type` | Account type string | `string` | Always 'LDAP Account' (AccountTypeStr.LDAP_ACCOUNT) |
 | `static: 1` | `user.account.type_id` | OCSF account type ID | `integer` | Always 1 for LDAP Account (AccountTypeId.LDAP_ACCOUNT) |
 | `memberOf` | `user.groups` | Group memberships (Group.name = full DN) | `array[object]` | Create Group objects from memberOf list; each Group.name is set to the full DN string |
 | `static: login` | `enrichments[0].name` | Enrichment object name | `string` | Always 'login' for user enrichment type |
 | `static: infos` | `enrichments[0].value` | Enrichment object value | `string` | Always 'infos' (UserEnrichmentObject.value constant) |
 | `userAccountControl` | `enrichments[0].data.is_enabled` | Whether user account is enabled (UserDataObject.is_enabled) | `boolean` | Compute account enabled status: enabled = not (userAccountControl & 2) |
-| `lastLogon` | `enrichments[0].data.last_logon` | Last logon as string timestamp (UserDataObject.last_logon) | `string` | Convert lastLogon datetime to string Unix timestamp; return null if year <= 1601 or invalid |
+| `lastLogon` | `enrichments[0].data.last_logon` | Last logon as string timestamp (UserDataObject.last_logon) | `string` | Convert lastLogon datetime to string Unix timestamp; return null if year \<= 1601 or invalid |
 | `badPwdCount` | `enrichments[0].data.bad_password_count` | Number of failed password attempts (UserDataObject.bad_password_count) | `integer` | Direct mapping of bad password attempt count |
 | `logonCount` | `enrichments[0].data.number_of_logons` | Total number of logons (UserDataObject.number_of_logons) | `integer` | Direct mapping of logon count |
-
-
-
 
 ### OCSF Model Structure
 
@@ -163,7 +155,7 @@ Transformed AD user to OCSF User Inventory Info event
   },
   "user": {
     "uid": "S-1-5-21-3623811015-3361044348-30300820-1013",
-    "name": "Mary Jones",
+    "name": "mjones",
     "full_name": "Mary Jones",
     "email_addr": "mary.jones@example.com",
     "is_enabled": true,
@@ -180,7 +172,7 @@ Transformed AD user to OCSF User Inventory Info event
     "password_last_changed_time": 1681234567,
     "has_groups": true,
     "account": {
-      "uid": "CN=mary.jones,OU=Users,DC=example,DC=com",
+      "uid": "S-1-5-21-3623811015-3361044348-30300820-1013",
       "name": "mary.jones@example.com",
       "type": "LDAP",
       "type_id": 4000
@@ -206,5 +198,4 @@ Transformed AD user to OCSF User Inventory Info event
     }
   ]
 }
-
 ```

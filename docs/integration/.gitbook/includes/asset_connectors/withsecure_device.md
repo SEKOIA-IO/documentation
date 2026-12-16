@@ -1,21 +1,18 @@
-## OCSF Mapping for WithSecure Elements Devices
+---
+title: WithSecure Elements Devices OCSF mapping
+---
 
+## OCSF Mapping for WithSecure Elements Devices
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
-
-
 
 **OCSF Version:** `1.5.0`
 
-
 ## Information Collected
 
-The WithSecure Elements Devices fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The WithSecure Elements Devices connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -66,12 +63,7 @@ Sample device from WithSecure Elements API GET /devices/v1/devices
   "businessContext": "Public web server",
   "online": true
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -123,9 +115,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `encryptedDrives, discEncryptionEnabled` | `enrichments.data.Storage_encryption` | Storage encryption | `object` | One partition per encrypted drive named by drive, Enabled or Disabled from protectionStatus (drives without protectionStatus skipped); otherwise a single 'system' partition from discEncryptionEnabled |
 | `lastUser, userPrincipalName, email` | `enrichments.data.Users` | Users of the device | `array` | Distinct non-empty values |
 | `dnsAddress` | `enrichments.data.Full_qualified_domain_name` | Fully qualified domain name | `string` | Set only when the DNS name contains a dot |
-
-
-
 
 ### OCSF Model Structure
 
@@ -211,5 +200,4 @@ Transformed WithSecure device to OCSF Device Inventory Info
     }
   ]
 }
-
 ```

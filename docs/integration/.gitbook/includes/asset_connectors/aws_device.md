@@ -1,21 +1,18 @@
-## OCSF Mapping for AWS Devices
+---
+title: AWS Devices OCSF mapping
+---
 
+## OCSF Mapping for AWS Devices
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
-
-
 
 **OCSF Version:** `1.6.0`
 
-
 ## Information Collected
 
-The AWS Devices fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The AWS Devices connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -84,7 +81,6 @@ EC2 instance with network interfaces, security groups, and organizational contex
     }
   ]
 }
-
 ```
 
 #### AWS EC2 Instance Minimal
@@ -121,12 +117,7 @@ EC2 instance with minimal configuration
     }
   ]
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -171,18 +162,14 @@ The following table shows how source data is mapped to OCSF model fields:
 | `SubnetId` | `device.subnet` | VPC subnet ID | `string` | Direct mapping of subnet ID |
 | `VpcId` | `device.domain` | VPC ID for network domain | `string` | Direct mapping of VPC ID (mapped as domain) |
 | `Hypervisor` | `device.hypervisor` | Hypervisor type | `string` | Direct mapping (e.g., 'xen', 'nitro') |
-| `static: Amazon Web Services` | `device.vendor_name` | Device vendor name | `string` | Always 'Amazon Web Services' |
 | `InstanceType` | `device.model` | EC2 instance type | `string` | Direct mapping (e.g., 't3.medium', 'm5.large') |
 | `LaunchTime` | `device.boot_time` | Instance launch/boot time | `timestamp` | Convert ISO 8601 to string (ISO format preferred) |
 | `BlockDeviceMappings[0].Ebs.AttachTime \|\| LaunchTime` | `device.created_time` | Device creation timestamp | `timestamp` | Use EBS attachment time if available; fallback to launch time; convert to Unix epoch |
 | `IamInstanceProfile` | `device.is_managed` | Whether instance has IAM role (managed by policies) | `boolean` | true if IamInstanceProfile is present and not empty; false otherwise |
 | `Tags[Key='aws:autoscaling:groupName'].Value` | `device.autoscale_uid` | Auto Scaling group name | `string` | Extract 'aws:autoscaling:groupName' tag value if present |
-| `ImageId + State.Name` | `device.desc` | Device description with image and state | `string` | Concatenate as 'AMI: <ImageId>, State: <State.Name>' |
+| `ImageId + State.Name` | `device.desc` | Device description with image and state | `string` | Concatenate as 'AMI: \<ImageId>, State: \<State.Name>' |
 | `OwnerId` | `device.org.uid` | AWS account ID | `string` | Direct mapping of AWS account ID |
-| `OwnerId` | `device.org.name` | Organization/Account name | `string` | Format as 'AWS Account <OwnerId>' |
-
-
-
+| `OwnerId` | `device.org.name` | Organization/Account name | `string` | Format as 'AWS Account \<OwnerId>' |
 
 ### OCSF Model Structure
 
@@ -215,7 +202,6 @@ Transformed EC2 instance to OCSF Device Inventory Info event
     "hostname": "ec2-11-22-44-66.compute-1.amazonaws.com",
     "type": "Server",
     "type_id": 1,
-    "vendor_name": "Amazon Web Services",
     "ip": "1.2.3.4",
     "model": "t3.medium",
     "image_id": "ami-0c55b159cbfafe1f0",
@@ -261,5 +247,4 @@ Transformed EC2 instance to OCSF Device Inventory Info event
     "desc": "AMI: ami-0c55b159cbfafe1f0, State: running"
   }
 }
-
 ```

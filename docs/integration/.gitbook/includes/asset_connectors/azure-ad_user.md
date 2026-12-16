@@ -1,19 +1,18 @@
-## OCSF Mapping for Microsoft Entra ID Users
+---
+title: Microsoft Entra ID Users OCSF mapping
+---
 
+## OCSF Mapping for Microsoft Entra ID Users
 
 **OCSF Class:** `user_inventory_info`
 
-
-
 **Class UID:** `5003`
 
-
-
+**OCSF Version:** `1.6.0`
 
 ## Information Collected
 
-The Microsoft Entra ID Users fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Microsoft Entra ID Users connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -44,7 +43,6 @@ Microsoft Entra ID user with console access and group membership
     { "id": "g2", "displayName": "All Users" }
   ]
 }
-
 ```
 
 #### Entra ID Disabled User
@@ -72,12 +70,7 @@ Microsoft Entra ID user with account disabled
     { "id": "g3", "displayName": "Engineering Users" }
   ]
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -121,9 +114,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `accountEnabled` | `enrichments[0].data.is_enabled` | Whether the user account is enabled | `boolean` | Direct mapping of account enabled status |
 | `signInActivity.lastSignInDateTime` | `enrichments[0].data.last_logon` | Last logon datetime in ISO 8601 format | `string` | Direct mapping of ISO 8601 last sign-in datetime; return null if never signed in |
 | `lastPasswordChangeDateTime` | `enrichments[0].data.last_time_password_change` | Last time password was changed as Unix epoch timestamp | `string` | If lastPasswordChangeDateTime is available, convert to Unix epoch; otherwise return null |
-
-
-
 
 ### OCSF Model Structure
 
@@ -199,5 +189,4 @@ Transformed Entra ID user to OCSF User Inventory Info event
     }
   ]
 }
-
 ```

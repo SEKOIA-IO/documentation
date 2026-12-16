@@ -1,21 +1,18 @@
-## OCSF Mapping for AWS Users
+---
+title: AWS Users OCSF mapping
+---
 
+## OCSF Mapping for AWS Users
 
 **OCSF Class:** `User Inventory Info`
 
-
-
 **Class UID:** `5003`
-
-
 
 **OCSF Version:** `1.6.0`
 
-
 ## Information Collected
 
-The AWS Users fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The AWS Users connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -55,7 +52,6 @@ IAM user with programmatic access (API keys) but no console access
     }
   ]
 }
-
 ```
 
 #### AWS IAM Console User
@@ -95,12 +91,7 @@ IAM user with console access and MFA enabled
     }
   ]
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -123,7 +114,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `UserName` | `user.name` | AWS IAM username | `string` | Direct mapping of IAM username |
 | `Arn` | `user.uid` | AWS IAM user unique identifier | `string` | Direct mapping of AWS IAM user ID |
 | `Arn` | `user.groups[].uid` | Group unique identifier (using ARN for uniqueness across accounts) | `string` | Direct mapping of AWS ARN for group unique identifier |
-| `GroupName` | `user.groups[].name` |  | `string` | Direct mapping of IAM group name |
+| `GroupName` | `user.groups[].name` | - | `string` | Direct mapping of IAM group name |
 | `PolicyName` | `user.groups[].privileges[]` | Privileges derived from IAM policies | `Array of strings` | This field captures the names of policies attached to the user or their groups. |
 | `MFADevices` | `user.has_mfa` | Whether MFA is enabled for user account | `boolean` | true if any MFA device is registered, false otherwise |
 | `UserName` | `user.account.name` | Account username | `string` | Direct mapping of IAM username |
@@ -131,9 +122,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `UserId` | `user.account.uid_alt` | AWS IAM UserId (alternative unique identifier) | `string` | Direct mapping of IAM UserId for alternative unique identifier |
 | `static: AWS IAM` | `user.account.type` | Account type identifier | `string` | Always 'AWS IAM' |
 | `static: 40` | `user.account.type_id` | OCSF account type ID | `integer` | Always 40 for AWS IAM account type |
-
-
-
 
 ### OCSF Model Structure
 
@@ -182,5 +170,4 @@ Transformed IAM user to OCSF User Inventory Info event
     }
   }
 }
-
 ```

@@ -1,21 +1,18 @@
-## OCSF Mapping for Microsoft Defender Device
+---
+title: Microsoft Defender Device OCSF mapping
+---
 
+## OCSF Mapping for Microsoft Defender Device
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
-
-
 
 **OCSF Version:** `1.5.0`
 
-
 ## Information Collected
 
-The Microsoft Defender Device fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Microsoft Defender Device connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -34,7 +31,7 @@ A machine from the Defender for Endpoint /api/machines endpoint
   "osArchitecture": "64-bit",
   "osBuild": 18209,
   "lastIpAddress": "172.17.230.209",
-  "lastExternalIpAddress": "167.220.196.71",
+  "lastExternalIpAddress": "203.0.113.10",
   "healthStatus": "Active",
   "onboardingstatus": "Onboarded",
   "rbacGroupId": "140",
@@ -46,7 +43,6 @@ A machine from the Defender for Endpoint /api/machines endpoint
   "machineTags": ["test tag 1", "test tag 2"],
   "ipAddresses": [{"ipAddress": "172.17.230.209", "macAddress": "11:22:33:44:55:66", "type": "Ethernet"}]
 }
-
 ```
 
 #### Intune Managed Device (enrichment)
@@ -69,12 +65,7 @@ Matched managed device from Graph API using aadDeviceId
   "isSupervised": false,
   "azureADDeviceId": "80fe8ff8-2624-418e-9591-41f0491218f9"
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -89,7 +80,9 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: 5001` | `class_uid` | OCSF class UID | `integer` | Device Inventory Info class |
 | `static: 500102` | `type_uid` | OCSF type UID | `integer` | Device Inventory Info: Collect |
 | `machine.id` | `device.uid` | Defender machine ID | `string` | Direct mapping |
-| `machine.computerDnsName` | `device.hostname` | Fully qualified DNS name | `string` | Direct mapping |
+| `machine.computerDnsName` | `device.hostname` | Short hostname | `string` | First label of `computerDnsName` (>= 2 chars); otherwise Intune `managedDevice.deviceName`; otherwise the device is skipped |
+| `managedDevice.device_name` | `device.hostname` | Short hostname (fallback) | `string` | Fallback when `computerDnsName` has no first label of >= 2 chars: first label of the Intune device name (>= 2 chars) |
+| `machine.computerDnsName` | `device.domain` | Domain the host belongs to | `string` | Labels after the first one, absent when the name has none |
 | `machine.lastIpAddress` | `device.ip` | Last known local IP address | `string` | Direct mapping |
 | `machine.osPlatform` | `device.os.type` | Operating system type | `string` | Map to OCSF OSTypeStr: windows→WINDOWS, linux→LINUX, macos→MACOS, android→ANDROID, ios→IOS |
 | `machine.osPlatform + machine.osBuild \|\| managedDevice.os_version` | `device.os.name` | OS version string | `string` | Use Intune os_version when available, else '{osPlatform} (Build {osBuild})' |
@@ -109,9 +102,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `managedDevice.user_principal_name` | `enrichments[].value` | User principal name from Intune | `string` | Stored as enrichment name='user_principal_name' |
 | `managedDevice.management_agent` | `enrichments[].value` | Management agent type from Intune | `string` | Stored as enrichment name='management_agent' |
 | `machine.lastSeen \|\| machine.firstSeen` | `time` | OCSF event timestamp | `timestamp` | Use lastSeen if available, fallback to firstSeen, then current time |
-
-
-
 
 ### OCSF Model Structure
 
@@ -142,7 +132,8 @@ OCSF DeviceOCSFModel after merging Defender + Intune data
     "type_id": 2,
     "type": "Desktop",
     "uid": "1e5bc9d7e413ddd7902c2932e418702b84d0cc07",
-    "hostname": "mymachine1.contoso.com",
+    "hostname": "mymachine1",
+    "domain": "contoso.com",
     "ip": "172.17.230.209",
     "os": {
       "name": "10.0.22631.3880",
@@ -173,5 +164,4 @@ OCSF DeviceOCSFModel after merging Defender + Intune data
     {"name": "management_agent", "value": "mdm"}
   ]
 }
-
 ```

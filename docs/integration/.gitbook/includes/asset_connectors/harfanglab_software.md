@@ -1,21 +1,18 @@
-## OCSF Mapping for HarfangLab Software Assets
+---
+title: Harfanglab Software OCSF mapping
+---
 
+## OCSF Mapping for Harfanglab Software
 
 **OCSF Class:** `Software Inventory Info`
 
-
-
 **Class UID:** `5020`
 
-
-
-**OCSF Version:** `1.6.0`
-
+**OCSF Version:** `1.5.0`
 
 ## Information Collected
 
-The HarfangLab Software Assets connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Harfanglab Software connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -36,7 +33,7 @@ Agent data sample from the HarfangLab API response (used to build the device con
 ```
 
 #### HarfangLab Application Sample
-Application data sample from GET /api/data/endpoint/Agent/&lt;agent_uid&gt;/applications/.
+Application data sample from GET /api/data/endpoint/Agent/\<agent_uid>/applications/.
 
 ```json
 {
@@ -57,7 +54,6 @@ Application data sample from GET /api/data/endpoint/Agent/&lt;agent_uid&gt;/appl
 }
 ```
 
-
 ### Data Mapping Table
 
 The following table shows how source data is mapped to OCSF model fields:
@@ -73,7 +69,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: 502002` | `type_uid` | OCSF type UID | `integer` | Always 502002 for Software Inventory Info: Collect |
 | `static: Software Inventory Info: Collect` | `type_name` | OCSF type name | `string` | Always 'Software Inventory Info: Collect' for this event type |
 | `agent.firstseen` | `time` | OCSF event timestamp | `timestamp` | Convert ISO 8601 to Unix epoch from the parent agent; use for OCSF event timestamp |
-| `static: HarfangLab EDR` | `metadata.product.name` | Source product name | `string` | Always 'HarfangLab EDR' |
+| `static: Harfanglab EDR` | `metadata.product.name` | Source product name | `string` | Always 'Harfanglab EDR' |
 | `static: 24.12` | `metadata.product.version` | Product version | `string` | Fixed HarfangLab product version |
 | `static: 1.5.0` | `metadata.version` | OCSF schema version | `string` | Fixed OCSF schema version |
 | `static: 2` | `device.type_id` | Device type ID | `integer` | Direct mapping of type to desktop type ID |
@@ -93,7 +89,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `application.cpe_prefix` | `sbom.package.cpe_name` | Common Platform Enumeration name | `string` | Direct mapping of CPE prefix if available; null otherwise |
 | `application.app_type` | `sbom.package.type` | Software package type | `string` | Map app_type to OCSF PackageTypeStr: uwp/win32/macos/linux→'Application', os→'Operating System', unknown→'Unknown' |
 | `application.app_type` | `sbom.package.type_id` | OCSF software package type ID | `integer` | Map app_type to OCSF PackageTypeId: uwp/win32/macos/linux→1 (APPLICATION), os→2 (OPERATINGSYSTEM), unknown→0 (UNKNOWN) |
-
 
 ### OCSF Model Structure
 

@@ -1,68 +1,89 @@
-## OCSF Mapping for Sophos EDR Users
+---
+title: Sophos EDR Users OCSF mapping
+---
 
+## OCSF Mapping for Sophos EDR Users
 
 **OCSF Class:** `User Inventory Info`
 
-
-
 **Class UID:** `5003`
-
-
 
 **OCSF Version:** `1.6.0`
 
-
 ## Information Collected
 
-The Sophos EDR Users fetch comprehensive information and transform it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Sophos EDR Users connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
 #### Named user with email
-A Sophos directory user with full name and email address
+A real directory user with full name and email address
 
 ```json
 {
   "id": "00000000-0000-0000-0000-000000000001",
-  "name": "Jane Doe",
-  "firstName": "Jane",
-  "lastName": "Doe",
-  "email": "jane.doe@example.com",
-  "exchangeLogin": "",
+  "name": "Alice Martin",
+  "firstName": "Alice",
+  "lastName": "Martin",
+  "email": "alice.martin@example.com",
+  "exchangeLogin": "amartin",
   "groups": { "total": 0, "itemsCount": 0, "items": [] },
   "tenant": { "id": "00000000-0000-0000-0000-000000000010" },
   "source": { "type": "custom" },
   "createdAt": "2023-06-16T15:00:56.473Z",
   "updatedAt": "2023-06-16T15:00:56.870Z"
 }
-
 ```
 
-#### Windows local account
-A Sophos directory user representing a Windows local account (`DOMAIN\username`)
+#### AD domain account
+An Active Directory account with short-domain-qualified login (DOMAIN/username format)
+
+```json
+{
+  "id": "00000000-0000-0000-0000-000000000004",
+  "name": "CORPDOMAIN/BC12345678",
+  "exchangeLogin": "BC12345678",
+  "groups": {
+    "total": 1,
+    "itemsCount": 1,
+    "items": [
+      {
+        "id": "00000000-0000-0000-0000-000000000021",
+        "name": "CORPDOMAIN",
+        "displayName": "CORPDOMAIN"
+      }
+    ]
+  },
+  "tenant": { "id": "00000000-0000-0000-0000-000000000010" },
+  "source": { "type": "active_directory" },
+  "createdAt": "2024-01-10T08:00:00.000Z",
+  "updatedAt": "2024-01-10T08:00:00.000Z"
+}
+```
+
+#### Windows local machine account
+A local Windows session account bound to a specific machine (COMPUTERNAME\\username format, no email or first/last name)
 
 ```json
 {
   "id": "00000000-0000-0000-0000-000000000002",
-  "name": "DESKTOP-ABC1234\\jdoe",
+  "name": "DESKTOP-ABC1234\\localuser",
   "groups": { "total": 0, "itemsCount": 0, "items": [] },
   "tenant": { "id": "00000000-0000-0000-0000-000000000010" },
   "source": { "type": "custom" },
   "createdAt": "2025-12-10T12:49:12.371Z",
   "updatedAt": "2025-12-11T12:22:37.223Z"
 }
-
 ```
 
 #### User with groups
-A Sophos directory user that belongs to one or more groups
+A Sophos directory user that belongs to one or more AD groups
 
 ```json
 {
   "id": "00000000-0000-0000-0000-000000000003",
-  "name": "John Smith",
-  "email": "john.smith@example.onmicrosoft.com",
+  "name": "Bob Dupont",
+  "email": "bob.dupont@example.onmicrosoft.com",
   "groups": {
     "total": 1,
     "itemsCount": 1,
@@ -78,12 +99,7 @@ A Sophos directory user that belongs to one or more groups
   "source": { "type": "custom" },
   "createdAt": "2023-11-20T09:46:38.886Z"
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -106,22 +122,21 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: 1.6.0` | `metadata.version` | OCSF schema version | `string` | - |
 | `updatedAt (fallback: createdAt, then now)` | `time` | OCSF event timestamp | `timestamp` | Parse ISO-8601 timestamp; convert to Unix epoch float |
 | `id` | `user.uid` | Unique Sophos user identifier → OCSF user.uid | `string` | Direct mapping |
-| `name` | `user.name` | Display name of the user | `string` | Direct mapping |
-| `firstName + lastName` | `user.full_name` | Full name constructed from first and last name fields | `string` | Concatenate firstName and lastName with a space when either is present |
+| `name` | `user.name` | Display name or domain-qualified login of the user | `string` | Direct mapping |
+| `firstName + lastName` | `user.full_name` | Full name constructed from first and last name fields | `string` | Concatenate firstName and lastName with a space when either is present; omitted otherwise |
 | `email` | `user.email_addr` | Primary email address of the user | `string` | Direct mapping; omitted when null or empty |
-| `static: User` | `user.type_id / user.type` | OCSF user type classification | `integer / string` | All Sophos directory users are classified as UserTypeId.USER (1) |
-| `name (presence of backslash and absence of email)` | `user.account.type_id / user.account.type` | Account type inferred from the name format | `integer / string` | If name contains '\' and email is absent → AccountTypeId.WINDOWS_ACCOUNT (2) Otherwise → AccountTypeId.UNKNOWN (0)|
-| `groups.items[].id + groups.items[].name` | `user.groups[]` | Groups the user belongs to | `array` | Map each group item to an OCSF Group object (uid=id, name=name) |
+| `name (classification logic)` | `user.type_id / user.type` | OCSF user type — System for local machine accounts, User for real directory entries | `integer / string` | Local machine account: name contains '\\' AND no email AND no firstName AND no lastName<br/>  → UserTypeId.SYSTEM (3) / "System"<br/>  (machine-bound Windows session, not a real directory user)<br/>All other users (named, AD domain):<br/>  → UserTypeId.USER (1) / "User" |
+| `name (classification logic)` | `user.account.type_id / user.account.type` | Account type inferred from the name format | `integer / string` | Local machine account (name contains '\\', no email/firstName/lastName):<br/>  → AccountTypeId.WINDOWS_ACCOUNT (2) / "Windows Account"<br/>AD domain account (name contains '/', no email):<br/>  → AccountTypeId.LDAP_ACCOUNT (1) / "LDAP Account"<br/>Otherwise:<br/>  → AccountTypeId.UNKNOWN (0) / "Unknown" |
+| `name (part before '\' or '/')` | `user.domain` | Domain prefix extracted from domain-qualified usernames (e.g. CORPDOMAIN from CORPDOMAIN/BC12345678, or DESKTOP-ABC1234 from DESKTOP-ABC1234\\localuser) | `string` | Split name on '\\' or '/' (first occurrence); use left-hand side as domain. Omitted when name has no separator. |
+| `exchangeLogin` | `user.uid_alt` | Exchange / AD sAMAccountName used as an alternate user identifier (e.g. BC12345678) | `string` | Direct mapping; omitted when null or empty |
+| `groups.items[].id + groups.items[].name` | `user.groups[]` | AD group memberships of the user | `array` | Map each group item to an OCSF Group object (uid=id, name=name or displayName). Groups are fetched via includeGroupIds=true query parameter. |
 | `tenant.id` | `user.org.uid / user.org.name` | Sophos tenant → OCSF organization | `string` | Tenant ID is used for both uid and name of the Organization object |
 | `updatedAt (or createdAt) per user` | `context.known_users[id]` | Incremental collection checkpoint for change detection | `string` | A full id→timestamp snapshot is persisted at the end of each run. On the next run, users whose timestamp matches the cache are skipped (change-detection). |
-
-
-
 
 ### OCSF Model Structure
 
 #### Named user with email – OCSF output
-Transformed OCSF UserOCSFModel for a user with firstName/lastName/email
+Transformed OCSF UserOCSFModel for a real directory user with exchangeLogin
 
 ```json
 {
@@ -142,13 +157,15 @@ Transformed OCSF UserOCSFModel for a user with firstName/lastName/email
   },
   "user": {
     "uid": "00000000-0000-0000-0000-000000000001",
-    "name": "Jane Doe",
-    "full_name": "Jane Doe",
-    "email_addr": "jane.doe@example.com",
+    "name": "Alice Martin",
+    "full_name": "Alice Martin",
+    "email_addr": "alice.martin@example.com",
+    "uid_alt": "amartin",
     "type_id": 1,
     "type": "User",
+    "domain": null,
     "account": {
-      "name": "Jane Doe",
+      "name": "Alice Martin",
       "type_id": 0,
       "type": "Unknown",
       "uid": "00000000-0000-0000-0000-000000000001"
@@ -160,5 +177,94 @@ Transformed OCSF UserOCSFModel for a user with firstName/lastName/email
     }
   }
 }
+```
 
+#### AD domain account – OCSF output
+Transformed OCSF UserOCSFModel for an Active Directory domain account
+
+```json
+{
+  "activity_id": 2,
+  "activity_name": "Collect",
+  "category_name": "Discovery",
+  "category_uid": 5,
+  "class_name": "User Inventory Info",
+  "class_uid": 5003,
+  "type_name": "User Inventory Info: Collect",
+  "type_uid": 500302,
+  "severity": "Informational",
+  "severity_id": 1,
+  "time": 1704873600.0,
+  "metadata": {
+    "product": { "name": "Sophos EDR", "version": "N/A" },
+    "version": "1.6.0"
+  },
+  "user": {
+    "uid": "00000000-0000-0000-0000-000000000004",
+    "name": "CORPDOMAIN/BC12345678",
+    "full_name": null,
+    "email_addr": null,
+    "uid_alt": "BC12345678",
+    "type_id": 1,
+    "type": "User",
+    "domain": "CORPDOMAIN",
+    "account": {
+      "name": "CORPDOMAIN/BC12345678",
+      "type_id": 1,
+      "type": "LDAP Account",
+      "uid": "00000000-0000-0000-0000-000000000004"
+    },
+    "groups": [
+      { "uid": "00000000-0000-0000-0000-000000000021", "name": "CORPDOMAIN" }
+    ],
+    "org": {
+      "uid": "00000000-0000-0000-0000-000000000010",
+      "name": "00000000-0000-0000-0000-000000000010"
+    }
+  }
+}
+```
+
+#### Windows local machine account – OCSF output
+Transformed OCSF UserOCSFModel for a local Windows session account
+
+```json
+{
+  "activity_id": 2,
+  "activity_name": "Collect",
+  "category_name": "Discovery",
+  "category_uid": 5,
+  "class_name": "User Inventory Info",
+  "class_uid": 5003,
+  "type_name": "User Inventory Info: Collect",
+  "type_uid": 500302,
+  "severity": "Informational",
+  "severity_id": 1,
+  "time": 1733914957.0,
+  "metadata": {
+    "product": { "name": "Sophos EDR", "version": "N/A" },
+    "version": "1.6.0"
+  },
+  "user": {
+    "uid": "00000000-0000-0000-0000-000000000002",
+    "name": "DESKTOP-ABC1234\\localuser",
+    "full_name": null,
+    "email_addr": null,
+    "uid_alt": null,
+    "type_id": 3,
+    "type": "System",
+    "domain": "DESKTOP-ABC1234",
+    "account": {
+      "name": "DESKTOP-ABC1234\\localuser",
+      "type_id": 2,
+      "type": "Windows Account",
+      "uid": "00000000-0000-0000-0000-000000000002"
+    },
+    "groups": null,
+    "org": {
+      "uid": "00000000-0000-0000-0000-000000000010",
+      "name": "00000000-0000-0000-0000-000000000010"
+    }
+  }
+}
 ```
