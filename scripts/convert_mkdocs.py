@@ -740,8 +740,11 @@ def main(argv=None):
         if args.only and not any(in_scope(rel, o) for o in args.only):
             continue
         parts = rel.split("/")
-        if parts[1:3] == [".gitbook", "includes"] and "/".join(parts[3:]).startswith(GENERATOR_OWNED):
-            continue  # written only by their generators, never converted as pages
+        if any(
+            parts[i:i + 2] == [".gitbook", "includes"] and "/".join(parts[i + 2:]).startswith(GENERATOR_OWNED)
+            for i in range(len(parts))
+        ):
+            continue  # written only by their generators, never converted as pages, at any depth of the docs root
         if path.is_symlink():
             stats["symlinks (to replace with real files, not followed)"] += 1
             print(f"  ! symlink: {rel} -> {os.readlink(path)}", file=sys.stderr)

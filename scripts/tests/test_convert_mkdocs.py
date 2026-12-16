@@ -581,6 +581,19 @@ def test_owned_include_files_are_never_converted_as_pages(docs, extra):
     assert asset.read_bytes() == b"!!! note\n    x\n"
 
 
+def test_owned_include_files_are_skipped_with_a_deeper_docs_root(docs):
+    includes = docs / "integration" / ".gitbook" / "includes"
+    (includes / "intakes").mkdir(parents=True)
+    (includes / "asset_connectors").mkdir()
+    sample = includes / "intakes" / "u-1_sample.md"
+    asset = includes / "asset_connectors" / "okta_user.md"
+    sample.write_bytes(b"a\r\nb\nc\n")
+    asset.write_bytes(b"!!! note\n    x\n")
+    cm.main([str(docs / "integration"), "--repo-root", str(docs.parent), "--gitbook-includes", "--write"])
+    assert sample.read_bytes() == b"a\r\nb\nc\n"
+    assert asset.read_bytes() == b"!!! note\n    x\n"
+
+
 def test_owned_includes_are_not_refreshed_from_their_source(generated, docs):
     includes = owned_includes(docs)
     run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
