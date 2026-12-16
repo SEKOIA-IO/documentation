@@ -16,10 +16,10 @@ Sekoia releases new forwarder images regularly. Check the image tag in `docker-c
 
 ## Check the startup logs
 
-At startup, the forwarder prints its version, the rsyslog, RELP and TLS package versions, the open-file limit, the region, the endpoint, and the settings of each intake. Include these lines when you contact support:
+At startup, the forwarder prints its version, the rsyslog, RELP and TLS package versions, the open-file limit, the region, the endpoint, and the settings of each intake. These lines come first in the logs. Include them when you contact support:
 
 ````bash
-sudo docker compose logs | head -n 40
+sudo docker compose logs
 ````
 
 If an intake key in `intakes.yaml` has an invalid format, the container stops and shows the following error:

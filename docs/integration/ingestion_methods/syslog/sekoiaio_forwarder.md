@@ -14,7 +14,7 @@ Before you deploy the forwarder, prepare the following:
 - Docker Engine with Docker Compose support.
 - An intake key for each technology that you want to collect.
 - Inbound TCP or UDP traffic from your log sources to the ports exposed by the forwarder.
-- Outbound TCP traffic from the forwarder host to the Sekoia regional endpoint on port `10514`, and on port `11514` for intakes that send events with RELP.
+- Outbound TCP traffic from the forwarder host to the Sekoia regional endpoint on port `10514`, and to `relp.intake.sekoia.io` on port `11514` for intakes that send events with RELP (FRA1 only).
 
 ### Select the host size
 
@@ -32,14 +32,16 @@ Disk type does not affect forwarder throughput. An SSD can reduce recovery time 
 
 Set the `REGION` environment variable to the region that hosts your Sekoia environment.
 
-| Region | Host address | Syslog port | RELP port |
-| --- | --- | --- | --- |
-| FRA1 | `intake.sekoia.io` | `10514` | `11514` |
-| FRA2 | `intake.fra2.sekoia.io` | `10514` | `11514` |
-| MCO1 | `intake.mco1.sekoia.io` | `10514` | `11514` |
-| UAE1 | `intake.uae1.sekoia.io` | `10514` | `11514` |
-| USA1 | `intake.usa1.sekoia.io` | `10514` | `11514` |
-| SGP1 | `intake.sgp1.sekoia.io` | `10514` | `11514` |
+| Region | Syslog host and port | RELP host and port |
+| --- | --- | --- |
+| FRA1 | `intake.sekoia.io:10514` | `relp.intake.sekoia.io:11514` |
+| FRA2 | `intake.fra2.sekoia.io:10514` | Not available |
+| MCO1 | `intake.mco1.sekoia.io:10514` | Not available |
+| UAE1 | `intake.uae1.sekoia.io:10514` | Not available |
+| USA1 | `intake.usa1.sekoia.io:10514` | Not available |
+| SGP1 | `intake.sgp1.sekoia.io:10514` | Not available |
+
+RELP output is only available in FRA1. In the other regions, keep `RELP_OUTPUT` unset and leave `relp_output` out of `intakes.yaml`: the forwarder would otherwise keep the events in its queues.
 
 ## Install Docker Engine
 
@@ -156,7 +158,7 @@ Intakes without an explicit `queue_size` keep the default calculated from `MEMOR
 
 #### Select the output protocol per intake
 
-By default, the forwarder sends events to Sekoia with syslog over TLS on port `10514`. RELP over TLS, on port `11514`, waits for Sekoia to acknowledge each message and resends the messages that were not acknowledged. To send the events of one intake with RELP, add `relp_output: true` to that intake:
+By default, the forwarder sends events to Sekoia with syslog over TLS on port `10514`. RELP over TLS, on port `11514` and only available in FRA1, waits for Sekoia to acknowledge each message and resends the messages that were not acknowledged. To send the events of one intake with RELP, add `relp_output: true` to that intake:
 
 ````yaml
 - name: Techno1
@@ -274,10 +276,10 @@ On the first startup, Docker downloads the image from `ghcr.io/sekoia-io/sekoiai
 5. Check the startup logs:
 
     ````bash
-    sudo docker compose logs | head -n 40
+    sudo docker compose logs
     ````
 
-    The startup logs show the forwarder version, the rsyslog, RELP and TLS package versions, the open-file limit, the region, the endpoint, and the settings of each intake. If an intake key is invalid, the container stops with an error that names the intake.
+    The startup logs come first. They show the forwarder version, the rsyslog, RELP and TLS package versions, the open-file limit, the region, the endpoint, and the settings of each intake. If an intake key is invalid, the container stops with an error that names the intake.
 
 ## Update the forwarder
 
