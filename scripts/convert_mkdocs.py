@@ -739,6 +739,9 @@ def main(argv=None):
             continue
         if args.only and not any(in_scope(rel, o) for o in args.only):
             continue
+        parts = rel.split("/")
+        if parts[1:3] == [".gitbook", "includes"] and "/".join(parts[3:]).startswith(GENERATOR_OWNED):
+            continue  # written only by their generators, never converted as pages
         if path.is_symlink():
             stats["symlinks (to replace with real files, not followed)"] += 1
             print(f"  ! symlink: {rel} -> {os.readlink(path)}", file=sys.stderr)
