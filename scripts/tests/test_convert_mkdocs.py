@@ -541,6 +541,32 @@ def test_generated_includes_are_kept_without_the_option(generated, docs):
     assert not (docs / "integration" / ".gitbook" / "includes" / "intakes").exists()
 
 
+def test_owned_include_is_linked_without_its_shared_content_source(generated, docs):
+    includes = owned_includes(docs)
+    shared = docs.parent / "_shared_content/operations_center/integrations"
+    for f in (shared / "generated").glob("*.md"):
+        f.unlink()
+    (shared / "generated_assets_documentation" / "okta_user.md").unlink()
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert generated.read_text().split("\n")[:3] == [
+        '{% include "../.gitbook/includes/intakes/u-1.md" %}',
+        '{% include "../.gitbook/includes/intakes/u-1_sample.md" %}',
+        '{% include "../.gitbook/includes/asset_connectors/okta_user.md" %}',
+    ]
+    assert (includes / "intakes" / "u-1.md").read_text() == "GEN\n"
+    assert "includes not found" not in cm.stats
+
+
+def test_owned_include_without_source_nor_file_is_not_produced_yet(generated, docs):
+    shared = docs.parent / "_shared_content/operations_center/integrations"
+    for f in (shared / "generated").glob("*.md"):
+        f.unlink()
+    (shared / "generated_assets_documentation" / "okta_user.md").unlink()
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert cm.stats["generated includes not produced yet (run the generator)"] == 3
+    assert "includes not found" not in cm.stats
+
+
 def test_owned_includes_are_not_refreshed_from_their_source(generated, docs):
     includes = owned_includes(docs)
     run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")

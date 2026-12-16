@@ -581,10 +581,6 @@ def gitbook_includes(text, path, docs_root, repo_root, do_generated=False):
         if generated and not sub:
             stats["generated includes left as is (generators to adapt)"] += 1
             return m.group(0)
-        if not (repo_root / src).exists():
-            stats["includes not found"] += 1
-            print(f"  ! {CURRENT[0]}: include not found: {src}", file=sys.stderr)
-            return m.group(0)
         if sub and sub.startswith(GENERATOR_OWNED):
             if not (includes_dir / sub).exists():
                 stats["generated includes not produced yet (run the generator)"] += 1
@@ -592,6 +588,10 @@ def gitbook_includes(text, path, docs_root, repo_root, do_generated=False):
                 return m.group(0)
             target = includes_dir / sub
             stats["generated includes -> GitBook reusable content {% include %}"] += 1
+        elif not (repo_root / src).exists():
+            stats["includes not found"] += 1
+            print(f"  ! {CURRENT[0]}: include not found: {src}", file=sys.stderr)
+            return m.group(0)
         elif sub:
             target = generate(src, includes_dir / sub)
             stats["generated includes -> GitBook reusable content {% include %}"] += 1
