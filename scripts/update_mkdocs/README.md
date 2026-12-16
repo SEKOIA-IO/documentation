@@ -7,18 +7,25 @@ uv run --project scripts/update_mkdocs python scripts/update_mkdocs/update_gitbo
 uv run --project scripts/update_mkdocs python -m unittest discover -s scripts/update_mkdocs/tests -v
 ```
 
-The Integrations space is `docs/integration`, so the generator must run with
-`--section-root docs/integration` (as the workflow does). It then writes reusable
-Markdown to `docs/integration/.gitbook/includes/intakes/`. Without this option,
-the script reads `root` from the repository's `.gitbook.yaml`, or falls back to
-`docs/`, and the includes end up outside the space.
+The Integrations space is `docs/integration`, which is the default section root.
+The generator writes reusable Markdown to
+`docs/integration/.gitbook/includes/intakes/`. Use `--section-root` to select
+another root. Without it, the script reads `root` from the repository's
+`.gitbook.yaml` if there is one, and uses `docs/integration` otherwise.
+
+The script renders every intake in memory first. It exits with code 1, and writes
+nothing, when a page of the space includes an intake file under
+`.gitbook/includes/intakes/` that this run does not produce, for example after an
+intake was removed or a page was moved. An intake without samples gets no
+`<uuid>_sample.md` file.
 
 Integration pages (`docs/integration/categories/<category>/<page>.md`) use
 `{% include "../../.gitbook/includes/intakes/<uuid>.md" %}`, with paths relative
 to each page. `<uuid>_sample.md` contains raw examples.
 Edit the intake source or templates rather than the generated files.
 The intake workflow regenerates GitBook includes, runs tests, and
-opens a pull request.
+opens a pull request against the branch that ran it, from the
+`update-intake-documentation-gitbook` branch.
 
 Only generated intake fragments are migrated here. Other MkDocs-specific syntax
 and shared content belong to the broader migration. Final rendering still needs
