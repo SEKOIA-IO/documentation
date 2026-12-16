@@ -80,4 +80,4 @@ Run `uv run mkdocs build --strict` (or `mise run doc:check`) and fix every warni
 | `impact-scan` | Find the pages affected by a change (read-only) |
 | `apply-review` | Apply review feedback or a patch to a pull request, then summarize it |
 
-In Claude Code, the skills live in `.claude/skills/<name>/SKILL.md` and run as `/<name>`. In GitHub Copilot, the prompt files in `.github/prompts/` run the same skills from VS Code chat; elsewhere, Copilot reads this file and the skills directly.
+In Claude Code, the skills live in `.claude/skills/<name>/SKILL.md` and run as `/<name>`. Codex reads the same skills through `.agents/skills`, a symlink to `.claude/skills`. In GitHub Copilot, the prompt files in `.github/prompts/` run the same skills from VS Code chat; elsewhere, Copilot reads this file and the skills directly.
