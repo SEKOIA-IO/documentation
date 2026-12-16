@@ -79,7 +79,7 @@ The left-hand menu is organized into three collapsible sections, plus fixed item
 | **Early features** | Preview features not yet in general availability.                |
 | **Help & support** | Documentation, Academy, and support portal.                      |
 
-![Sekoia left-hand navigation menu with collapsible sections Investigate, Observe, and Configure, plus fixed items at the top and bottom](.gitbook/assets/menu.gif)
+<img src=".gitbook/assets/menu.gif" alt="Sekoia left-hand navigation menu with collapsible sections Investigate, Observe, and Configure, plus fixed items at the top and bottom" width="240">
 
 ## Switch between workspaces and communities
 

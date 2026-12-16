@@ -4,7 +4,9 @@
 
 In the Asset timeline, events that triggered an asset detection will be displayed.
 
-**Steps:** Go to assets page, click on an asset then click on `See trigger event`. ![Assets\_timeline](../.gitbook/assets/Assets_timeline.png)
+**Steps:** Go to assets page, click on an asset then click on `See trigger event`.
+
+<img src="../.gitbook/assets/Assets_timeline.png" alt="Asset timeline with a See trigger event link" width="374">
 
 The details of the event will be displayed in the events page.
 

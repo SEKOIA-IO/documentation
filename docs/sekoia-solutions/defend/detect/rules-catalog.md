@@ -196,7 +196,7 @@ The `Expired` tab list all the alert filters that had an `expiration date` set a
 
 To search for rules that have at least one active alert filter, use the search `Alert filter` and select the criteria `Rules with alert filters`. All rules with active alert filters will be returned in the list.
 
-![search alert filters](../../.gitbook/assets/search_alert_filters.png)
+<img src="../../.gitbook/assets/search_alert_filters.png" alt="Filters menu of the rules catalog with the Alert filter submenu" width="274">
 
 You can also search for rules that have no active alert filters with the other search criteria.
 
