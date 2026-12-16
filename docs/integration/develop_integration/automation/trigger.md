@@ -12,42 +12,45 @@ The class must define the trigger configuration and result model. Its `run` meth
 
 The result model must describe the payload sent to the playbook.
 
-??? example "Trigger implementation"
+<details>
+<summary>Trigger implementation</summary>
 
-    ```python
-    import requests
-    from pydantic import BaseModel, HttpUrl
-    from sekoia_automation.trigger import Trigger
-
-
-    class TriggerConfiguration(BaseModel):
-        url: HttpUrl
+```python
+import requests
+from pydantic import BaseModel, HttpUrl
+from sekoia_automation.trigger import Trigger
 
 
-    class Entry(BaseModel):
-        id: int
-        value: str
-        timestamp: int
+class TriggerConfiguration(BaseModel):
+    url: HttpUrl
 
 
-    class NewEntries(BaseModel):
-        entries: list[Entry]
+class Entry(BaseModel):
+    id: int
+    value: str
+    timestamp: int
 
 
-    class NewEntriesTrigger(Trigger):
-        configuration: TriggerConfiguration
-        results_model = NewEntries
+class NewEntries(BaseModel):
+    entries: list[Entry]
 
-        def run(self):
-            response = requests.get(str(self.configuration.url))
-            response.raise_for_status()
 
-            entries = [Entry(**entry) for entry in response.json()]
-            self.send_event(
-                event_name=f"Pushing {len(entries)} new entries",
-                event=NewEntries(entries=entries),
-            )
-    ```
+class NewEntriesTrigger(Trigger):
+    configuration: TriggerConfiguration
+    results_model = NewEntries
+
+    def run(self):
+        response = requests.get(str(self.configuration.url))
+        response.raise_for_status()
+
+        entries = [Entry(**entry) for entry in response.json()]
+        self.send_event(
+            event_name=f"Pushing {len(entries)} new entries",
+            event=NewEntries(entries=entries),
+        )
+```
+
+</details>
 
 ## Entrypoint registration
 
@@ -66,10 +69,10 @@ if __name__ == "__main__":
 
 ## Related articles
 
-[Automation modules](/integration/develop_integration/automation/overview.md): Overview of module structure and automation components.
+[Automation modules](overview.md): Overview of module structure and automation components.
 
-[Module](/integration/develop_integration/automation/module.md): Reference for the files and entrypoint in an automation module.
+[Module](module.md): Reference for the files and entrypoint in an automation module.
 
-[Create a module](/integration/develop_integration/automation/create_a_module.md): How to create a module with an action, connector, or trigger.
+[Create a module](create_a_module.md): How to create a module with an action, connector, or trigger.
 
-[Triggers](/xdr/features/automate/triggers.md): Overview of triggers in playbooks.
+[Triggers](https://docs.sekoia.com/defend/automate/triggers): Overview of triggers in playbooks.

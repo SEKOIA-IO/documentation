@@ -18,7 +18,7 @@ A module can contain both types. For instance, a module for an EDR can have an e
 | Data format | Raw events, parsed by the [intake format](../formats/overview.md) | Structured [OCSF](https://schema.ocsf.io) items, with no parsing |
 | Base class | `sekoia_automation.connector.Connector` | `sekoia_automation.asset_connector.AssetConnector` |
 | Manifest | `connector_<name>.json`, generated from the code | `connector_<name>_assets.json`, with `"type": "asset"` and a `capability` |
-| Configured from | An intake that uses the format of the connector | The integration catalog, with the [Reveal module](/xdr/features/modules/reveal_index.md) |
+| Configured from | An intake that uses the format of the connector | The integration catalog, with the [Reveal module](https://docs.sekoia.com/reveal/overview) |
 
 ## Event connectors
 
@@ -28,7 +28,7 @@ To declare, write and test one, see [Build an event connector](event_connector.m
 
 ## Asset connectors
 
-An asset connector inherits from `AssetConnector`. It synchronizes the inventory of an external product into the [asset inventory](/xdr/features/collect/assets.md) of a community. Assets from several sources are merged into a single asset when they share the same identifiers, such as the hostname of a machine.
+An asset connector inherits from `AssetConnector`. It synchronizes the inventory of an external product into the [asset inventory](https://docs.sekoia.com/defend/collect/assets) of a community. Assets from several sources are merged into a single asset when they share the same identifiers, such as the hostname of a machine.
 
 To declare, write and test one, see [Build an asset connector](asset_connector.md).
 
@@ -37,4 +37,4 @@ To declare, write and test one, see [Build an asset connector](asset_connector.m
 - [Create a module](create_a_module.md): Set up a module and its components.
 - [Build an event connector](event_connector.md): Write an event connector and keep it from losing or duplicating events.
 - [Build an asset connector](asset_connector.md): Write an asset connector and follow the practices that keep the asset inventory reliable.
-- [Create asset connectors](/xdr/features/modules/reveal_asset_connectors_create.md): Configure an asset connector from the integration catalog.
+- [Create asset connectors](https://docs.sekoia.com/reveal/asset-connectors/reveal-asset-connectors-create): Configure an asset connector from the integration catalog.

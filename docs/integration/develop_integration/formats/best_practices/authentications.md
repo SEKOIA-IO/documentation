@@ -54,7 +54,7 @@ These following examples describe a set of successfully authentications.
   },
   "awsRegion": "us-east-1",
   "eventID": "9d4ca355-a7d3-4422-96ae-dbe2c3431609",
-  "eventName": "ConsoleLogin", # (1)
+  "eventName": "ConsoleLogin",
   "eventSource": "signin.amazonaws.com",
   "eventTime": "2020-08-19T15:33:43Z",
   "eventType": "AwsConsoleSignIn",
@@ -62,7 +62,7 @@ These following examples describe a set of successfully authentications.
   "recipientAccountId": "1111111111",
   "requestParameters": null,
   "responseElements": {
-    "ConsoleLogin": "Success" # (2)
+    "ConsoleLogin": "Success"
   },
   "sourceIPAddress": "1.2.3.4",
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101 Firefox/68.0",
@@ -70,15 +70,15 @@ These following examples describe a set of successfully authentications.
     "accessKeyId": "",
     "accountId": "1111111111",
     "arn": "arn:aws:iam::1111111111:root",
-    "principalId": "1111111111", # (3)
+    "principalId": "1111111111",
     "type": "Root"
   }
 }
 ```
 
-1. The eventName allows to determine the `event.category` and `event.type`
-2. The outcome of the event
-3. The identifier of the mandatary user
+- `eventName`: The eventName allows to determine the `event.category` and `event.type`
+- `responseElements.ConsoleLogin`: The outcome of the event
+- `userIdentity.principalId`: The identifier of the mandatary user
 
 Will result into this ECS document:
 
@@ -104,9 +104,9 @@ Will result into this ECS document:
 
 ```JSON
 {
-  "EVENT_TYPE": "Login", # (1)
-  "USER": "john.doe@example.com", # (3)
-  "LOGIN_STATUS": "Success", # (2)
+  "EVENT_TYPE": "Login",
+  "USER": "john.doe@example.com",
+  "LOGIN_STATUS": "Success",
   "IP_ADDRESS": "192.168.0.1",
   "LOGIN_TIME": "2023-07-03T10:15:00Z",
   "DEVICE_TYPE": "Desktop",
@@ -118,9 +118,9 @@ Will result into this ECS document:
 }
 ```
 
-1. The field EVENT_TYPE is used to determine the `event.category` and `event.type`
-2. The outcome of the event
-3. The email of the user
+- `EVENT_TYPE`: The field EVENT_TYPE is used to determine the `event.category` and `event.type`
+- `LOGIN_STATUS`: The outcome of the event
+- `USER`: The email of the user
 
 Will result into this ECS document
 

@@ -78,14 +78,14 @@ class TesthttpEventsConnector(Connector):
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-        self.checkpoint = CheckpointDatetime(  # (1)!
+        self.checkpoint = CheckpointDatetime(
             path=self.data_path,
             start_at=timedelta(hours=1),
             ignore_older_than=timedelta(days=7),
         )
 
     @property
-    def frequency(self) -> int:  # (2)!
+    def frequency(self) -> int:
         return self.configuration.frequency
 
     def iterate(self) -> Generator[tuple[list[dict], datetime | None], None, None]:
@@ -96,23 +96,23 @@ class TesthttpEventsConnector(Connector):
             params={"created_after": since.isoformat()},
             timeout=60,
         )
-        response.raise_for_status()  # (3)!
+        response.raise_for_status()
 
         events = response.json()
         if not events:
             return
 
         most_recent = max(datetime.fromisoformat(event["created_at"]) for event in events)
-        yield events, most_recent.astimezone(UTC).replace(tzinfo=None)  # (4)!
+        yield events, most_recent.astimezone(UTC).replace(tzinfo=None)
 
-        self.checkpoint.offset = most_recent  # (5)!
+        self.checkpoint.offset = most_recent
 ```
 
-1. The checkpoint is stored in the data directory of the connector. On the first run, the connector starts one hour ago. After a long interruption, it does not go back further than seven days.
-2. `frequency` is `0` in `Connector`. Override it, or the connector queries the API without pause when there is nothing new.
-3. An error of the API stops the cycle. The checkpoint does not move, so the next cycle fetches the same events again.
-4. The SDK pushes the events, then computes the lag of the connector from this date. Give it in UTC, without a time zone.
-5. The checkpoint moves only after the SDK has pushed the events.
+- `self.checkpoint = CheckpointDatetime(...)`: The checkpoint is stored in the data directory of the connector. On the first run, the connector starts one hour ago. After a long interruption, it does not go back further than seven days.
+- `def frequency(self)`: `frequency` is `0` in `Connector`. Override it, or the connector queries the API without pause when there is nothing new.
+- `response.raise_for_status()`: An error of the API stops the cycle. The checkpoint does not move, so the next cycle fetches the same events again.
+- `yield events, most_recent.astimezone(UTC).replace(tzinfo=None)`: The SDK pushes the events, then computes the lag of the connector from this date. Give it in UTC, without a time zone.
+- `self.checkpoint.offset = most_recent`: The checkpoint moves only after the SDK has pushed the events.
 
 The example reads one page. When the API paginates, yield each page as you read it, so that the connector does not keep the whole result in memory, and move the checkpoint once the last page has been pushed.
 

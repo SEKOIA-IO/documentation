@@ -21,28 +21,28 @@ The module folder contains all the information required to be able to run the tr
 For example, a module named `MyCyberEnricher` is organized under the following folder structure:
 ```json
 MyCyberEnricher/
-├── manifest.json  // (1)!
-├── action_enrich_ip.json  //(2)!
-├── trigger_pull_logs.json  // (3)!
-├── logo.png  // (4)!
-├── main.py  // (5)!
-├── poetry.lock  // (6)!
-├── pyproject.toml  // (7)!
-├── Dockerfile  // (8)!
-├── cyber_enricher/  // (9)!
-└── tests/  // (10)!
+├── manifest.json
+├── action_enrich_ip.json
+├── trigger_pull_logs.json
+├── logo.png
+├── main.py
+├── poetry.lock
+├── pyproject.toml
+├── Dockerfile
+├── cyber_enricher/
+└── tests/
 ```
 
-1. the module manifest file that specifies elements such as the name or the module's configuration
-2. the manifest file of the action `enrich_ip`
-3. the manifest file of the trigger `trigger_pull_logs`
-4. the logo of the module
-5. the code entrypoint
-6. the Poetry dependency listing file
-7. the Python project definition
-8. Dockerfile to build the module
-9. the module source code
-10. the tests source code
+- `manifest.json`: the module manifest file that specifies elements such as the name or the module's configuration
+- `action_enrich_ip.json`: the manifest file of the action `enrich_ip`
+- `trigger_pull_logs.json`: the manifest file of the trigger `trigger_pull_logs`
+- `logo.png`: the logo of the module
+- `main.py`: the code entrypoint
+- `poetry.lock`: the Poetry dependency listing file
+- `pyproject.toml`: the Python project definition
+- `Dockerfile`: Dockerfile to build the module
+- `cyber_enricher/`: the module source code
+- `tests/`: the tests source code
 
 ## The manifest file
 
@@ -52,12 +52,12 @@ Here's an annotated example of a `manifest.json` file:
 
 ```json
 {
-  "name": "Okta",  // (1)!
-  "uuid": "4ef895d1-3f21-4678-8d0a-5c39c37210fe",  // (2)!
+  "name": "Okta",
+  "uuid": "4ef895d1-3f21-4678-8d0a-5c39c37210fe",
   "slug": "okta",
-  "version": "2.0.0",  // (3)!
+  "version": "2.0.0",
   "description": "[Okta](https://www.okta.com/) is an enterprise-grade, identity management service compatible with cloud apps as well as many on-premises applications",
-  "configuration": {  // (4)!
+  "configuration": {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "Okta",
     "type": "object",
@@ -72,7 +72,7 @@ Here's an annotated example of a `manifest.json` file:
         "type": "string"
       }
     },
-    "required": [  // (5)!
+    "required": [
       "base_url",
       "apikey"
     ]
@@ -80,13 +80,13 @@ Here's an annotated example of a `manifest.json` file:
 }
 ```
 
-1. The name of the module. It will be displayed to the user in the playbook UI
-2. The UUID of the module. It must be unique
-3. A version for the module. This version must be incremented each time a change is made in the module
-4. The configuration of the module
-      * All the information that are needed for the module to be able to communicate with the external service
-      * The `configuration` attribute should be a valid JSON Schema object
-5. A configuration item can be mandatory
+- `name`: The name of the module. It will be displayed to the user in the playbook UI
+- `uuid`: The UUID of the module. It must be unique
+- `version`: A version for the module. This version must be incremented each time a change is made in the module
+- `configuration`: The configuration of the module
+  * All the information that are needed for the module to be able to communicate with the external service
+  * The `configuration` attribute should be a valid JSON Schema object
+- `required`: A configuration item can be mandatory
 
 ## Triggers and Actions
 
@@ -121,12 +121,12 @@ Here's an annotated example of an action manifest:
 
 ```json
 {
-    "name": "Download File",  // (1)!
-    "uuid": "09e9dc3a-aeb2-4dde-ad96-3ee543afdf51",  // (2)!
+    "name": "Download File",
+    "uuid": "09e9dc3a-aeb2-4dde-ad96-3ee543afdf51",
     "description": "Download the given file and save it",
-    "slug": "download-file",  // (3)!
-    "docker_parameters": "download-file",  // (4)!
-    "arguments": {  // (5)!
+    "slug": "download-file",
+    "docker_parameters": "download-file",
+    "arguments": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "properties": {
             "url": {
@@ -139,13 +139,13 @@ Here's an annotated example of an action manifest:
                 "type": "object"
             }
         },
-        "required": [  // (6)!
+        "required": [
             "url"
         ],
         "title": "Arguments",
         "type": "object"
     },
-    "results": {  // (7)!
+    "results": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "properties": {
             "file_path": {
@@ -162,18 +162,18 @@ Here's an annotated example of an action manifest:
 }
 ```
 
-1. The name of the trigger/action. It will be displayed to the user in the playbook UI
-2. The UUID of the trigger/action. It must be unique
-3. The slug name of the trigger/action
-      * It allows to execute the appropriate action/trigger in a module that may have many of them 
-4. The Docker parameters that will be specified when running the trigger/action
-5. The arguments expected to run
-      * In addition to those arguments, the trigger/action will also have access to the configuration of the module
-      * The `arguments` attribute must be a valid JSON Schema object
-6. Arguments can be mandatory
-7. The kind of events this trigger will create or the result of the action
-      * It is located under the `results` key 
-      * The `results` attribute should be a valid JSON Schema object
+- `name`: The name of the trigger/action. It will be displayed to the user in the playbook UI
+- `uuid`: The UUID of the trigger/action. It must be unique
+- `slug`: The slug name of the trigger/action
+  * It allows to execute the appropriate action/trigger in a module that may have many of them 
+- `docker_parameters`: The Docker parameters that will be specified when running the trigger/action
+- `arguments`: The arguments expected to run
+  * In addition to those arguments, the trigger/action will also have access to the configuration of the module
+  * The `arguments` attribute must be a valid JSON Schema object
+- `required`: Arguments can be mandatory
+- `results`: The kind of events this trigger will create or the result of the action
+  * It is located under the `results` key 
+  * The `results` attribute should be a valid JSON Schema object
 
 ## Business logic
 
@@ -203,18 +203,18 @@ Here's an example of a module entrypoint:
 ```python
 from sekoia_automation.module import Module
 
-from mwdb_module.action_config_to_observables import ConfigToObservablesAction  # (1)!
+from mwdb_module.action_config_to_observables import ConfigToObservablesAction
 from mwdb_module.triggers import MWDBConfigsTrigger
 
 if __name__ == "__main__":
     module = Module()
     module.register(MWDBConfigsTrigger, "trigger_mwdb_configs")
-    module.register(ConfigToObservablesAction, "config_to_observables")  # (2)!
+    module.register(ConfigToObservablesAction, "config_to_observables")
     module.run()
 ```
 
-1. Import the action or trigger that should be registered in the entrypoint
-2. Register the action. The first arguments of `module.register` is our action class and the second is the `docker_parameter` that was specified in our action's manifest.
+- `from mwdb_module.action_config_to_observables import ConfigToObservablesAction`: Import the action or trigger that should be registered in the entrypoint
+- `module.register(ConfigToObservablesAction, "config_to_observables")`: Register the action. The first arguments of `module.register` is our action class and the second is the `docker_parameter` that was specified in our action's manifest.
 
 ## Additional files
 
