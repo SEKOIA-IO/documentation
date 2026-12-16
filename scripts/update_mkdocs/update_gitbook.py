@@ -4,7 +4,9 @@ Usage: python3 update_gitbook.py /path/to/repository/intake-formats /path/to/rep
 """
 
 import argparse
+import os
 import re
+import sys
 from pathlib import Path
 from typing import Optional
 
@@ -14,6 +16,11 @@ from jinja2 import Environment, FileSystemLoader
 from intake_common import load_intakes
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+
+INCLUDES_SUBDIR = Path(".gitbook") / "includes" / "intakes"
+INTAKE_INCLUDE_PATTERN = re.compile(
+    r'\{%\s*include\s+"(?P<path>[^"\n]*\.gitbook/includes/intakes/[^"\n]+)"\s*%\}'
+)
 
 
 def _escape_markdown_table_cell(value: object) -> str:
@@ -120,39 +127,58 @@ def _resolve_section_root(
     return root
 
 
+def find_dangling_includes(section_path: Path, produced: set[str]) -> list[str]:
+    """List "<page> -> <include path>" for includes of intake files that are not produced."""
+    includes_path = Path(os.path.normpath(section_path / INCLUDES_SUBDIR))
+    dangling: list[str] = []
+    for page in sorted(section_path.rglob("*.md")):
+        if page.is_symlink():
+            continue
+        relative_page = page.relative_to(section_path)
+        if ".gitbook" in relative_page.parts:
+            continue
+        content = page.read_text(encoding="utf-8")
+        for match in INTAKE_INCLUDE_PATTERN.finditer(content):
+            target = Path(os.path.normpath(page.parent / match["path"]))
+            if target.parent != includes_path or target.name not in produced:
+                dangling.append(f"{relative_page.as_posix()} -> {match['path']}")
+    return dangling
+
+
 def update_doc(
     intake_repository: str, documentation_repository: str, section_root: Optional[str] = None
-):
+) -> list[str]:
+    """Render every intake, then write; return the problems and write nothing if there is one."""
     resolved_section_root = _resolve_section_root(documentation_repository, section_root)
     doc_path = Path(documentation_repository) / resolved_section_root
-    output_path = doc_path / ".gitbook" / "includes" / "intakes"
+    output_path = doc_path / INCLUDES_SUBDIR
 
     # load intakes
     intakes = load_intakes(intake_repository, SCRIPT_DIR)
+
+    # produce intake documentation in memory
+    rendered: dict[str, str] = {}
+    for intake in intakes:
+        prepared_intake = _prepare_intake(intake)
+        uuid = intake["manifest"]["uuid"]
+        rendered[f"{uuid}.md"] = generate_intake_doc(prepared_intake)
+        if prepared_intake["samples"]:
+            rendered[f"{uuid}_sample.md"] = generate_sample_intake_doc(prepared_intake)
+
+    dangling = find_dangling_includes(doc_path, set(rendered)) if doc_path.is_dir() else []
+    if dangling:
+        problems = [f"include of an intake that is not generated: {item}" for item in dangling]
+        for problem in problems:
+            print(f"Error: {problem}")
+        return problems
+
     output_path.mkdir(parents=True, exist_ok=True)
     for stale_file in output_path.glob("*.md"):
         stale_file.unlink()
-
-    # produce intake documentation
-    for intake in intakes:
-        prepared_intake = _prepare_intake(intake)
-        intake_content = generate_intake_doc(prepared_intake)
-        sample_content = generate_sample_intake_doc(prepared_intake)
-
-        generated_intake_file_path = (
-            output_path
-            / f"{intake['manifest']['uuid']}.md"
-        )
-        
-        generated_samples_file_path = (
-            output_path
-            / f"{intake['manifest']['uuid']}_sample.md"
-        )
-        
-        with open(generated_intake_file_path, "w", encoding="utf-8") as fd:
-            fd.write(intake_content)
-        with open(generated_samples_file_path, "w", encoding="utf-8") as fd:
-            fd.write(sample_content)
+    for name, content in rendered.items():
+        with open(output_path / name, "w", encoding="utf-8") as fd:
+            fd.write(content)
+    return []
 
 
 if __name__ == "__main__":
@@ -172,8 +198,10 @@ if __name__ == "__main__":
     )
 
     args = parser.parse_args()
-    update_doc(
+    problems = update_doc(
         intake_repository=args.intake_repository,
         documentation_repository=args.documentation_repository,
         section_root=args.section_root,
     )
+    if problems:
+        sys.exit(1)

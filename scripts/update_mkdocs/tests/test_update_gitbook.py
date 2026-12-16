@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -50,7 +51,7 @@ class GitBookGenerationTests(unittest.TestCase):
             update_doc(str(root / "intakes"), str(root / "output"), "section")
             includes = root / "output" / "section" / ".gitbook" / "includes" / "intakes"
             self.assertTrue((includes / "example.md").is_file())
-            self.assertEqual((includes / "example_sample.md").read_text().strip(), "")
+            self.assertFalse((includes / "example_sample.md").exists())
 
     def test_escape_and_fence_for_raw_samples(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -227,6 +228,71 @@ class GitBookGenerationTests(unittest.TestCase):
             lines = content.splitlines()
             heading = lines.index("### Extracted Fields")
             self.assertTrue(lines[heading + 2].endswith("Inferred fields are not listed."))
+
+    def _dangling_fixture(self, root, include_name):
+        self._make_intake(root, tests={"a.json": "hello"})
+        section = root / "documentation" / "docs" / "integration"
+        (section / "categories").mkdir(parents=True)
+        (section / "categories" / "x.md").write_text(
+            f'# X\n\n{{% include "../.gitbook/includes/intakes/{include_name}" %}}\n'
+        )
+        includes = section / ".gitbook" / "includes" / "intakes"
+        includes.mkdir(parents=True)
+        (includes / "old.md").write_text("old")
+        return includes
+
+    def test_dangling_include_fails_and_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            includes = self._dangling_fixture(root, "missing.md")
+            problems = update_doc(
+                str(root / "intakes"), str(root / "documentation"), "docs/integration"
+            )
+            self.assertEqual(len(problems), 1)
+            self.assertIn("categories/x.md -> ../.gitbook/includes/intakes/missing.md", problems[0])
+            self.assertTrue((includes / "old.md").exists())
+            self.assertFalse((includes / "example.md").exists())
+
+    def test_include_of_a_produced_intake_passes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            includes = self._dangling_fixture(root, "example.md")
+            problems = update_doc(
+                str(root / "intakes"), str(root / "documentation"), "docs/integration"
+            )
+            self.assertEqual(problems, [])
+            self.assertTrue((includes / "example.md").exists())
+            self.assertFalse((includes / "old.md").exists())
+
+    def test_no_sample_file_without_samples(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._make_intake(root)
+            update_doc(str(root / "intakes"), str(root / "documentation"), "docs/integration")
+            includes = (
+                root / "documentation" / "docs" / "integration" / ".gitbook" / "includes" / "intakes"
+            )
+            self.assertTrue((includes / "example.md").is_file())
+            self.assertFalse((includes / "example_sample.md").exists())
+
+    def test_cli_exits_non_zero_on_problems(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._dangling_fixture(root, "missing.md")
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(__file__).resolve().parents[1] / "update_gitbook.py"),
+                    str(root / "intakes"),
+                    str(root / "documentation"),
+                    "--section-root",
+                    "docs/integration",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("missing.md", result.stdout)
 
 
 if __name__ == "__main__":
