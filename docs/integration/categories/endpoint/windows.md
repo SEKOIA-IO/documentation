@@ -231,8 +231,8 @@ Restart-Service nxlog
 Please read the dedicated documentation for each concentrator:
 
 * [Rsyslog](../../ingestion_methods/syslog/overview.md)
-* [Logstash](../../ingestion_methods/logstash.md)
-* [Syslog-ng](../../ingestion_methods/syslog-ng.md)
+* [Logstash](../../ingestion_methods/https/logstash.md)
+* [Syslog-ng](../../ingestion_methods/syslog/syslog-ng.md)
 * [Graylog](../../ingestion_methods/https/graylog.md)
 * [Sekoia.io docker concentrator](../../ingestion_methods/syslog/sekoiaio_forwarder.md)
 
