@@ -2,7 +2,7 @@
 
 [_**Reveal module**_](../overview.md) _— This feature requires the Reveal add-on module._
 
-Attack path visualization is a graph-based view accessible from the \[asset context panel]\(/xdr/features/investigate /asset\_context\_panel.md#attack-path-visualization). It maps observed authentication relationships between hosts and users to show how an attacker could move through an environment from a given asset. This article covers the graph structure, navigation controls, interpretation guidance, and remediation workflow in detail.
+Attack path visualization is a graph-based view accessible from the [asset context panel](reveal-asset-context-panel.md#attack-path-visualization-tab). It maps observed authentication relationships between hosts and users to show how an attacker could move through an environment from a given asset. This article covers the graph structure, navigation controls, interpretation guidance, and remediation workflow in detail.
 
 {% hint style="info" %}
 **Prerequisites**
@@ -13,7 +13,7 @@ To use attack path visualization, your community must be subscribed to the Revea
 ## Open attack path visualization
 
 1. Open the **asset context panel** for a host or user asset: from an alert, event, case, or the asset listing.
-2. On the top right corner of the asset context panel, select the **Visualize the attack path for this asse** button.
+2. On the top right corner of the asset context panel, select the **Visualize the attack path for this asset** button.
 
 ![Attack Path Button](../../.gitbook/assets/attack_path_button.png)
 
