@@ -88,9 +88,9 @@ The following programming code runs on Linux. You can perform the same task on W
     - **intake key**: 78Guihid-9ZE456Z-ghjk213
     
     Then, the terminal command in this scenario would be:
-        ```
-        echo -n ":78Guihid-9ZE456Z-ghjk213" | base64
-        ```
+    ```
+    echo -n ":78Guihid-9ZE456Z-ghjk213" | base64
+    ```
    
     2. Copy the result.
 9. In the Olfeo SaaS interface:

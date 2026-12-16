@@ -1,6 +1,8 @@
+---
 uuid: 7a12aa3b-ec73-4ebb-8fb3-f7c543fd84a5
 name: Pulse Connect Secure
 type: intake
+---
 
 ## Overview
 
@@ -16,9 +18,9 @@ Pulse Connect Secure is an SSL VPN solution for remote and mobile users.
 
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 
-!!! Alternative
-
-    This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% hint style="info" %}
+This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% endhint %}
 
 ## Specification
 
@@ -43,8 +45,9 @@ Pulse Connect Secure is an SSL VPN solution for remote and mobile users.
 - **Supported type(s) of structure**: WELF log format
 - **Supported verbosity level**: Emergency / Alert / Critical / Error / Warning / Notice / Informational / Debug
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -63,23 +66,23 @@ This setup guide will show you how to forward your Pulse Connect Secure logs to 
    - Please refer to the documentation of Pulse Secure Connect to forward events to your syslog concentrator.
 
 3. **Forward Logs to Sekoia.io:**
-   - The reader can consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+   - The reader can consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/7a12aa3b-ec73-4ebb-8fb3-f7c543fd84a5_sample.md!}
+{% include "../../.gitbook/includes/intakes/7a12aa3b-ec73-4ebb-8fb3-f7c543fd84a5_sample.md" %}
 
 ## Detection section
 
-{!_shared_content/operations_center/integrations/generated/7a12aa3b-ec73-4ebb-8fb3-f7c543fd84a5.md!}
+{% include "../../.gitbook/includes/intakes/7a12aa3b-ec73-4ebb-8fb3-f7c543fd84a5.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_7a12aa3b-ec73-4ebb-8fb3-f7c543fd84a5_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_7a12aa3b-ec73-4ebb-8fb3-f7c543fd84a5.md" %}
 
 ## Related articles
 

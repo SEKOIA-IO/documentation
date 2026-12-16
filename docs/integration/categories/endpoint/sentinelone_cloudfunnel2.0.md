@@ -1,6 +1,8 @@
+---
 uuid: 40deb162-6bb1-4635-9c99-5c2de7e1d340
 name: SentinelOne Cloud Funnel 2.0
 type: intake
+---
 
 ## Overview
 
@@ -13,11 +15,13 @@ SentinelOne Cloud Funnel 2.0 is the state of the art method to collect SentinelO
 
 SentinelOne Deep Visibility logs provides in-depth logs that are useful for detection and investigation purposes.
 
-!!! note
-    No additional installation or configuration on the agents is needed.
+{% hint style="info" %}
+No additional installation or configuration on the agents is needed.
+{% endhint %}
 
-!!! warning
-    Alerts and Events logs from the SentinelOne console are not available with CloudFunnel. To collect events to be able to have information on access to the console, one must configure the SentinelOne log collection from API as documented [here](/integration/categories/endpoint/sentinelone.md).
+{% hint style="warning" %}
+Alerts and Events logs from the SentinelOne console are not available with CloudFunnel. To collect events to be able to have information on access to the console, one must configure the SentinelOne log collection from API as documented [here](sentinelone.md).
+{% endhint %}
 
 Please find bellow a short list of activities that are available for security supervision thanks to SentinelOne Deep Visibility logs:
 
@@ -70,7 +74,7 @@ To enable SentinelOne's AWS account to perform necessary operations such as list
 
 By following these steps, you can set up the AWS S3 bucket to seamlessly handle SentinelOne Deep Visibility telemetry data.
 
-{!_shared_content/operations_center/integrations/aws_create_s3_sqs_notification.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-aws_create_s3_sqs_notification.md" %}
 
 ### Setup SentinelOne Cloud Funnel 2.0
 
@@ -78,8 +82,9 @@ Once the AWS S3 bucket is created, you can configure your SentinelOne instance t
 
 A SentinelOne admin account with a "Account" user scope is required to perform this configuration.
 
-!!! warning
-    If you have multiple SentinelOne Management Consoles, you must configure Cloud Funnel 2.0 for each console.
+{% hint style="warning" %}
+If you have multiple SentinelOne Management Consoles, you must configure Cloud Funnel 2.0 for each console.
+{% endhint %}
 
 ### Create a SentinelOne Cloud Funnel 2.0 intake
 
@@ -94,10 +99,10 @@ In the [Sekoia.io Operations Center](https://app.sekoia.io/operations/intakes):
     - The **AWS Access Key** and **Secret Access Key** (for static credentials)
 6. Set up the intake configuration with the name of the SQS queue
 
-{!_shared_content/operations_center/integrations/generated/40deb162-6bb1-4635-9c99-5c2de7e1d340_sample.md!}
+{% include "../../.gitbook/includes/intakes/40deb162-6bb1-4635-9c99-5c2de7e1d340_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_40deb162-6bb1-4635-9c99-5c2de7e1d340_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_40deb162-6bb1-4635-9c99-5c2de7e1d340.md" %}
 
-{!_shared_content/operations_center/integrations/generated/40deb162-6bb1-4635-9c99-5c2de7e1d340.md!}
+{% include "../../.gitbook/includes/intakes/40deb162-6bb1-4635-9c99-5c2de7e1d340.md" %}

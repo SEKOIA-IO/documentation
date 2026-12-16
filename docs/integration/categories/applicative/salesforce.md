@@ -1,6 +1,8 @@
+---
 uuid: d2725f97-0c7b-4942-a847-983f38efb8ff
 name: Salesforce
 type: intake
+---
 
 ## Overview
 
@@ -17,12 +19,14 @@ Salesforce provides customer relationship management software and applications f
 
 This setup guide will show you how to provide an integration between Salesforce events and Sekoia.io.
 
-!!! note
-    To provide a quick detection on malicious activities, Sekoia.io recommends getting the event log files on an hourly basis.
-    Please see [the Salesforce documentation](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/event_log_file_hourly_overview.htm) to enable hourly Event Log Files.
+{% hint style="info" %}
+To provide a quick detection on malicious activities, Sekoia.io recommends getting the event log files on an hourly basis.
+Please see [the Salesforce documentation](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/event_log_file_hourly_overview.htm) to enable hourly Event Log Files.
+{% endhint %}
 
-!!! warning
-    Please ensure enabling `Hourly` log collection in your Salesforce Event Log File settings before unselecting the `Daily` log option in your intake configuration. This omission will cause an `INVALID_FIELD` error in the connector.
+{% hint style="warning" %}
+Please ensure enabling `Hourly` log collection in your Salesforce Event Log File settings before unselecting the `Daily` log option in your intake configuration. This omission will cause an `INVALID_FIELD` error in the connector.
+{% endhint %}
 
 
 ### Configure OAuth
@@ -38,7 +42,7 @@ This setup guide will show you how to provide an integration between Salesforce 
 7. Click `Save`
 
 <video controls width="100%">
-  <source src="/assets/integration/cloud_and_saas/salesforce_events/create_connected_app.webm" type="video/webm">
+  <source src="../../assets/integration/cloud_and_saas/salesforce_events/create_connected_app.webm" type="video/webm">
 </video>
 
 #### Set the client credentials
@@ -49,7 +53,7 @@ This setup guide will show you how to provide an integration between Salesforce 
 4. Click `Save`
 
 <video controls width="100%">
-  <source src="/assets/integration/cloud_and_saas/salesforce_events/run_as.webm" type="video/webm">
+  <source src="../../assets/integration/cloud_and_saas/salesforce_events/run_as.webm" type="video/webm">
 </video>
 
 #### Get consumer key and secret
@@ -58,7 +62,7 @@ This setup guide will show you how to provide an integration between Salesforce 
 3. In the `Consumer details` section, copy the consumer key and the consumer secret
 
 <video controls width="100%">
-  <source src="/assets/integration/cloud_and_saas/salesforce_events/consumer_key_and_secret.webm" type="video/webm">
+  <source src="../../assets/integration/cloud_and_saas/salesforce_events/consumer_key_and_secret.webm" type="video/webm">
 </video>
 
 ### Create an intake
@@ -67,21 +71,21 @@ This setup guide will show you how to provide an integration between Salesforce 
 2. Set up the intake configuration with the consumer key and consumer secret.
 
 
-!!! note
+{% hint style="info" %}
+Salesforce generates Events Log Files hourly. It can take up to an hour for your logs to arrive. See [this documentation](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/event_log_file_hourly_overview.htm) for more details
+{% endhint %}
 
-	Salesforce generates Events Log Files hourly. It can take up to an hour for your logs to arrive. See [this documentation](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/event_log_file_hourly_overview.htm) for more details
+{% hint style="info" %}
+Do not forget the `https://` in the Base url configuration
+{% endhint %}
 
-!!! note
-
-	Do not forget the `https://` in the Base url configuration
-
-{!_shared_content/operations_center/integrations/generated/d2725f97-0c7b-4942-a847-983f38efb8ff_sample.md!}
+{% include "../../.gitbook/includes/intakes/d2725f97-0c7b-4942-a847-983f38efb8ff_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_d2725f97-0c7b-4942-a847-983f38efb8ff_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/d2725f97-0c7b-4942-a847-983f38efb8ff.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_d2725f97-0c7b-4942-a847-983f38efb8ff.md" %}
+{% include "../../.gitbook/includes/intakes/d2725f97-0c7b-4942-a847-983f38efb8ff.md" %}
 
 ## Related articles
 

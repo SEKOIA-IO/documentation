@@ -1,6 +1,8 @@
+---
 uuid: 02a74ceb-a9b0-467c-97d1-588319e39d71
 name: Citrix NetScaler / ADC
 type: intake
+---
 
 ## Overview
 
@@ -16,7 +18,7 @@ Citrix NetScaler / ADC (formerly Citrix NetScaler) is a delivery controller and 
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![citrix_netscaler_architecture](/assets/integration/citrix_netscaler_architecture.png){: style="max-width:100%"}
+![citrix_netscaler_architecture](../../assets/integration/citrix_netscaler_architecture.png)
 
 ## Specification
 
@@ -42,8 +44,9 @@ Citrix NetScaler / ADC (formerly Citrix NetScaler) is a delivery controller and 
 - **Supported type(s) of structure**: CEF (traffic), Plain text (audit)
 - **Supported verbosity level**: Alert, Warning, Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -55,8 +58,9 @@ This setup guide will show you how to forward both your access and error logs to
 
 - Follow this [guide](https://docs.netscaler.com/en-us/citrix-adc/current-release/system/audit-logging/configuring-audit-logging.html) to enable syslog forwarding for audit logs.
 
-!!! Important
-    Make sure `-dateFormat MMDDYYYY` is set and the date is present in logs.
+{% hint style="warning" %}
+Make sure `-dateFormat MMDDYYYY` is set and the date is present in logs.
+{% endhint %}
 
 #### Forward Application Firewall Logs
 
@@ -66,22 +70,23 @@ This setup guide will show you how to forward both your access and error logs to
     set appfw settings CEFLogging on
     ```
 
-!!! Important
-    Make sure to set the value of "Max Log Data Size To Hold" to 1000 to avoid logs to be truncated, as the default value is 500.
+{% hint style="warning" %}
+Make sure to set the value of "Max Log Data Size To Hold" to 1000 to avoid logs to be truncated, as the default value is 500.
+{% endhint %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/02a74ceb-a9b0-467c-97d1-588319e39d71_sample.md!}
+{% include "../../.gitbook/includes/intakes/02a74ceb-a9b0-467c-97d1-588319e39d71_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_02a74ceb-a9b0-467c-97d1-588319e39d71_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_02a74ceb-a9b0-467c-97d1-588319e39d71.md" %}
 
-{!_shared_content/operations_center/integrations/generated/02a74ceb-a9b0-467c-97d1-588319e39d71.md!}
+{% include "../../.gitbook/includes/intakes/02a74ceb-a9b0-467c-97d1-588319e39d71.md" %}
 
 ## Related articles
 

@@ -1,6 +1,8 @@
+---
 uuid: ab25af2e-4916-40ba-955c-34d2301c1f51
 name: NGINX
 type: intake
+---
 
 ## Overview
 
@@ -17,7 +19,7 @@ NGINX is an HTTP and reverse proxy server, a mail proxy server, and a generic TC
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![nginx_architecture](/assets/integration/nginx_architecture.png){: style="max-width:100%"}
+![nginx_architecture](../../assets/integration/nginx_architecture.png)
 
 ## Specification
 
@@ -41,8 +43,9 @@ NGINX is an HTTP and reverse proxy server, a mail proxy server, and a generic TC
 - **Supported type(s) of structure**: Plain Text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 - **Default Log Location**:
     - Access: `/var/log/nginx/access.log`
@@ -63,23 +66,24 @@ access_log syslog:server=REMOTE_SERVER_IP:LISTENING_PORT_UDP,tag=nginx;
 error_log syslog:server=REMOTE_SERVER_IP:LISTENING_PORT_UDP,tag=nginx;
 ```
 
-!!! Note
-    Please replace `REMOTE_SERVER_IP` by you syslog forwarder IP and `LISTENING_PORT_UDP` by the relevant value.
+{% hint style="info" %}
+Please replace `REMOTE_SERVER_IP` by you syslog forwarder IP and `LISTENING_PORT_UDP` by the relevant value.
+{% endhint %}
 
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ab25af2e-4916-40ba-955c-34d2301c1f51_sample.md!}
+{% include "../../.gitbook/includes/intakes/ab25af2e-4916-40ba-955c-34d2301c1f51_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ab25af2e-4916-40ba-955c-34d2301c1f51_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ab25af2e-4916-40ba-955c-34d2301c1f51.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ab25af2e-4916-40ba-955c-34d2301c1f51.md!}
+{% include "../../.gitbook/includes/intakes/ab25af2e-4916-40ba-955c-34d2301c1f51.md" %}
 
 ## Related articles
 

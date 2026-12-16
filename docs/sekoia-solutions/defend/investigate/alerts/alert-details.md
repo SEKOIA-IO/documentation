@@ -97,6 +97,10 @@ If no previous similar alerts exist, the tab displays a message to that effect.
 
 The **Events** tab lists the events that triggered the alert, using the same display as the [Events page](../events.md).
 
+{% hint style="info" %}
+The tab only lists the events attached to the alert. Some matching events are not attached, for example after 100 occurrences or beyond 1,000 events in a correlation alert. See [What are the limits on events attached to an alert?](https://docs.sekoia.com/faq/alerts-qa#what-are-the-limits-on-events-attached-to-an-alert).
+{% endhint %}
+
 You can also use the **All dialects** dropdown to filter the alert events by one or more technologies. For details, see [Filter by dialect](../events.md#filter-by-dialect).
 
 ![events](../../../.gitbook/assets/alert-events.png)

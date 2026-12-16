@@ -1,6 +1,8 @@
+---
 uuid: 995d7daf-4e4a-42ec-b90d-9af2f7be7019
 name: Cisco Meraki MX
 type: intake
+---
 
 ## Overview
 
@@ -16,7 +18,7 @@ Cisco Meraki MX is a multifunctional security and SD-WAN enterprise appliance wi
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![cisco_mx_architecture](/assets/integration/cisco_mx_architecture.png){: style="max-width:100%"}
+![cisco_mx_architecture](../../assets/integration/cisco_mx_architecture.png)
 
 ## Specification
 
@@ -40,8 +42,9 @@ Cisco Meraki MX is a multifunctional security and SD-WAN enterprise appliance wi
 - **Supported type(s) of structure**: Plain text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -57,17 +60,17 @@ This setup guide will show you how to provide an integration between Cisco Merak
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/995d7daf-4e4a-42ec-b90d-9af2f7be7019_sample.md!}
+{% include "../../.gitbook/includes/intakes/995d7daf-4e4a-42ec-b90d-9af2f7be7019_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_995d7daf-4e4a-42ec-b90d-9af2f7be7019_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_995d7daf-4e4a-42ec-b90d-9af2f7be7019.md" %}
 
-{!_shared_content/operations_center/integrations/generated/995d7daf-4e4a-42ec-b90d-9af2f7be7019.md!}
+{% include "../../.gitbook/includes/intakes/995d7daf-4e4a-42ec-b90d-9af2f7be7019.md" %}
 
 ## Related articles
 

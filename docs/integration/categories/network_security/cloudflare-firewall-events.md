@@ -38,7 +38,7 @@ The previous URL works for the FRA1 region. For any other region, replace the do
 
 https://app.usa1.sekoia.io/api/v1/intake-http
 
-You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region’s domain here: [https://docs.sekoia.com/settings/advanced-configuration/reference/regions](https://docs.sekoia.com/settings/advanced-configuration/reference/regions)
 {% endhint %}
 
 To do so, you can manage Logpush with cURL:
@@ -81,7 +81,7 @@ The command returns:
 {% hint style="warning" %}
 Replace :
 
-- `<YOUR_INTAKE_KEY>` with the Intake key you generated in the [Create the intake on Sekoia.io](#create-the-intake-on-sekoiaio) step.
+- `<YOUR_INTAKE_KEY>` with the Intake key you generated in the [Create the intake on Sekoia.io](#create-the-intake-on-sekoia.io) step.
 - `<CLOUDFLARE_API_TOKEN>` with the API Token you generated
 - `<CLOUDFLARE_ZONE_ID>` with the Zone ID you grabbed
 {% endhint %}

@@ -1,8 +1,10 @@
+---
 uuid: 515ed00f-bf70-4fce-96cc-0ca31abd5d24
 name: Google VPC Flow Logs
 type: intake
+---
 
-{!_shared_content/operations_center/integrations/google_cloud.md!}
+{% include "../../.gitbook/includes/operations_center-integrations-google_cloud.md" %}
 
 
 
@@ -16,10 +18,10 @@ The network logs should now be visible in Cloud Logging. A filter can now be cre
 
 Start the playbook and enjoy your events.
 
-{!_shared_content/operations_center/integrations/generated/515ed00f-bf70-4fce-96cc-0ca31abd5d24_sample.md!}
+{% include "../../.gitbook/includes/intakes/515ed00f-bf70-4fce-96cc-0ca31abd5d24_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/integrations/generated/515ed00f-bf70-4fce-96cc-0ca31abd5d24.md!}
+{% include "../../.gitbook/includes/intakes/515ed00f-bf70-4fce-96cc-0ca31abd5d24.md" %}
 

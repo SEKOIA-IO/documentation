@@ -16,6 +16,7 @@ Conversions:
   {!.../generated/<uuid>.md!} -> {% include "../.gitbook/includes/intakes/<uuid>.md" %} (--generated-includes
                               option: generated includes written where the GitBook generators write them)
   ++ctrl+c++               -> `Ctrl+C`
+  | `` | `a || b` |        -> |  | `a \\|\\| b` |       (table cells GitBook would break or split)
   code  # (1)              -> code                     (annotation markers removed, the list is kept)
   ```py title="x" linenums -> {% code title="x" lineNumbers="true" %} ... {% endcode %}  (hl_lines dropped)
   uuid: ...                -> ---\nuuid: ...\n---     (metadata lines at the top of a page, hidden by
@@ -86,6 +87,10 @@ ANNOT_LIST_RE = re.compile(r'\s*1\.\s+\S')
 CODE_SPAN_RE = re.compile(r'(`+).*?\1')
 # Same, across the lines of a paragraph (a code span may contain line breaks)
 CODE_SPAN_ML_RE = re.compile(r'(`+).*?\1', re.S)
+# Table cells GitBook (GFM) parses differently from MkDocs: an empty code span cell breaks the rest
+# of the page, and a | inside inline code splits the cell
+EMPTY_CODE_CELL_RE = re.compile(r'(?<=\|)( *)``( *)(?=\|)')
+TABLE_CODE_SPAN_RE = re.compile(r'(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)')
 # Relative link or image in shared content: in MkDocs it resolves from the including page,
 # in GitBook from .gitbook/includes/, so it cannot be kept (absolute links are converted)
 SHARED_REL_LINK_RE = re.compile(r'(?:\]\(<?|src=")(?![a-z][\w+.-]*:|/|#|<)([^)"\s>]+)', re.I)
@@ -376,6 +381,34 @@ def report_to_review(text):
                 print(f"  ! {CURRENT[0]}:{n}: to fix by hand ({label}): {line.strip()[:100]}", file=sys.stderr)
 
 
+def fix_table_cells(text):
+    """In table rows (outside code blocks): an empty code span cell (``) becomes an empty cell,
+    and a | inside inline code is escaped (\\|). Escaped pipes are kept, so a re-run changes nothing."""
+    def empty(m):
+        stats["empty inline code cells -> empty cells"] += 1
+        return m.group(1) + m.group(2)
+
+    def escape(m):
+        code = re.sub(r"(?<!\\)\|", r"\\|", m.group(2))
+        if code != m.group(2):
+            stats["| in inline code in tables escaped"] += 1
+        return m.group(1) + code + m.group(1)
+
+    out, fence = [], None
+    for line in text.split("\n"):
+        m_f = FENCE_RE.match(line)
+        if m_f:
+            mk = m_f.group(1)
+            if fence is None:
+                fence = (mk[0], len(mk))
+            elif mk[0] == fence[0] and len(mk) >= fence[1]:
+                fence = None
+        elif not fence and line.lstrip().startswith("|"):
+            line = TABLE_CODE_SPAN_RE.sub(escape, EMPTY_CODE_CELL_RE.sub(empty, line))
+        out.append(line)
+    return "\n".join(out)
+
+
 def convert_inline(text, path, docs_root):
     def attr(m):
         stats["{: ...} attributes removed"] += 1
@@ -418,7 +451,7 @@ def convert_inline(text, path, docs_root):
         rel = resolve(m.group(2))
         return m.group(0) if rel is None else f"{m.group(1)}{rel}{m.group(3)}"
 
-    text = SRC_RE.sub(src, LINK_RE.sub(link, text))
+    text = fix_table_cells(SRC_RE.sub(src, LINK_RE.sub(link, text)))
     for m in REL_MD_RE.finditer(text):
         if not Path(os.path.normpath(path.parent / unquote(m.group(1)))).exists():
             stats["relative links to a missing target (left as is)"] += 1

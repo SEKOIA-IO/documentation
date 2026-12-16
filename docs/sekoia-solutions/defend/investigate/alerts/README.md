@@ -22,7 +22,7 @@ Urgency is displayed in two forms across the platform:
 
 ## Alert similarity
 
-Alert similarity, shown as **Occurrence** in the alerts table, is the mechanism by which Sekoia groups matching events into the same alert instead of creating a new one for each occurrence. If an alert shows 24 occurrences, it contains 24 events that were classified as similar and consolidated together.
+Alert similarity, shown as **Occurrence** in the alerts table, is the mechanism by which Sekoia groups matching events into the same alert instead of creating a new one for each occurrence. If an alert shows 24 occurrences, 24 matches were classified as similar and consolidated together. Past 100 occurrences, the count keeps increasing but no new event is attached to the alert. See [What are the limits on events attached to an alert?](https://docs.sekoia.com/faq/alerts-qa#what-are-the-limits-on-events-attached-to-an-alert).
 
 ### Similarity strategies
 

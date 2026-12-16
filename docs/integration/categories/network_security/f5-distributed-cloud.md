@@ -69,7 +69,7 @@ The previous URL works for the FRA1 region. For any other region, replace the do
 
 https://app.usa1.sekoia.io/api/v1/intake-http
 
-You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region’s domain here: [https://docs.sekoia.com/settings/advanced-configuration/reference/regions](https://docs.sekoia.com/settings/advanced-configuration/reference/regions)
 {% endhint %}
 
 Please find more information on how to configure remote logging [here](https://docs.cloud.f5.com/docs-v2/multi-cloud-network-connect/how-tos/others/global-log-streaming?searchQuery=global%20log%20receiver).

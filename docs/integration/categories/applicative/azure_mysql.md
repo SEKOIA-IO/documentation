@@ -1,6 +1,8 @@
+---
 uuid: 3f99cdd8-aeca-4860-a846-6f2a794583e1
 name: Azure MySQL
 type: intake
+---
 
 ## Overview
 
@@ -42,11 +44,12 @@ PS Azure:\> az eventhubs namespace create --name company-eventhub --resource-gro
 PS Azure:\> az eventhubs eventhub create --resource-group company-resource-group --namespace-name company-eventhub --name mysql-event --message-retention 3 --partition-count 4 --subscription uuid
 ```
 
-!!! Info
-    Please replace :
+{% hint style="info" %}
+Please replace :
 
-    - `company-resource-group` with the name of your **resource group**
-    - `uuid` with your subscription ID retrieved previously (see below)
+- `company-resource-group` with the name of your **resource group**
+- `uuid` with your subscription ID retrieved previously (see below)
+{% endhint %}
 
 #### Create “Shared Access Policies”
 
@@ -74,9 +77,10 @@ PS Azure:\> az storage account create --name "sekoiaiocheckpoint" --resource-gro
 PS Azure:\> az storage container create --name "mysql-event" --account-name "sekoiaiocheckpoint"
 ```
 
-!!! info
-    The container name, here `mysql-event` should be the same as the Event Hub’s one.
-    You also need to replace `company-resource-group` with the name of your **resource group**.
+{% hint style="info" %}
+The container name, here `mysql-event` should be the same as the Event Hub’s one.
+You also need to replace `company-resource-group` with the name of your **resource group**.
+{% endhint %}
 
 Finally, you have to retrieve the **connection string** from Azure Web Portal by going in **Storage Accounts**, then in the created storage (`sekoiaiocheckpoint`) and finally in the **Access Keys** section. After clicking on **Show keys**, you can copy the first of the two connection strings.
 
@@ -99,10 +103,10 @@ Finally, please send to Sekoia.io the following information:
 - Azure Event Hub’s **consumer group name** (e.g. `sekoiaio`)
 - Azure Blob Storage’s **connection string** (e.g. `"DefaultEndpointsProtocol=https;AccountName=sekoiaiocheckpoint;AccountKey=XXXXX"`)
 
-{!_shared_content/operations_center/integrations/generated/3f99cdd8-aeca-4860-a846-6f2a794583e1_sample.md!}
+{% include "../../.gitbook/includes/intakes/3f99cdd8-aeca-4860-a846-6f2a794583e1_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_3f99cdd8-aeca-4860-a846-6f2a794583e1_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_3f99cdd8-aeca-4860-a846-6f2a794583e1.md" %}
 
-{!_shared_content/operations_center/integrations/generated/3f99cdd8-aeca-4860-a846-6f2a794583e1.md!}
+{% include "../../.gitbook/includes/intakes/3f99cdd8-aeca-4860-a846-6f2a794583e1.md" %}

@@ -89,7 +89,7 @@ The URI above works for the FRA1 region. For any other region, replace `https://
 Example for USA1:
 `https://intake.usa1.sekoia.io/api/v1/intake-http/jsons`
 
-You can find your region endpoint here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region endpoint here: [https://docs.sekoia.com/settings/advanced-configuration/reference/regions](https://docs.sekoia.com/settings/advanced-configuration/reference/regions)
 {% endhint %}
 
 3. (Recommended) Limit the volume by selecting the log types supported by this intake with **Zeek Logs to Include** set to **Include**: `conn`, `dns`, `http`, `ssl`, `files`, `notice`, `intel`, `suricata_corelight`.

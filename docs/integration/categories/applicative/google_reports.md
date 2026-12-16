@@ -1,6 +1,8 @@
+---
 uuid: 04d36706-ee4a-419b-906d-f92f3a46bcdd
 name: Google Workspace / ChromeOS
 type: intake
+---
 
 ## Overview
 - **Vendor**: Google
@@ -104,8 +106,9 @@ For more details in each steps please read this [Documentation](https://support.
 
 To use a service account from outside of Google Cloud, such as on Sekoia.io, you must first establish the identity of the service account. Public/private key pairs provide a secure way of accomplishing this goal. When you create a service account key, the public portion is stored on Google Cloud, while the private portion is available only to you.
 
-!!! Note
-	By default, service account keys never expire.
+{% hint style="info" %}
+By default, service account keys never expire.
+{% endhint %}
 
 1. Go to the Service accounts page
 2. Select your cloud project
@@ -114,8 +117,9 @@ To use a service account from outside of Google Cloud, such as on Sekoia.io, you
 5. Click the **Add key** drop-down menu, then select **Create new key**
 6. Select **JSON** as the Key type and click **Create**
 
-!!! Important
-    Clicking **Create** downloads a service account key file. After you download the key file, you cannot download it again. You will need it on the following steps on Sekoia.io.
+{% hint style="warning" %}
+Clicking **Create** downloads a service account key file. After you download the key file, you cannot download it again. You will need it on the following steps on Sekoia.io.
+{% endhint %}
 
 Find more information on the [official google documentation](https://cloud.google.com/iam/docs/keys-create-delete).
 
@@ -145,14 +149,16 @@ Find more information on the [official google documentation](https://cloud.googl
     * Select the `application name` you want to fetch the events from
     * Type the `an Google workspace admin email`.
   
-!!! Important
-    * This Google workspace admin email is any user part of the domain **that has** the right to view de Data of Google Workspace
-    * If you are uncertain whether to use a super admin or admin email, make sure you have the appropriate permissions in the email for the service you are requesting. For example, if you need to access logs on Google Vault, you will need the Access all logs permission.
+{% hint style="warning" %}
+* This Google workspace admin email is any user part of the domain **that has** the right to view de Data of Google Workspace
+* If you are uncertain whether to use a super admin or admin email, make sure you have the appropriate permissions in the email for the service you are requesting. For example, if you need to access logs on Google Vault, you will need the Access all logs permission.
+{% endhint %}
 
-!!! Important
-    Google Workspace events may be available in the Admin console and the Google Report API with delay.
-    This delay can be from a couple of minutes up to several hours (see [documentation](https://support.google.com/a/answer/7061566?hl=en)).
-    Please adjust the timedelta parameter in the configuration accordingly.
+{% hint style="warning" %}
+Google Workspace events may be available in the Admin console and the Google Report API with delay.
+This delay can be from a couple of minutes up to several hours (see [documentation](https://support.google.com/a/answer/7061566?hl=en)).
+Please adjust the timedelta parameter in the configuration accordingly.
+{% endhint %}
 
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
@@ -164,11 +170,11 @@ Find more information on the [official google documentation](https://cloud.googl
 - [Create a service account](https://support.google.com/a/answer/7378726?hl=en)
 - [Create and delete service account keys](https://cloud.google.com/iam/docs/keys-create-delete)
 
-{!_shared_content/operations_center/integrations/generated/04d36706-ee4a-419b-906d-f92f3a46bcdd_sample.md!}
+{% include "../../.gitbook/includes/intakes/04d36706-ee4a-419b-906d-f92f3a46bcdd_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_04d36706-ee4a-419b-906d-f92f3a46bcdd_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/04d36706-ee4a-419b-906d-f92f3a46bcdd.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_04d36706-ee4a-419b-906d-f92f3a46bcdd.md" %}
+{% include "../../.gitbook/includes/intakes/04d36706-ee4a-419b-906d-f92f3a46bcdd.md" %}
 
