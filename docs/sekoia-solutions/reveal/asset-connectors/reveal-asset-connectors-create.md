@@ -13,11 +13,15 @@ Confirm that the following conditions are met:
 * You have the credentials required by the integration you want to connect (API key, client ID, service account, or equivalent).
 
 {% hint style="info" %}
+**For MSSPs**
+
+An asset connector belongs to a customer community. It cannot belong to the parent MSSP workspace. From the workspace, select **New connector**, then pick the customer community in the **Community** field of the form. You can also switch to the customer community with the community selector and create the connector from there.
+
+A customer community without Reveal shows a message asking you to subscribe in the **Community** field. If none of your customer communities has Reveal, the panel shows an upgrade button in place of **New connector**.
+{% endhint %}
+
+{% hint style="info" %}
 **Run an asset connector with a local runner**
-
-**For MSSPs:** Create asset connectors in the customer community, not in the parent MSSP workspace. Use the community selector to switch to the customer community before creating a connector. Selecting a customer community in a filter only changes what you see; it does not switch your active community.
-
-If you see a prompt to subscribe to Reveal while in the parent workspace, switch to the customer community and try again. If Reveal is already enabled in that community, you do not need an additional subscription to create the connector.
 
 Eligible asset connectors can run through a local runner from inside your environment. The local runner and asset connector must belong to the same community, and that community must have a Reveal subscription.
 
@@ -52,6 +56,8 @@ You can reuse an existing account. Any account created here is shared with the a
 {% endhint %}
 
 Enter the required fields for the selected integration. The fields vary by integration type and typically include a connector name, and an Account to synchronize.
+
+In an MSSP workspace, the form also has a **Community** field: select the customer community the connector belongs to.
 
 ![!Asset connectors configuration form](../../.gitbook/assets/connector_config.png)
 

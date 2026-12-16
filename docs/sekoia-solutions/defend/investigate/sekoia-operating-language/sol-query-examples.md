@@ -255,6 +255,8 @@ alerts
 {% endtab %}
 {% endtabs %}
 
+For an example of filtering alerts by whether `threats.name` is empty or contains a non-null value, see [How to filter empty list fields](sol-how-to-guides.md#how-to-filter-empty-list-fields).
+
 ### Alerts per detection type
 
 {% tabs %}

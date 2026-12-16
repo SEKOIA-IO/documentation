@@ -183,7 +183,9 @@ events
 
 ### Checking for non-null properties
 
-Many event fields are optional and may not be present in every event. Use `!= null` to keep only rows where a field has a value, or `== null` to find rows where the field is absent.
+Many scalar event fields are optional and may not be present in every event. Use `!= null` to keep only rows where a field has a value, or `== null` to find rows where the field is absent.
+
+For list fields, a null check does not test whether the list is empty. In the `alerts` datasource, `threats.name` is a relationship-backed list field, so an empty list is not SQL `NULL`.
 
 {% hint style="info" %}
 **Retrieve events where `user.name` is present**
@@ -230,6 +232,15 @@ events
 {% endtab %}
 {% endtabs %}
 {% endhint %}
+
+For example, in the `alerts` datasource, use the following expressions for the `threats.name` list field:
+
+| Goal | Expression |
+| --- | --- |
+| Select alerts without a non-null threat name | `not threats.name` |
+| Select alerts with at least one non-null threat name | `not (not threats.name)` |
+
+The nested `not` expression checks whether this list field contains a non-null value. It is not a generic list-length operator. For a complete explanation, including why `!= null` is not a substitute, see [How to filter empty list fields](sol-how-to-guides.md#how-to-filter-empty-list-fields).
 
 ## Nested query
 
@@ -725,17 +736,26 @@ For the `geomap` chart, use one of the following syntaxes:
 ```
 
 The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full English country names. Use either `country` or the `lat` and `lon` parameters; they cannot be combined. For country maps, `value` controls the color intensity of each country. For coordinate maps, `value` controls the bubble size and `label` can identify the location. The `label` and `value` parameters are optional.
-
+ 
 {% hint style="info" %}
 **Count the number of events per asset in the events table and render it in a bar chart**
 
 {% tabs %}
+{% tab title="Query" %}
+```shell
+events
+| where timestamp > ago(1h)
+| aggregate count() by sekoiaio.any_asset.name
+| render barchart with (y=sekoiaio.any_asset.name)
+| limit 100
+```
+{% endtab %}
 {% tab title="Results" %}
-| sekoiaio.any\_asset.name | count |
-| ------------------------ | ----- |
-| laptop-6a1ec62f          | 16    |
-| laptop-chris             | 525   |
-| laptop-b3205bc2          | 517   |
+| sekoiaio.any_asset.name | count |
+| ----------------------- | ----- |
+| laptop-6a1ec62f         | 16    |
+| laptop-chris            | 525   |
+| laptop-b3205bc2         | 517   |
 {% endtab %}
 {% endtabs %}
 {% endhint %}
