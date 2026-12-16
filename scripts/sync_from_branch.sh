@@ -18,7 +18,7 @@ TAG="gitbook-last-sync"; SYNC_TAG="sync/$SRC"
 manifests() { for f in migration/ported_pages.tsv migration/renamed_on_port.tsv; do [ -e "$f" ] && echo "$f"; done; }
 EXARGS=(); for e in ${EXCLUDE-integration}; do EXARGS+=(--exclude "$e"); done
 if [ -z "${SKIP+x}" ]; then
-  if [ "$SRC" = main ]; then SKIP="$ROOT/integration _shared_content/integration $ROOT/assets/integration"; else SKIP=""; fi
+  if [ "$SRC" = main ]; then SKIP="$ROOT/integration _shared_content/integration _shared_content/operations_center/integrations $ROOT/assets/integration"; else SKIP=""; fi
 fi
 SKARGS=(); for s in $SKIP; do SKARGS+=(--skip "$s"); done
 
