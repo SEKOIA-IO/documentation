@@ -326,6 +326,7 @@ nav:
   - Detect and prioritize:
     - Detect threats with your own CTI: xdr/usecases/use_your_own_cti.md
     - Reduce alert fatigue with Sekoia Elevate: xdr/usecases/reduce_alert_fatigue_with_elevate.md
+    - Choose the right CTI source scope for your security workflow: xdr/usecases/choose_cti_source_scope_for_an_operational_feed.md
   - Investigate and respond:
     - Investigate related alerts with cases and playbooks: xdr/usecases/investigate_an_incident_from_alert_to_verdict.md
     - Export large volumes of events for investigation or compliance: xdr/usecases/massive_export.md
