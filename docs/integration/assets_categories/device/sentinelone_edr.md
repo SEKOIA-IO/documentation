@@ -1,6 +1,8 @@
+---
 uuid: f47ac10b-58cc-4372-a567-0e02b2c3d479
 name: SentinelOne EDR
 type: asset
+---
 
 ## Overview
 
@@ -18,8 +20,9 @@ To connect SentinelOne to Sekoia.io, you need to generate an API token from the 
 
 **Important**: If you have multiple SentinelOne Management Consoles, you must generate an API Token for each one.
 
-!!! note
-    The API token you generate is time-limited. To generate a new token (and invalidate the old one), you will need to copy the Service User. Please refer to the SentinelOne documentation to obtain guidance on how to do this action.
+{% hint style="info" %}
+The API token you generate is time-limited. To generate a new token (and invalidate the old one), you will need to copy the Service User. Please refer to the SentinelOne documentation to obtain guidance on how to do this action.
+{% endhint %}
 
 Follow these steps to create an API token:
 
@@ -31,10 +34,11 @@ Follow these steps to create an API token:
 
 4. Select **Create User** and copy the generated API token to a safe place.
 
-!!! warning
-    - A Service User with the `Site Admin` or `IR Team` role is recommended for full functionality.
-    - The API token is displayed only once at creation. Save it securely; if you lose it, you must generate a new one.
-    - When copying the API token, ensure you copy the complete token value.
+{% hint style="warning" %}
+- A Service User with the `Site Admin` or `IR Team` role is recommended for full functionality.
+- The API token is displayed only once at creation. Save it securely; if you lose it, you must generate a new one.
+- When copying the API token, ensure you copy the complete token value.
+{% endhint %}
 
 ### Create your asset connector
 
@@ -42,27 +46,28 @@ To start getting your SentinelOne assets into Sekoia.io, you need to create an a
 
 1. Click the **Asset connectors** button to create a new connector.
 
-    ![Asset connectors button highlighted](/assets/operation_center/asset_connectors/vulnerability/common/create_asset_connector_button.png)
+    ![Asset connectors button highlighted](../../assets/operation_center/asset_connectors/vulnerability/common/create_asset_connector_button.png)
 
 2. Click the **+ New connector** button.
     
-    ![create_asset_step_2.png](/assets/operation_center/asset_connectors/vulnerability/common/create_asset_connector_1.png)
+    ![create_asset_step_2.png](../../assets/operation_center/asset_connectors/vulnerability/common/create_asset_connector_1.png)
 
 3. Choose **SentinelOne EDR**, give it a name, and fill the required fields:
 
     - **API Token**: The API token you generated from the SentinelOne Management Console
     - **URL Domain**: Your SentinelOne Management Console URL (e.g., `https://your-instance.sentinelone.net`)
 
-    ![SentinelOne EDR connector configuration form](/assets/operation_center/asset_connectors/device/sentinelone/sentinelone_connector.png)
+    ![SentinelOne EDR connector configuration form](../../assets/operation_center/asset_connectors/device/sentinelone/sentinelone_connector.png)
 
 4. Test the connection by clicking the **Test connector** button.
 
-    ![Connector test result and Create asset connector button highlighted](/assets/operation_center/asset_connectors/device/sentinelone/sentinelone_test.png)
+    ![Connector test result and Create asset connector button highlighted](../../assets/operation_center/asset_connectors/device/sentinelone/sentinelone_test.png)
 
 5. Click the **Create asset connector** button.
 
-!!! warning
-    - Ensure you have the correct URL Domain for your SentinelOne Management Console.
-    - The API token must have sufficient permissions to read endpoint and agent information.
+{% hint style="warning" %}
+- Ensure you have the correct URL Domain for your SentinelOne Management Console.
+- The API token must have sufficient permissions to read endpoint and agent information.
+{% endhint %}
 
-{!_shared_content/operations_center/integrations/generated_assets_documentation/sentinelone_device.md!}
+{% include "../../.gitbook/includes/asset_connectors/sentinelone_device.md" %}

@@ -1,6 +1,8 @@
+---
 uuid: e8ca856f-8a58-490b-bea4-247b12b3d74b
 name: OpenVPN (Open source)
 type: intake
+---
 
 ## Overview
 - **Vendor**: OpenVPN, Inc.
@@ -11,9 +13,9 @@ type: intake
 
 OpenVPN is an open-source virtual private network (VPN) software, offering robust encryption, secure connectivity, flexible and reliable remote access to networks for individuals and businesses globally.
 
-!!! warning
-
-    This integration only ingest logs from OpenVPN Open source Community edition.
+{% hint style="warning" %}
+This integration only ingest logs from OpenVPN Open source Community edition.
+{% endhint %}
 
 ## Configure
 
@@ -69,17 +71,17 @@ This setup guide will show you how to forward your OpenVPN logs to Sekoia.io by 
 
 ### Forward logs to Sekoia.io
 
-Please consult the [Syslog Forwarding](/integration/ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
+Please consult the [Syslog Forwarding](../../ingestion_methods/syslog/sekoiaio_forwarder.md) documentation to forward these logs to Sekoia.io.
 
 ### Create the intake
 
 Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `OpenVPN`.
 
-{!_shared_content/operations_center/integrations/generated/e8ca856f-8a58-490b-bea4-247b12b3d74b_sample.md!}
+{% include "../../.gitbook/includes/intakes/e8ca856f-8a58-490b-bea4-247b12b3d74b_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_e8ca856f-8a58-490b-bea4-247b12b3d74b_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/e8ca856f-8a58-490b-bea4-247b12b3d74b.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_e8ca856f-8a58-490b-bea4-247b12b3d74b.md" %}
+{% include "../../.gitbook/includes/intakes/e8ca856f-8a58-490b-bea4-247b12b3d74b.md" %}
 

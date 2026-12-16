@@ -1,6 +1,8 @@
+---
 uuid: 42d6254d-ab93-4ed5-b966-00a5a0486f11
 name: Control D DNS
 type: intake
+---
 
 ## Overview
 
@@ -33,8 +35,9 @@ Control D operates the streaming service and pushes events directly to the Sekoi
 - **Permissions**:
     - Permission to create an intake in a Sekoia.io **FRA1** workspace
 
-!!! Note
-    The Control D Analytics Storage Region is where Control D stores your DNS analytics. It is independent from the Sekoia.io region of your workspace. The Control D streaming service currently delivers to the FRA1 Sekoia.io region only.
+{% hint style="info" %}
+The Control D Analytics Storage Region is where Control D stores your DNS analytics. It is independent from the Sekoia.io region of your workspace. The Control D streaming service currently delivers to the FRA1 Sekoia.io region only.
+{% endhint %}
 
 ### Transport Protocol/Method
 
@@ -47,14 +50,15 @@ Control D operates the streaming service and pushes events directly to the Sekoi
 
 Control D sends `POST` requests to `https://intake.sekoia.io/plain/batch`, authenticated with the `X-SEKOIAIO-INTAKE-KEY` header and delivered over TLS with certificate verification. Each request body is JSON Lines: one JSON object per line, not a JSON array.
 
-!!! warning
-    Only the FRA1 endpoint is currently supported by the Control D streaming service. Workspaces in other Sekoia.io regions cannot receive Control D DNS events yet.
+{% hint style="warning" %}
+Only the FRA1 endpoint is currently supported by the Control D streaming service. Workspaces in other Sekoia.io regions cannot receive Control D DNS events yet.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
 Select **Control D DNS** as the intake format. Keep the intake key at hand: it is required for the activation request below.
 
@@ -67,8 +71,9 @@ Control D activates the stream for you. There is no self-service setting to enab
 3. Share the intake key only through the secure exchange method agreed with Control D Support. Do not send it in a public issue, chat room, or email thread.
 4. Wait for Control D Support to confirm that the stream is active.
 
-!!! Note
-    Treat the intake key as a secret. Anyone who holds it can submit events to your intake.
+{% hint style="info" %}
+Treat the intake key as a secret. Anyone who holds it can submit events to your intake.
+{% endhint %}
 
 ### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
@@ -81,13 +86,13 @@ After Control D confirms activation:
 
 Raw messages arriving on the intake are not sufficient proof: the fields above must be populated, which shows that the event was parsed by the Control D DNS format.
 
-{!_shared_content/operations_center/integrations/generated/42d6254d-ab93-4ed5-b966-00a5a0486f11_sample.md!}
+{% include "../../.gitbook/includes/intakes/42d6254d-ab93-4ed5-b966-00a5a0486f11_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_42d6254d-ab93-4ed5-b966-00a5a0486f11_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_42d6254d-ab93-4ed5-b966-00a5a0486f11.md" %}
 
-{!_shared_content/operations_center/integrations/generated/42d6254d-ab93-4ed5-b966-00a5a0486f11.md!}
+{% include "../../.gitbook/includes/intakes/42d6254d-ab93-4ed5-b966-00a5a0486f11.md" %}
 
 ## Troubleshooting
 

@@ -1,13 +1,16 @@
+---
 uuid: a3617bc2-090f-44f6-aeb2-1c6088e24878
 name: Office 365 Message Trace (Graph API)
 type: intake
+---
 
 ## Overview
 
 Microsoft 365 Message trace follows email messages as they travel through your Exchange Online organization. You can determine if a message was received, rejected, deferred, or delivered by the service. It also shows what actions were taken on the message before it reached its final status. You can use the information from message trace to efficiently answer user questions about what happened to messages, troubleshoot mail flow issues, and validate policy changes ([More information on microsoft.com](https://docs.microsoft.com/en-us/previous-versions/office/developer/o365-enterprise-developers/jj984335%28v%3Doffice.15%29#rest-uris)).
 
-!!! Warning
-    Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% hint style="warning" %}
+Important note - This format is currently in beta. We highly value your feedback to improve its performance.
+{% endhint %}
 
 - **Vendor**: Microsoft
 - **Supported environment**: Cloud
@@ -33,13 +36,13 @@ In order to access message traces in the Microsoft Graph API, you must provision
 1. Log in the Azure Portal
 2. Open the cloud shell
     
-    ![Azure Cloud Shell](/assets/operation_center/integration_catalog/email/office365_message_trace_graph_api/azure_cloud_shell.png){: style="max-width:100%"}
+    ![Azure Cloud Shell](../../assets/operation_center/integration_catalog/email/office365_message_trace_graph_api/azure_cloud_shell.png)
 
 3. If you use the bash cloud shell, switch to the Powershell one. Click confirm in the modal.
     
-    ![Azure - Switch to Powershell](/assets/operation_center/integration_catalog/email/office365_message_trace_graph_api/azure_switch_to_powershell.png){: style="max-width:100%"}
+    ![Azure - Switch to Powershell](../../assets/operation_center/integration_catalog/email/office365_message_trace_graph_api/azure_switch_to_powershell.png)
  
-    ![Azure - Confirm](/assets/operation_center/integration_catalog/email/office365_message_trace_graph_api/azure_confirm.png){: style="max-width:100%"}
+    ![Azure - Confirm](../../assets/operation_center/integration_catalog/email/office365_message_trace_graph_api/azure_confirm.png)
     
 4. Paste this command to connect to the Microsoft Graph Powershell
     
@@ -97,13 +100,13 @@ Go to your Sekoia.io [Intakes page](https://app.sekoia.io/operations/intakes), a
     - Type the `Directory (tenant) ID` in the `tenant id` field
     - Type the `Value` of the client secret in the `client secret` field
     
-{!_shared_content/operations_center/integrations/generated/a3617bc2-090f-44f6-aeb2-1c6088e24878_sample.md!}
+{% include "../../.gitbook/includes/intakes/a3617bc2-090f-44f6-aeb2-1c6088e24878_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_a3617bc2-090f-44f6-aeb2-1c6088e24878_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_a3617bc2-090f-44f6-aeb2-1c6088e24878.md" %}
 
-{!_shared_content/operations_center/integrations/generated/a3617bc2-090f-44f6-aeb2-1c6088e24878.md!}
+{% include "../../.gitbook/includes/intakes/a3617bc2-090f-44f6-aeb2-1c6088e24878.md" %}
 
 ## Troubleshooting
 

@@ -67,7 +67,7 @@ The previous domain works for the FRA1 region. For any other region, replace the
 
 intake.usa1.sekoia.io:10514
 
-You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region’s domain here: [https://docs.sekoia.com/settings/advanced-configuration/reference/regions](https://docs.sekoia.com/settings/advanced-configuration/reference/regions)
 {% endhint %}
 
 - In the `Exporting options` section:
@@ -117,7 +117,7 @@ The previous domain works for the FRA1 region. For any other region, replace the
 
 intake.usa1.sekoia.io:10514
 
-You can find your region’s domain here: [https://docs.sekoia.com/getting_started/regions/](https://docs.sekoia.com/getting_started/regions/)
+You can find your region’s domain here: [https://docs.sekoia.com/settings/advanced-configuration/reference/regions](https://docs.sekoia.com/settings/advanced-configuration/reference/regions)
 {% endhint %}
 
 - In the `Exporting options` section:

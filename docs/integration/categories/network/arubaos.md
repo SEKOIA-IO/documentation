@@ -1,6 +1,8 @@
+---
 uuid: d6d15297-e977-4584-9bb3-f0290b99f014
 name: ArubaOS Switch
 type: intake
+---
 
 ## Overview
 
@@ -17,7 +19,7 @@ type: intake
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![arubaos_switch_architecture](/assets/integration/arubaos_switch_architecture.png){: style="max-width:100%"}
+![arubaos_switch_architecture](../../assets/integration/arubaos_switch_architecture.png)
 
 
 ## Specification
@@ -43,8 +45,9 @@ type: intake
 - **Supported type(s) of structure**: Plain Text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -96,17 +99,17 @@ This setup guide will show you how to forward your ArubaOS logs to Sekoia.io by 
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d6d15297-e977-4584-9bb3-f0290b99f014_sample.md!}
+{% include "../../.gitbook/includes/intakes/d6d15297-e977-4584-9bb3-f0290b99f014_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_d6d15297-e977-4584-9bb3-f0290b99f014_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_d6d15297-e977-4584-9bb3-f0290b99f014.md" %}
 
-{!_shared_content/operations_center/integrations/generated/d6d15297-e977-4584-9bb3-f0290b99f014.md!}
+{% include "../../.gitbook/includes/intakes/d6d15297-e977-4584-9bb3-f0290b99f014.md" %}
 
 ## Related articles
 

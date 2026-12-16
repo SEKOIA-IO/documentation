@@ -1,6 +1,8 @@
+---
 uuid: 46ca6fc8-3d30-434c-92ff-0e1cde564161
 name: Proofpoint Targeted Attack Protection
 type: intake
+---
 
 ## Overview
 
@@ -32,10 +34,10 @@ As a prerequisite, you need to create a service principal and a secret on the se
 
 Start the playbook and enjoy your events.
 
-{!_shared_content/operations_center/integrations/generated/46ca6fc8-3d30-434c-92ff-0e1cde564161_sample.md!}
+{% include "../../.gitbook/includes/intakes/46ca6fc8-3d30-434c-92ff-0e1cde564161_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_46ca6fc8-3d30-434c-92ff-0e1cde564161_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_46ca6fc8-3d30-434c-92ff-0e1cde564161.md" %}
 
-{!_shared_content/operations_center/integrations/generated/46ca6fc8-3d30-434c-92ff-0e1cde564161.md!}
+{% include "../../.gitbook/includes/intakes/46ca6fc8-3d30-434c-92ff-0e1cde564161.md" %}

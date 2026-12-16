@@ -1,6 +1,8 @@
+---
 uuid: e0eaf2f1-02d0-4d1a-be89-f2b8be4baf4e
 name: Proofpoint On Demand
 type: intake
+---
 
 ## Overview
 
@@ -23,13 +25,13 @@ To create an APIKey, from [admin.proofpoint.com](https://admin.proofpoint.com):
 - Open the menu, unfold the `Settings` section and go to `API Key Management`.
 - Select the `PoD Logging` tab
 
-![API Key creation](/assets/integration/email/proofpoint/create_api_key.png)
+![API Key creation](../../assets/integration/email/proofpoint/create_api_key.png)
 
 - Click on the button `Create New` to display the `Create New API Key` dialog box.
 - Type a name
 - Copy the Cluster ID
 
-![Cluster ID](/assets/integration/email/proofpoint/copy_cluster_id.png)
+![Cluster ID](../../assets/integration/email/proofpoint/copy_cluster_id.png)
 
 - Click `Generate Key`
 - Select `View Details` from the ellipsis menu on the fresh API Key and copy the key.
@@ -42,13 +44,13 @@ To create an APIKey, from [admin.proofpoint.com](https://admin.proofpoint.com):
 
 Start the playbook and enjoy your events.
 
-{!_shared_content/operations_center/integrations/generated/e0eaf2f1-02d0-4d1a-be89-f2b8be4baf4e_sample.md!}
+{% include "../../.gitbook/includes/intakes/e0eaf2f1-02d0-4d1a-be89-f2b8be4baf4e_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_e0eaf2f1-02d0-4d1a-be89-f2b8be4baf4e_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_e0eaf2f1-02d0-4d1a-be89-f2b8be4baf4e.md" %}
 
-{!_shared_content/operations_center/integrations/generated/e0eaf2f1-02d0-4d1a-be89-f2b8be4baf4e.md!}
+{% include "../../.gitbook/includes/intakes/e0eaf2f1-02d0-4d1a-be89-f2b8be4baf4e.md" %}
 
 
 ## Related articles

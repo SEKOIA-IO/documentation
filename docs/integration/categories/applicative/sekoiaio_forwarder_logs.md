@@ -1,6 +1,8 @@
+---
 uuid: 915a119c-2ec8-4482-a3c6-4d4cae62b671
 name: Sekoia.io forwarder logs
 type: intake
+---
 
 ## Overview
 - **Vendor**: Sekoia
@@ -16,11 +18,11 @@ Sekoia.io forwarder logs collect all statistics coming from Sekoia forwarder ins
 
 ## Configure
 
-To monitor forwarder health, create a new intake `Sekoia.io forwarder logs` in your community. Once the intake is enabled, please follow [this documentation](/integration/ingestion_methods/syslog/monitor_the_sekoiaio_forwarder.md) in order to activate metrics on the forwarder side. You can find also details about the generated metrics
+To monitor forwarder health, create a new intake `Sekoia.io forwarder logs` in your community. Once the intake is enabled, please follow [this documentation](../../ingestion_methods/syslog/monitor_the_sekoiaio_forwarder.md) in order to activate metrics on the forwarder side. You can find also details about the generated metrics
 
-{!_shared_content/operations_center/integrations/generated/915a119c-2ec8-4482-a3c6-4d4cae62b671_sample.md!}
+{% include "../../.gitbook/includes/intakes/915a119c-2ec8-4482-a3c6-4d4cae62b671_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_915a119c-2ec8-4482-a3c6-4d4cae62b671_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/915a119c-2ec8-4482-a3c6-4d4cae62b671.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_915a119c-2ec8-4482-a3c6-4d4cae62b671.md" %}
+{% include "../../.gitbook/includes/intakes/915a119c-2ec8-4482-a3c6-4d4cae62b671.md" %}

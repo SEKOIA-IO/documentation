@@ -1,6 +1,8 @@
+---
 uuid: b2e2e2c7-1a3e-4b7a-9c2d-8e4f3a6b7c9d
 name: Okta User
 type: asset
+---
 
 ## Overview
 
@@ -18,28 +20,29 @@ To connect Okta to Sekoia.io, you need to create an API token with the necessary
 
 1. Sign in to your Okta Admin Console and navigate to the Security section.
 
-    ![Okta Admin Console Security section](/assets/operation_center/asset_connectors/user/okta/okta_api_key_1.png)
+    ![Okta Admin Console Security section](../../assets/operation_center/asset_connectors/user/okta/okta_api_key_1.png)
 
 2. Click **API** in the left navigation pane, then click **Tokens**.
 
 3. Click **Create Token** to generate a new API token.
 
-    ![Create Token button highlighted](/assets/operation_center/asset_connectors/user/okta/okta_api_key_2.png)
+    ![Create Token button highlighted](../../assets/operation_center/asset_connectors/user/okta/okta_api_key_2.png)
 
 4. Enter a name for the token (e.g., `sekoia-user-reader`)
 
 5. Click **Create Token** to generate the API token.
 
-    ![Token creation confirmation](/assets/operation_center/asset_connectors/user/okta/okta_api_key_3.png)
+    ![Token creation confirmation](../../assets/operation_center/asset_connectors/user/okta/okta_api_key_3.png)
 
 6. Copy the **Token Value** to a safe location. You'll need this token to configure the connector in Sekoia.io.
 
-    ![API Token value display](/assets/operation_center/asset_connectors/user/okta/okta_api_key_4.png)
+    ![API Token value display](../../assets/operation_center/asset_connectors/user/okta/okta_api_key_4.png)
 
-!!! Warning
-    - The token value is only shown when you create it. If you lose it, you must create a new token.
-    - Store this token securely and never share it publicly.
-    - Consider rotating API tokens regularly for security best practices.
+{% hint style="warning" %}
+- The token value is only shown when you create it. If you lose it, you must create a new token.
+- Store this token securely and never share it publicly.
+- Consider rotating API tokens regularly for security best practices.
+{% endhint %}
 
 ### Required permissions
 
@@ -66,11 +69,13 @@ Create the token with a dedicated service account that has one of the following 
 
 - **Option 2: the Read-Only Administrator role, plus the Identity and Access Management read permission.** Assign the **Read-Only Administrator** role to the service account. Then assign it a custom role that contains the **Identity and Access Management** permission **View roles, resources, and admin assignments** (`okta.iam.read`).
 
-!!! Note
-    The connector needs no write permission, such as `okta.users.manage`.
+{% hint style="info" %}
+The connector needs no write permission, such as `okta.users.manage`.
+{% endhint %}
 
-!!! Warning
-    If the token cannot read factors or role assignments, the connector still collects users but leaves the MFA and privilege information empty. It logs a warning, and the connection test still succeeds.
+{% hint style="warning" %}
+If the token cannot read factors or role assignments, the connector still collects users but leaves the MFA and privilege information empty. It logs a warning, and the connection test still succeeds.
+{% endhint %}
 
 ### Create your asset
 
@@ -78,15 +83,15 @@ To start getting your Okta users into Sekoia.io, you need to create an asset con
 
 1. Click the **Asset connectors** button to create a new connector.
 
-    ![Asset connectors button highlighted](/assets/operation_center/asset_connectors/user/common/create_asset_connector_button.png)
+    ![Asset connectors button highlighted](../../assets/operation_center/asset_connectors/user/common/create_asset_connector_button.png)
 
 2. Click the **+ New connector** button.
     
-    ![New connector button highlighted](/assets/operation_center/asset_connectors/user/common/create_asset_connector_1.png)
+    ![New connector button highlighted](../../assets/operation_center/asset_connectors/user/common/create_asset_connector_1.png)
 
 3. Choose **Okta User**, give it a name, and fill the required fields:
 
-    ![Okta User connector configuration form](/assets/operation_center/asset_connectors/user/okta/okta_asset_user_1.png)
+    ![Okta User connector configuration form](../../assets/operation_center/asset_connectors/user/okta/okta_asset_user_1.png)
 
 4. Enter the following information:
    - **API Token**: The API token value from your Okta organization
@@ -94,11 +99,11 @@ To start getting your Okta users into Sekoia.io, you need to create an asset con
 
 5. Test the connection by clicking the **Test connector** button.
 
-    ![Connector test result and Create asset connector button highlighted](/assets/operation_center/asset_connectors/user/okta/okta_asset_user_2.png)
+    ![Connector test result and Create asset connector button highlighted](../../assets/operation_center/asset_connectors/user/okta/okta_asset_user_2.png)
 
 6. Click the **Create asset connector** button.
 
-{!_shared_content/operations_center/integrations/generated_assets_documentation/okta_user.md!}
+{% include "../../.gitbook/includes/asset_connectors/okta_user.md" %}
 
 ## Related articles
 - [Okta Documentation](https://developer.okta.com/docs/)

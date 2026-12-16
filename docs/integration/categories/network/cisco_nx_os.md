@@ -1,6 +1,8 @@
+---
 uuid: 591feb54-1d1f-4453-b780-b225c59e9f99
 name: Cisco NX-OS
 type: intake
+---
 
 ## Overview
 
@@ -17,7 +19,7 @@ Cisco NX-OS is a network operating system for Cisco Nexus-series switches.
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![cisco_nx_os_architecture](/assets/integration/cisco_nx_os_architecture.png){: style="max-width:100%"}
+![cisco_nx_os_architecture](../../assets/integration/cisco_nx_os_architecture.png)
 
 ## Specification
 
@@ -41,8 +43,9 @@ Cisco NX-OS is a network operating system for Cisco Nexus-series switches.
 - **Supported type(s) of structure**: Plain text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -58,17 +61,17 @@ This setup guide will show you how to provide an integration between Cisco NX-OS
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/591feb54-1d1f-4453-b780-b225c59e9f99_sample.md!}
+{% include "../../.gitbook/includes/intakes/591feb54-1d1f-4453-b780-b225c59e9f99_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_591feb54-1d1f-4453-b780-b225c59e9f99_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_591feb54-1d1f-4453-b780-b225c59e9f99.md" %}
 
-{!_shared_content/operations_center/integrations/generated/591feb54-1d1f-4453-b780-b225c59e9f99.md!}
+{% include "../../.gitbook/includes/intakes/591feb54-1d1f-4453-b780-b225c59e9f99.md" %}
 
 ## Related articles
 

@@ -19,11 +19,11 @@ HAProxy is a free, open-source software that provides a high availability load b
 - **Type of Integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**:
 
-![haproxy_architecture](/assets/integration/haproxy_architecture.png){: style="max-width:100%"}
+![haproxy_architecture](../../assets/integration/haproxy_architecture.png)
 
-!!! Alternative Log Collection Method
-
-    This will not be detailed on this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% hint style="info" %}
+This will not be detailed on this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% endhint %}
 
 ## Specification
 
@@ -45,15 +45,17 @@ HAProxy is a free, open-source software that provides a high availability load b
 - **Supported Structures**: Plain Text
 - **Supported Verbosity Levels**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 - **Default Log Location**:
     - Events forwarded to `/var/lib/haproxy/dev/log`
     - Processed by a local rsyslog to `/var/log/haproxy.log`
 
-!!! Note
-    The default HAProxy configuration file `haproxy.cfg` is located in `/etc/haproxy`
+{% hint style="info" %}
+The default HAProxy configuration file `haproxy.cfg` is located in `/etc/haproxy`
+{% endhint %}
 
 ## Step-by-Step Configuration Procedure
 
@@ -100,22 +102,23 @@ if ($programname startswith 'haproxy') then {
 
 For more information on Rsyslog configuration, please consult the [official website](https://www.rsyslog.com/doc/configuration/templates.html).
 
-!!! Note
-    If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% hint style="info" %}
+If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% endhint %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ff1873e7-8757-4b1a-b0ca-b33f9b27f3d9_sample.md!}
+{% include "../../.gitbook/includes/intakes/ff1873e7-8757-4b1a-b0ca-b33f9b27f3d9_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_ff1873e7-8757-4b1a-b0ca-b33f9b27f3d9_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_ff1873e7-8757-4b1a-b0ca-b33f9b27f3d9.md" %}
 
-{!_shared_content/operations_center/integrations/generated/ff1873e7-8757-4b1a-b0ca-b33f9b27f3d9.md!}
+{% include "../../.gitbook/includes/intakes/ff1873e7-8757-4b1a-b0ca-b33f9b27f3d9.md" %}
 ## Related articles
 
 - [HAProxy Official Documentation](http://www.haproxy.org/#docs)

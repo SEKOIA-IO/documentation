@@ -1,6 +1,8 @@
+---
 uuid: 7954ae6f-eafa-404d-8e15-4b99a12b754c
 name: SpamAssassin
 type: intake
+---
 
 ## Overview
 
@@ -17,11 +19,11 @@ SpamAssassin is a computer program used for e-mail spam filtering. SpamAssassin 
 - **Type of integration**: Outbound (PUSH to Sekoia.io)
 - **Schema**
 
-![spamassassin_architecture](/assets/integration/apache_spam_assassin_architecture.png){: style="max-width:100%"}
+![spamassassin_architecture](../../assets/integration/apache_spam_assassin_architecture.png)
 
-!!! Alternative
-
-    This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% hint style="info" %}
+This will not be detailed in this documentation, but logs can also be sent directly to Sekoia.io over HTTPS using the Sekoia.io Endpoint Agent and the "Collect logs in files" method. This provides an alternative to the specified syslog collection method and may be preferable in certain environments.
+{% endhint %}
 
 ## Specification
 
@@ -46,8 +48,9 @@ SpamAssassin is a computer program used for e-mail spam filtering. SpamAssassin 
 - **Supported type(s) of structure**: Plain Text
 - **Supported verbosity level**: Informational
 
-!!! Note
-    Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% hint style="info" %}
+Log levels are based on the taxonomy of [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424). Adapt according to the terminology used by the editor.
+{% endhint %}
 
 - **Default Log Location**: `/var/log/spamd.log`
 
@@ -94,22 +97,23 @@ This setup guide will show you how to forward logs produced by your SpamAssassin
         }
      ```
 
-!!! Note
-    If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% hint style="info" %}
+If you encounter any issues during the configuration specified in this section "Instructions on the 3rd Party Solution," please do not hesitate to contact your editor. We also welcome any suggestions for improving our documentation to better serve your needs.
+{% endhint %}
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{% include "../../.gitbook/includes/integration-intake_configuration.md" %}
 
-{!_shared_content/integration/forwarder_configuration.md!}
+{% include "../../.gitbook/includes/integration-forwarder_configuration.md" %}
 
-{!_shared_content/operations_center/integrations/generated/7954ae6f-eafa-404d-8e15-4b99a12b754c_sample.md!}
+{% include "../../.gitbook/includes/intakes/7954ae6f-eafa-404d-8e15-4b99a12b754c_sample.md" %}
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_7954ae6f-eafa-404d-8e15-4b99a12b754c_do_not_edit_manually.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_7954ae6f-eafa-404d-8e15-4b99a12b754c.md" %}
 
-{!_shared_content/operations_center/integrations/generated/7954ae6f-eafa-404d-8e15-4b99a12b754c.md!}
+{% include "../../.gitbook/includes/intakes/7954ae6f-eafa-404d-8e15-4b99a12b754c.md" %}
 
 ## Related articles
 

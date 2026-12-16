@@ -1,6 +1,8 @@
+---
 uuid: c3888137-b34e-4526-ab61-836b2d45a742
 name: Netfilter
 type: intake
+---
 
 ## Overview
 - **Vendor**:
@@ -32,7 +34,7 @@ As of now, the main solution to send Netfilter events to Sekoia.io is to use a R
 
 ### Rsyslog
 
-Please consult the [Rsyslog Transport](/integration/ingestion_methods/syslog/overview.md) documentation to forward these logs to Sekoia.io
+Please consult the [Rsyslog Transport](../../ingestion_methods/syslog/overview.md) documentation to forward these logs to Sekoia.io
 
 ### Configure Netfilter using Iptables
 The first step is to configure Netfilter to log the awaited
@@ -105,11 +107,11 @@ sudo systemctl start nftables && sudo systemctl enable nftables
 ## Related articles
 - [netfilter/iptables project homepage](https://www.netfilter.org/)
 
-{!_shared_content/operations_center/integrations/generated/c3888137-b34e-4526-ab61-836b2d45a742_sample.md!}
+{% include "../../.gitbook/includes/intakes/c3888137-b34e-4526-ab61-836b2d45a742_sample.md" %}
 
 
-{!_shared_content/integration/detection_section.md!}
+{% include "../../.gitbook/includes/integration-detection_section.md" %}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_c3888137-b34e-4526-ab61-836b2d45a742_do_not_edit_manually.md!}
-{!_shared_content/operations_center/integrations/generated/c3888137-b34e-4526-ab61-836b2d45a742.md!}
+{% include "../../.gitbook/includes/detection/suggested_rules_c3888137-b34e-4526-ab61-836b2d45a742.md" %}
+{% include "../../.gitbook/includes/intakes/c3888137-b34e-4526-ab61-836b2d45a742.md" %}
 
