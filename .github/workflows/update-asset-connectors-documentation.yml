@@ -51,8 +51,8 @@ jobs:
         commit-message: Refresh assets connectors documentation (GitBook)
         delete-branch: true
         title: Refresh assets connectors documentation (GitBook)
-        base: main
+        base: ${{ github.ref_name }}
         path: ./main
-        branch: update-assets-documentation
+        branch: update-assets-documentation-gitbook
         body: |
           Refresh assets connectors documentation (GitBook)

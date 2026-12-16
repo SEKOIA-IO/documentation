@@ -1,4 +1,4 @@
-"""Usage: python3 update_gitbook_asset_connectors.py /path/to/automation-library /path/to/documentation [--section-root docs]"""
+"""Usage: python3 update_gitbook_asset_connectors.py /path/to/automation-library /path/to/documentation [--section-root docs/integration]"""
 
 import argparse
 import json
@@ -12,7 +12,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-DEFAULT_SECTION_ROOT = "docs"
+DEFAULT_SECTION_ROOT = "docs/integration"
 INCLUDES_SUBDIR = Path(".gitbook") / "includes" / "asset_connectors"
 
 CAPABILITY_TO_ASSET_TYPE = {

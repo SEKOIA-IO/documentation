@@ -503,6 +503,11 @@ def snapshot(root: Path) -> dict:
 
 
 class UpdateAssetDocTests(unittest.TestCase):
+    OKTA_PAGE = "assets_categories/user/okta_user.md"
+    OKTA_TARGET = "../../.gitbook/includes/asset_connectors/okta_user.md"
+    GHOST_TARGET = "../../.gitbook/includes/asset_connectors/ghost_device.md"
+    OKTA_INCLUDE = '{% include "' + OKTA_TARGET + '" %}'
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -513,7 +518,7 @@ class UpdateAssetDocTests(unittest.TestCase):
             self.library, "Okta", "okta",
             {"connector_okta_user_assets.json": connector_config("Okta Users", "account_detection")}, {"user": MAPPING},
         )
-        self.page = self.documentation / "docs" / OKTA_PAGE
+        self.page = self.documentation / "docs" / "integration" / self.OKTA_PAGE
         self.page.parent.mkdir(parents=True)
         self.page.write_text(f"# Okta\n\n{PLAIN}\n")
 
@@ -523,13 +528,13 @@ class UpdateAssetDocTests(unittest.TestCase):
             problems = generator.update_asset_doc(str(self.library), str(self.documentation), *args)
         return output.getvalue(), problems
 
-    def test_default_section_root_is_docs(self):
-        self.assertEqual(generator.DEFAULT_SECTION_ROOT, "docs")
+    def test_default_section_root_is_integration(self):
+        self.assertEqual(generator.DEFAULT_SECTION_ROOT, "docs/integration")
         output, problems = self.run_generator()
         self.assertEqual(problems, [])
-        self.assertTrue((self.documentation / "docs" / generator.INCLUDES_SUBDIR / "okta_user.md").is_file())
-        self.assertEqual(self.page.read_text(), f"# Okta\n\n{OKTA_INCLUDE}\n")
-        self.assertIn("Generated 1 includes in docs/.gitbook/includes/asset_connectors (0 stale removed)", output)
+        self.assertTrue((self.documentation / "docs" / "integration" / generator.INCLUDES_SUBDIR / "okta_user.md").is_file())
+        self.assertEqual(self.page.read_text(), f"# Okta\n\n{self.OKTA_INCLUDE}\n")
+        self.assertIn("Generated 1 includes in docs/integration/.gitbook/includes/asset_connectors (0 stale removed)", output)
         self.assertIn("Rewrote includes in 1 pages", output)
         self.assertNotIn("Error", output)
 
@@ -537,11 +542,11 @@ class UpdateAssetDocTests(unittest.TestCase):
         poc_page = self.documentation / "docs" / "integration" / "assets_categories" / "device" / "okta_device.md"
         poc_page.parent.mkdir(parents=True)
         poc_page.write_text(ESCAPED)
-        _, problems = self.run_generator("docs/integration")
+        _, problems = self.run_generator("docs")
         self.assertEqual(problems, [])
-        includes = self.documentation / "docs" / "integration" / generator.INCLUDES_SUBDIR
+        includes = self.documentation / "docs" / generator.INCLUDES_SUBDIR
         self.assertTrue((includes / "okta_user.md").is_file())
-        self.assertEqual(poc_page.read_text(), '{% include "../../.gitbook/includes/asset_connectors/okta_user.md" %}')
+        self.assertEqual(poc_page.read_text(), '{% include "../../../.gitbook/includes/asset_connectors/okta_user.md" %}')
 
     def test_documentation_path_with_dot_dot_is_accepted(self):
         (self.root / "x").mkdir()
@@ -549,7 +554,7 @@ class UpdateAssetDocTests(unittest.TestCase):
         with redirect_stdout(output):
             problems = generator.update_asset_doc(str(self.library), str(self.root / "x" / ".." / "documentation"))
         self.assertEqual(problems, [])
-        self.assertEqual(self.page.read_text(), f"# Okta\n\n{OKTA_INCLUDE}\n")
+        self.assertEqual(self.page.read_text(), f"# Okta\n\n{self.OKTA_INCLUDE}\n")
 
     def test_missing_section_root_raises(self):
         with self.assertRaises(FileNotFoundError):
@@ -557,7 +562,7 @@ class UpdateAssetDocTests(unittest.TestCase):
         self.assertFalse((self.documentation / "missing").exists())
 
     def test_no_connectors_raises_without_touching_anything(self):
-        includes = self.documentation / "docs" / generator.INCLUDES_SUBDIR
+        includes = self.documentation / "docs" / "integration" / generator.INCLUDES_SUBDIR
         includes.mkdir(parents=True)
         (includes / "okta_user.md").write_text("existing")
         (self.root / "empty").mkdir()
@@ -587,8 +592,8 @@ class UpdateAssetDocTests(unittest.TestCase):
         self.page.write_text(PLAIN.replace("okta_user", "ghost_device"))
         before = snapshot(self.documentation)
         output, problems = self.run_generator()
-        self.assertEqual(problems, [f"{BROKEN} {OKTA_PAGE} -> {GHOST_TARGET}"])
-        self.assertIn(f"Error: {BROKEN} {OKTA_PAGE} -> {GHOST_TARGET}", output)
+        self.assertEqual(problems, [f"{BROKEN} {self.OKTA_PAGE} -> {self.GHOST_TARGET}"])
+        self.assertIn(f"Error: {BROKEN} {self.OKTA_PAGE} -> {self.GHOST_TARGET}", output)
         self.assertEqual(snapshot(self.documentation), before)
 
     def test_block_removed_after_the_rewrite_fails_and_changes_nothing(self):
@@ -598,7 +603,7 @@ class UpdateAssetDocTests(unittest.TestCase):
         before = snapshot(self.documentation)
         result = self.run_cli()
         self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn(f"Error: {BROKEN} {OKTA_PAGE} -> {OKTA_TARGET}", result.stdout)
+        self.assertIn(f"Error: {BROKEN} {self.OKTA_PAGE} -> {self.OKTA_TARGET}", result.stdout)
         self.assertEqual(snapshot(self.documentation), before)
 
     def test_partial_checkout_on_the_first_run_writes_nothing(self):
@@ -606,7 +611,7 @@ class UpdateAssetDocTests(unittest.TestCase):
         shutil.rmtree(self.library / "Okta")
         before = snapshot(self.documentation)
         _, problems = self.run_generator()
-        self.assertEqual(problems, [f"{BROKEN} {OKTA_PAGE} -> {OKTA_TARGET}"])
+        self.assertEqual(problems, [f"{BROKEN} {self.OKTA_PAGE} -> {self.OKTA_TARGET}"])
         self.assertEqual(snapshot(self.documentation), before)
         self.assertIn(PLAIN.replace("okta_user", "aws_device"), aws_page.read_text())
 
@@ -620,7 +625,7 @@ class UpdateAssetDocTests(unittest.TestCase):
             problems,
             [
                 "duplicate asset connectors skipped: okta_user.md (connector_okta_users_bis_assets.json)",
-                f"{BROKEN} {OKTA_PAGE} -> {GHOST_TARGET}",
+                f"{BROKEN} {self.OKTA_PAGE} -> {self.GHOST_TARGET}",
             ],
         )
         self.assertEqual(snapshot(self.documentation), before)
@@ -634,9 +639,9 @@ class UpdateAssetDocTests(unittest.TestCase):
         )
         self.assertIn("Error: duplicate asset connectors skipped: okta_user.md", output)
         self.assertTrue(output.rstrip().splitlines()[-1].startswith("Error: duplicate asset connectors skipped:"))
-        block = (self.documentation / "docs" / generator.INCLUDES_SUBDIR / "okta_user.md").read_text(encoding="utf-8")
+        block = (self.documentation / "docs" / "integration" / generator.INCLUDES_SUBDIR / "okta_user.md").read_text(encoding="utf-8")
         self.assertIn("## OCSF Mapping for Okta Users\n", block)
-        self.assertEqual(self.page.read_text(), f"# Okta\n\n{OKTA_INCLUDE}\n")
+        self.assertEqual(self.page.read_text(), f"# Okta\n\n{self.OKTA_INCLUDE}\n")
 
     def run_cli(self) -> subprocess.CompletedProcess:
         return subprocess.run(
@@ -653,7 +658,7 @@ class UpdateAssetDocTests(unittest.TestCase):
         self.page.write_text(PLAIN.replace("okta_user", "ghost_device"))
         result = self.run_cli()
         self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn(f"Error: {BROKEN} {OKTA_PAGE} -> {GHOST_TARGET}", result.stdout)
+        self.assertIn(f"Error: {BROKEN} {self.OKTA_PAGE} -> {self.GHOST_TARGET}", result.stdout)
 
 
 if __name__ == "__main__":
