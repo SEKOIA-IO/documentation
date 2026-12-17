@@ -1,19 +1,18 @@
-## OCSF Mapping for Okta Users
+---
+title: Okta Users OCSF mapping
+---
 
+## OCSF Mapping for Okta Users
 
 **OCSF Class:** `User Inventory Info`
 
-
-
 **Class UID:** `5003`
 
-
-
+**OCSF Version:** `1.6.0`
 
 ## Information Collected
 
-The Okta Users fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Okta Users connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -56,7 +55,6 @@ Okta user with active status and group membership
     ]
   }
 }
-
 ```
 
 #### Okta Suspended User
@@ -97,12 +95,7 @@ Okta user with suspended status
     ]
   }
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -140,7 +133,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `profile.displayName` | `user.display_name` | User display name | `string` | Direct mapping of display name |
 | `calculated: profile.email` | `user.domain` | User domain | `string` | Extract domain from email address, otherwise set to null |
 | `profile.login` | `user.uid_alt` | Alternate user identifier (login/email) for correlation | `string` | Direct mapping of user login as alternate UID for correlation |
-| `calculated: roles assigned to user` | `user.type_id` | User type ID  | `integer` | If user has admin roles, set to 'Admin'; otherwise set to 'None' |
+| `calculated: roles assigned to user` | `user.type_id` | User type ID | `integer` | If user has admin roles, set to 'Admin'; otherwise set to 'None' |
 | `calculated: roles assigned to user` | `user.type` | User type | `string` | If user has admin roles, set to 'Admin'; otherwise set to 'None' |
 | `profile.organization` | `user.org.name` | Organization name | `string` | Use Okta profile.organization if present and string, else fall back to email domain |
 | `profile.department` | `user.org.ou_name` | Organizational unit name | `string` | Use Okta profile.department if present and string, else set to null |
@@ -149,9 +142,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `calculated: is user account enabled in Okta` | `enrichments[].data.is_enabled` | Indicates if the user account is currently enabled in Okta | `boolean` | True if user status is 'ACTIVE', false otherwise |
 | `lastLogin` | `enrichments[].data.last_logon` | The last time the user logged in according to Okta | `string` | Map Okta lastLogin timestamp to enrichment data for last logon time |
 | `passwordChanged` | `enrichments[].data.last_time_password_change` | The last time the user changed their password according to Okta | `integer` | Convert Okta passwordChanged timestamp to Unix epoch for enrichment data |
-
-
-
 
 ### OCSF Model Structure
 
@@ -221,5 +211,4 @@ Transformed Okta user to OCSF User Inventory Info event
     }
   ]
 }
-
 ```

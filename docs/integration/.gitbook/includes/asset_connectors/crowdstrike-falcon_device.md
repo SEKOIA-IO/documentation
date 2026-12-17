@@ -1,21 +1,18 @@
-## OCSF Mapping for Crowdstrike Falcon Devices
+---
+title: Crowdstrike Falcon Devices OCSF mapping
+---
 
+## OCSF Mapping for Crowdstrike Falcon Devices
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
-
-
 
 **OCSF Version:** `1.6.0`
 
-
 ## Information Collected
 
-The Crowdstrike Falcon Devices fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Crowdstrike Falcon Devices connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -108,12 +105,7 @@ Sample device data from CrowdStrike Falcon API
   "linux_sensor_mode": "User Mode",
   "deployment_type": "Standard"
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -174,9 +166,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: compliance` | `enrichment[].name` | Enrichement compliance name | `string` | Always 'compliance' for this enrichment type |
 | `static: hygiene` | `enrichment[].value` | Enrichement compliance value | `string` | Always 'hygiene' for this enrichment value |
 | `device_policies.firewall` | `enrichment[].data.Firwall_status` | Enrichement data value | `string` | If firwall is enabled, set to 'enabled'; if disabled, set to 'disabled'' |
-
-
-
 
 ### OCSF Model Structure
 
@@ -254,5 +243,4 @@ Transformed CrowdStrike falcon api response to OCSF Device Inventory Info
     }
   }
 }
-
 ```

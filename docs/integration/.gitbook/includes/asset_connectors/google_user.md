@@ -1,21 +1,18 @@
-## OCSF Mapping for Google Workspace Users
+---
+title: Google Workspace Users OCSF mapping
+---
 
+## OCSF Mapping for Google Workspace Users
 
 **OCSF Class:** `User Inventory Info`
 
-
-
 **Class UID:** `5003`
 
-
-
 **OCSF Version:** `1.6.0`
-
 
 ## Information Collected
 
 The Google Workspace Users connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
 
 ### API Response Examples
 
@@ -60,7 +57,6 @@ Google Workspace user returned by the Directory API users.list endpoint, member 
   ],
   "customerId": "C00000000"
 }
-
 ```
 
 #### Group
@@ -75,12 +71,7 @@ Group returned by the Directory API groups.list endpoint. Its members come from 
   "description": "Engineers",
   "directMembersCount": "12"
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -123,9 +114,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: access_control / google_workspace` | `enrichments[0].name / enrichments[0].value` | Enrichment describing the account state | `string` | Static value |
 | `suspended, archived` | `enrichments[0].data.is_enabled` | Whether the account can be used | `boolean` | False when the user is suspended or archived, True otherwise |
 | `lastLoginTime` | `enrichments[0].data.last_logon` | Date of the last login | `string` | Direct mapping; omitted when the user never logged in (1970-01-01T00:00:00.000Z) |
-
-
-
 
 ### OCSF Model Structure
 
@@ -200,5 +188,4 @@ Transformed OCSF UserOCSFModel for the administrator sample, member of the Engin
     }
   ]
 }
-
 ```

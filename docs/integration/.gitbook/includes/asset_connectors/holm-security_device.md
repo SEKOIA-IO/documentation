@@ -1,21 +1,18 @@
-## OCSF Mapping for Holm Security Devices
+---
+title: Holm Security Devices OCSF mapping
+---
 
+## OCSF Mapping for Holm Security Devices
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
-
-
 
 **OCSF Version:** `1.5.0`
 
-
 ## Information Collected
 
-The Holm Security Devices fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Holm Security Devices connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -47,7 +44,6 @@ Single device record from GET /v2/devices.
   "current_version": "1.3.2.0",
   "os_build": "26100"
 }
-
 ```
 
 #### Holm Security Network Asset Sample
@@ -84,11 +80,7 @@ Single scanned network asset from GET /v2/net-assets.
     {"proto": "tcp", "port": 443}
   ]
 }
-
 ```
-
-
-
 
 ### Data Mapping Table
 
@@ -125,7 +117,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `last_sync` | `device.last_seen_time` | Device last seen timestamp | `timestamp` | Convert ISO 8601 last_sync to Unix epoch |
 | `max_severity` | `device.risk_level` | Highest vulnerability severity found on the device | `string` | Normalize via MAX_SEVERITY_MAP to OCSF RiskLevelStr; unknown values -> null |
 | `max_severity` | `device.risk_level_id` | OCSF risk level ID | `integer` | Normalize via MAX_SEVERITY_MAP to OCSF RiskLevelId; unknown values -> null |
-| `risk_score` | `device.risk_score` | Device risk score | `integer` | Direct mapping; omitted when 0 |
+| `risk_score` | `device.risk_score` | Device risk score | `integer` | Direct mapping; null when the API reports no score |
 | `net_assets.uuid` | `device.uid` | Network asset unique identifier | `string` | Direct mapping of the network asset UUID |
 | `net_assets.name` | `device.name` | Network asset name | `string` | Direct mapping of the asset name |
 | `net_assets.hostname` | `device.hostname` | Network asset hostname | `string` | Direct mapping of hostname; empty string fallback if missing |
@@ -138,11 +130,8 @@ The following table shows how source data is mapped to OCSF model fields:
 | `net_assets.last_detected` | `device.last_seen_time` | Network asset last detection timestamp | `timestamp` | Convert ISO 8601 last_detected to Unix epoch |
 | `net_assets.last_detected` | `time` | OCSF event timestamp | `timestamp` | Convert ISO 8601 last_detected to Unix epoch; fall back to created if last_detected is null |
 | `net_assets.severity` | `device.risk_level / device.risk_level_id` | Highest vulnerability severity found on the asset | `string` | Most severe non-empty bucket of the severity breakdown (critical > high > medium > low > info); all empty -> null |
-| `net_assets.risk_score` | `device.risk_score` | Network asset risk score | `integer` | Direct mapping; omitted when 0 |
+| `net_assets.risk_score` | `device.risk_score` | Network asset risk score | `integer` | Direct mapping; null when the API reports no score |
 | `static: false` | `device.is_managed` | Whether the asset is agent-managed | `boolean` | Always false: network assets are discovered by a scan, not by an agent |
-
-
-
 
 ### OCSF Model Structure
 
@@ -197,7 +186,6 @@ Transformed Holm Security device record to OCSF Device Inventory Info event
     ]
   }
 }
-
 ```
 
 #### Device Inventory Info: Collect (network asset)
@@ -231,7 +219,6 @@ Transformed Holm Security network asset to OCSF Device Inventory Info event
     "created_time": 1751387820.667844,
     "last_seen_time": 1751532453.0,
     "is_managed": false,
-    "vendor_name": "Holm Security",
     "risk_score": 100,
     "risk_level": "Critical",
     "risk_level_id": 4,
@@ -242,5 +229,4 @@ Transformed Holm Security network asset to OCSF Device Inventory Info event
     }
   }
 }
-
 ```
