@@ -1,7 +1,7 @@
 ---
 title: "Notification system overview"
 description: "The Sekoia notification system monitors your workspace for specific events and sends alerts through your preferred channels when defined conditions are met."
-keywords: [notifications, triggers, alerts, email, slack, teams, webhook, in-app, monitoring, notification system]
+keywords: [notifications, triggers, alerts, cases, assignment, email, slack, teams, webhook, in-app, monitoring, notification system]
 audience: all
 module: all
 type: concept
@@ -35,6 +35,8 @@ You can create notification rules for the following event categories:
 |---|---|
 | A new alert is raised | A detection rule generates a new alert |
 | An alert is updated | An existing alert's status or properties change |
+| An alert is assigned | An alert is assigned to a user |
+| A case is assigned | A case is assigned to a user |
 | An automated case is created | A new case is generated automatically |
 | An automated case is edited | An automated case is modified |
 | A detection rule entered rate-limited state | A rule is generating too many alerts and has been throttled |
