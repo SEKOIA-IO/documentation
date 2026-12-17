@@ -99,7 +99,7 @@ You can also refer to the [playbook templates](https://github.com/SEKOIA-IO/Comm
 When you create a playbook from a multi-tenant workspace, the **Create new playbook** window asks you to **Choose a community for your playbook**. You can select one community, several communities, or all communities with **Select all**, then click **Create**. A playbook created for several communities is a meta-playbook.
 
 !!! note "Triggers"
-    Meta-playbooks currently do not support the **On-demand** and **Webhook** triggers.
+    Meta-playbooks currently do not support the **On-demand** trigger.
 
 ![Community selection when creating a playbook](/assets/operation_center/playbooks/playbooks-meta-new.png){: style="max-width:100%"}
 
