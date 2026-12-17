@@ -237,19 +237,29 @@ nav:
         - Share dashboards: xdr/features/report/share_dashboards.md
         - Built-in widgets reference: xdr/features/report/built_in_widget_reference.md
       - Threat Landscape: xdr/features/report/threat_landscape.md
-    - Automate:
-      - Playbooks: xdr/features/automate/index.md
-      - Navigate playbooks: xdr/features/automate/navigate_playbooks.md
-      - Keyboard shortcuts in playbooks: xdr/features/investigate/keyboard_shortcuts_playbook.md
-      - Build playbooks: xdr/features/automate/build_playbooks.md
-      - Organize playbooks with custom fields: xdr/features/automate/organize_playbooks_with_custom_fields.md
-      - Local runners: xdr/features/automate/playbooks-on-premises.md
-      - Manage accounts in playbooks: xdr/features/automate/manage-accounts.md
-      - Restore a playbook version: xdr/features/automate/restore_a_playbook_version.md
-      - Triggers: xdr/features/automate/triggers.md
-      - Operators: xdr/features/automate/operators.md
-      - Actions: xdr/features/automate/actions.md
-      - Debug playbooks: xdr/features/automate/debug-playbooks.md
+    - Orchestrate:
+      - Playbooks overview: xdr/features/automate/index.md
+      - Create playbooks:
+        - Navigate playbooks: xdr/features/automate/navigate_playbooks.md
+        - Build playbooks: xdr/features/automate/build_playbooks.md
+        - Keyboard shortcuts in playbooks: xdr/features/investigate/keyboard_shortcuts_playbook.md
+        - Restore a playbook version: xdr/features/automate/restore_a_playbook_version.md
+      - Building blocks:
+        - Triggers: xdr/features/automate/triggers.md
+        - Operators: xdr/features/automate/operators.md
+        - Actions: xdr/features/automate/actions.md
+      - Ask an analyst for a decision: xdr/features/automate/ask_an_analyst_for_a_decision.md
+      - On-demand playbooks:
+        - On-demand playbooks overview: xdr/features/automate/on_demand_playbooks.md
+        - Create an on-demand playbook: xdr/features/automate/create_an_on_demand_playbook.md
+        - Call a playbook from another playbook: xdr/features/automate/call_a_playbook_from_another_playbook.md
+        - Call a playbook from an external tool: xdr/features/automate/call_a_playbook_from_an_external_tool.md
+        - Start a playbook from Slack or Microsoft Teams: xdr/features/automate/start_a_playbook_from_slack_or_microsoft_teams.md
+      - Manage and run playbooks:
+        - Organize playbooks with custom fields: xdr/features/automate/organize_playbooks_with_custom_fields.md
+        - Manage accounts in playbooks: xdr/features/automate/manage-accounts.md
+        - Local runners: xdr/features/automate/playbooks-on-premises.md
+        - Debug playbooks: xdr/features/automate/debug-playbooks.md
       - Playbooks JSON Schema: xdr/features/automate/playbooks_format_json_schema.md
     - External integrations:
       - FortiSOAR: xdr/features/integrations/fortisoar.md

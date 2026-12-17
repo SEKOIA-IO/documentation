@@ -56,6 +56,7 @@ You can create notification rules for the following event categories:
 |---|---|
 | No events are received | An intake stops sending data for a defined period |
 | A playbook encountered an error | A playbook run fails |
+| A playbook is waiting for a decision | A playbook run reaches an [Ask for decision](/xdr/features/automate/ask_an_analyst_for_a_decision.md) block |
 | A connector encountered an error | A pull intake connector reports an issue |
 
 ## Delivery channels
