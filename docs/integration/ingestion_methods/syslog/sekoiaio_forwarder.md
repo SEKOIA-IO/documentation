@@ -14,7 +14,7 @@ Before you deploy the forwarder, prepare the following:
 - Docker Engine with Docker Compose support.
 - An intake key for each technology that you want to collect.
 - Inbound TCP or UDP traffic from your log sources to the ports exposed by the forwarder.
-- Outbound TCP traffic from the forwarder host to the Sekoia regional endpoint on port `10514`, and to `relp.intake.sekoia.io` on port `11514` for intakes that send events with RELP (FRA1 only).
+- Outbound TCP traffic from the forwarder host to the Sekoia regional endpoint on port `10514`, and to the RELP host of the region on port `11514` for intakes that send events with RELP.
 
 ### Select the host size
 
@@ -35,13 +35,14 @@ Set the `REGION` environment variable to the region that hosts your Sekoia envir
 | Region | Syslog host and port | RELP host and port |
 | --- | --- | --- |
 | FRA1 | `intake.sekoia.io:10514` | `relp.intake.sekoia.io:11514` |
-| FRA2 | `intake.fra2.sekoia.io:10514` | Not available |
-| MCO1 | `intake.mco1.sekoia.io:10514` | Not available |
-| UAE1 | `intake.uae1.sekoia.io:10514` | Not available |
-| USA1 | `intake.usa1.sekoia.io:10514` | Not available |
-| SGP1 | `intake.sgp1.sekoia.io:10514` | Not available |
+| FRA2 | `intake.fra2.sekoia.io:10514` | `intake.fra2.sekoia.io:11514` |
+| MCO1 | `intake.mco1.sekoia.io:10514` | `intake.mco1.sekoia.io:11514` |
+| UAE1 | `intake.uae1.sekoia.io:10514` | `intake.uae1.sekoia.io:11514` |
+| USA1 | `intake.usa1.sekoia.io:10514` | `intake.usa1.sekoia.io:11514` |
+| SGP1 | `intake.sgp1.sekoia.io:10514` | `intake.sgp1.sekoia.io:11514` |
 
-RELP output is only available in FRA1. In the other regions, keep `RELP_OUTPUT` unset and leave `relp_output` out of `intakes.yaml`: the forwarder would otherwise keep the events in its queues.
+!!! warning "RELP output outside FRA1"
+    Before version 2.7.15, the forwarder sends RELP to `relp.intake.<region>.sekoia.io`, which exists only in FRA1: in the other regions, it keeps the events in its queues. Use version 2.7.15 or later to send with RELP outside FRA1.
 
 ## Install Docker Engine
 
@@ -158,7 +159,7 @@ Intakes without an explicit `queue_size` keep the default calculated from `MEMOR
 
 #### Select the output protocol per intake
 
-By default, the forwarder sends events to Sekoia with syslog over TLS on port `10514`. RELP over TLS, on port `11514` and only available in FRA1, waits for Sekoia to acknowledge each message and resends the messages that were not acknowledged. To send the events of one intake with RELP, add `relp_output: true` to that intake:
+By default, the forwarder sends events to Sekoia with syslog over TLS on port `10514`. RELP over TLS, on port `11514`, waits for Sekoia to acknowledge each message and resends the messages that were not acknowledged. To send the events of one intake with RELP, add `relp_output: true` to that intake:
 
 ````yaml
 - name: Techno1
@@ -208,7 +209,7 @@ Adjust the port ranges to match the ports in `intakes.yaml`.
 | `MEMORY_MESSAGES` | Recommended | Maximum number of messages kept in memory across all queues. For example, `2,000,000 × 1.2 KB` uses about `2.4 GB` of RAM. |
 | `DISK_SPACE` | Recommended | Disk space allocated to on-disk queues across all intakes. |
 | `REGION` | Required | Sekoia region. Accepted values are `FRA1`, `FRA2`, `MCO1`, `UAE1`, `USA1`, and `SGP1`. |
-| `RELP_OUTPUT` | Optional | Set to `True` to send events with RELP by default. The `relp_output` field of an intake overrides it. |
+| `RELP_OUTPUT` | Optional | Set to `true` to send events with RELP by default. The `relp_output` field of an intake overrides it. Before version 2.7.14, any non-empty value, `false` included, turns RELP on: to send with syslog, leave the variable unset. |
 
 #### Expose the input ports
 
