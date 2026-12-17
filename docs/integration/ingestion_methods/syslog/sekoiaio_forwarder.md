@@ -317,7 +317,6 @@ Version 3.0 builds the forwarder on the official rsyslog image, with the latest 
 | --- | --- |
 | The forwarder stops with an error when no `intakes.yaml` is mounted at `/intakes.yaml`. | Keep the `./intakes.yaml:/intakes.yaml` volume. |
 | The forwarder no longer reads `/SEKOIA-IO-intake.pem`. | If you mounted a file at this path, mount it over `/etc/ssl/certs/ca-certificates.crt` instead. See [Trust other certificate authorities](#trust-other-certificate-authorities). |
-| The templates of the Sekoia repository moved from `docker-compose/` to `deploy/`. | Update the scripts that download `docker-compose.yml` or `intakes.yaml` from GitHub. |
 | The image runs another rsyslog version and no longer contains `wget`. | If you add rsyslog files in `/extended_conf` or build your own image from this one, test them on 3.0 first. |
 
 You can upgrade while events wait in the disk queue: version 3.0.0 sends the events that version 2.7.13 saved in `./disk_queue`.
