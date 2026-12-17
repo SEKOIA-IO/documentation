@@ -1,4 +1,4 @@
-"""Usage: python3 update_gitbook_asset_connectors.py /path/to/automation-library /path/to/documentation [--section-root docs]"""
+"""Usage: python3 update_gitbook_asset_connectors.py /path/to/automation-library /path/to/documentation [--section-root docs/integration]"""
 
 import argparse
 import json
@@ -9,10 +9,10 @@ from pathlib import Path
 from typing import Dict, List, Set, Tuple
 
 import yaml
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, Undefined
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-DEFAULT_SECTION_ROOT = "docs"
+DEFAULT_SECTION_ROOT = "docs/integration"
 INCLUDES_SUBDIR = Path(".gitbook") / "includes" / "asset_connectors"
 
 CAPABILITY_TO_ASSET_TYPE = {
@@ -110,9 +110,16 @@ def escape_table_cell(value) -> str:
     return str(value).strip().replace("|", "\\|").replace("\n", "<br/>")
 
 
+def blank_to_dash(value):
+    """Return "-" for a missing value, None and blank strings; keep every other value, including 0 and False."""
+    if value is None or isinstance(value, Undefined) or (isinstance(value, str) and not value.strip()):
+        return "-"
+    return value
+
+
 def escape_markdown_text(value) -> str:
-    """Escape what GitBook would interpret in free text: HTML tags and its {% %} / {{ }} syntax."""
-    return str(value).replace("<", "\\<").replace("{{", "\\{\\{").replace("{%", "\\{%")
+    """Escape what GitBook would interpret in free text: backslashes, HTML tags and its {% %} / {{ }} syntax."""
+    return str(value).replace("\\", "\\\\").replace("<", "\\<").replace("{{", "\\{\\{").replace("{%", "\\{%")
 
 
 def longest_backtick_run(text: str) -> int:
@@ -128,6 +135,11 @@ def inline_code(value) -> str:
     return f"{delimiter}{text}{delimiter}"
 
 
+def code_cell(value) -> str:
+    """Render a table cell as inline code on a single line, with `|` escaped."""
+    return inline_code(" ".join(str(value).split()).replace("|", "\\|"))
+
+
 def json_code_block(data) -> str:
     """Render sample data as a fenced JSON block whose fence is longer than any backtick run in the data."""
     text = data.strip() if isinstance(data, str) else json.dumps(data, indent=2, ensure_ascii=False)
@@ -138,6 +150,8 @@ def json_code_block(data) -> str:
 TEMPLATE_ENVIRONMENT = Environment(loader=FileSystemLoader(SCRIPT_DIR / "templates"), trim_blocks=True, lstrip_blocks=True)
 TEMPLATE_ENVIRONMENT.filters.update(
     table_cell=escape_table_cell,
+    blank_to_dash=blank_to_dash,
+    code_cell=code_cell,
     markdown_text=escape_markdown_text,
     inline_code=inline_code,
     json_code_block=json_code_block,
