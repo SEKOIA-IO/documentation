@@ -14,7 +14,8 @@ Conversions:
   {!_shared_content/a/x.md!} -> {% include "../.gitbook/includes/a-x.md" %} (--gitbook-includes option:
                               GitBook reusable content, generated includes are left as is)
   {!.../generated/<uuid>.md!} -> {% include "../.gitbook/includes/intakes/<uuid>.md" %} (--generated-includes
-                              option: generated includes written where the GitBook generators write them)
+                              option: linked only if the generator already wrote the include, else kept;
+                              the converter never writes intakes/ or asset_connectors/, only suggested rules)
   ++ctrl+c++               -> `Ctrl+C`
   | `` | `a || b` |        -> |  | `a \\|\\| b` |       (table cells GitBook would break or split)
   code  # (1)              -> code                     (annotation markers removed, the list is kept)
@@ -118,7 +119,8 @@ FENCE_HL_RE = re.compile(r'\s*\bhl_lines="[^"]*"')
 # Includes produced by the generators (intakes generator: #3383, asset connectors generator: #3413)
 GENERATED_INCLUDE_RE = re.compile(r'generated|do_not_edit')
 # --generated-includes: generated include -> path under .gitbook/includes/ where the GitBook generator
-# writes it, so that the generator overwrites the same file once it runs. (source, reusable content)
+# writes it. Owned targets (GENERATOR_OWNED) are only linked, suggested rules are written. (source, reusable content)
+GENERATOR_OWNED = ("intakes/", "asset_connectors/")  # written only by their generators, never by the converter
 GENERATED_TARGETS = [
     ("_shared_content/operations_center/integrations/generated/{}.md", "intakes/{}.md"),  # also <uuid>_sample
     ("_shared_content/operations_center/integrations/generated_assets_documentation/{}.md", "asset_connectors/{}.md"),
@@ -541,8 +543,8 @@ def gitbook_includes(text, path, docs_root, repo_root, do_generated=False):
     Its name is built from its whole path under _shared_content/, so that files with the same name in
     different folders (ioccollections.md, misp.md...) never share a reusable content.
     A nested include is copied into the reusable content. Generated includes are left as is, unless
-    do_generated (--generated-includes): then they are converted and written where the GitBook
-    generators write them (GENERATED_TARGETS).
+    do_generated (--generated-includes): then suggested rules are converted and written, and
+    the intakes and asset connectors (GENERATOR_OWNED) are only linked once their generator wrote them.
     The reusable contents already referenced by a converted page are regenerated from their source
     too, so a change in _shared_content/ reaches .gitbook/includes/ on the next run.
     """
@@ -579,11 +581,18 @@ def gitbook_includes(text, path, docs_root, repo_root, do_generated=False):
         if generated and not sub:
             stats["generated includes left as is (generators to adapt)"] += 1
             return m.group(0)
-        if not (repo_root / src).exists():
+        if sub and sub.startswith(GENERATOR_OWNED):
+            if not (includes_dir / sub).exists():
+                stats["generated includes not produced yet (run the generator)"] += 1
+                print(f"  ! {CURRENT[0]}: include not found, run the generator: {sub}", file=sys.stderr)
+                return m.group(0)
+            target = includes_dir / sub
+            stats["generated includes -> GitBook reusable content {% include %}"] += 1
+        elif not (repo_root / src).exists():
             stats["includes not found"] += 1
             print(f"  ! {CURRENT[0]}: include not found: {src}", file=sys.stderr)
             return m.group(0)
-        if sub:
+        elif sub:
             target = generate(src, includes_dir / sub)
             stats["generated includes -> GitBook reusable content {% include %}"] += 1
         else:
@@ -595,7 +604,10 @@ def gitbook_includes(text, path, docs_root, repo_root, do_generated=False):
     def refresh(m):
         target = (path.parent / m.group(1)).resolve()
         if do_generated and target.is_relative_to(includes_dir.resolve()):
-            src = generated_source(target.relative_to(includes_dir.resolve()).as_posix())
+            rel_target = target.relative_to(includes_dir.resolve()).as_posix()
+            if rel_target.startswith(GENERATOR_OWNED):
+                return m.group(0)
+            src = generated_source(rel_target)
             if src and (repo_root / src).exists():
                 generate(src, includes_dir / target.relative_to(includes_dir.resolve()))
                 return m.group(0)
@@ -691,9 +703,9 @@ def main(argv=None):
                     help="replace hand-written {!...!} with a GitBook {%% include %%} "
                          "(converted file written to the section's .gitbook/includes/); generated includes are kept")
     ap.add_argument("--generated-includes", action="store_true",
-                    help="with --gitbook-includes: also convert the generated includes (intakes, samples, asset "
-                         "connectors, suggested rules), written where the GitBook generators write them. "
-                         "For the migration: once a generator runs on GitBook, it owns these files")
+                    help="with --gitbook-includes: link the generated includes: intakes, samples and asset "
+                         "connectors are linked when their generator already wrote them (never written here), "
+                         "suggested rules are converted and written")
     ap.add_argument("--repo-root", type=Path, default=Path("."), help="base of the {!...!} paths (default: .)")
     ap.add_argument("--report", action="store_true",
                     help="list, file by file, the syntax to fix by hand (HTML, embeds...)")
@@ -727,6 +739,12 @@ def main(argv=None):
             continue
         if args.only and not any(in_scope(rel, o) for o in args.only):
             continue
+        parts = rel.split("/")
+        if any(
+            parts[i:i + 2] == [".gitbook", "includes"] and "/".join(parts[i + 2:]).startswith(GENERATOR_OWNED)
+            for i in range(len(parts))
+        ):
+            continue  # written only by their generators, never converted as pages, at any depth of the docs root
         if path.is_symlink():
             stats["symlinks (to replace with real files, not followed)"] += 1
             print(f"  ! symlink: {rel} -> {os.readlink(path)}", file=sys.stderr)

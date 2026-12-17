@@ -101,7 +101,7 @@ Default rule: structure and location = `gitbook` version; text = source version.
 ## Generated content (never edit in GitBook or by hand)
 
 - `docs/integration/` (intakes, from SEKOIA-IO/intake-formats)
-- Asset connectors (from SEKOIA-IO/automation-module)
+- Asset connectors (from SEKOIA-IO/automation-library)
 - `integration/action_library/` (playbook library, ~100 pages: lives in Integrations;
   the Defend copy was removed during the section split and its URLs redirected)
 - The included block in `built_in_detection_rules.md` (detection rules)
@@ -120,10 +120,12 @@ Any change to these pages must go through the Integrations team's generators.
 - Hand-written `{!_shared_content/a/x.md!}` -> `{% include "../.gitbook/includes/a-x.md" %}` (`--gitbook-includes`
   option): the converted file is written to the section's `.gitbook/includes/`, which GitBook reads as
   reusable content. Generated includes (`generated`, `do_not_edit`) are left as is, nested ones too,
-  unless `--generated-includes` is given: then the intakes, samples, asset connectors and suggested rules
-  already generated in `_shared_content/` are converted and written where the GitBook generators write them
-  (`.gitbook/includes/intakes/<uuid>.md` and `<uuid>_sample.md` (#3383), `asset_connectors/<name>.md` (#3413),
-  `detection/suggested_rules_<uuid>.md`), so the generators overwrite the same files once they run.
+  unless `--generated-includes` is given. Then the intakes, samples and asset connectors are only linked,
+  never written: `update_gitbook.py` writes `.gitbook/includes/intakes/<uuid>.md` and `<uuid>_sample.md`, and
+  `update_gitbook_asset_connectors.py` writes `asset_connectors/<name>.md`. The converter links one only if the
+  generator already wrote the include, otherwise it keeps the `{!…!}` line and warns
+  `include not found, run the generator`. Suggested rules (`detection/suggested_rules_<uuid>.md`) are still
+  converted and written by the converter.
 - Attributes at the end of a heading (`### Title { data-search-exclude }`) are removed; `{#id}` anchors are kept.
   `{!...!}` inside code blocks and inline code is never replaced.
 - `src="/assets/..."` in HTML tags (`<img>`, `<video>`): made relative like Markdown images. With
@@ -139,5 +141,6 @@ Any change to these pages must go through the Integrations team's generators.
 
 The Integrations team uses the same script on its scope:
 `python3 scripts/convert_mkdocs.py docs --only integration --exclude integration/action_library --gitbook-includes --generated-includes --report`
-(without `--inline-includes`; `--generated-includes` converts the content already generated, at the paths of the
-intakes generator (#3383) and the asset connectors generator (#3413), which take these files over once they run on GitBook).
+(without `--inline-includes`; `--generated-includes` links the intakes and asset blocks their generators already
+wrote and writes the suggested rules). A page whose intake or asset block is missing is ported only after the
+intake exists upstream and the generator ran: "include not found, run the generator" is not fixed by hand. If the intake has no samples upstream, there is no `_sample` include to wait for: drop that line from the page.

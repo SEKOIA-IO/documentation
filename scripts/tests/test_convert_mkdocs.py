@@ -495,7 +495,17 @@ def generated(docs):
     return page
 
 
-def test_generated_includes_are_written_where_the_generators_write(generated, docs):
+def owned_includes(docs):
+    """Pre-create the intake and asset includes as the generators would write them."""
+    includes = docs / "integration" / ".gitbook" / "includes"
+    for name in ("intakes/u-1.md", "intakes/u-1_sample.md", "asset_connectors/okta_user.md"):
+        (includes / name).parent.mkdir(parents=True, exist_ok=True)
+        (includes / name).write_text("GEN\n")
+    return includes
+
+
+def test_owned_includes_are_linked_when_the_generator_wrote_them(generated, docs):
+    includes = owned_includes(docs)
     run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
     assert generated.read_text() == (
         '{% include "../.gitbook/includes/intakes/u-1.md" %}\n'
@@ -503,15 +513,25 @@ def test_generated_includes_are_written_where_the_generators_write(generated, do
         '{% include "../.gitbook/includes/asset_connectors/okta_user.md" %}\n'
         '{% include "../.gitbook/includes/detection/suggested_rules_u-1.md" %}\n'
     )
-    includes = docs / "integration" / ".gitbook" / "includes"
-    assert (includes / "intakes" / "u-1.md").read_text() == (
-        '### Events\n\n{% tabs %}\n{% tab title="a.json" %}\nSample\n{% endtab %}\n{% endtabs %}\n'
-    )
-    assert (includes / "intakes" / "u-1_sample.md").read_text() == "### Raw\n"
-    assert (includes / "asset_connectors" / "okta_user.md").read_text() == "## Okta\n"
+    for name in ("intakes/u-1.md", "intakes/u-1_sample.md", "asset_connectors/okta_user.md"):
+        assert (includes / name).read_text() == "GEN\n"
     rules = (includes / "detection" / "suggested_rules_u-1.md").read_text()
     assert rules == "[Navigator](https://x)\n<details>\n<summary>Rule</summary>\n\nText\n\n</details>\n"
     assert cm.stats["generated includes -> GitBook reusable content {% include %}"] == 4
+
+
+def test_owned_includes_are_kept_when_missing(generated, docs, capsys):
+    before = generated.read_text().split("\n")
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert generated.read_text().split("\n")[:3] == before[:3]
+    assert generated.read_text().split("\n")[3] == (
+        '{% include "../.gitbook/includes/detection/suggested_rules_u-1.md" %}'
+    )
+    includes = docs / "integration" / ".gitbook" / "includes"
+    assert not (includes / "intakes").exists()
+    assert not (includes / "asset_connectors").exists()
+    assert cm.stats["generated includes not produced yet (run the generator)"] == 3
+    assert "run the generator" in capsys.readouterr().err
 
 
 def test_generated_includes_are_kept_without_the_option(generated, docs):
@@ -521,13 +541,77 @@ def test_generated_includes_are_kept_without_the_option(generated, docs):
     assert not (docs / "integration" / ".gitbook" / "includes" / "intakes").exists()
 
 
-def test_generated_includes_are_refreshed_from_their_source(generated, docs):
+def test_owned_include_is_linked_without_its_shared_content_source(generated, docs):
+    includes = owned_includes(docs)
+    shared = docs.parent / "_shared_content/operations_center/integrations"
+    for f in (shared / "generated").glob("*.md"):
+        f.unlink()
+    (shared / "generated_assets_documentation" / "okta_user.md").unlink()
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert generated.read_text().split("\n")[:3] == [
+        '{% include "../.gitbook/includes/intakes/u-1.md" %}',
+        '{% include "../.gitbook/includes/intakes/u-1_sample.md" %}',
+        '{% include "../.gitbook/includes/asset_connectors/okta_user.md" %}',
+    ]
+    assert (includes / "intakes" / "u-1.md").read_text() == "GEN\n"
+    assert "includes not found" not in cm.stats
+
+
+def test_owned_include_without_source_nor_file_is_not_produced_yet(generated, docs):
+    shared = docs.parent / "_shared_content/operations_center/integrations"
+    for f in (shared / "generated").glob("*.md"):
+        f.unlink()
+    (shared / "generated_assets_documentation" / "okta_user.md").unlink()
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert cm.stats["generated includes not produced yet (run the generator)"] == 3
+    assert "includes not found" not in cm.stats
+
+
+@pytest.mark.parametrize("extra", [(), ("--generated-includes",)])
+def test_owned_include_files_are_never_converted_as_pages(docs, extra):
+    includes = docs / "integration" / ".gitbook" / "includes"
+    (includes / "intakes").mkdir(parents=True)
+    (includes / "asset_connectors").mkdir()
+    sample = includes / "intakes" / "u-1_sample.md"
+    asset = includes / "asset_connectors" / "okta_user.md"
+    sample.write_bytes(b"a\r\nb\nc\n")
+    asset.write_bytes(b"!!! note\n    x\n")
+    run(docs, "--only", "integration", "--gitbook-includes", *extra, "--write")
+    assert sample.read_bytes() == b"a\r\nb\nc\n"
+    assert asset.read_bytes() == b"!!! note\n    x\n"
+
+
+def test_owned_include_files_are_skipped_with_a_deeper_docs_root(docs):
+    includes = docs / "integration" / ".gitbook" / "includes"
+    (includes / "intakes").mkdir(parents=True)
+    (includes / "asset_connectors").mkdir()
+    sample = includes / "intakes" / "u-1_sample.md"
+    asset = includes / "asset_connectors" / "okta_user.md"
+    sample.write_bytes(b"a\r\nb\nc\n")
+    asset.write_bytes(b"!!! note\n    x\n")
+    cm.main([str(docs / "integration"), "--repo-root", str(docs.parent), "--gitbook-includes", "--write"])
+    assert sample.read_bytes() == b"a\r\nb\nc\n"
+    assert asset.read_bytes() == b"!!! note\n    x\n"
+
+
+def test_owned_includes_are_not_refreshed_from_their_source(generated, docs):
+    includes = owned_includes(docs)
     run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
     source = docs.parent / "_shared_content/operations_center/integrations/generated_assets_documentation/okta_user.md"
     source.write_text("## Okta v2\n")
     cm.REUSABLE.clear()
     run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
-    assert (docs / "integration/.gitbook/includes/asset_connectors/okta_user.md").read_text() == "## Okta v2\n"
+    assert (includes / "asset_connectors" / "okta_user.md").read_text() == "GEN\n"
+
+
+def test_suggested_rules_are_still_refreshed_from_their_source(generated, docs):
+    owned_includes(docs)
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    source = docs.parent / "_shared_content/operations_center/detection/generated/suggested_rules_u-1_do_not_edit_manually.md"
+    source.write_text("New rules\n")
+    cm.REUSABLE.clear()
+    run(docs, "--only", "integration", "--gitbook-includes", "--generated-includes", "--write")
+    assert (docs / "integration/.gitbook/includes/detection/suggested_rules_u-1.md").read_text() == "New rules\n"
 
 
 def test_generated_includes_need_gitbook_includes(docs):
