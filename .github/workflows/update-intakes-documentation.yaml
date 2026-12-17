@@ -35,20 +35,24 @@ jobs:
       with:
         python-version: '3.14'
 
-    - name: Refresh intakes documentation
+    - name: Refresh GitBook intakes documentation
       run: |
-        rm -rf ../../_shared_content/operations_center/integrations/generated/*.md
-        uv run python update_mkdocs.py "$GITHUB_WORKSPACE/intakes" "$GITHUB_WORKSPACE/main"
+        uv run python update_gitbook.py "$GITHUB_WORKSPACE/intakes" "$GITHUB_WORKSPACE/main" --section-root docs/integration
+      working-directory: ./main/scripts/update_mkdocs
+
+    - name: Run intake documentation tests
+      run: |
+        uv run python -m unittest discover -s tests -v
       working-directory: ./main/scripts/update_mkdocs
 
     - name: Create Pull Request
       uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
       with:
-        commit-message: Refresh intakes documentation
+        commit-message: Refresh intakes documentation (GitBook)
         delete-branch: true
-        title: Refresh intakes documentation
-        base: main
+        title: Refresh intakes documentation (GitBook)
+        base: ${{ github.ref_name }}
         path: ./main
-        branch: update-intake-documentation
+        branch: update-intake-documentation-gitbook
         body: |
-          Refresh intakes documentation
+          Refresh intakes documentation (GitBook)
