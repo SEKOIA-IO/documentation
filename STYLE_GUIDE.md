@@ -1,4 +1,4 @@
-> **Source of truth:** this file is a copy of the GitBook page "Sekoia documentation style guide" (version of Dec 11, 2026, copied on 2026-12-15). The GitBook page is authoritative: when they differ, follow it and update this copy in the same change. Agents read this copy because they can't read the GitBook page.
+> **Source of truth:** this file is a copy of the GitBook page [Sekoia documentation style guide](https://app.gitbook.com/o/FRgG5MCPyFJTTnijtbfj/sites/site_Gngbm/s/NE3iflX9O4XvUBaTOoit/) (GitBook sign-in needed) (version of Dec 11, 2026, copied on 2026-12-15). The GitBook page is authoritative: when they differ, follow it and update this copy in the same change. Agents read this copy because they can't read the GitBook page.
 
 # Sekoia documentation style guide
 
