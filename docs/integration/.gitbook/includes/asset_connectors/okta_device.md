@@ -1,19 +1,18 @@
-## OCSF Mapping for Okta Devices
+---
+title: Okta Devices OCSF mapping
+---
 
+## OCSF Mapping for Okta Devices
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
 
-
-
+**OCSF Version:** `1.6.0`
 
 ## Information Collected
 
-The Okta Devices fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The Okta Devices connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -45,7 +44,6 @@ Okta managed device with active compliance status
     "self": [...]
   }
 }
-
 ```
 
 #### Okta iOS Device
@@ -75,12 +73,7 @@ Okta managed iOS device
     "self": [...]
   }
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -103,7 +96,8 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: Okta` | `metadata.product.vendor_name` | Source product vendor name | `string` | Always 'Okta' |
 | `static: N/A` | `metadata.product.version` | Source product version | `string` | Always 'N/A' since Okta device info is not tied to a specific product version |
 | `static: 1.6.0` | `metadata.version` | OCSF schema version | `string` | Fixed OCSF schema version |
-| `profile.displayName` | `device.hostname` | Device hostname (from display name) | `string` | Direct mapping of display name as hostname |
+| `profile.displayName` | `device.hostname` | Device hostname (from display name) | `string` | split_hostname(profile.displayName): lowercased first label; device skipped when the display name is not a usable hostname |
+| `profile.displayName` | `device.domain` | Device domain (from display name) | `string` | split_hostname(profile.displayName): remainder of a fully qualified display name |
 | `id` | `device.uid` | Okta device unique identifier | `string` | Direct mapping of Okta device ID |
 | `profile.displayName` | `device.name` | Device display name | `string` | Direct mapping of display name |
 | `calculated: profile.platform` | `device.type` | Device type | `string` | Calculate device type ID based on platform |
@@ -124,9 +118,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: device_info` | `enrichments[].name` | Name of the enrichment containing Okta device details | `string` | Always 'device_info' to indicate enrichment type for Okta device details |
 | `static: hardware_and_security` | `enrichments[].value` | Value of the enrichment indicating hardware and security posture details | `string` | Always 'hardware_and_security' to indicate enrichment category for device hardware and security posture |
 | `calculated: diskEncryptionType, serialNumber, secureHardwarePresent and Sid` | `enrichments[].data` | Data field of the enrichment containing key Okta device details for additional context on device security posture | `string` | Calculate enrichment data with key Okta device details such as encryption type, serial number, secure hardware presence, and compliance status to provide additional context on device security posture |
-
-
-
 
 ### OCSF Model Structure
 
@@ -158,7 +149,7 @@ Transformed Okta Windows device to OCSF Device Inventory Info event
     "uid": "gooabc123defGHIJKL",
     "uid_alt": "ABC123DEF456",
     "name": "LAPTOP-MARY-001",
-    "hostname": "LAPTOP-MARY-001",
+    "hostname": "laptop-mary-001",
     "type": "Desktop",
     "type_id": 2,
     "vendor_name": "Dell",
@@ -192,7 +183,6 @@ Transformed Okta Windows device to OCSF Device Inventory Info event
     }
   ]
 }
-
 ```
 
 #### Device Inventory Info: Collect (iOS)
@@ -223,7 +213,7 @@ Transformed Okta iOS device to OCSF Device Inventory Info event
     "uid": "goodef456ghiJKLMNO",
     "uid_alt": "A2R4P7B9C1D2E3F4G5",
     "name": "iPhone-ROBERT-001",
-    "hostname": "iPhone-ROBERT-001",
+    "hostname": "iphone-robert-001",
     "type": "Mobile",
     "type_id": 5,
     "vendor_name": "Apple",
@@ -256,5 +246,4 @@ Transformed Okta iOS device to OCSF Device Inventory Info event
     }
   ]
 }
-
 ```

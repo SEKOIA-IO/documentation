@@ -1,21 +1,18 @@
-## OCSF Mapping for ESET Device
+---
+title: ESET Device OCSF mapping
+---
 
+## OCSF Mapping for ESET Device
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
 
-
-
-**OCSF Version:** `1.6.0`
-
+**OCSF Version:** `1.5.0`
 
 ## Information Collected
 
-The ESET Device fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The ESET Device connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -26,6 +23,7 @@ A sample device from the ESET EDR GET /v1/devices endpoint
 {
   "uuid": "550e8400-e29b-41d4-a716-446655440000",
   "displayName": "DESKTOP-ABC123",
+  "systemHostname": "DESKTOP-ABC123",
   "description": "Finance workstation",
   "deviceType": "DEVICE_TYPE_DESKTOP",
   "enrollmentStatus": "DEVICE_ENROLLMENT_STATUS_ENROLLED",
@@ -95,7 +93,6 @@ A sample device from the ESET EDR GET /v1/devices endpoint
     "securityGroupDisplayName": "Default Security Group"
   }
 }
-
 ```
 
 #### ESET Device Group Sample
@@ -109,12 +106,7 @@ A sample device group from GET /v1/device_groups
   "linkedEntityType": "DEVICE_GROUP_ENTITY_TYPE_UNSPECIFIED",
   "parentGroupUuid": "root-group-uuid"
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -123,15 +115,15 @@ The following table shows how source data is mapped to OCSF model fields:
 | Source Field | OCSF Field Path | Description | Data Type | Logic |
 |--------------|-----------------|-------------|-----------|-------|
 | `uuid` | `device.uid` | Unique identifier for the device | `string` | Direct mapping — ESET device UUID becomes the OCSF device UID |
-| `displayName` | `device.hostname` | Device display name used as hostname | `string` | displayName is used as the OCSF hostname; falls back to originalDisplayName then uuid |
+| `systemHostname` | `device.hostname` | Device hostname as reported by the operating system | `string` | split_hostname(systemHostname): lowercased first label of the hostname reported by the OS. The device is skipped when systemHostname is not a usable hostname; displayName, originalDisplayName and uuid are never used as hostname. |
+| `systemHostname` | `device.domain` | Device domain | `string` | split_hostname(systemHostname): remainder of a fully qualified hostname, else unset. managementDomain is not used: it is the ESET tenant binding, not a network domain. |
 | `displayName` | `device.name` | Human-readable device name | `string` | Direct mapping |
 | `description` | `device.desc` | Optional device description | `string` | Direct mapping |
 | `deviceType / isMobile` | `device.type / device.type_id` | OCSF device type classification | `string / integer` | isMobile=true → MOBILE (5); deviceType contains SERVER → SERVER (1); contains VIRTUAL → VIRTUAL (6); default → DESKTOP (2) |
 | `operatingSystem.familyId` | `device.os.type / device.os.type_id` | OCSF OS type derived from ESET OS family ID | `string / integer` | 1 → windows/100, 2 → macos/300, 3 → linux/200, 4 → android/201, 5 → ios/301, null → unknown/0, other → other/99 |
 | `operatingSystem.displayName` | `device.os.name` | Operating system display name | `string` | Direct mapping; falls back to operatingSystem.version.name |
 | `primaryLocalIpAddress` | `device.ip` | Primary local IP address of the device | `string` | Direct mapping |
-| `primaryLocalIpAddress + publicIpAddress + hardwareProfiles[].networkAdapters[].macAddress` | `device.network_interfaces` | List of OCSF network interfaces | `list[NetworkInterface]` | First NetworkInterface built from primaryLocalIpAddress (type=Wired). MAC address from first hardware profile adapter enriches it. Additional adapters create extra NetworkInterface entries. publicIpAddress (if different from primaryLocalIpAddress) is added as a separate NetworkInterface with type=Unknown. |
-| `managementDomain` | `device.domain` | Management domain of the device | `string` | Direct mapping |
+| `primaryLocalIpAddress + publicIpAddress + hardwareProfiles[].networkAdapters[].macAddress` | `device.network_interfaces` | List of OCSF network interfaces | `list[NetworkInterface]` | First NetworkInterface built from primaryLocalIpAddress (type=Wired), with the device hostname. MAC address from first hardware profile adapter enriches it. Additional adapters create extra NetworkInterface entries. publicIpAddress (if different from primaryLocalIpAddress) is added as a separate NetworkInterface with type=Unknown. |
 | `hardwareProfiles[0].manufacturer` | `device.vendor_name` | Hardware vendor/manufacturer name | `string` | Manufacturer taken from the first hardware profile if present |
 | `lastSyncTime` | `device.last_seen_time` | Epoch timestamp of last device sync | `timestamp (Unix epoch float)` | ISO 8601 string parsed with dateutil.isoparse(), converted to .timestamp() |
 | `lastSyncTime` | `time` | Event time (top-level OCSF field) | `timestamp (Unix epoch float)` | Same as last_seen_time; falls back to datetime.utcnow() if null |
@@ -141,9 +133,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `static: ESET EDR` | `metadata.product.name` | Product name in OCSF metadata | `string` | Static value |
 | `static: 2 / Collect` | `activity_id / activity_name` | OCSF activity classification | `integer / string` | Device inventory collection maps to OCSF activity Collect (2) |
 | `static: 5001 / Device Inventory Info` | `class_uid / class_name` | OCSF class classification | `integer / string` | Static OCSF class for device inventory |
-
-
-
 
 ### OCSF Model Structure
 
@@ -167,7 +156,7 @@ The OCSF DeviceOCSFModel produced after transformation
   },
   "device": {
     "uid": "550e8400-e29b-41d4-a716-446655440000",
-    "hostname": "DESKTOP-ABC123",
+    "hostname": "desktop-abc123",
     "name": "DESKTOP-ABC123",
     "type": "Desktop",
     "type_id": 2,
@@ -175,7 +164,6 @@ The OCSF DeviceOCSFModel produced after transformation
     "ip": "192.168.1.42",
     "model": "Latitude 5520",
     "vendor_name": "Dell Inc.",
-    "domain": "eu.automation.eset.systems",
     "is_managed": true,
     "last_seen_time": 1747821600.0,
     "os": {
@@ -188,7 +176,7 @@ The OCSF DeviceOCSFModel produced after transformation
         "ip": "192.168.1.42",
         "mac": "AA:BB:CC:DD:EE:FF",
         "name": "Intel(R) Ethernet Connection",
-        "hostname": "DESKTOP-ABC123",
+        "hostname": "desktop-abc123",
         "type": "Wired",
         "type_id": 1
       },
@@ -203,5 +191,4 @@ The OCSF DeviceOCSFModel produced after transformation
     ]
   }
 }
-
 ```

@@ -1,21 +1,18 @@
-## OCSF Mapping for Nozomi Devices
+---
+title: Nozomi Devices OCSF mapping
+---
 
+## OCSF Mapping for Nozomi Devices
 
 **OCSF Class:** `Device Inventory Info`
 
-
-
 **Class UID:** `5001`
 
-
-
 **OCSF Version:** `1.5.0`
-
 
 ## Information Collected
 
 The Nozomi Devices connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
 
 ### API Response Examples
 
@@ -43,12 +40,7 @@ Raw asset returned by the Guardian/CMC query API (query=assets)
   "last_activity_time": "1789542303500",
   "device_id": "00000000-0000-4000-8000-0000000000d1"
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -79,9 +71,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `asset.firmware_version` | `enrichments[] (name=firmware_version)` | Firmware version enrichment | `string` | Added as enrichment when present |
 | `asset.serial_number` | `enrichments[] (name=serial_number)` | Serial number enrichment | `string` | Added as enrichment when present |
 | `asset.zones / asset.roles / asset.protocols / asset.levels` | `enrichments[]` | OT context enrichments | `string` | Each non-empty list is joined with ', ' and added as a named enrichment |
-
-
-
 
 ### OCSF Model Structure
 
@@ -133,5 +122,4 @@ The OCSF Device inventory output after transformation
     {"name": "levels", "value": "2"}
   ]
 }
-
 ```

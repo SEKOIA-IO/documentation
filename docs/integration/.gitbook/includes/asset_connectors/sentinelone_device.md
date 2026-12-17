@@ -1,19 +1,18 @@
-## OCSF Mapping for SentinelOne Devices
+---
+title: SentinelOne Devices OCSF mapping
+---
 
+## OCSF Mapping for SentinelOne Devices
 
 **OCSF Class:** `device_inventory_info`
 
-
-
 **Class UID:** `5001`
 
-
-
+**OCSF Version:** `1.6.0`
 
 ## Information Collected
 
-The SentinelOne Devices fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
-
+The SentinelOne Devices connector fetches comprehensive information and transforms it into the OCSF (Open Cybersecurity Schema Framework) format for standardized security monitoring and asset management.
 
 ### API Response Examples
 
@@ -71,7 +70,6 @@ SentinelOne device with active status and protection enabled
   "userName": "john.developer@example.com",
   "userFullName": "John Developer"
 }
-
 ```
 
 #### SentinelOne Inactive Device
@@ -118,12 +116,7 @@ SentinelOne device with inactive status
   "userName": null,
   "userFullName": null
 }
-
 ```
-
-
-
-
 
 ### Data Mapping Table
 
@@ -161,7 +154,6 @@ The following table shows how source data is mapped to OCSF model fields:
 | `groupIp` | `device.subnet` | Network subnet/range (Device.subnet) | `string` | Direct mapping of group IP range as subnet reference (e.g., '31.155.5.x') |
 | `networkInterfaces` | `device.network_interfaces` | Network interfaces (NetworkInterface objects) | `array[object]` | Map each NetworkInterface: name=name, mac=physical, ip=inet[0] if inet exists, uid=id |
 | `modelName` | `device.model` | Device model name | `string` | Direct mapping of device model name |
-| `modelName` | `device.vendor_name` | Device vendor name (mapped from modelName) | `string` | Direct mapping of modelName as vendor_name (Device.vendor_name) |
 | `createdAt` | `device.created_time` | Device creation timestamp (Unix epoch) | `integer` | Convert ISO 8601 to Unix epoch |
 | `registeredAt` | `device.first_seen_time` | Device first seen timestamp from registeredAt (Unix epoch) | `integer` | Convert ISO 8601 to Unix epoch; null if absent |
 | `lastActiveDate` | `device.last_seen_time` | Device last active timestamp (Unix epoch) | `integer` | Convert ISO 8601 to Unix epoch; null if never active |
@@ -173,9 +165,7 @@ The following table shows how source data is mapped to OCSF model fields:
 | `groupId \|\| groupName` | `device.groups[].uid` | Device group UID (Group.uid) | `string` | Use groupId as uid; fallback to groupName if groupId absent |
 | `locations[0].name` | `device.location.city` | Device location city (GeoLocation.city from locations[0].name) | `string` | Use first location name as GeoLocation.city; null if locations list is absent or empty |
 | `accountName / accountId` | `device.org` | SentinelOne account mapped as the device's organization | `object` | Build Organization(name=accountName or accountId, uid=accountId) when either field is present |
-| `infected + activeThreats` | `device.risk_level / device.risk_level_id` | Risk level derived from infection state and active threat count | `string / integer` | Derived: infected=True → Critical (4);
-activeThreats > 0 → High (3); otherwise → Info (0)
- |
+| `infected + activeThreats` | `device.risk_level / device.risk_level_id` | Risk level derived from infection state and active threat count | `string / integer` | Derived: infected=True → Critical (4);<br/>activeThreats > 0 → High (3); otherwise → Info (0) |
 | `activeThreats` | `device.risk_score` | Raw risk score (number of active threats) | `integer` | Direct mapping of active threat count as raw risk score |
 | `static: Firewall` | `enrichments[0].name` | Firewall enrichment name | `string` | Always 'Firewall' for firewall enrichment; only created if firewallEnabled is not null |
 | `firewallEnabled` | `enrichments[0].value` | Firewall status string value | `string` | 'Enabled' if firewallEnabled is true, 'Disabled' if false |
@@ -189,9 +179,6 @@ activeThreats > 0 → High (3); otherwise → Info (0)
 | `activeThreats` | `enrichments[3].value` | Active threats count as string value | `string` | String representation of activeThreats count |
 | `static: Infection Status` | `enrichments[4].name` | Infection status enrichment name | `string` | Always 'Infection Status'; only created if infected is not null |
 | `infected` | `enrichments[4].value` | Infection status value | `string` | 'Infected' if infected is true, 'Clean' if false |
-
-
-
 
 ### OCSF Model Structure
 
@@ -227,7 +214,6 @@ Transformed SentinelOne device to OCSF Device Inventory Info event
     "type": "Desktop",
     "type_id": 2,
     "model": "Latitude 5540",
-    "vendor_name": "Latitude 5540",
     "ip": "192.168.1.100",
     "subnet": null,
     "is_managed": true,
@@ -287,5 +273,4 @@ Transformed SentinelOne device to OCSF Device Inventory Info event
     }
   ]
 }
-
 ```
