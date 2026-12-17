@@ -228,18 +228,18 @@ Use the following additional mounts for advanced configurations:
 | --- | --- |
 | `./certs:/certs` | Certificates for [TLS input](/integration/ingestion_methods/syslog/secure_forwarder_inputs_with_tls.md). |
 | `./extended_conf:/extended_conf` | Custom rsyslog configuration for [shared-port routing](/integration/ingestion_methods/syslog/route_multiple_technologies_through_one_port.md). |
-| `./my-ca-bundle.pem:/etc/ssl/certs/ca-certificates.crt:ro` | Certificate authorities the forwarder trusts for the Sekoia endpoint. See [Trust other certificate authorities](#trust-other-certificate-authorities). |
+| `./my-ca.pem:/SEKOIA-IO-intake.pem:ro` | Certificate authorities the forwarder trusts for the Sekoia endpoint. See [Trust other certificate authorities](#trust-other-certificate-authorities). |
 
 #### Trust other certificate authorities
 
-The forwarder checks the certificate of the Sekoia regional endpoint against the certificate authorities of the image, `/etc/ssl/certs/ca-certificates.crt`, which each image build updates. If the forwarder reaches Sekoia through a proxy that inspects TLS, mount a bundle that also contains the certificate authority of the proxy over that file:
+The forwarder checks the certificate of the Sekoia regional endpoint against the certificate authorities of the image, `/etc/ssl/certs/ca-certificates.crt`, which each image build updates. If the forwarder reaches Sekoia through a proxy that inspects TLS, mount a PEM file with the certificate authority of the proxy at `/SEKOIA-IO-intake.pem`:
 
 ````yaml
 volumes:
-  - ./my-ca-bundle.pem:/etc/ssl/certs/ca-certificates.crt:ro
+  - ./my-ca.pem:/SEKOIA-IO-intake.pem:ro
 ````
 
-The mounted bundle replaces the one of the image, so it must also contain the public root certificate authorities.
+The forwarder then trusts only that file, for both syslog and RELP output. The startup logs show the file in use on the `CA file:` line.
 
 #### Set the other options
 
@@ -316,7 +316,7 @@ Version 3.0 builds the forwarder on the official rsyslog image, with the latest 
 | Change in 3.0 | Action |
 | --- | --- |
 | The forwarder stops with an error when no `intakes.yaml` is mounted at `/intakes.yaml`. | Keep the `./intakes.yaml:/intakes.yaml` volume. |
-| The forwarder no longer reads `/SEKOIA-IO-intake.pem`. | If you mounted a file at this path, mount it over `/etc/ssl/certs/ca-certificates.crt` instead. See [Trust other certificate authorities](#trust-other-certificate-authorities). |
+| A file mounted at `/SEKOIA-IO-intake.pem` now also applies to RELP output, which used the certificate authorities of the image in 2.x. | Nothing to do: the syslog and RELP endpoints have certificates from the same authority. See [Trust other certificate authorities](#trust-other-certificate-authorities). |
 | The image runs another rsyslog version and no longer contains `wget`. | If you add rsyslog files in `/extended_conf` or build your own image from this one, test them on 3.0 first. |
 
 You can upgrade while events wait in the disk queue: version 3.0.0 sends the events that version 2.7.13 saved in `./disk_queue`.
@@ -330,8 +330,7 @@ To go back to 2.7.13:
 1. Stop the log sources from sending to the forwarder, and wait until Sekoia has received their events.
 2. Stop the container with `sudo docker compose stop`. The forwarder saves to `./disk_queue` the events it still holds in memory.
 3. Check that `./disk_queue` holds no `sekoia_*` file or folder. If it does, start the container again with `sudo docker compose start` to send them, and go back to step 2.
-4. If you mounted a certificate bundle over `/etc/ssl/certs/ca-certificates.crt`, also mount it at `/SEKOIA-IO-intake.pem`: version 2.7.13 reads its certificate authorities from that file. Keep both mounts.
-5. Set the image tag to `2.7.13` and recreate the container with `sudo docker compose up -d`.
+4. Set the image tag to `2.7.13` and recreate the container with `sudo docker compose up -d`.
 
 !!! warning "Pin the image version in production"
 
