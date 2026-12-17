@@ -37,6 +37,28 @@ If you contact Sekoia support, include the following information:
 
 For network or TLS-related issues, support may also request a network capture (PCAP). Only provide a PCAP when needed, and handle it according to your organization's data-handling policies.
 
+## Check the encryption of the connection
+
+From version 1.13.1, the agent logs the TLS version and the key exchange of each connection at debug level.
+
+1. Open the configuration file (see [Edit the configuration file](/integration/categories/endpoint/configure_sekoia_endpoint_agent.md#edit-the-configuration-file)) and set:
+
+    ```yaml
+    LogLevel: "debug"
+    ```
+
+2. Restart the agent.
+
+3. In the agent log file, look for the `TLS connection established` lines:
+
+    ```json
+    {"level":"debug","server_name":"intake.sekoia.io","tls_version":"TLS 1.3","tls_key_exchange":"X25519MLKEM768","message":"TLS connection established"}
+    ```
+
+    A `tls_key_exchange` that contains `MLKEM` means the connection uses a post-quantum key exchange. With TLS 1.2, the line has no `tls_key_exchange`.
+
+4. Set `LogLevel` back to `"info"` and restart the agent: debug logs are verbose.
+
 ## CLI reference
 
 To list all available options and commands, run:

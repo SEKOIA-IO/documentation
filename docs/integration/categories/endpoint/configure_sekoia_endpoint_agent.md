@@ -110,6 +110,9 @@ The agent can route its HTTPS requests through a proxy server.
 
 3. Restart the agent (see [Edit the configuration file](#edit-the-configuration-file)).
 
+!!! note
+    A proxy that inspects TLS traffic opens its own connection to Sekoia, so the post-quantum key exchange then depends on the proxy. See [Connection encryption](/integration/categories/endpoint/sekoiaio.md#connection-encryption).
+
 ## Configure the local event buffer
 
 The agent saves events to a local buffer on disk when the internet connection is unavailable. Once connectivity is restored, buffered events are sent to Sekoia first. When the buffer is full, older events are replaced by newer ones.
