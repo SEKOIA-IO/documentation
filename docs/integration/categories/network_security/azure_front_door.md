@@ -28,7 +28,7 @@ Configure Azure Front door to stream its logs to the EventHub with [this guide](
 ### Create the intake
 
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Azure Front Door`.
-2. Set up the intake configuration with the EventHub's `Connection string-primary key`, the hub name, the consumer group, the storage's `Connection string-primary key` and the container name.
+2. Set up the intake configuration with the EventHub's `Connection string-primary key`, the hub name, a consumer group used by no other intake, the storage's `Connection string-primary key` and the container name.
 
 {!_shared_content/operations_center/integrations/generated/69b52166-b804-4f47-860f-2d3fd0b46987_sample.md!}
 
