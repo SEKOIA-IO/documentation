@@ -111,15 +111,23 @@ def main():
 
         # New pages get a normalized file name: decided before the loop, so that the links of
         # the pages ported in the same run already point to the new name
+        def shared_docs_path(src):
+            """docs path of a _shared_content file published through a materialized folder (or None)."""
+            return next((d + src[len(s):] for d, s in manifest if src == s or src.startswith(s + "/")), None)
+
         planned = {}
         for line in diff.splitlines():
             st, *paths = line.split("\t")
-            if st[0] == "D" or not paths[-1].endswith(".md") or paths[-1].startswith("_shared_content/") \
-                    or skipped(paths):
+            if st[0] == "D" or not paths[-1].endswith(".md") or skipped(paths):
                 continue
-            dest = map_path(paths[-1], files_map, dirs_map)
+            # A page of a folder that MkDocs publishes from _shared_content (symlink) is named
+            # like any other new page: key = its docs path, as used by dest_of() below
+            page = shared_docs_path(paths[-1]) if paths[-1].startswith("_shared_content/") else paths[-1]
+            if not page or skipped((page,)) or any(page == d or page.startswith(d + "/") for d in dropped):
+                continue
+            dest = map_path(page, files_map, dirs_map)
             if not Path(dest).exists() and normalized(dest) != dest:
-                planned[paths[-1]] = normalized(dest)
+                planned[page] = normalized(dest)
 
         def dest_of(path):
             return planned.get(path) or map_path(path, files_map, dirs_map)
