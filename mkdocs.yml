@@ -214,6 +214,7 @@ nav:
       - Query Builder:
         - Discover the query builder: xdr/features/investigate/query_builder.md
         - Create and manage queries: xdr/features/investigate/create_manage_queries.md
+        - Generate a SOL query with AI: xdr/features/investigate/generate_sol_query_with_ai.md
         - Share and duplicate queries: xdr/features/investigate/share_queries.md
         - Data visualization guide: xdr/features/investigate/data_visualization_guide.md
         - Query builder form mode reference: xdr/features/investigate/query_builder_form_reference.md
