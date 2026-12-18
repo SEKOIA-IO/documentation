@@ -55,7 +55,7 @@ env:
       value: 'true'
 ```
 
-- Mount the audit log directory in a path where the [Sekoia Agent](https://docs.sekoia.com/integrations/categories/endpoint/sekoiaio) collect the log file. For that you need to update your daemonset: 
+- Mount the audit log directory in a path where the [Sekoia Agent](sekoiaio.md) collect the log file. For that you need to update your daemonset: 
 
 ```yaml
  # (...)

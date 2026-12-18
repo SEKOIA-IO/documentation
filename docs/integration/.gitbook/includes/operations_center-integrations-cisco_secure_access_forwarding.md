@@ -302,7 +302,7 @@ This section will guide you through creating the intake object in Sekoia, which 
 5. Click on `Create`.
 
 {% hint style="info" %}
-For more details on how to use the Intake page and to find the Intake key you just created, refer to [this documentation](https://docs.sekoia.com/defend/automate/manage-and-run-playbooks/manage-accounts).
+For more details on how to use the Intake page and to find the Intake key you just created, refer to [this documentation](https://docs.sekoia.com/defend/collect/intakes/manage-intakes).
 {% endhint %}
 
 ### Step 3 — Configure the Connector
