@@ -1097,7 +1097,7 @@ This query lists the applications removed from assets during the last seven days
 
 ### Getting Started & Overview
 
-* [SOL Overview](sol-overview.md): Sekoia Operating Language overview.
+* [SOL Overview](README.md): Sekoia Operating Language overview.
 * [SOL Getting Started](sol-getting-started.md): This tutorial walks you through writing your first SOL queries. By the end, you'll be able to search events, filter results, and save queries for reuse.
 * [SOL Best Practices](sol-best-practices.md): Best practices to use SOL effectively.
 

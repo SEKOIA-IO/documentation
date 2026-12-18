@@ -135,7 +135,7 @@ For more details, see [Create and manage queries](../query_builder/create-manage
 
 ### Getting Started & Overview
 
-* [SOL Overview](sol-overview.md): Sekoia Operating Language overview.
+* [SOL Overview](README.md): Sekoia Operating Language overview.
 * [SOL Best Practices](sol-best-practices.md): Best practices to use SOL effectively.
 
 ### User Guides

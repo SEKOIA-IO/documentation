@@ -9,7 +9,7 @@ Sekoia supports the following types of detection rules:
 1. **Sigma rules** (simple and correlation): Signature-based rules using the Sigma detection language.
 2. **CTI (Cyber Threat Intelligence) rules**: Rules based on indicators of compromise (IoCs) from threat intelligence feeds.
 3. **Anomaly rules**: Detect anomalies by identifying deviations from normal behavior using time-series machine learning.
-4. **SOL detection rules**: Execute a Sekoia Operating Language (SOL) query on a defined schedule and generate alerts when the query returns results. See the [SOL detection rules overview](https://docs.sekoia.com/defend/detect/sol-detection-rules/sol-detection-rule).
+4. **SOL detection rules**: Execute a Sekoia Operating Language (SOL) query on a defined schedule and generate alerts when the query returns results. See the [SOL detection rules overview](https://docs.sekoia.com/defend/detect/sol-detection-rules).
 5. **STIX rules (deprecated)**: Signature rules based on the STIX language, now deprecated.
 
 ## Which detection engine should I use to trigger an alert for a specific event?
@@ -123,4 +123,4 @@ Back to top
 
 [Rules Catalog](https://docs.sekoia.com/defend/detect/rules-catalog): How to create, test, enable, and scope detection rules.
 
-[SOL detection rules](https://docs.sekoia.com/defend/detect/sol-detection-rules/sol-detection-rule): Overview of scheduled SOL queries that generate security alerts.
+[SOL detection rules](https://docs.sekoia.com/defend/detect/sol-detection-rules): Overview of scheduled SOL queries that generate security alerts.

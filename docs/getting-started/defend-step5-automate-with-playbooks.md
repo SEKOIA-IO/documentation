@@ -89,4 +89,4 @@ For detailed guidance on designing and optimizing your playbook library, see the
 ## Related links
 
 * [Quick start: Defend](quick-start-defend.md): Return to the overview of all five steps.
-* [Notification system overview](admin/notifications/notification-system-overview.md): Configure alerts for playbook errors and other operational events.
+* [Notification system overview](admin/notifications/README.md): Configure alerts for playbook errors and other operational events.

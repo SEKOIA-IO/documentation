@@ -31,7 +31,6 @@
   * [Roles and permissions](admin/users-and-roles/roles-and-permissions.md)
 * [Manage API keys](admin/manage-api-keys.md)
 * [Notifications](admin/notifications/README.md)
-  * [Notification system overview](admin/notifications/notification-system-overview.md)
   * [Create a notification](admin/notifications/create-a-notification.md)
   * [Manage notifications](admin/notifications/manage-notifications.md)
   * [Notification examples](admin/notifications/notification-examples.md)

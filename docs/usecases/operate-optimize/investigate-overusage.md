@@ -124,5 +124,5 @@ You have identified the specific logs, event codes, or hosts responsible for the
 
 ## Related articles
 
-- [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview): Overview of optimization rules.
+- [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules): Overview of optimization rules.
 - [Create an optimization rule](https://docs.sekoia.com/defend/collect/optimization-rules/create-optimization-rule): How to create an optimization rule step by step.

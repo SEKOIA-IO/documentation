@@ -32,7 +32,7 @@ Code mode is the default interface. It uses the SOL language to provide higher p
 {% hint style="success" %}
 **Master the SOL Syntax**
 
-To learn how to write advanced queries and create custom filters for your dashboards, consult the [SOL Language Reference](../sekoia-operating-language/sol-overview.md).
+To learn how to write advanced queries and create custom filters for your dashboards, consult the [SOL Language Reference](../sekoia-operating-language/README.md).
 {% endhint %}
 
 1. Navigate to the **Query Builder** page.
@@ -56,7 +56,7 @@ Saved queries are visible to all users within your community. In MSSP multi-tena
 
 ### Getting Started & Overview
 
-* [SOL Overview](../sekoia-operating-language/sol-overview.md): Sekoia Operating Language overview.
+* [SOL Overview](../sekoia-operating-language/README.md): Sekoia Operating Language overview.
 * [SOL Getting Started](../sekoia-operating-language/sol-getting-started.md): This tutorial walks you through writing your first SOL queries. By the end, you'll be able to search events, filter results, and save queries for reuse.
 * [SOL Best Practices](../sekoia-operating-language/sol-best-practices.md): Best practices to use SOL effectively.
 

@@ -29,7 +29,7 @@ When defining the "value" in a filter, you must match the data type of the field
 * Collections: Use arrays for "==", "in" or "not in" operators (e.g., `{"field": "action.name", "operator": "in", "value": ["accept", "reject"]}`).
 
 {% hint style="info" %}
-Filters only see fields set by the parser. Fields added during enrichment, such as `sekoiaio.tags.*`, never match. See [Optimization rules overview](optimization-rules-overview.md).
+Filters only see fields set by the parser. Fields added during enrichment, such as `sekoiaio.tags.*`, never match. See [Optimization rules overview](README.md).
 {% endhint %}
 
 ## Action bitmask values
@@ -57,5 +57,5 @@ Use this action on intakes that receive noisy or malformed messages that your pa
 {% endhint %}
 
 ## See also
-* [Optimization rules overview](optimization-rules-overview.md) to understand how optimization rules work.
+* [Optimization rules overview](README.md) to understand how optimization rules work.
 * [Create an optimization rule](create-optimization-rule.md) to start creating your rule thanks to our step by step guide. 

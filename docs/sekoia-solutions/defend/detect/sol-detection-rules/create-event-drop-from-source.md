@@ -74,5 +74,5 @@ Once the panel is open, scheduling and the remaining fields work exactly as in t
 ## Related articles
 
 * [Create a SOL detection rule](create-sol-detection-rule.md): Step-by-step instructions to configure and activate a SOL or Event Drop detection rule from the catalog.
-* [SOL detection rules](sol-detection-rule.md): Conceptual overview of the SOL and Event Drop detection patterns, how they work, and when to use them.
+* [SOL detection rules](README.md): Conceptual overview of the SOL and Event Drop detection patterns, how they work, and when to use them.
 * [Lag management for SOL detection rules](sol-detection-lag-management.md): How rules handle late-arriving events through a fixed run overlap and deduplication.

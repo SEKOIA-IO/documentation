@@ -131,6 +131,6 @@ Receive an alert when a playbook encounters an error during execution.
 
 ## Related links
 
-- [Notification system overview](notification-system-overview.md): Full list of available triggers and delivery channels.
+- [Notification system overview](README.md): Full list of available triggers and delivery channels.
 - [Create a notification](create-a-notification.md): Step-by-step procedure to set up a notification rule.
 - [Manage notifications](manage-notifications.md): How to edit, disable, or delete existing rules.

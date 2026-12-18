@@ -146,7 +146,7 @@ Once saved, your rule begins executing immediately according to its schedule. Wh
 
 ## Related articles
 
-* [SOL detection rules](sol-detection-rule.md): Conceptual overview of the SOL and Event Drop detection patterns, how they work, and when to use them.
+* [SOL detection rules](README.md): Conceptual overview of the SOL and Event Drop detection patterns, how they work, and when to use them.
 * [Create an Event Drop rule from an intake or asset](create-event-drop-from-source.md): Create a pre-filled Event Drop rule directly from an intake or asset details page.
 * [Alert similarity for SOL detection rules](sol-detection-similarity.md): How SOL rules group matches into alerts, the group-all default, and how to configure a similarity strategy.
 * [Lag management for SOL detection rules](sol-detection-lag-management.md): How rules handle late-arriving events through a fixed run overlap and deduplication.

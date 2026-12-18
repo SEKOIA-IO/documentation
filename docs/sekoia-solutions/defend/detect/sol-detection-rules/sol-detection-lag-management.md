@@ -44,6 +44,6 @@ Overlap deduplication is a row-level safeguard internal to rule execution: it re
 
 ## Related articles
 
-* [SOL detection rules](sol-detection-rule.md): Conceptual overview of the SOL and Event Drop detection patterns, how they work, and when to use them.
+* [SOL detection rules](README.md): Conceptual overview of the SOL and Event Drop detection patterns, how they work, and when to use them.
 * [Create a SOL detection rule](create-sol-detection-rule.md): Step-by-step instructions to configure and activate a SOL or Event Drop detection rule.
 * [Alert similarity](../../investigate/alerts/#similarity-strategies): How the platform groups similar events into a single alert as occurrences.

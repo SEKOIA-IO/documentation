@@ -86,6 +86,6 @@ The rule is removed immediately from your listing and stops firing.
 
 ## Related links
 
-- [Notification system overview](notification-system-overview.md): How the notification system works and what triggers and delivery channels are available.
+- [Notification system overview](README.md): How the notification system works and what triggers and delivery channels are available.
 - [Create a notification](create-a-notification.md): Step-by-step procedure to set up a new notification rule.
 - [Notification examples](notification-examples.md): Ready-to-use templates for common monitoring scenarios.

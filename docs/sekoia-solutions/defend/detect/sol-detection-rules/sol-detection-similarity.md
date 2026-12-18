@@ -49,7 +49,7 @@ This lets you choose between a single consolidated alert for the whole rule and 
 
 ## Related articles
 
-* [SOL detection rules](sol-detection-rule.md): Conceptual overview of the SOL and Event Drop detection patterns, how they work, and when to use them.
+* [SOL detection rules](README.md): Conceptual overview of the SOL and Event Drop detection patterns, how they work, and when to use them.
 * [Create a SOL detection rule](create-sol-detection-rule.md): Step-by-step instructions to configure and activate a SOL or Event Drop detection rule, including the similarity strategy.
 * [Alert similarity](../../investigate/alerts/#similarity-strategies): The platform-wide similarity model, occurrence counter, and how similarity interacts with alert status.
 * [Lag management for SOL detection rules](sol-detection-lag-management.md): How rules handle late-arriving events through a fixed run overlap and deduplication.

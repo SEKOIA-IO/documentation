@@ -97,4 +97,4 @@ Darker cells indicate more rules covering that technique. White cells indicate g
 ## Related links
 
 * [Step 4: Triage your first alert](defend-step4-triage-first-alert.md): What to do when detection rules start generating alerts.
-* [Notification system overview](admin/notifications/notification-system-overview.md): Set up a notification to be informed when new rules are added to the catalog.
+* [Notification system overview](admin/notifications/README.md): Set up a notification to be informed when new rules are added to the catalog.

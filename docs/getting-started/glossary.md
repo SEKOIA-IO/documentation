@@ -89,7 +89,7 @@ This glossary defines key terms used across Sekoia documentation and the broader
 
 ## N
 
-**Notification** A rule that sends a message through one or more channels when a configured event occurs. A notification is different from an alert: an alert is a security detection, while a notification informs you about an event such as a new alert, a published report, or an intake that stopped receiving events. See: [Notification system overview](admin/notifications/notification-system-overview.md), [Create a notification](admin/notifications/create-a-notification.md), and [Notification examples](admin/notifications/notification-examples.md).
+**Notification** A rule that sends a message through one or more channels when a configured event occurs. A notification is different from an alert: an alert is a security detection, while a notification informs you about an event such as a new alert, a published report, or an intake that stopped receiving events. See: [Notification system overview](admin/notifications/README.md), [Create a notification](admin/notifications/create-a-notification.md), and [Notification examples](admin/notifications/notification-examples.md).
 
 ## O
 

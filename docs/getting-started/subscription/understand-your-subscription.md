@@ -132,7 +132,7 @@ Review your usage from the beginning of your subscription, not only when you app
 
 Navigate to **Settings > Usage** and select the relevant month. Compare your current consumption with the projected volume and the limits shown on your subscription. See [Monitor your usage](monitor-your-usage.md) for the details of each metric and the recommended monitoring routine.
 
-If your consumption approaches the limit, review [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage), the [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview), and [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies) before changing your data collection configuration.
+If your consumption approaches the limit, review [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage), the [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules), and [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies) before changing your data collection configuration.
 
 ## Compare plans
 
@@ -143,6 +143,6 @@ To view a comparison of available plans directly in the platform, click **Compar
 * [Workspace setup overview](../admin/workspace-setup-overview.md): Full checklist for configuring your workspace before your team starts.
 * [Monitor your usage](monitor-your-usage.md): How to review consumption and detect changes before they affect operations.
 * [Investigate overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage): Identify the causes of usage above your expected volume.
-* [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules/optimization-rules-overview): How optimization rules reduce unnecessary event processing.
+* [Optimization rules overview](https://docs.sekoia.com/defend/collect/optimization-rules): How optimization rules reduce unnecessary event processing.
 * [Log volume reduction strategies](https://docs.sekoia.com/use-cases/operate-optimize/log-volume-reduction-strategies): Practical strategies for controlling data volume.
 * [Invite users](../admin/users-and-roles/invite-users.md): How to add team members once your subscription is confirmed.

@@ -121,6 +121,6 @@ New rules are enabled by default. Creating the replacement first can leave both 
 {% endhint %}
 
 ## See also
-* [Optimization rules overview](optimization-rules-overview.md)
+* [Optimization rules overview](README.md)
 * [Optimization rules technical reference](optimization-rules-reference.md) to learn more about filter operators, action bitmask values and more. 
 * [Investigate fair use overusage](https://docs.sekoia.com/use-cases/operate-optimize/investigate-overusage) to align your rules on your usage.
