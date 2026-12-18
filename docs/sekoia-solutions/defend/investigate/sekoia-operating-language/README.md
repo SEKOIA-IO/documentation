@@ -1,1 +1,0 @@
-# Sekoia Operating Language

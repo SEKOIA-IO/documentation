@@ -1,1 +1,0 @@
-# SOL detection rules
