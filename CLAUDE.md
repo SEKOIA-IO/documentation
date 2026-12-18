@@ -64,8 +64,6 @@ Default rule: structure and location = `gitbook` version; text = source version.
   and their generators point to `gitbook`.
 - After the last Integrations batch is merged: re-run export_gitbook_urls.py, then rewrite_site_links.py --write,
   so that links to the Integrations space use their real URLs.
-- Remove the temporary integration entries from .github/CODEOWNERS on main once the Integrations team
-  confirms batch 4 is merged.
 - The GitBook equivalent of the UUID redirects (`plugins/integration_by_uuid.py`) is ready.
 
 ### At the freeze (no more merges on `main` from then on)
