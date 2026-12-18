@@ -62,7 +62,7 @@ Sekoia provides a library of ready-made playbook templates for common use cases.
 
 After activating the playbook, wait for a new alert that matches the trigger condition. Then verify the playbook ran correctly.
 
-1. Navigate to **Automate > Playbooks**.
+1. Navigate to **Playbooks**.
 2. Click the playbook name to open its detail page.
 3. Select the **Runs** tab.
 4. Check the most recent run. A **Success** status confirms the playbook executed without errors.

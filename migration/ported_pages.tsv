@@ -37,3 +37,9 @@ docs/xdr/usecases/index.md	docs/usecases/use_cases_index.md
 docs/xdr/usecases/investigate_an_incident_from_alert_to_verdict.md	docs/usecases/investigate_an_incident_from_alert_to_verdict.md
 docs/xdr/usecases/securing-microsoft-entra-id-and-hybrid-identity.md	docs/usecases/securing-microsoft-entra-id-and-hybrid-identity.md
 docs/getting_started/product_limits.md	docs/getting-started/product-limits.md
+docs/xdr/features/automate/ask_an_analyst_for_a_decision.md	docs/sekoia-solutions/defend/automate/ask_an_analyst_for_a_decision.md
+docs/xdr/features/automate/call_a_playbook_from_an_external_tool.md	docs/sekoia-solutions/defend/automate/call_a_playbook_from_an_external_tool.md
+docs/xdr/features/automate/call_a_playbook_from_another_playbook.md	docs/sekoia-solutions/defend/automate/call_a_playbook_from_another_playbook.md
+docs/xdr/features/automate/create_an_on_demand_playbook.md	docs/sekoia-solutions/defend/automate/create_an_on_demand_playbook.md
+docs/xdr/features/automate/on_demand_playbooks.md	docs/sekoia-solutions/defend/automate/on_demand_playbooks.md
+docs/xdr/features/automate/start_a_playbook_from_slack_or_microsoft_teams.md	docs/sekoia-solutions/defend/automate/start_a_playbook_from_slack_or_microsoft_teams.md

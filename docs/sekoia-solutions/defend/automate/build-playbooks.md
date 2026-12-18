@@ -89,8 +89,8 @@ To duplicate, rename, replace, or delete a block, use its [block menu](navigate-
 
 A playbook combines the following building blocks:
 
-1. [Triggers](triggers.md): Alert-related, manual, and Cron triggers.
-2. [Operators](operators.md): Condition, Foreach, and Store operators.
+1. [Triggers](triggers.md): Alert-related, manual, Cron, and On-demand triggers.
+2. [Operators](operators.md): Condition, Foreach, Store, Ask for decision, Call a playbook, and Return operators.
 3. [Actions](actions.md): Getters, setters, external data enrichers, and notifications.
 
 For more information about the module menu, see [Navigate playbooks](navigate-playbooks.md#module-menu).
@@ -100,6 +100,12 @@ You can also refer to the [playbook templates](https://github.com/SEKOIA-IO/Comm
 ## Create a meta-playbook
 
 When you create a playbook from a multi-tenant workspace, the **Create new playbook** window asks you to **Choose a community for your playbook**. You can select one community, several communities, or all communities with **Select all**, then click **Create**. A playbook created for several communities is a meta-playbook.
+
+{% hint style="info" %}
+**Triggers**
+
+Meta-playbooks currently do not support the **On-demand** trigger.
+{% endhint %}
 
 ![Community selection when creating a playbook](../../.gitbook/assets/playbooks-meta-new.png)
 

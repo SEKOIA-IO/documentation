@@ -58,7 +58,7 @@ Defend supports the main stages of security operations:
 | **Detect**      | Applies detection rules and analytics to identify suspicious activity and generate alerts                  |
 | **Investigate** | Provides alert triage, event history search, case management, and investigation workflows                  |
 | **Respond**     | Helps analysts contain threats and execute response actions                                                |
-| **Automate**    | Runs playbooks to enrich alerts, trigger actions, and connect with external tools                          |
+| **Orchestrate** | Runs playbooks to enrich alerts, trigger actions, and connect with external tools                          |
 | **Report**      | Provides dashboards and metrics to monitor security coverage and operational performance                   |
 
 Start with the Quick start: [Defend guide](defend.md).
