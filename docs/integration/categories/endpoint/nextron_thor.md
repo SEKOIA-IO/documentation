@@ -6,7 +6,7 @@ type: intake
 
 ## Overview
 
-THOR is the APT scanner of Nextron Systems. It hunts for hacking activity, malware and other threats on endpoints with thousands of YARA and Sigma rules, anomaly checks and IOC matching, and writes its findings as structured JSON scan logs.
+[THOR](https://www.nextron-systems.com/thor/) is the APT scanner of Nextron Systems. It hunts for hacking activity, malware and other threats on endpoints with thousands of YARA and Sigma rules, anomaly checks and IOC matching, and writes its findings as structured JSON scan logs.
 
 This integration collects the THOR scan logs in the JSON v2 layout (`log_version` v2.x), from THOR Cloud, THOR Cloud Lite or the THOR command line.
 
