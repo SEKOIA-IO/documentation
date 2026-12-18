@@ -1,6 +1,6 @@
 # Action
 
-An action helps to execute specific tasks (see [definition](https://docs.sekoia.com/defend/automate/actions)). It composes one of the three items of a playbook.
+An action helps to execute specific tasks (see [definition](https://docs.sekoia.com/defend/automate/building-blocks/actions)). It composes one of the three items of a playbook.
 
 In a module, each action consists of 2 elements:
 
