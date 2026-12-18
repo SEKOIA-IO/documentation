@@ -2,6 +2,11 @@
 
 Sekoia Operating Language (`SOL`) is a pipe-based query language for security operations on the Sekoia platform. Inspired by `KQL` (Kusto Query Language), it lets you query and correlate all your security data (events, alerts, cases, assets, and more) using a single, unified syntax.
 
+You don't need to know the syntax to start. Describe your search in plain language and Roy, the Sekoia AI assistant, writes the SOL query for you. See [Generate a SOL query with AI](/xdr/features/investigate/generate_sol_query_with_ai.md).
+
+!!! note "Early Access"
+    AI query generation is currently in Early Access and is only available for Beta testers.
+
 ## SOL vs the Events page
 
 Sekoia.io provides two ways to search and analyze your security data:
@@ -43,6 +48,7 @@ SOL powers two key features in the Sekoia.io platform:
 
 The [Query Builder](query_builder.md) is the primary interface for writing SOL queries. It provides:
 
+- An AI field that turns a request in plain language into a SOL query, then refines or explains it
 - A code editor with syntax highlighting and autocompletion
 - Result visualization with tables and charts
 - Query saving, sharing, and management
@@ -58,6 +64,7 @@ SOL queries are the foundation of [dashboard widgets](../report/dashboards.md). 
 * [SOL Best Practices](/xdr/features/investigate/sol_best_practices.md): Best practices to use SOL effectively.
 
 ### User Guides
+* [Generate a SOL query with AI](/xdr/features/investigate/generate_sol_query_with_ai.md): How to create, refine and understand a SOL query from a request in plain language.
 * [Create and Manage Queries](/xdr/features/investigate/create_manage_queries.md): Create and manage queries using SOL.
 * [SOL How-to Guides](/xdr/features/investigate/sol_how_to_guides.md): Learn how to use the main functions of SOL to reach your goals (aggregate data, join tables, use external data, build a query library...).
 * [SOL Query Examples](/xdr/features/investigate/sol_query_examples.md): Get inspiration from our examples.

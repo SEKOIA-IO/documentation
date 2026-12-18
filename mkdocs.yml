@@ -214,13 +214,13 @@ nav:
       - Query Builder:
         - Discover the query builder: xdr/features/investigate/query_builder.md
         - Create and manage queries: xdr/features/investigate/create_manage_queries.md
-        - Generate a SOL query with AI: xdr/features/investigate/generate_sol_query_with_ai.md
         - Share and duplicate queries: xdr/features/investigate/share_queries.md
         - Data visualization guide: xdr/features/investigate/data_visualization_guide.md
         - Query builder form mode reference: xdr/features/investigate/query_builder_form_reference.md
       - Sekoia Operating Language:
         - SOL overview: xdr/features/investigate/sol_overview.md
         - Getting started: xdr/features/investigate/sol_getting_started.md
+        - Generate a SOL query with AI: xdr/features/investigate/generate_sol_query_with_ai.md
         - Understand SOL performance: xdr/features/investigate/sol_best_practices.md
         - How-to guides: xdr/features/investigate/sol_how_to_guides.md
         - SOL Datasets: xdr/features/investigate/sol_datasets.md
