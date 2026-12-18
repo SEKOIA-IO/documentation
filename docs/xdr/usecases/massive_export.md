@@ -162,6 +162,7 @@ This guide uses the **Sekoia Event Exporter CLI tool** to make exports simple an
 
 !!! note "Export status"
     The tool will display:
+    
     ```
     ✓ Export ready!
     Download URL: https://s3.storage.com/...
