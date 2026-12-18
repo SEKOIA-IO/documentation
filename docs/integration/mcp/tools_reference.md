@@ -174,7 +174,7 @@ events
 
 </details>
 
-See [Sekoia Operating Language (SOL)](https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-overview) for the syntax.
+See [Sekoia Operating Language (SOL)](https://docs.sekoia.com/defend/investigate/sekoia-operating-language) for the syntax.
 
 ## Threat intelligence tools
 
@@ -298,5 +298,5 @@ Are 198.51.100.23 and onenote2.exe.lnk known to Sekoia, and which threat are the
 * [SOC how-to guides](how_to_soc.md): Alerts, cases and SOL queries in plain language.
 * [Threat intelligence how-to guides](how_to_cti.md): Explore, report and check your telemetry.
 * [Install in Claude Code](install_claude_code.md): Install the Sekoia plugins and connect the server.
-* [Sekoia Operating Language (SOL)](https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-overview): The query language behind `run_sol_query`.
+* [Sekoia Operating Language (SOL)](https://docs.sekoia.com/defend/investigate/sekoia-operating-language): The query language behind `run_sol_query`.
 * [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): Create, scope and revoke API keys.

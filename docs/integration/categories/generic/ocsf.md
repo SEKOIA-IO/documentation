@@ -50,7 +50,7 @@ Select or create an account with the [AWS Access Key](https://docs.aws.amazon.co
 In the configuration settings of your OCSF intake, we recommend using the following configuration by default: chunk_size = `10000` and frequency = `10`.
 {% endhint %}
 
-[Start the intake](https://docs.sekoia.com/xdr/features/collect/intakes/#startstop-a-pull-intake) and enjoy your events.
+[Start the intake](https://docs.sekoia.com/defend/collect/intakes/manage-intakes#configure-a-pull-intake) and enjoy your events.
 
 {% include "../../.gitbook/includes/intakes/a9c959ac-78ec-47a4-924e-8156a77cebf5_sample.md" %}
 

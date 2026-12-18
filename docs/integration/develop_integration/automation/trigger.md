@@ -75,4 +75,4 @@ if __name__ == "__main__":
 
 [Create a module](create_a_module.md): How to create a module with an action, connector, or trigger.
 
-[Triggers](https://docs.sekoia.com/defend/automate/triggers): Overview of triggers in playbooks.
+[Triggers](https://docs.sekoia.com/defend/automate/building-blocks/triggers): Overview of triggers in playbooks.

@@ -109,4 +109,4 @@ To start getting your EasyVista devices into Sekoia.io, you need to create an as
 ## Related articles
 
 - [EasyVista REST API documentation](https://docs.easyvista.com/docs/webservice-rest)
-- [EasyVista Service Manager playbook actions](../../action_library/easyvista-service-manager.md)
+- [EasyVista Service Manager playbook actions](../../action_library/collaboration_tools/easyvista-service-manager.md)
