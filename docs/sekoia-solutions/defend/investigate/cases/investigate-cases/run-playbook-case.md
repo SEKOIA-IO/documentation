@@ -57,7 +57,7 @@ When the run completes, its result appears in the panel.
     ![Available playbooks panel showing a succeeded run](../../../../.gitbook/assets/case-playbook-run.png)
 3. Click the run card to open the full result. Sekoia redirects you to the playbook details page on the **Runs** tab.
 
-The run is identified by its triggering case, `Sekoia Case: <case short ID>`, so you can tell case-triggered runs apart from runs started elsewhere. The graph displays the status of each node, and clicking a node opens its arguments, logs and errors. See [Navigate playbooks' interface](../../../automate/navigate-playbooks.md#runs) for the full description of the **Runs** tab.
+The run is identified by its triggering case, `Sekoia Case: <case short ID>`, so you can tell case-triggered runs apart from runs started elsewhere. The graph displays the status of each node, and clicking a node opens its arguments, logs and errors. See [Navigate playbooks' interface](../../../automate/create-playbooks/navigate-playbooks.md#runs) for the full description of the **Runs** tab.
 
 ![Playbook Runs tab showing a run triggered by a case and the workflow graph with successful nodes](../../../../.gitbook/assets/playbook-runs-tab.png)
 
@@ -71,8 +71,8 @@ Triggering a playbook does not create an entry in the case activity feed. Only t
 
 * [Cases](../): Overview of what cases are and how they are structured.
 * [Case details](case-details.md): Reference for every tab and field available on the case details page.
-* [Playbooks](../../../automate/playbooks.md): Overview of playbooks and how the automation engine works.
-* [Build playbooks](../../../automate/build-playbooks.md): How to create a playbook from a template or from scratch.
-* [Triggers](../../../automate/triggers.md): The trigger types available to launch a playbook.
-* [Navigate playbooks' interface](../../../automate/navigate-playbooks.md): How to read the playbook listing, workflow, runs and trigger logs.
+* [Playbooks](../../../automate/README.md): Overview of playbooks and how the automation engine works.
+* [Build playbooks](../../../automate/create-playbooks/build-playbooks.md): How to create a playbook from a template or from scratch.
+* [Triggers](../../../automate/building-blocks/triggers.md): The trigger types available to launch a playbook.
+* [Navigate playbooks' interface](../../../automate/create-playbooks/navigate-playbooks.md): How to read the playbook listing, workflow, runs and trigger logs.
 * [Built-in roles](https://docs.sekoia.com/getting-started/admin/users-and-roles/roles-and-permissions): The default Guest, Analyst and Admin roles and what each one allows.

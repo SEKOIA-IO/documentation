@@ -49,7 +49,7 @@ If the connector runs on a local runner, confirm that the runner and connector b
 3. Check the runner's last activity, hostname, and version.
 4. If the runner is offline or cannot reach Sekoia, check the host connectivity, proxy configuration, Docker service, and Endpoint Agent logs.
 
-For runner configuration and connectivity checks, see [Local runners](../../defend/automate/playbooks-on-premises.md). For Endpoint Agent logs, see [Troubleshoot the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview).
+For runner configuration and connectivity checks, see [Local runners](../../defend/automate/manage-and-run-playbooks/playbooks-on-premises.md). For Endpoint Agent logs, see [Troubleshoot the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview).
 {% endhint %}
 
 ### Diagnose push errors
@@ -115,5 +115,5 @@ The test validates credentials only. It does not retrieve assets. Verify asset r
 * [Reveal feature enablement matrix](../get-started-with-reveal/reveal-feature-enablement.md): Which data sources are required for each Reveal capability.
 * [Security controls](../investigate-assets/reveal-security-controls.md): How to verify connector coverage and identify visibility gaps from the asset context panel.
 * [Troubleshoot Reveal](https://docs.sekoia.com/faq/reveal-troubleshooting/reveal-troubleshoot): General Reveal troubleshooting for missing data across capabilities.
-* [Local runners](../../defend/automate/playbooks-on-premises.md): How to check runner status and troubleshoot local execution.
+* [Local runners](../../defend/automate/manage-and-run-playbooks/playbooks-on-premises.md): How to check runner status and troubleshoot local execution.
 * [Troubleshoot the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): How to collect Endpoint Agent logs and diagnose connectivity issues.

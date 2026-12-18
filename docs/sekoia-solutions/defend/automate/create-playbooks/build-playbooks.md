@@ -16,7 +16,7 @@ An empty playbook offers two ways to start:
 * **Start from a template**: Select a ready-made playbook from the Playbooks Catalog.
 * **Add a trigger** or **Add an action**: Build the workflow block by block.
 
-![Empty playbook with the Start from a template, Add a trigger, and Add an action cards](../../.gitbook/assets/playbook_empty_state.png)
+![Empty playbook with the Start from a template, Add a trigger, and Add an action cards](../../../.gitbook/assets/playbook_empty_state.png)
 
 {% hint style="success" %}
 **Playbook name**
@@ -37,7 +37,7 @@ To start from a template:
 3. Select a template to preview its workflow.
 4. Click **Use this template**.
 
-![Select a template from our Playbooks Catalog window](../../.gitbook/assets/playbook_template_picker.png)
+![Select a template from our Playbooks Catalog window](../../../.gitbook/assets/playbook_template_picker.png)
 
 The template workflow fills the graph area. Configure the accounts and settings of each block before activating the playbook.
 
@@ -89,9 +89,9 @@ To duplicate, rename, replace, or delete a block, use its [block menu](navigate-
 
 A playbook combines the following building blocks:
 
-1. [Triggers](triggers.md): Alert-related, manual, Cron, and On-demand triggers.
-2. [Operators](operators.md): Condition, Foreach, Store, Ask for decision, Call a playbook, and Return operators.
-3. [Actions](actions.md): Getters, setters, external data enrichers, and notifications.
+1. [Triggers](../building-blocks/triggers.md): Alert-related, manual, Cron, and On-demand triggers.
+2. [Operators](../building-blocks/operators.md): Condition, Foreach, Store, Ask for decision, Call a playbook, and Return operators.
+3. [Actions](../building-blocks/actions.md): Getters, setters, external data enrichers, and notifications.
 
 For more information about the module menu, see [Navigate playbooks](navigate-playbooks.md#module-menu).
 
@@ -107,11 +107,11 @@ When you create a playbook from a multi-tenant workspace, the **Create new playb
 Meta-playbooks currently do not support the **On-demand** trigger.
 {% endhint %}
 
-![Community selection when creating a playbook](../../.gitbook/assets/playbooks-meta-new.png)
+![Community selection when creating a playbook](../../../.gitbook/assets/playbooks-meta-new.png)
 
 If you select a single sub-community, the **Grant access to this playbook** step follows the community selection.
 
-![Single-community selection when creating a playbook](../../.gitbook/assets/playbooks-meta-single.png)
+![Single-community selection when creating a playbook](../../../.gitbook/assets/playbooks-meta-single.png)
 
 Choose whether users from this community can access the playbook, then click **Create**:
 
@@ -120,13 +120,13 @@ Choose whether users from this community can access the playbook, then click **C
 | **No access** | Users from the community cannot access or edit the playbook. The playbook remains a meta-playbook managed from the workspace, and you can add more communities later. |
 | **Access**    | All users from the community can access and edit the playbook. You cannot add more communities to the playbook later.                                                 |
 
-![Grant access with No access selected](../../.gitbook/assets/playbooks-meta-access-ok.png)
+![Grant access with No access selected](../../../.gitbook/assets/playbooks-meta-access-ok.png)
 
-![Grant access with Access selected](../../.gitbook/assets/playbooks-meta-access-ko.png)
+![Grant access with Access selected](../../../.gitbook/assets/playbooks-meta-access-ko.png)
 
 ## Related articles
 
 * [Navigate playbooks](navigate-playbooks.md): Reference for the playbooks list and the playbook interface.
-* [Organize playbooks with custom fields](organize-playbooks-with-custom-fields.md): How to add custom fields to playbooks and group the playbooks list.
-* [Restore a playbook version](restore-a-playbook-version.md): How to preview, compare, and restore a previous version of a playbook.
-* [Debug playbooks](debug-playbooks.md): How to investigate failed runs and trigger errors.
+* [Organize playbooks with custom fields](../manage-and-run-playbooks/organize-playbooks-with-custom-fields.md): How to add custom fields to playbooks and group the playbooks list.
+* [Restore a playbook version](../manage-and-run-playbooks/restore-a-playbook-version.md): How to preview, compare, and restore a previous version of a playbook.
+* [Debug playbooks](../manage-and-run-playbooks/debug-playbooks.md): How to investigate failed runs and trigger errors.

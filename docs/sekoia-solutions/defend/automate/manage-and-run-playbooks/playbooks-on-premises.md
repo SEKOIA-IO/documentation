@@ -86,7 +86,7 @@ docker run \
   ghcr.io/sekoia-io/hello-sekoia:latest
 ```
 
-For more information, see [Regions](../../settings/regions.md).
+For more information, see [Regions](../../../settings/regions.md).
 
 ## Create a local runner
 
@@ -97,11 +97,11 @@ For more information, see [Regions](../../settings/regions.md).
 5. Select **Continue**.
 6.  Follow the installation instructions displayed by Sekoia.
 
-    ![Installation instructions for a new local runner](../../.gitbook/assets/local_runner_setup.png)
+    ![Installation instructions for a new local runner](../../../.gitbook/assets/local_runner_setup.png)
 
 After installation, return to **Local runners**. The new runner appears in the list with its community, last activity, hostname, and version.
 
-![Local runners page with the + Local runner button and a runner card](../../.gitbook/assets/local_runners_list.png)
+![Local runners page with the + Local runner button and a runner card](../../../.gitbook/assets/local_runners_list.png)
 
 ### Select the right community
 
@@ -122,7 +122,7 @@ Until Reveal is enabled for the customer community, the local runner can already
 
 Playbooks and asset connectors share the same list of local runners. The **Local runners** page is the same whether you open it from **Playbooks** or from **Configure > Assets**.
 
-![Local runner creation dialog with a community selector and an asset inventory warning](../../.gitbook/assets/local_runner_create_workspace_warning.png)
+![Local runner creation dialog with a community selector and an asset inventory warning](../../../.gitbook/assets/local_runner_create_workspace_warning.png)
 
 ## Execute a playbook action with a local runner
 
@@ -141,7 +141,7 @@ Local runners execute playbook actions, not playbook triggers. The action must s
 
 The action runs on the host where the selected local runner is installed.
 
-![Playbook action configuration with On-premise execution selected and a local runner chosen](../../.gitbook/assets/playbook_action_on_premise.png)
+![Playbook action configuration with On-premise execution selected and a local runner chosen](../../../.gitbook/assets/playbook_action_on_premise.png)
 
 ## Execute asset connector jobs with a local runner
 
@@ -161,7 +161,7 @@ Select the local runner in the asset connector configuration when you create or 
 3. In **Using which local runner?**, select the local runner. The list contains the local runners of the connector's community.
 4. Complete the remaining configuration and save the connector.
 
-![Asset connector configuration dialog with On premise execution and a local runner chosen](../../.gitbook/assets/asset_connector_on_premise.png)
+![Asset connector configuration dialog with On premise execution and a local runner chosen](../../../.gitbook/assets/asset_connector_on_premise.png)
 
 The **Test connector** button is not available for connectors that run on-premises.
 
@@ -171,7 +171,7 @@ You can change the selected local runner at any time. To switch a connector betw
 
 A connector that runs on-premises synchronizes once when it starts and once a day thereafter. If a synchronization cannot start, Sekoia retries it once, one hour later. A synchronization that has not finished within two hours is marked as failed.
 
-Connector logs work the same way whether the connector runs in the cloud or on a local runner: the messages that the connector logs during a synchronization appear in the connector logs panel. When a synchronization fails, Sekoia also adds an error log with the message `The sync failed:` followed by the error. See [Check asset connector health](../../reveal/asset-connectors/asset-connector-health.md).
+Connector logs work the same way whether the connector runs in the cloud or on a local runner: the messages that the connector logs during a synchronization appear in the connector logs panel. When a synchronization fails, Sekoia also adds an error log with the message `The sync failed:` followed by the error. See [Check asset connector health](../../../reveal/asset-connectors/asset-connector-health.md).
 
 The **Local runners** page displays a card for each runner, with the following information:
 
@@ -272,8 +272,8 @@ The bundle is used by the Endpoint Agent and by every playbook action and asset 
 
 ## Related articles
 
-* [Assets](../collect/assets.md): Overview of the asset model shared by all Sekoia SOC platform users, including asset types, categories, criticality, and asset properties.
-* [Create an asset connector](../../reveal/asset-connectors/reveal-asset-connectors-create.md): How to configure an asset connector from the integration catalog.
-* [Check asset connector health](../../reveal/asset-connectors/asset-connector-health.md): How to review asset connector status and logs.
+* [Assets](../../collect/assets.md): Overview of the asset model shared by all Sekoia SOC platform users, including asset types, categories, criticality, and asset properties.
+* [Create an asset connector](../../../reveal/asset-connectors/reveal-asset-connectors-create.md): How to configure an asset connector from the integration catalog.
+* [Check asset connector health](../../../reveal/asset-connectors/asset-connector-health.md): How to review asset connector status and logs.
 * [Troubleshoot the Sekoia Endpoint Agent](https://docs.sekoia.com/integrations/action_library/overview): How to collect logs and diagnose Endpoint Agent issues.
-* [Regions](../../settings/regions.md): Reference for Sekoia regions and region-specific endpoints.
+* [Regions](../../../settings/regions.md): Reference for Sekoia regions and region-specific endpoints.

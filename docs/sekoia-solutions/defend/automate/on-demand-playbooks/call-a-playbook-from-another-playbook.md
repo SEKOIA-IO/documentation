@@ -11,7 +11,7 @@ This feature is currently in Early Access and is only available for Beta testers
 ## Prerequisites
 
 - A role with the permissions related to playbooks, such as the built-in `Analyst` or `Admin` role.
-- An on-demand playbook in the same community: a playbook that starts with the **On-demand** trigger and whose every path ends on a **Return**. See [Create an on-demand playbook](create_an_on_demand_playbook.md).
+- An on-demand playbook in the same community: a playbook that starts with the **On-demand** trigger and whose every path ends on a **Return**. See [Create an on-demand playbook](create-an-on-demand-playbook.md).
 - The on-demand playbook is active.
 
 ## Add a call to a playbook
@@ -30,7 +30,7 @@ If the on-demand playbook declares no input, the panel shows "This playbook need
 
 If the selected playbook does not start with the **On-demand** trigger, the panel shows "This playbook does not start with an "On-demand" trigger: it cannot be called."
 
-![Call a playbook block selected in a calling playbook, with its panel showing the Playbook select and the Value input of the on-demand playbook](../../assets/operation_center/playbooks/call_a_playbook_panel.png)
+![Call a playbook block selected in a calling playbook, with its panel showing the Playbook select and the Value input of the on-demand playbook](../../../assets/operation_center/playbooks/call_a_playbook_panel.png)
 
 ## Use the returned values
 
@@ -59,7 +59,7 @@ If the values do not match the inputs, or if the run of the on-demand playbook f
 
 ## Related articles
 
-* [On-demand playbooks](on_demand_playbooks.md): Overview of on-demand playbooks and of internal and external calls.
-* [Create an on-demand playbook](create_an_on_demand_playbook.md): How to add the On-demand trigger, declare the inputs, and end every path with a Return.
-* [Operators](operators.md): Reference for the operators, including Call a playbook and Return.
-* [Ask an analyst for a decision](ask_an_analyst_for_a_decision.md): How to pause a run until an analyst chooses what happens next.
+* [On-demand playbooks](README.md): Overview of on-demand playbooks and of internal and external calls.
+* [Create an on-demand playbook](create-an-on-demand-playbook.md): How to add the On-demand trigger, declare the inputs, and end every path with a Return.
+* [Operators](../building-blocks/operators.md): Reference for the operators, including Call a playbook and Return.
+* [Ask an analyst for a decision](../ask-an-analyst-for-a-decision.md): How to pause a run until an analyst chooses what happens next.

@@ -4,7 +4,7 @@ Custom fields let you attach your own metadata to playbooks, such as an owner te
 
 ## Prerequisites
 
-* Custom field definitions exist in **Settings > Custom fields**. Playbooks use the same definitions as alerts and cases. See [Manage custom field definitions](../investigate/custom_fields/manage-custom-field-definitions.md).
+* Custom field definitions exist in **Settings > Custom fields**. Playbooks use the same definitions as alerts and cases. See [Manage custom field definitions](../../investigate/custom_fields/manage-custom-field-definitions.md).
 * To see the custom fields of a playbook, you need the permission to read custom fields.
 * To add or edit custom fields on a playbook, you need the permission to edit playbooks.
 
@@ -18,7 +18,7 @@ You can group playbooks by a **Single select** field with at least one option, o
 
 The **Custom fields** section is in the **Overview** tab of the playbook. Until you add a field, it shows **No custom fields**.
 
-![Empty Custom fields section in the Overview tab of a playbook](../../.gitbook/assets/playbook_custom_fields.png)
+![Empty Custom fields section in the Overview tab of a playbook](../../../.gitbook/assets/playbook_custom_fields.png)
 
 To add a custom field to a playbook:
 
@@ -31,7 +31,7 @@ To add a custom field to a playbook:
 
 The value is saved immediately, without clicking **Save**, and recorded in the [version history](restore-a-playbook-version.md) of the playbook.
 
-![Custom fields section with a boolean and a single select value](../../.gitbook/assets/playbook_select_custom_fields.png)
+![Custom fields section with a boolean and a single select value](../../../.gitbook/assets/playbook_select_custom_fields.png)
 
 ## Show custom fields in the playbooks table
 
@@ -51,7 +51,7 @@ To group the playbooks list:
 2. Click **Group by**.
 3. Select a grouping option.
 
-![Playbooks table grouped by a single select custom field, with the Group by menu open](../../.gitbook/assets/playbook_group_by_custom_field.png)
+![Playbooks table grouped by a single select custom field, with the Group by menu open](../../../.gitbook/assets/playbook_group_by_custom_field.png)
 
 | Option            | Groups                                                                                                                                                                    |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -72,6 +72,6 @@ Search, filters and sort apply inside each group. Sekoia.io remembers your group
 
 ## Related articles
 
-* [Navigate playbooks](navigate-playbooks.md): Reference for the playbooks list and every tab of a playbook.
-* [Custom fields](../investigate/custom_fields/): Overview of custom field types, shared definitions, multi-tenancy behavior and workspace limits.
-* [Manage custom field definitions](../investigate/custom_fields/manage-custom-field-definitions.md): How to create, edit and delete custom field definitions in workspace settings.
+* [Navigate playbooks](../create-playbooks/navigate-playbooks.md): Reference for the playbooks list and every tab of a playbook.
+* [Custom fields](../../investigate/custom_fields): Overview of custom field types, shared definitions, multi-tenancy behavior and workspace limits.
+* [Manage custom field definitions](../../investigate/custom_fields/manage-custom-field-definitions.md): How to create, edit and delete custom field definitions in workspace settings.

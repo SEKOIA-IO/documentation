@@ -17,4 +17,4 @@ Once your account has been created, you can use it (and reuse it) in every node 
 If you are in multi-tenant mode, only accounts linked to the same tenant will appear in this list.
 {% endhint %}
 
-![use-account-in-playbooks](../../.gitbook/assets/use-account-in-playbooks.png)
+![use-account-in-playbooks](../../../.gitbook/assets/use-account-in-playbooks.png)

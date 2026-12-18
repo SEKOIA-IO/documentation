@@ -701,7 +701,7 @@ rule_definitions
 
 The **playbooks** data source lists the playbooks of your community, with their current status and their trigger configurations. Each record represents the current version of a playbook.
 
-Use this data source to monitor the health of your automation: count active playbooks, find playbooks in error, and spot activated playbooks that stopped running. For a functional overview of playbooks, see [Playbooks](../../automate/playbooks.md).
+Use this data source to monitor the health of your automation: count active playbooks, find playbooks in error, and spot activated playbooks that stopped running. For a functional overview of playbooks, see [Playbooks](../../automate/README.md).
 
 {% hint style="info" %}
 **Required permission**

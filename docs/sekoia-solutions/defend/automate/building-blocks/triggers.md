@@ -53,7 +53,7 @@ Once a playbook uses this trigger as its entry node and is set to **On**, it app
 
 Chain this trigger with the **Get case** action to retrieve the case content.
 
-To start a playbook from a case and read its results, see [Run a playbook from a case](../investigate/cases/investigate-cases/run-playbook-case.md).
+To start a playbook from a case and read its results, see [Run a playbook from a case](../../investigate/cases/investigate-cases/run-playbook-case.md).
 
 ### Cron trigger
 
@@ -63,7 +63,7 @@ The **Cron** trigger starts a playbook on a recurring schedule. You define and c
 
 The **On-demand** trigger starts a playbook each time it is called: other playbooks call it with the **Call a playbook** operator, and, when its **External** option is selected, any external tool calls it through its URL, such as Slack, Microsoft Teams, an ITSM, or an EDR. The trigger declares the inputs that every caller fills in, and every path of the playbook ends on a **Return** operator. The **On-demand** trigger is currently not supported in meta-playbooks.
 
-To set it up, see [Create an on-demand playbook](create_an_on_demand_playbook.md). For an overview of internal and external calls, see [On-demand playbooks](on_demand_playbooks.md).
+To set it up, see [Create an on-demand playbook](../on-demand-playbooks/create-an-on-demand-playbook.md). For an overview of internal and external calls, see [On-demand playbooks](../on-demand-playbooks/README.md).
 
 ## Logs and errors
 
@@ -105,10 +105,10 @@ Logs are retained for different durations depending on their severity:
 
 ## Related articles
 
-[Run a playbook from a case](../investigate/cases/investigate-cases/run-playbook-case.md): How to start a playbook directly from a case and read the run results.
+[Run a playbook from a case](../../investigate/cases/investigate-cases/run-playbook-case.md): How to start a playbook directly from a case and read the run results.
 
-[On-demand playbooks](on_demand_playbooks.md): Overview of the playbooks that other playbooks and the tools of your stack call.
+[On-demand playbooks](../on-demand-playbooks/README.md): Overview of the playbooks that other playbooks and the tools of your stack call.
 
-[Playbooks](build-playbooks.md): Overview of the playbook builder, including operators and actions.
+[Playbooks](../create-playbooks/build-playbooks.md): Overview of the playbook builder, including operators and actions.
 
-[Cases](../investigate/cases/): Overview of the case management workflow in Sekoia.
+[Cases](../../investigate/cases): Overview of the case management workflow in Sekoia.

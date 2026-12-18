@@ -22,7 +22,7 @@ Call a playbook from an external tool when a tool outside Sekoia.io must start a
 ## Prerequisites
 
 - A role with the permissions related to playbooks, such as the built-in `Analyst` or `Admin` role. Only users who can edit playbooks can copy the URL with its token.
-- An on-demand playbook with the **External** option selected. See [Create an on-demand playbook](create_an_on_demand_playbook.md).
+- An on-demand playbook with the **External** option selected. See [Create an on-demand playbook](create-an-on-demand-playbook.md).
 - A tool that can send HTTP `POST` requests with a JSON or form-urlencoded body.
 
 ## Get the URL of the playbook
@@ -156,7 +156,7 @@ Sekoia.io recognizes calls from Slack, Microsoft Teams, and Mattermost, and answ
 | Microsoft Teams (outgoing webhook) | `application/json` | An Adaptive Card with the names of the playbooks started. |
 | Mattermost | `application/json` or `application/x-www-form-urlencoded` | A message with the names of the playbooks started. |
 
-For the step-by-step configuration in Slack and Microsoft Teams, see [Start a playbook from Slack or Microsoft Teams](start_a_playbook_from_slack_or_microsoft_teams.md).
+For the step-by-step configuration in Slack and Microsoft Teams, see [Start a playbook from Slack or Microsoft Teams](start-a-playbook-from-slack-or-microsoft-teams.md).
 
 ## Limits
 
@@ -169,7 +169,7 @@ For the step-by-step configuration in Slack and Microsoft Teams, see [Start a pl
 
 ## Related articles
 
-* [On-demand playbooks](on_demand_playbooks.md): Overview of on-demand playbooks and of internal and external calls.
-* [Create an on-demand playbook](create_an_on_demand_playbook.md): How to add the On-demand trigger, declare the inputs, and select the External option.
-* [Start a playbook from Slack or Microsoft Teams](start_a_playbook_from_slack_or_microsoft_teams.md): How to start a playbook with a Slack slash command or a Teams outgoing webhook.
-* [Debug playbooks](debug-playbooks.md): How to investigate failed runs and trigger errors.
+* [On-demand playbooks](README.md): Overview of on-demand playbooks and of internal and external calls.
+* [Create an on-demand playbook](create-an-on-demand-playbook.md): How to add the On-demand trigger, declare the inputs, and select the External option.
+* [Start a playbook from Slack or Microsoft Teams](start-a-playbook-from-slack-or-microsoft-teams.md): How to start a playbook with a Slack slash command or a Teams outgoing webhook.
+* [Debug playbooks](../manage-and-run-playbooks/debug-playbooks.md): How to investigate failed runs and trigger errors.

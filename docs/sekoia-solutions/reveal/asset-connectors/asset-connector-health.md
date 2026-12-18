@@ -16,7 +16,7 @@ From this panel, you can review connector error states and open detailed logs fo
 
 Some asset connectors run from a local runner inside your environment. The local runner and asset connector must belong to the same community, and that community must have a Reveal subscription.
 
-If a local connector job fails or stops retrieving assets, go to **Configure > Assets > Local runners** and confirm that the selected runner is **Up & running**. Review its last activity, hostname, and version. If the runner is offline, see [Local runners](../../defend/automate/playbooks-on-premises.md) for proxy, Docker, and Endpoint Agent checks.
+If a local connector job fails or stops retrieving assets, go to **Configure > Assets > Local runners** and confirm that the selected runner is **Up & running**. Review its last activity, hostname, and version. If the runner is offline, see [Local runners](../../defend/automate/manage-and-run-playbooks/playbooks-on-premises.md) for proxy, Docker, and Endpoint Agent checks.
 {% endhint %}
 
 **Possible error states**
@@ -86,4 +86,4 @@ Useful information about what happened during the run, including:
 * [Integration — Asset categories](https://docs.sekoia.com/integrations/assets_categories/overview): Reference documentation for asset connector categories and integration setup.
 * [Assets](../../defend/collect/assets.md): Reference for the asset model shared by all Sekoia SOC platform users, including asset types, categories, and properties.
 * [Map asset connector data to asset categories](reveal-asset-connector-category-mapping.md): Reference for the categories and properties assigned by asset connectors.
-* [Local runners](../../defend/automate/playbooks-on-premises.md): How to check the status and connectivity of runners used for local asset connector jobs.
+* [Local runners](../../defend/automate/manage-and-run-playbooks/playbooks-on-premises.md): How to check the status and connectivity of runners used for local asset connector jobs.

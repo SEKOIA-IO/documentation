@@ -43,15 +43,15 @@ The **External** option of the **On-demand** trigger sets who can call the playb
 
 | You want to | **External** | Read |
 | --- | --- | --- |
-| Reuse a sequence in several playbooks | Cleared | [Create an on-demand playbook](create_an_on_demand_playbook.md), then [Call a playbook from another playbook](call_a_playbook_from_another_playbook.md) |
-| Start a playbook from Slack or Microsoft Teams | Selected | [Start a playbook from Slack or Microsoft Teams](start_a_playbook_from_slack_or_microsoft_teams.md) |
-| Start a playbook from an ITSM, an EDR, or a script | Selected | [Create an on-demand playbook](create_an_on_demand_playbook.md), then [Call a playbook from an external tool](call_a_playbook_from_an_external_tool.md) |
-| Start a playbook from other playbooks and from an external tool | Selected | [Create an on-demand playbook](create_an_on_demand_playbook.md). Other playbooks can still call it with **Call a playbook**. |
+| Reuse a sequence in several playbooks | Cleared | [Create an on-demand playbook](create-an-on-demand-playbook.md), then [Call a playbook from another playbook](call-a-playbook-from-another-playbook.md) |
+| Start a playbook from Slack or Microsoft Teams | Selected | [Start a playbook from Slack or Microsoft Teams](start-a-playbook-from-slack-or-microsoft-teams.md) |
+| Start a playbook from an ITSM, an EDR, or a script | Selected | [Create an on-demand playbook](create-an-on-demand-playbook.md), then [Call a playbook from an external tool](call-a-playbook-from-an-external-tool.md) |
+| Start a playbook from other playbooks and from an external tool | Selected | [Create an on-demand playbook](create-an-on-demand-playbook.md). Other playbooks can still call it with **Call a playbook**. |
 
 ## Related articles
 
-* [Create an on-demand playbook](create_an_on_demand_playbook.md): How to add the On-demand trigger, declare the inputs, choose internal or external calls, and end every path with a Return.
-* [Call a playbook from another playbook](call_a_playbook_from_another_playbook.md): How to call an on-demand playbook with the Call a playbook operator and use its returned values.
-* [Call a playbook from an external tool](call_a_playbook_from_an_external_tool.md): How to get the URL of an on-demand playbook, choose its authentication, and read the responses.
-* [Start a playbook from Slack or Microsoft Teams](start_a_playbook_from_slack_or_microsoft_teams.md): How to start a playbook with a Slack slash command or a Teams outgoing webhook.
-* [Triggers](triggers.md): Reference for the triggers that start a playbook.
+* [Create an on-demand playbook](create-an-on-demand-playbook.md): How to add the On-demand trigger, declare the inputs, choose internal or external calls, and end every path with a Return.
+* [Call a playbook from another playbook](call-a-playbook-from-another-playbook.md): How to call an on-demand playbook with the Call a playbook operator and use its returned values.
+* [Call a playbook from an external tool](call-a-playbook-from-an-external-tool.md): How to get the URL of an on-demand playbook, choose its authentication, and read the responses.
+* [Start a playbook from Slack or Microsoft Teams](start-a-playbook-from-slack-or-microsoft-teams.md): How to start a playbook with a Slack slash command or a Teams outgoing webhook.
+* [Triggers](../building-blocks/triggers.md): Reference for the triggers that start a playbook.

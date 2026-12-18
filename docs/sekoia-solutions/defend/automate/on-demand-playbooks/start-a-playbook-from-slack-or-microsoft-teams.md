@@ -49,7 +49,7 @@ To create the configuration that Slack calls:
 10. Click **Create**. The panel shows the configuration.
 11. Leave the **Inputs** empty. Slack sends many fields, and a trigger without inputs accepts them all.
 12. Next to **Webhook URL**, click the copy button. The copied URL carries the token.
-13. Build the rest of the playbook, and end every path with a **Return**. See [End every path with a Return](create_an_on_demand_playbook.md#end-every-path-with-a-return).
+13. Build the rest of the playbook, and end every path with a **Return**. See [End every path with a Return](create-an-on-demand-playbook.md#end-every-path-with-a-return).
 14. Save the playbook, then set it to **On**.
 
 {% hint style="warning" %}
@@ -141,7 +141,7 @@ To create the configuration that Teams calls:
 10. Click **Create**. The panel shows the configuration.
 11. Leave the **Inputs** empty. Teams sends nested objects, and a trigger without inputs accepts them all.
 12. Next to **Webhook URL**, click the copy button. The copied URL carries the token.
-13. Build the rest of the playbook, and end every path with a **Return**. See [End every path with a Return](create_an_on_demand_playbook.md#end-every-path-with-a-return).
+13. Build the rest of the playbook, and end every path with a **Return**. See [End every path with a Return](create-an-on-demand-playbook.md#end-every-path-with-a-return).
 14. Save the playbook, then set it to **On**.
 
 ### Create the outgoing webhook in Teams
@@ -190,7 +190,7 @@ To limit the risk:
 
 - Keep the URL secret. Do not paste it in a channel or in a ticket. If it leaks, create a new configuration and update the URL in Slack or Teams.
 - Before any sensitive action, add a **Condition** operator that checks a value of your organization: `team_id` for Slack, `channelData.tenant.id` for Teams.
-- For an action with an impact, such as an isolation or a block, add an **Ask for decision** operator so that an analyst approves it in Sekoia.io. See [Ask an analyst for a decision](ask_an_analyst_for_a_decision.md).
+- For an action with an impact, such as an isolation or a block, add an **Ask for decision** operator so that an analyst approves it in Sekoia.io. See [Ask an analyst for a decision](../ask-an-analyst-for-a-decision.md).
 
 ## Send the result to the conversation
 
@@ -244,8 +244,8 @@ The **Request URL** action stores its headers in the playbook. A token that you 
 
 ## Related articles
 
-* [On-demand playbooks](on_demand_playbooks.md): Overview of on-demand playbooks and of internal and external calls.
-* [Create an on-demand playbook](create_an_on_demand_playbook.md): How to add the On-demand trigger, declare the inputs, and end every path with a Return.
-* [Call a playbook from an external tool](call_a_playbook_from_an_external_tool.md): How to choose the authentication of the URL and read the responses.
-* [Ask an analyst for a decision](ask_an_analyst_for_a_decision.md): How to pause a playbook until an analyst approves an action.
-* [Operators](operators.md): Reference for the operators, including the Condition operator.
+* [On-demand playbooks](README.md): Overview of on-demand playbooks and of internal and external calls.
+* [Create an on-demand playbook](create-an-on-demand-playbook.md): How to add the On-demand trigger, declare the inputs, and end every path with a Return.
+* [Call a playbook from an external tool](call-a-playbook-from-an-external-tool.md): How to choose the authentication of the URL and read the responses.
+* [Ask an analyst for a decision](../ask-an-analyst-for-a-decision.md): How to pause a playbook until an analyst approves an action.
+* [Operators](../building-blocks/operators.md): Reference for the operators, including the Condition operator.

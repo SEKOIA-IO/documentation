@@ -115,8 +115,8 @@ Each new alert in Sekoia now starts the playbook, which sends the selected alert
 
 ## Related articles
 
-* [Triggers](https://docs.sekoia.com/defend/automate/triggers): Reference for playbook triggers, including **Alert Created**.
+* [Triggers](https://docs.sekoia.com/defend/automate/building-blocks/triggers): Reference for playbook triggers, including **Alert Created**.
 * [HTTP](https://docs.sekoia.com/integrations/action_library/generic/http#request-url): Reference for the **Request URL** action.
-* [Build playbooks](https://docs.sekoia.com/defend/automate/build-playbooks): How to create, configure, and activate a playbook.
+* [Build playbooks](https://docs.sekoia.com/defend/automate/create-playbooks/build-playbooks): How to create, configure, and activate a playbook.
 * [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): How to create the API key used by the playbook.
 * [Create a format](https://docs.sekoia.com/integrations/develop_integration/formats/create_a_format): How to create the custom format intake used to test the workflow.

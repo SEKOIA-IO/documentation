@@ -6,14 +6,14 @@ The **Playbooks** page lets you create, organize, activate, and monitor playbook
 
 The **Playbooks** page lists the playbooks available in your community, sorted by the last update. From this page, you can create playbooks, manage their connected accounts, and monitor their runs.
 
-![Playbooks list in table view](../../.gitbook/assets/playbook-listing.png)
+![Playbooks list in table view](../../../.gitbook/assets/playbook-listing.png)
 
 ### Header actions
 
 | Button                 | Action                                                                                                                      |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **Local runners**      | Manage the runners that execute playbook actions in your own infrastructure. See [Local runners](playbooks-on-premises.md). |
-| **Connected accounts** | Manage the accounts that playbooks use to connect to third-party services. See [Manage accounts](manage-accounts.md).       |
+| **Local runners**      | Manage the runners that execute playbook actions in your own infrastructure. See [Local runners](../manage-and-run-playbooks/playbooks-on-premises.md). |
+| **Connected accounts** | Manage the accounts that playbooks use to connect to third-party services. See [Manage accounts](../manage-and-run-playbooks/manage-accounts.md).       |
 | **New playbook**       | Create a playbook. See [Build playbooks](build-playbooks.md).                                                               |
 
 The **Playbooks** tab lists playbooks. The **Runs** tab lists the runs of all playbooks.
@@ -25,7 +25,7 @@ The **Playbooks** tab lists playbooks. The **Runs** tab lists the runs of all pl
 | **Name**                                             | Name of the playbook. Click the name to open the playbook.                                                                           |
 | **Status**                                           | Status badges for the playbook. Click a badge to open the corresponding tab.                                                         |
 | **Runs**, **In progress**, **Succeeded**, **Failed** | Counters for the playbook runs.                                                                                                      |
-| **Custom fields**                                    | Custom field values assigned to the playbook. See [Organize playbooks with custom fields](organize-playbooks-with-custom-fields.md). |
+| **Custom fields**                                    | Custom field values assigned to the playbook. See [Organize playbooks with custom fields](../manage-and-run-playbooks/organize-playbooks-with-custom-fields.md). |
 | **Communities**                                      | Communities where the playbook runs.                                                                                                 |
 | **Author**                                           | User who created the playbook.                                                                                                       |
 | **Updated at**                                       | Date of the last change to the playbook.                                                                                             |
@@ -42,7 +42,7 @@ The **Name** and **Status** columns are always displayed. The **Actions** column
 
 ### Group playbooks
 
-To group the table by activation, community, or custom field, click **Group by**. See [Organize playbooks with custom fields](organize-playbooks-with-custom-fields.md).
+To group the table by activation, community, or custom field, click **Group by**. See [Organize playbooks with custom fields](../manage-and-run-playbooks/organize-playbooks-with-custom-fields.md).
 
 ### Activate, duplicate, or delete a playbook
 
@@ -80,7 +80,7 @@ The following status badges indicate the state of a playbook:
 | **Failed runs**          | One or more runs have failed. Click the badge to open the **Runs** tab with a **Failed** filter applied.                                            |
 | **Trigger crashed**      | A trigger configuration has a log with the **Critical** level. Click the badge to open the **Trigger logs** tab with a **Critical** filter applied. |
 
-![Playbook details and workflow view](../../.gitbook/assets/playbook-editing.png)
+![Playbook details and workflow view](../../../.gitbook/assets/playbook-editing.png)
 
 ### Overview
 
@@ -95,9 +95,9 @@ The **Overview** tab contains the following information:
 * The date of the last activation.
 * The description of the playbook.
 * Community details, including options to add or remove communities, activate or deactivate a community, and review the playbook status for each community.
-* Custom fields assigned to the playbook. See [Organize playbooks with custom fields](organize-playbooks-with-custom-fields.md).
+* Custom fields assigned to the playbook. See [Organize playbooks with custom fields](../manage-and-run-playbooks/organize-playbooks-with-custom-fields.md).
 
-![Overview tab of a playbook](../../.gitbook/assets/playbook_custom_fields.png)
+![Overview tab of a playbook](../../../.gitbook/assets/playbook_custom_fields.png)
 
 ### Workflow
 
@@ -105,7 +105,7 @@ The workflow view contains the module menu, the graph area, and the configuratio
 
 #### Module menu
 
-The module menu provides the [triggers](triggers.md), [actions](actions.md), and [operators](operators.md) that you can add to a workflow. The menu contains **Triggers**, **Actions**, **Integrations**, and **Operators** buttons. Click a button to open its panel, then click it again to close the panel.
+The module menu provides the [triggers](../building-blocks/triggers.md), [actions](../building-blocks/actions.md), and [operators](../building-blocks/operators.md) that you can add to a workflow. The menu contains **Triggers**, **Actions**, **Integrations**, and **Operators** buttons. Click a button to open its panel, then click it again to close the panel.
 
 | Panel            | Content                                                                                                         |
 | ---------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -118,7 +118,7 @@ To add a module to the workflow, click it or drag it to the graph area. The modu
 
 To insert a block between two existing blocks, click the **+** on the link between them. Then select **Add an action** or **Add an operator**.
 
-![Module menu with the Actions panel open on an empty playbook](../../.gitbook/assets/playbook_module_menu.png)
+![Module menu with the Actions panel open on an empty playbook](../../../.gitbook/assets/playbook_module_menu.png)
 
 {% hint style="info" %}
 Configuration details for these blocks are available in the [Library section](https://docs.sekoia.com/integrations/action_library/cloud_providers/aws) of the documentation.
@@ -165,7 +165,7 @@ Each block has a menu with the actions you can run on it. To open it, hover over
 | **Replace**   | Swap the block for another module, at the same position and with its links. See [Replace a block](navigate-playbooks.md#block-menu). | None                              |
 | **Delete**    | Remove the block. When the block has one input link and one output link, its predecessor is linked to its successor.                 | `Delete` (`⌫` on macOS)           |
 
-![Block menu with the Duplicate, Rename, Replace, and Delete actions](../../.gitbook/assets/playbook-block-menu.png)
+![Block menu with the Duplicate, Rename, Replace, and Delete actions](../../../.gitbook/assets/playbook-block-menu.png)
 
 **Replace a block**
 
@@ -223,15 +223,15 @@ The panel header displays the block name and, under it, the name of its module. 
 
 In an MSSP workspace, the **Account** and **Configuration** sections contain a section for each community included in the playbook.
 
-![MSSP account configuration](../../.gitbook/assets/playbooks-account-mssp.png)
+![MSSP account configuration](../../../.gitbook/assets/playbooks-account-mssp.png)
 
 To add a community, click **+ Community**, then select one of your remaining communities.
 
-![Community selection for a playbook](../../.gitbook/assets/playbooks-account-community.png)
+![Community selection for a playbook](../../../.gitbook/assets/playbooks-account-community.png)
 
 To remove a community, click **...** in the community section header, then select **Delete community**.
 
-![Delete a community from a playbook](../../.gitbook/assets/playbooks-account-delete.png)
+![Delete a community from a playbook](../../../.gitbook/assets/playbooks-account-delete.png)
 
 **Operators**
 
@@ -257,7 +257,7 @@ To remove a community, click **...** in the community section header, then selec
 | **Name**           | Name of the operator, with the operator type under it. To change it, see [Rename a block](navigate-playbooks.md#block-menu).   |
 | **Modifications**  | Modifications to apply. To add a modification, hover over the title and select **Use variable** or **Add one entry to array**. |
 | **Use a variable** | Field where you enter the value of a variable.                                                                                 |
-| **Add form**       | Form with the **Key**, **Type**, and **Value** fields. See the [Store operator reference](operators.md#store).                 |
+| **Add form**       | Form with the **Key**, **Type**, and **Value** fields. See the [Store operator reference](../building-blocks/operators.md#store).                 |
 
 **Actions**
 
@@ -273,7 +273,7 @@ To resize the configuration panel, drag its left edge. Sekoia.io remembers the s
 
 In an MSSP workspace, the **Account** tab contains a section for each community included in the playbook.
 
-![MSSP action account configuration](../../.gitbook/assets/playbooks-action-mssp.png)
+![MSSP action account configuration](../../../.gitbook/assets/playbooks-action-mssp.png)
 
 For information about adding or removing communities, see the [Triggers](navigate-playbooks.md#triggers) section.
 
@@ -281,13 +281,13 @@ For information about adding or removing communities, see the [Triggers](navigat
 
 In an MSSP workspace, the issue panel lists configuration issues for each community. Click **Go to issues** to open the relevant module and the **Account** or **Configuration** tab where you can resolve the issue.
 
-![Playbook issue panel](../../.gitbook/assets/playbooks-issue-panel.png)
+![Playbook issue panel](../../../.gitbook/assets/playbooks-issue-panel.png)
 
 ### Code
 
 The **Code** tab displays the playbook in JSON. You can use [Jinja 3](https://jinja.palletsprojects.com/en/3.0.x/templates/) to fill variable fields.
 
-From this tab, you can compare the JSON of a previous version with the current version. See [Restore a playbook version](restore-a-playbook-version.md#compare-a-version-with-the-current-one).
+From this tab, you can compare the JSON of a previous version with the current version. See [Restore a playbook version](../manage-and-run-playbooks/restore-a-playbook-version.md#compare-a-version-with-the-current-one).
 
 To test a Jinja expression against a JSON file:
 
@@ -351,11 +351,11 @@ Use the filters to filter logs by **Level**, such as **Critical**, **Debug**, or
 
 ### Version history
 
-The **...** menu in the playbook header gives access to **Version history**. The panel lists the last 30 saved versions, with the date and author for each version. You can preview, compare, and restore a version. See [Restore a playbook version](restore-a-playbook-version.md).
+The **...** menu in the playbook header gives access to **Version history**. The panel lists the last 30 saved versions, with the date and author for each version. You can preview, compare, and restore a version. See [Restore a playbook version](../manage-and-run-playbooks/restore-a-playbook-version.md).
 
 ## Related articles
 
 * [Build playbooks](build-playbooks.md): How to create a playbook from a template or from scratch.
-* [Organize playbooks with custom fields](organize-playbooks-with-custom-fields.md): How to add custom fields to playbooks and group the playbooks list.
-* [Restore a playbook version](restore-a-playbook-version.md): How to preview, compare, and restore a previous version of a playbook.
-* [Debug playbooks](debug-playbooks.md): How to investigate failed runs and trigger errors.
+* [Organize playbooks with custom fields](../manage-and-run-playbooks/organize-playbooks-with-custom-fields.md): How to add custom fields to playbooks and group the playbooks list.
+* [Restore a playbook version](../manage-and-run-playbooks/restore-a-playbook-version.md): How to preview, compare, and restore a previous version of a playbook.
+* [Debug playbooks](../manage-and-run-playbooks/debug-playbooks.md): How to investigate failed runs and trigger errors.

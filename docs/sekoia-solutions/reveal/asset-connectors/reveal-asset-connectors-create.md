@@ -25,7 +25,7 @@ A customer community without Reveal shows a message asking you to subscribe in t
 
 Eligible asset connectors can run through a local runner from inside your environment. The local runner and asset connector must belong to the same community, and that community must have a Reveal subscription.
 
-For local runner setup and connectivity configuration, see [Local runners](../../defend/automate/playbooks-on-premises.md).
+For local runner setup and connectivity configuration, see [Local runners](../../defend/automate/manage-and-run-playbooks/playbooks-on-premises.md).
 {% endhint %}
 
 ## Create an asset connector
@@ -108,4 +108,4 @@ The connector stops syncing within a few minutes. Assets it already discovered r
 * [Getting started with Reveal](../get-started-with-reveal/reveal-getting-started.md): Recommended setup order for all Reveal data sources.
 * [Integration — Asset categories](https://docs.sekoia.com/integrations/assets_categories/overview): Reference for available connector categories and integration setup.
 * [Security controls](../investigate-assets/reveal-security-controls.md): How to verify connector coverage from the asset context panel.
-* [Local runners](../../defend/automate/playbooks-on-premises.md): How to run eligible asset connector jobs from inside your environment.
+* [Local runners](../../defend/automate/manage-and-run-playbooks/playbooks-on-premises.md): How to run eligible asset connector jobs from inside your environment.

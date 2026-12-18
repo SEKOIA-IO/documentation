@@ -58,9 +58,9 @@ Playbooks complement operational optimization by automating various types of man
 
 * **Keep the number of playbook executions per day low**: Aim for less than 60 executions per playbook per day, aligning with the number of raised alerts. Each playbook should have a specific objective to meet a particular need.
 * **Design playbooks with simplicity in mind**: On average, each playbook should be composed of less than 15 modules, including:
-  * **1** [**Trigger**](https://docs.sekoia.com/defend/automate/triggers) such as the “Manual trigger” or “Alert created” trigger **with a filter condition** to start the playbook only for relevant cases.
-  * **Some** [**Operator**](https://docs.sekoia.com/defend/automate/operators) **modules** like "[Condition](https://docs.sekoia.com/defend/automate/operators#condition)" and "[Foreach](https://docs.sekoia.com/defend/automate/operators#foreach)" to halt the playbook execution if new information gathered during the process indicates that the playbook is unnecessary in the current context.
-  * **A majority of** [**Action**](https://docs.sekoia.com/defend/automate/actions) **modules** making it easily understandable for new team members and maintainable over time. To give you more details on the top 10 most used playbook Actions, here is a list:
+  * **1** [**Trigger**](https://docs.sekoia.com/defend/automate/building-blocks/triggers) such as the “Manual trigger” or “Alert created” trigger **with a filter condition** to start the playbook only for relevant cases.
+  * **Some** [**Operator**](https://docs.sekoia.com/defend/automate/building-blocks/operators) **modules** like "[Condition](https://docs.sekoia.com/defend/automate/building-blocks/operators#condition)" and "[Foreach](https://docs.sekoia.com/defend/automate/building-blocks/operators#foreach)" to halt the playbook execution if new information gathered during the process indicates that the playbook is unnecessary in the current context.
+  * **A majority of** [**Action**](https://docs.sekoia.com/defend/automate/building-blocks/actions) **modules** making it easily understandable for new team members and maintainable over time. To give you more details on the top 10 most used playbook Actions, here is a list:
     1. [Read JSON File](https://docs.sekoia.com/integrations/action_library/generic/utils#read-json-file)
     2. [Comment Alert](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#comment-alert)
     3. [Get Alert](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#get-alert)
@@ -72,12 +72,12 @@ Playbooks complement operational optimization by automating various types of man
     9. [Edit Alert](https://docs.sekoia.com/integrations/action_library/generic/sekoia-io#edit-alert)
     10. [VirusTotal Scan Hash](https://docs.sekoia.com/integrations/action_library/threat_intelligence/virustotal#scan-hash)
 
-For instance, the following [playbook template](https://docs.sekoia.com/defend/automate/build-playbooks#templates) composed of 9 modules (1 Trigger, 1 Operator, 7 Actions) answers the need of adding a domain in a blocklist (IOC Collection).
+For instance, the following [playbook template](https://docs.sekoia.com/defend/automate/create-playbooks/build-playbooks#templates) composed of 9 modules (1 Trigger, 1 Operator, 7 Actions) answers the need of adding a domain in a blocklist (IOC Collection).
 
 ![playbook\_example](.gitbook/assets/playbook_example.png)
 
 * **Ensure the duration of each Action** within playbooks is less than 10 seconds to reduce the chance of a timeout with most third-party tools you interact with.
-* **Track the overall** [**duration of playbook executions**](https://docs.sekoia.com/defend/automate/navigate-playbooks) for each playbook to complete its execution in less than 1 minute.
+* **Track the overall** [**duration of playbook executions**](https://docs.sekoia.com/defend/automate/create-playbooks/navigate-playbooks) for each playbook to complete its execution in less than 1 minute.
 * **Ensure no playbook is having an issue** that is visible with the status "Trigger crashed" and "Configuration issues".
 * **Keep a low number of "Ready to start" playbooks**, for instance less than 2, to avoid activation issue after a long period of configuration due to conflict with recent evolutions of your community.
 

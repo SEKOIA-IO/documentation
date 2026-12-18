@@ -106,6 +106,6 @@ To edit a case:
 * [Case details](../investigate-cases/case-details.md): Reference for every tab and field available on the case details page.
 * [Custom fields](../../custom_fields/): How to filter alerts and cases by custom field values and manage field definitions.
 * [Alerts](../../alerts/): How alerts are created and how to manage them before grouping them into cases.
-* [Playbooks](../../../automate/playbooks.md): How to automate case workflows and trigger actions based on case updates.
+* [Playbooks](../../../automate/README.md): How to automate case workflows and trigger actions based on case updates.
 * [Dashboards](../../../report/dashboards/): How to monitor case activity and investigation KPIs across your community.
 * [Case custom views](case-custom-views.md): How to save and share filters, columns, sort order and search text as named views.

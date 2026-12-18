@@ -8,7 +8,7 @@ To create an on-demand playbook, start it with the **On-demand** trigger, declar
 This feature is currently in Early Access and is only available for Beta testers.
 {% endhint %}
 
-For an overview of internal and external calls, see [On-demand playbooks](on_demand_playbooks.md).
+For an overview of internal and external calls, see [On-demand playbooks](README.md).
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ Every active playbook that uses a configuration starts on each call. Create a ne
 
 To add the trigger:
 
-1. Create a playbook, or open an existing one, and select the **Workflow** tab. See [Build playbooks](build-playbooks.md).
+1. Create a playbook, or open an existing one, and select the **Workflow** tab. See [Build playbooks](../create-playbooks/build-playbooks.md).
 2. In the module menu, click **Triggers**.
 3. In the built-in triggers, click **On-demand**. The configuration panel opens.
 4. To create a configuration, click **Create**.
@@ -38,7 +38,7 @@ To add the trigger:
 
 After its creation, the configuration saves itself each time you change it.
 
-![Configuration panel of the On-demand trigger, with the Configuration select, four declared inputs, the External option selected, the Advanced section, the Webhook URL field, and the cURL command](../../assets/operation_center/playbooks/on_demand_panel.png)
+![Configuration panel of the On-demand trigger, with the Configuration select, four declared inputs, the External option selected, the Advanced section, the Webhook URL field, and the cURL command](../../../assets/operation_center/playbooks/on_demand_panel.png)
 
 ## Declare the inputs
 
@@ -89,7 +89,7 @@ When you select **External**:
 You choose the content type when you create the configuration, and you cannot change it afterwards. For a tool that sends a form, such as a Slack slash command, select **External** in the creation form, then select `application/x-www-form-urlencoded` in **Advanced** > **Content-Type**. A configuration made external after its creation keeps `application/json`.
 {% endhint %}
 
-To configure the URL and its authentication, see [Call a playbook from an external tool](call_a_playbook_from_an_external_tool.md).
+To configure the URL and its authentication, see [Call a playbook from an external tool](call-a-playbook-from-an-external-tool.md).
 
 {% hint style="warning" %}
 **Clearing External**
@@ -124,7 +124,7 @@ A **Return** cannot be inside the loop of a **Foreach** operator. Place it after
 {% hint style="info" %}
 **External calls**
 
-The output variables are returned to calling playbooks only. An external tool gets the answer of Sekoia.io as soon as the run starts. To send a result to an external tool, add an action that posts it before the **Return**. See [Start a playbook from Slack or Microsoft Teams](start_a_playbook_from_slack_or_microsoft_teams.md#send-the-result-to-the-conversation).
+The output variables are returned to calling playbooks only. An external tool gets the answer of Sekoia.io as soon as the run starts. To send a result to an external tool, add an action that posts it before the **Return**. See [Start a playbook from Slack or Microsoft Teams](start-a-playbook-from-slack-or-microsoft-teams.md#send-the-result-to-the-conversation).
 {% endhint %}
 
 ## Activate the playbook
@@ -138,7 +138,7 @@ Other playbooks of the community can now call it with the **Call a playbook** op
 
 ## Related articles
 
-* [On-demand playbooks](on_demand_playbooks.md): Overview of on-demand playbooks and of internal and external calls.
-* [Call a playbook from another playbook](call_a_playbook_from_another_playbook.md): How to call an on-demand playbook with the Call a playbook operator and use its returned values.
-* [Call a playbook from an external tool](call_a_playbook_from_an_external_tool.md): How to get the URL of an on-demand playbook, choose its authentication, and read the responses.
-* [Operators](operators.md): Reference for the operators, including Call a playbook and Return.
+* [On-demand playbooks](README.md): Overview of on-demand playbooks and of internal and external calls.
+* [Call a playbook from another playbook](call-a-playbook-from-another-playbook.md): How to call an on-demand playbook with the Call a playbook operator and use its returned values.
+* [Call a playbook from an external tool](call-a-playbook-from-an-external-tool.md): How to get the URL of an on-demand playbook, choose its authentication, and read the responses.
+* [Operators](../building-blocks/operators.md): Reference for the operators, including Call a playbook and Return.

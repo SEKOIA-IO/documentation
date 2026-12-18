@@ -35,7 +35,7 @@ To see the workflow of a saved version:
 
 The **Version preview** window shows the workflow of that version in read-only mode, with its save date. To see the configuration of a node, click the node.
 
-![Version history panel and Version preview window of a playbook](../../.gitbook/assets/playbook_version_history.png)
+![Version history panel and Version preview window of a playbook](../../../.gitbook/assets/playbook_version_history.png)
 
 ## Compare a version with the current one
 
@@ -67,6 +67,6 @@ The restored workflow replaces the current one and is saved as a new version. Th
 
 ## Related articles
 
-* [Navigate playbooks](navigate-playbooks.md): Reference for the playbooks list and every tab of a playbook.
-* [Build playbooks](build-playbooks.md): How to create a playbook from a template or from scratch.
+* [Navigate playbooks](../create-playbooks/navigate-playbooks.md): Reference for the playbooks list and every tab of a playbook.
+* [Build playbooks](../create-playbooks/build-playbooks.md): How to create a playbook from a template or from scratch.
 * [Debug playbooks](debug-playbooks.md): How to investigate failed runs and trigger errors.

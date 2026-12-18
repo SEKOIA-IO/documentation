@@ -5,7 +5,7 @@ The playbook canvas supports keyboard shortcuts for selecting, editing, and navi
 {% hint style="success" %}
 **In-canvas reference**
 
-Select the shortcuts menu icon on the canvas to display the full shortcut list without leaving the editor. ![gif displaying keyboard shortcut icon opening](../../.gitbook/assets/gif_shortcuts.gif)
+Select the shortcuts menu icon on the canvas to display the full shortcut list without leaving the editor. ![gif displaying keyboard shortcut icon opening](../../../.gitbook/assets/gif_shortcuts.gif)
 {% endhint %}
 
 ## Navigation

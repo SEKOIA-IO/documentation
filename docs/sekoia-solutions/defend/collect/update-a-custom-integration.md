@@ -111,4 +111,4 @@ Consider deleting and recreating a configuration only if, after all of the above
 * [Create a module](https://docs.sekoia.com/integrations/develop_integration/automation/create_a_module): How to develop a module, version it, and push it to GitHub or GitLab.
 * [Module](https://docs.sekoia.com/integrations/develop_integration/automation/module): Reference for the module structure and its manifest, including the `version` field.
 * [Intakes](intakes/): How pull intakes and their connectors are started, stopped and monitored.
-* [Navigate through playbooks](../automate/navigate-playbooks.md): How to activate and deactivate a playbook and read its status.
+* [Navigate through playbooks](../automate/create-playbooks/navigate-playbooks.md): How to activate and deactivate a playbook and read its status.

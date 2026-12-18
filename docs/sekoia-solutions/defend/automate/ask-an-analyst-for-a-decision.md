@@ -154,5 +154,5 @@ Host isolated after approval. Decision: {{ node.3.decision.label }}, made on {{ 
 
 ## Related articles
 
-* [Operators](operators.md): Reference for the operators available in a playbook.
-* [Navigate the playbooks interface](navigate-playbooks.md): Reference for the playbooks list, the runs, and the run results.
+* [Operators](building-blocks/operators.md): Reference for the operators available in a playbook.
+* [Navigate the playbooks interface](create-playbooks/navigate-playbooks.md): Reference for the playbooks list, the runs, and the run results.

@@ -44,7 +44,7 @@ Defend supports:
 
 ### Orchestrate response
 
-Sekoia Defend includes Security Orchestration, Automation and Response (SOAR) capabilities for repeatable response actions. Teams can use [Playbooks](automate/playbooks.md) to automate parts of their SOC workflows, coordinate actions across security tools, and maintain an auditable record of what happened.
+Sekoia Defend includes Security Orchestration, Automation and Response (SOAR) capabilities for repeatable response actions. Teams can use [Playbooks](automate/README.md) to automate parts of their SOC workflows, coordinate actions across security tools, and maintain an auditable record of what happened.
 
 ### Report on security operations
 

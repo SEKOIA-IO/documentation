@@ -162,7 +162,7 @@ Use the **Manual Trigger for Case** when an analyst must approve the action. The
 
 The playbook runs against the case that triggered it, so you can continue working without copying case information into another tool. To check the result, open **View last runs performed** under the playbook name. Review the run status, duration, and full result on the **Runs** tab.
 
-For more information, see [Run a playbook from a case](https://docs.sekoia.com/defend/investigate/cases/investigate-cases/run-playbook-case), [Triggers](https://docs.sekoia.com/defend/automate/triggers), and [Build playbooks](https://docs.sekoia.com/defend/automate/build-playbooks).
+For more information, see [Run a playbook from a case](https://docs.sekoia.com/defend/investigate/cases/investigate-cases/run-playbook-case), [Triggers](https://docs.sekoia.com/defend/automate/building-blocks/triggers), and [Build playbooks](https://docs.sekoia.com/defend/automate/create-playbooks/build-playbooks).
 
 ## Record the outcome
 
@@ -190,7 +190,7 @@ Your team can use manual analysis or Elevate to assess individual alerts, then u
 - [Create a case](https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases/create-a-case): How to create a case and attach alerts to it.
 - [Investigate case details](https://docs.sekoia.com/defend/investigate/cases/investigate-cases/case-details): Reference for the alerts, tasks, events, and graph views in a case.
 - [Run a playbook from a case](https://docs.sekoia.com/defend/investigate/cases/investigate-cases/run-playbook-case): How to make a playbook available from a case and run it during an investigation.
-- [Triggers](https://docs.sekoia.com/defend/automate/triggers): Reference for alert, case, manual, and scheduled playbook triggers.
+- [Triggers](https://docs.sekoia.com/defend/automate/building-blocks/triggers): Reference for alert, case, manual, and scheduled playbook triggers.
 - [Manage cases](https://docs.sekoia.com/defend/investigate/cases/create-and-manage-cases/manage-cases): How to filter, sort, and manage cases from the listing page.
 - [Alerts](https://docs.sekoia.com/defend/investigate/alerts): How alerts are created and managed before they are grouped into cases.
 - [Alerts listing](https://docs.sekoia.com/defend/investigate/alerts/alerts-listing): How to filter alerts and create or populate a case with a bulk action.
