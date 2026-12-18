@@ -220,6 +220,7 @@ nav:
       - Sekoia Operating Language:
         - SOL overview: xdr/features/investigate/sol_overview.md
         - Getting started: xdr/features/investigate/sol_getting_started.md
+        - Generate a SOL query with AI: xdr/features/investigate/generate_sol_query_with_ai.md
         - Understand SOL performance: xdr/features/investigate/sol_best_practices.md
         - How-to guides: xdr/features/investigate/sol_how_to_guides.md
         - SOL Datasets: xdr/features/investigate/sol_datasets.md
