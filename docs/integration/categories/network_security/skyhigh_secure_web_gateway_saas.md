@@ -20,7 +20,9 @@ Skyhigh Secure Web Gateway (SWG) (previously McAfee Web Gateway (MWG)) is a web 
 
 Prior to the configuration, download the “Rule Set” configuration file. You will import it into your SWG console in the next steps.
 
-[Download SEKOIAIO_SKYHIGH_swg.xml](../../assets/integration/network/skyhigh_secure_web_gateway/SEKOIAIO_SKYHIGH_swg.xml)
+{% file src="../../.gitbook/assets/SEKOIAIO_SKYHIGH_swg.xml" %}
+Download SEKOIAIO_SKYHIGH_swg.xml
+{% endfile %}
 
 {% hint style="warning" %}
 Import the downloaded file as-is. Do not copy and paste its content from your browser: the appliance will reject the import.

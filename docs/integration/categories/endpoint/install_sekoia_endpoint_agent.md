@@ -169,11 +169,11 @@ Enable the corresponding roles:
 
 **Host Hygiene:**
 
-```--compliance-collector```
+`--compliance-collector`
 
 **Application Discovery:**
 
-```--software-collector```
+`--software-collector`
 
 ### During installation
 
