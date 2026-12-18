@@ -141,6 +141,16 @@ A correlation document has the following attributes:
 
 Further fields might be required depending on the correlation type.
 
+### Community scope
+
+A correlation only groups events from the same community. The correlation engine first separates events by community, then groups them by the `group-by` fields. Events from two different communities never contribute to the same correlation, even when their `group-by` values are identical.
+
+This also applies to an MSSP community: a correlation rule enabled on several managed communities runs separately in each of them. For example, a `temporal` correlation grouped by `source.ip` does not raise an alert when the first event is in Community A and the second in Community B, even if both events have the same `source.ip`.
+
+{% hint style="success" %}
+To correlate events from several communities, collect the events the rule needs in a single community, if your data-sharing policy allows it. Keep a field that identifies where each event comes from.
+{% endhint %}
+
 ### Late-arriving events
 
 Sigma correlation can group events that arrive in Sekoia less than three hours apart. This tolerance is based on the events' reception time, not on their timestamps. For example, events that all arrive together 15 days after they occurred can still be correlated.

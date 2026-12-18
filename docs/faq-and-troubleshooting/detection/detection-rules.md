@@ -24,6 +24,12 @@ For more details, visit the [Sigma documentation](https://docs.sekoia.com/defend
 
 Learn more in the [Sigma correlation rules documentation](https://docs.sekoia.com/defend/detect/sigma#correlation).
 
+## Can a correlation rule match events from different communities?
+
+No. A Sigma correlation only groups events from the same community, including in an MSSP community: the rule runs separately in each managed community where it is enabled. Two events from different communities never trigger the same correlation, even if they share the `group-by` value, such as the same `source.ip`.
+
+To correlate them, collect the events the rule needs in a single community, if your data-sharing policy allows it. See [Community scope](https://docs.sekoia.com/defend/detect/sigma#community-scope).
+
 ## Which detection engine should I use to detect anomalies in time-series data?
 
 Use **Anomaly Detection Rules** to analyze time-series data, identify abnormal patterns, and generate alerts. These rules use machine learning to establish normal behavior and detect unusual deviations.
