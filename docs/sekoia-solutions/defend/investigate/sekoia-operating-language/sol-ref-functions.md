@@ -360,7 +360,7 @@ extract(<regex>, <capture_group>, <source>)
 Returns the matched substring for the specified capture group. Returns `null` if the regex finds no match.
 
 {% hint style="info" %}
-\*\* Extract the domain from a URL\*\*
+**Extract the domain from a URL**
 
 {% tabs %}
 {% tab title="Query" %}

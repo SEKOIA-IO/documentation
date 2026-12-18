@@ -31,7 +31,9 @@ When you trigger an export, SEKOIA **does not reuse** the cached search results.
 
 * Re-runs your exact search query
 * Uses the same time range and filters
-* Streams results directly to storage This means \*\*exported results may include new or late-arriving events \*\*that weren't in your original search.
+* Streams results directly to storage
+
+This means **exported results may include new or late-arriving events** that weren't in your original search.
 {% endhint %}
 
 ## Basic export procedure

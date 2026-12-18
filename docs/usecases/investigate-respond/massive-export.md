@@ -43,9 +43,6 @@ This guide uses the **Sekoia Event Exporter CLI tool** to make exports simple an
 {% hint style="info" %}
 **Export status**
 
-{% endhint %}
-
-````
 The tool:
 
 - Start the export
@@ -65,7 +62,7 @@ Downloading: export_20260214_143842.json.gz
 ✓ Download complete (15.0 MB)
 
 ```
-````
+{% endhint %}
 
 ## Common use cases
 
@@ -148,8 +145,9 @@ Downloading: export_20260214_143842.json.gz
    - Transfer to cold storage
    - Keep the encryption key - you'll need it if you want to re-download from S3 later
 
-!!! note\
+{% hint style="info" %}
 The downloaded file is gzip-compressed but not encrypted (encryption is only for S3 storage)
+{% endhint %}
 
 ### Sharing with External Partners
 
@@ -169,21 +167,19 @@ The downloaded file is gzip-compressed but not encrypted (encryption is only for
      --no-download
    ```
 
-{% hint style="info" %}
-**Export status**
+    {% hint style="info" %}
+    **Export status**
 
-{% endhint %}
+    The tool will display:
 
-````
-The tool will display:
-```
-✓ Export ready!
-Download URL: https://s3.storage.com/...
-Encryption key: dGhpc2lzYW5leGFtcGxl...
+    ```
+    ✓ Export ready!
+    Download URL: https://s3.storage.com/...
+    Encryption key: dGhpc2lzYW5leGFtcGxl...
 
-⚠️  URL valid for 24 hours
-```
-````
+    ⚠️  URL valid for 24 hours
+    ```
+    {% endhint %}
 
 3. **Securely share with your partner**
    ```
@@ -312,10 +308,6 @@ cat export_*.json | jq 'select(.["source.ip"] == "192.168.1.100")'
 <details>
 <summary>Python Analysis Example</summary>
 
-
-</details>
-
-````
 ```python
 import json
 
@@ -325,7 +317,8 @@ with open('export_20260214.json', 'r') as f:
         if event.get('source.ip') == '192.168.1.100':
             print(f"{event['@timestamp']}: {event['message']}")
 ```
-````
+
+</details>
 
 ## Result
 

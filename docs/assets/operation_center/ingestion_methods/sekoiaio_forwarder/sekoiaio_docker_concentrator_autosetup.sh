@@ -1,5 +1,5 @@
 #!/bin/bash
-# Version: 1.0
+# Version: 1.1
 
 function dockerCleanInstall {
 
@@ -37,10 +37,10 @@ function dockerConfiguration {
 mkdir sekoiaio-concentrator && cd sekoiaio-concentrator
 echo "---->>> Concentrator directory created"
 
-# Create the two files from the template
+# Create the two files from the template of version 2.7.13
 
-wget https://raw.githubusercontent.com/SEKOIA-IO/sekoiaio-docker-concentrator/main/docker-compose/intakes.yaml
-wget https://raw.githubusercontent.com/SEKOIA-IO/sekoiaio-docker-concentrator/main/docker-compose/docker-compose.yml
+wget https://raw.githubusercontent.com/SEKOIA-IO/sekoiaio-docker-concentrator/5bc44b8c2a3f3215b53439c4736f1e0db837f056/docker-compose/intakes.yaml
+wget https://raw.githubusercontent.com/SEKOIA-IO/sekoiaio-docker-concentrator/5bc44b8c2a3f3215b53439c4736f1e0db837f056/docker-compose/docker-compose.yml
 echo "---->>> The 2 files were created"
 }
 
