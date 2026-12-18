@@ -94,4 +94,4 @@ If your organization restricts where security data may be processed, connect the
 * [Plugins and skills](plugins_skills.md): Every skill, what it is for and the permissions it needs.
 * [MCP tools](tools_reference.md): Parameters, permissions and examples for every tool.
 * [Manage API keys](https://docs.sekoia.com/getting-started/admin/manage-api-keys): Create, scope and revoke the API keys the server relies on.
-* [Sekoia Operating Language (SOL)](https://docs.sekoia.com/defend/investigate/sekoia-operating-language/sol-overview): The query language behind `run_sol_query`.
+* [Sekoia Operating Language (SOL)](https://docs.sekoia.com/defend/investigate/sekoia-operating-language): The query language behind `run_sol_query`.
