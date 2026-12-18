@@ -160,16 +160,16 @@ This guide uses the **Sekoia Event Exporter CLI tool** to make exports simple an
      --no-download
    ```
 
-!!! note "Export status"
-    The tool will display:
-    
-    ```
-    ✓ Export ready!
-    Download URL: https://s3.storage.com/...
-    Encryption key: dGhpc2lzYW5leGFtcGxl...
+    !!! note "Export status"
+        The tool will display:
 
-    ⚠️  URL valid for 24 hours
-    ```
+        ```
+        ✓ Export ready!
+        Download URL: https://s3.storage.com/...
+        Encryption key: dGhpc2lzYW5leGFtcGxl...
+
+        ⚠️  URL valid for 24 hours
+        ```
 
 3. **Securely share with your partner**
    ```
