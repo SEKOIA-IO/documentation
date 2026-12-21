@@ -753,7 +753,6 @@ nav:
       - MokN - Baits: integration/action_library/mokn-baits.md
       - Nextron Valhalla: integration/action_library/nextron-valhalla.md
       - OSINT: integration/action_library/osint.md
-      - Onyphe: integration/action_library/onyphe.md
       - OpenCTI: integration/action_library/opencti.md
       - PolySwarm: integration/action_library/polyswarm.md
       - Public Suffix: integration/action_library/public-suffix.md
