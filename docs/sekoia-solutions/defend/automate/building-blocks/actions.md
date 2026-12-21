@@ -72,7 +72,6 @@ If you have an account in one of the listed tools below, you can easily extract 
 - [Censys](https://docs.sekoia.com/integrations/action_library/threat_intelligence/censys)
 - [GLIMPS](https://docs.sekoia.com/integrations/action_library/threat_intelligence/glimps)
 - [IKnowWhatYouDownloaded](https://docs.sekoia.com/integrations/action_library/threat_intelligence/iknowwhatyoudownload)
-- [Onyphe](https://docs.sekoia.com/integrations/action_library/threat_intelligence/onyphe)
 - [Public Suffix](https://docs.sekoia.com/integrations/action_library/threat_intelligence/public-suffix)
 - [Shodan](https://docs.sekoia.com/integrations/action_library/threat_intelligence/shodan)
 - [VirusTotal](https://docs.sekoia.com/integrations/action_library/threat_intelligence/virustotal)
