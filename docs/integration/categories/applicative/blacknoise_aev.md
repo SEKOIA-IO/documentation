@@ -1,5 +1,5 @@
 ---
-uuid: 1540e5d1-e475-5b21-b774-689de0cb941e
+uuid: c18fb6a4-7d1d-4a58-af5f-bfa5fcf2f25e
 name: BlackNoise AEV
 type: intake
 ---
@@ -67,7 +67,7 @@ Once the intake is created, copy the `Intake key` displayed in the intake detail
 BlackNoise now reports two results instead of one: the `API URL`, whose form is validated without sending any request, and the `Intake connection`, which is validated by ingesting one test event into your intake.
 
 !!! note
-    The intake exposes no dry-run endpoint, so that test event is a real event in your tenant. It carries no campaign, simulation or target, and is filtered out with `blacknoise.aev.execution_id:"connector-healthcheck"` or found with `rule.name:"BlackNoise connector healthcheck"`.
+    The intake exposes no dry-run endpoint, so that test event is a real event in your tenant. It carries no campaign, simulation or target: exclude it from your results with `NOT trace.id:"connector-healthcheck"`, or find it with `rule.name:"BlackNoise connector healthcheck"`.
 
 ### Run a campaign with the connector
 
@@ -100,10 +100,10 @@ To jump to the Sekoia event of a given action without typing its identifier, ope
 
 #### Enjoy your events on the [Events page](https://app.sekoia.io/operations/events)
 
-{!_shared_content/operations_center/integrations/generated/1540e5d1-e475-5b21-b774-689de0cb941e_sample.md!}
+{!_shared_content/operations_center/integrations/generated/c18fb6a4-7d1d-4a58-af5f-bfa5fcf2f25e_sample.md!}
 
 {!_shared_content/integration/detection_section.md!}
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_1540e5d1-e475-5b21-b774-689de0cb941e_do_not_edit_manually.md!}
+{!_shared_content/operations_center/detection/generated/suggested_rules_c18fb6a4-7d1d-4a58-af5f-bfa5fcf2f25e_do_not_edit_manually.md!}
 
-{!_shared_content/operations_center/integrations/generated/1540e5d1-e475-5b21-b774-689de0cb941e.md!}
+{!_shared_content/operations_center/integrations/generated/c18fb6a4-7d1d-4a58-af5f-bfa5fcf2f25e.md!}
