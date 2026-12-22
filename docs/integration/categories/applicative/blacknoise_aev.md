@@ -6,11 +6,11 @@ type: intake
 
 ## Overview
 
-BlackNoise is an agentless Adversarial Exposure Validation (AEV) platform. It safely executes real attack techniques across the information system and correlates each adversarial action with the detections it triggered, so security teams can measure and continuously improve their real MTTD and MTTR.
+BlackNoise AEV is an agentless Adversarial Exposure Validation (AEV) platform developed by Erium. It safely executes real attack techniques across the information system and correlates each adversarial action with the detections it triggered, so security teams can measure and continuously improve their real MTTD and MTTR.
 
 Once the connector is configured, BlackNoise forwards every adversarial action it executes to a Sekoia intake, as soon as the action finishes running. Your simulation activity then sits next to your real telemetry: you can search it, correlate it with your detections, and confirm that what BlackNoise executed was actually visible to your SOC. Each action displayed in BlackNoise also links to the matching event in Sekoia.
 
-- **Vendor**: BlackNoise
+- **Vendor**: Erium
 - **Supported environment**: SaaS
 - **Detection based on**: Telemetry
 - **Supported application or feature**: Application logs
@@ -92,7 +92,10 @@ Useful filters:
 | One campaign | `blacknoise.aev.campaign_id:"<campaign id>"` |
 | One adversarial action | `trace.id:"<execution id>"` |
 | One target | `host.ip:"<target ip>"` |
-| One MITRE ATT&CK technique | `threat.technique.id:"<technique>"` |
+| One MITRE ATT&CK technique, sub-techniques included | `threat.technique.id:"<technique id>"`, for example `T1021` |
+| One MITRE ATT&CK sub-technique | `threat.technique.subtechnique.id:"<sub-technique id>"`, for example `T1021.003` |
+| Actions your defensive stack did not detect | `blacknoise.aev.detection_status:"undetected"` |
+| Actions that compromised their target | `blacknoise.aev.exploit_status:"exploited"` |
 
 To jump to the Sekoia event of a given action without typing its identifier, open the campaign in BlackNoise, go to its `Kill chain` tab, click the action, then scroll down to the `Connectors` section of the panel and click `View this event in Sekoia`. The link opens Sekoia filtered on that execution identifier and on the execution window.
 
