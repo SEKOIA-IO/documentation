@@ -10,6 +10,8 @@ BlackNoise AEV is an agentless Adversarial Exposure Validation (AEV) platform de
 
 Once the connector is configured, BlackNoise forwards every adversarial action it executes to a Sekoia intake, as soon as the action finishes running. Your simulation activity then sits next to your real telemetry: you can search it, correlate it with your detections, and confirm that what BlackNoise executed was actually visible to your SOC. Each action displayed in BlackNoise also links to the matching event in Sekoia.
 
+The connector only writes to Sekoia: BlackNoise never reads alerts or events back from your tenant, and the intake key only allows sending logs. The detection status of an action stays the one recorded in BlackNoise.
+
 - **Vendor**: Erium
 - **Supported environment**: SaaS
 - **Detection based on**: Telemetry
