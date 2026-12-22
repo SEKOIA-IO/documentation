@@ -21,6 +21,12 @@ The following Sekoia.io built-in rules match the intake **Check Point NGFW**. Th
     
     - **Effort:** elementary
 
+??? abstract "Bazar Loader DGA (Domain Generation Algorithm)"
+    
+    Detects Bazar Loader domains based on the Bazar Loader DGA
+    
+    - **Effort:** elementary
+
 ??? abstract "Burp Suite Tool Detected"
     
     Burp Suite is a cybersecurity tool. When used as a proxy service, its purpose is to intercept packets and modify them to send them to the server. Burp Collaborator is a network service that Burp Suite uses to help discover many kinds of vulnerabilities (vulnerabilities scanner).
@@ -290,6 +296,12 @@ The following Sekoia.io built-in rules match the intake **Check Point NGFW**. Th
     Detects potential Arcane Stealer communications through the User-Agent.
     
     - **Effort:** elementary
+
+??? abstract "Sliver DNS Beaconing"
+    
+    Detects suspicious DNS queries known from Sliver beaconing 
+    
+    - **Effort:** intermediate
 
 ??? abstract "Suspicious Download Links From Legitimate Services"
     
