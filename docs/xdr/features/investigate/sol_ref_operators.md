@@ -162,7 +162,9 @@ Use the `where` operator to filter rows by a list of conditions. Use parenthesis
 
 ### Checking for non-null properties
 
-Many event fields are optional and may not be present in every event. Use `!= null` to keep only rows where a field has a value, or `== null` to find rows where the field is absent.
+Many scalar event fields are optional and may not be present in every event. Use `!= null` to keep only rows where a field has a value, or `== null` to find rows where the field is absent.
+
+For list fields, a null check does not test whether the list is empty. In the `alerts` datasource, `threats.name` is a relationship-backed list field, so an empty list is not SQL `NULL`.
 
 !!! example "Retrieve events where `user.name` is present"
 
@@ -201,6 +203,15 @@ Many event fields are optional and may not be present in every event. Use `!= nu
         | ------------------------ | --------------- | ------------ |
         | 2026-03-26T14:20:15.441Z | laptop-6a1ec62f | svchost.exe  |
         | 2026-03-26T14:17:31.554Z | laptop-b3205bc2 | lsass.exe    |
+
+For example, in the `alerts` datasource, use the following expressions for the `threats.name` list field:
+
+| Goal | Expression |
+| --- | --- |
+| Select alerts without a non-null threat name | `not threats.name` |
+| Select alerts with at least one non-null threat name | `not (not threats.name)` |
+
+The nested `not` expression checks whether this list field contains a non-null value. It is not a generic list-length operator. For a complete explanation, including why `!= null` is not a substitute, see [How to filter empty list fields](sol_how_to_guides.md#how-to-filter-empty-list-fields).
 
 ## Nested query
 
@@ -636,19 +647,18 @@ For the `geomap` chart, use one of the following syntaxes:
 
 ```
 
-The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full English country names. Use either `country` or the `lat` and `lon` parameters; they cannot be combined. The `label` and `value` parameters are optional.
-
+The `country` parameter accepts ISO 3166-1 alpha-2 country codes and full English country names. Use either `country` or the `lat` and `lon` parameters; they cannot be combined. For country maps, `value` controls the color intensity of each country. For coordinate maps, `value` controls the bubble size and `label` can identify the location. The `label` and `value` parameters are optional.
+ 
 !!! example "Count the number of events per asset in the events table and render it in a bar chart"
 
     === "Query"
 
-        ``` shell
+        ```shell
         events
         | where timestamp > ago(1h)
         | aggregate count() by sekoiaio.any_asset.name
         | render barchart with (y=sekoiaio.any_asset.name)
         | limit 100
-
         ```
 
     === "Results"

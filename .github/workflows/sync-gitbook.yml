@@ -1,0 +1,75 @@
+# Automatic sync main -> gitbook (content converted to GitBook syntax).
+# Must live on the main branch: GitHub only runs scheduled workflows from the default branch.
+# The workflow then works on the gitbook branch, using the scripts from that branch.
+# Conflicts and manual actions are reported to the open "gitbook-sync" issue (scripts/report_sync.py).
+# A clean sync closes it, except an issue that reports a manual update of a detached include
+# (migration/detached_includes.tsv on gitbook): it stays open after clean syncs, close it by hand
+# once the page is updated in GitBook.
+name: Sync main -> GitBook
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * *"        # every day at 05:00 UTC, in case a push was missed
+  workflow_dispatch:
+
+permissions:
+  contents: write              # push to the gitbook branch and move the sync tags
+  issues: write                # report conflicts and manual actions
+
+concurrency:
+  group: gitbook-sync          # never two syncs in parallel
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gitbook
+          fetch-depth: 0       # full history and tags (pre-migration, sync/main, ...)
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Git configuration
+        run: |
+          git config user.name "gitbook-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync from main
+        id: main
+        run: |
+          set +e
+          PUSH=1 bash scripts/sync_from_branch.sh main 2>&1 | tee -a sync.log
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      # The reporter lives on main (the gitbook branch does not have it yet) and reads
+      # the log printed by scripts/port_changes.py.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: always()
+        with:
+          ref: main
+          path: main-src
+
+      - name: Report conflicts and manual actions
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # GitHub logins (comma-separated) assigned and mentioned in the reports. Set the
+          # GITBOOK_SYNC_NOTIFY repository variable (Settings > Secrets and variables > Actions)
+          # to change them without editing this file.
+          GITBOOK_SYNC_NOTIFY: ${{ vars.GITBOOK_SYNC_NOTIFY || 'alexane-bougeardbebin-sekoia' }}
+        run: |
+          python3 main-src/scripts/report_sync.py sync.log \
+            "${{ steps.main.outputs.status }}" \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Fail the job on conflict or sync error
+        if: always() && steps.main.outputs.status != '' && steps.main.outputs.status != '0'
+        run: exit ${{ steps.main.outputs.status }}

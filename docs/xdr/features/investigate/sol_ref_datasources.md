@@ -22,6 +22,7 @@
 | [asset_applications](#asset_applications) | Software and applications installed on assets | Application discovery, software inventory, unsigned binary detection. Note: Part of the Reveal plan |
 | [asset_vulnerabilities](#asset_vulnerabilities) | CVE-based vulnerabilities associated with assets, enriched from NVD | Vulnerability management, risk prioritization, patch tracking. Note: Part of the Reveal plan |
 | [asset_poi](#asset_poi) | Points of interest detected on assets (UEBA, notable activity) | Threat hunting, behavioral analysis, MITRE ATT&CK mapping. Note: Part of the Reveal plan |
+| [asset_intake_telemetry](#asset_intake_telemetry) | Assets seen in the events of each intake | Find which sources see an asset, spot assets no asset connector reports |
 | [asset_risk_scores](#asset_risk_scores) | Current risk score for each asset | Current risk reporting and prioritization |
 | [asset_risk_score_history](#asset_risk_score_history) | Events that affected an asset risk score | Risk trajectory and score-driver analysis |
 | [rule_definitions](#rule_definitions) | Detection rule definitions (Sigma, CTI, Anomaly...) | Rules coverage reporting, audit of detection catalog |
@@ -336,6 +337,7 @@ Applications reported by the Sekoia agent are refreshed at each inventory. When 
 | uuid              | Unique identifier of the application record                                                       |
 | community_uuid    | UUID of the community the asset belongs to                                                        |
 | asset_uuid        | Unique identifier of the asset                                                                    |
+| asset_name        | Name of the asset                                                                                 |
 | name              | Application name                                                                                  |
 | version           | Application version                                                                               |
 | publisher         | Vendor or publisher of the application                                                            |
@@ -343,10 +345,13 @@ Applications reported by the Sekoia agent are refreshed at each inventory. When 
 | install_date      | Date the application was installed                                                                |
 | install_path      | Installation path on the asset                                                                    |
 | last_execution    | Last time the application was executed                                                            |
+| last_used_file_name | Name of the last executable of the application that ran, reported by the Sekoia Endpoint Agent    |
 | last_user_name    | Last user who ran the application                                                                 |
 | signed            | Whether the binary is digitally signed                                                            |
 | signer_cn         | Common name of the signer                                                                         |
-| hash              | File hash                                                                                         |
+| hash              | SHA-256 of the application file, or of its last executable that ran                               |
+| md5               | MD5 of the last executable of the application that ran                                            |
+| sha1              | SHA-1 of the last executable of the application that ran                                          |
 | os                | Operating system the application runs on                                                          |
 | cpe               | CPE identifier, used for vulnerability matching                                                   |
 | purl              | Package URL (PURL) identifier for the application                                                 |
@@ -370,6 +375,26 @@ Applications reported by the Sekoia agent are refreshed at each inventory. When 
     | where isnull(deleted_at)
     | aggregate asset_count = count_distinct(asset_uuid) by name, version
     | top 20 by asset_count
+    ```
+
+??? example "Number of installed applications per asset"
+
+    ```
+    asset_applications
+    | where isnull(deleted_at)
+    | aggregate application_count = count() by asset_name
+    | order by application_count desc
+    ```
+
+??? example "Assets running a given application, with their IP addresses"
+
+    `asset_applications` does not return the IP addresses of the asset. Join it with the [assets](#assets) data source to get them from the asset atoms. Filter `assets` on a community before the lookup, to stay under the 10,000-row limit on the right side of a lookup.
+
+    ```
+    asset_applications
+    | where isnull(deleted_at) and name == "OpenSSL"
+    | lookup (assets | where community_uuid == "<community_uuid>") on asset_uuid == uuid into asset
+    | select asset_name, version, asset.atoms
     ```
 
 ## asset_vulnerabilities
@@ -459,6 +484,35 @@ Use this data source to surface suspicious activity, map behavioral patterns to 
     | sort by count desc
     ```
 
+## asset_intake_telemetry
+
+The **asset_intake_telemetry** data source tells which intakes saw each asset in their events. Each record counts, for one hour, the events of an intake that mention an asset.
+
+Use it to find the sources that see an asset, or to spot assets that only appear in events and that no asset connector reports.
+
+To get the asset names, join it with [assets](#assets).
+
+| **Property**          | **Description**                                                          |
+|-----------------------|--------------------------------------------------------------------------|
+| community_uuid        | UUID of the community the asset belongs to                               |
+| asset_uuid            | Unique identifier of the asset                                           |
+| intake_uuid           | UUID of the intake whose events mention the asset                        |
+| intake_format_uuid    | UUID of the intake format of that intake                                 |
+| type                  | Type of the asset                                                        |
+| bucket_start_date     | Start of the hour                                                        |
+| occurrences           | Number of events of the intake that mention the asset in that hour       |
+
+??? example "Assets no asset connector reports, by the intake format that saw them"
+
+    ```
+    assets
+    | where not connectors.connector_uuid
+    | join (asset_intake_telemetry | where bucket_start_date > ago(30d)) on uuid == asset_uuid
+    | aggregate assets = count_distinct(asset_uuid) by intake_format_uuid
+    | join intake_formats on intake_format_uuid == uuid
+    | select name, assets
+    | sort by assets desc
+    ```
 
 ## asset_risk_scores
 

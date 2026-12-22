@@ -1,6 +1,10 @@
-# Synchronize Assets in Sekoia with Your Active Directory
+# Synchronize assets with Active Directory
 
 Sekoia's asset discovery functionality automatically creates assets based on information visible in events. Depending on your configuration or intake sources, you might have multiple assets in Sekoia corresponding to the same real user, host or account. 
+
+## When one person appears as several assets
+
+Different data sources identify the same user in different ways. One event contains an ID, another contains a username, and a third contains an email address. Without a shared reference, Sekoia may create several assets for one real user, making investigations harder to follow.
 
 For example, consider the following scenarios:
 
@@ -10,38 +14,40 @@ For example, consider the following scenarios:
 
 If an event does not simultaneously contain the ID and the name, Sekoia cannot create a single asset with all the correct information. As a result, you will end up with multiple assets, each reflecting one detection property of the user.
 
-This article demonstrates how to leverage the content of your Active Directory (AD) to enhance the quality of your asset database in Sekoia by consolidating asset information based on your AD data.
+## Do it in Sekoia
 
-## How Does It Work?
+Use a playbook to read clean Active Directory records, map detection and contextual properties, and create, update, or merge the matching Sekoia assets. The article also explains how to monitor synchronization results.
 
-The implementation of the playbook to synchronize assets with AD is based on the playbook action [`Synchronize-asset-with-ad`](../../../integration/action_library/sekoia-io.md#synchronize-assets-with-ad).
+## How it works
 
-## Prerequisites
+The implementation of the playbook to synchronize assets with AD is based on the playbook action [`Synchronize-asset-with-ad`](/integration/action_library/sekoia-io.md#synchronize-assets-with-ad).
+
+## Before you start
 
 Before setting up the synchronization, ensure the following prerequisites are met:
 
 - **Active Directory with Clean Data:** Ensure there is one entry per user/account in AD, containing all the detection properties needed.
 - **Proper Credentials:** The user configuring the playbooks must have the necessary credentials to access Active Directory. Additionally, this user should understand how data is organized within AD.
 
-## Setting Up Your Playbook to Synchronize Assets with AD
+## Set up the synchronization playbook
 
-### Create Your Playbook
+### Create the playbook
 
 To understand and test this action, you can start with a basic playbook comprising four nodes:
 
-1. **Manual Trigger:** Start with a manual trigger using the default configuration [module documentation](../../features/automate/triggers.md#manual-trigger-webhook).
-2. **Search in AD Action:** Configure this node to read data from your Active Directory [module documentation](../../../integration/action_library/microsoft-active-directory.md#search-in-ad).
-3. **ForEach Operator:** Loop over the result of the AD search action. For the configuration, use the output of the Search in AD node, referencing it as `{{ node.X.search_result }}` [module documentation](../../features/automate/operators.md#foreach).
-4. **Synchronize Assets with AD Action:** This node will handle the synchronization based on the looped AD entries [module documentation](../../../integration/action_library/sekoia-io.md#synchronize-assets-with-ad).
+1. **Manual Trigger:** Start with a manual trigger using the default configuration [module documentation](/xdr/features/automate/triggers.md#manual-trigger-webhook).
+2. **Search in AD Action:** Configure this node to read data from your Active Directory [module documentation](/integration/action_library/microsoft-active-directory.md#search-in-ad).
+3. **ForEach Operator:** Loop over the result of the AD search action. For the configuration, use the output of the Search in AD node, referencing it as `{{ node.X.search_result }}` [module documentation](/xdr/features/automate/operators.md#foreach).
+4. **Synchronize Assets with AD Action:** This node will handle the synchronization based on the looped AD entries [module documentation](/integration/action_library/sekoia-io.md#synchronize-assets-with-ad).
 
 Here's a screenshot of the playbook structure:
 
-![Playbook SynchronizeAD](../../../assets/operation_center/playbooks/synchronize_with_ad.png)
+![Playbook SynchronizeAD](/assets/operation_center/playbooks/synchronize_with_ad.png)
 
-!!! Note
+!!! note "Note"
     The manual trigger can be replaced by a Cron module for a regular execution once one confirmed it is correctly answering one's need.
 
-### Configure the Synchronize Assets with AD Action
+### Configure the synchronization action
 
 This action requires three configuration parameters:
 
@@ -67,11 +73,11 @@ This action requires three configuration parameters:
 
     - **asset_name_field:** This should match the name of the field in your Active Directory that Sekoia will use as the Asset Name in the platform.
     
-    - **detection_properties:** This section maps Sekoia Detection properties (e.g., `email`, `username`) to their corresponding Active Directory fields. This ensures that assets are correctly identified and consolidated based on these properties [Detection properties documentation](../../features/collect/assets.md#detection-properties).
+    - **detection_properties:** This section maps Sekoia Detection properties (e.g., `email`, `username`) to their corresponding Active Directory fields. This ensures that assets are correctly identified and consolidated based on these properties [Detection properties documentation](/xdr/features/collect/assets.md#detection-properties).
     
-    - **contextual_properties:** These are additional contextual details you want to add to your assets. You can define any relevant properties here, associating them with corresponding AD fields [Contextual properties documentation](../../features/collect/assets.md#contextual-properties).
+    - **contextual_properties:** These are additional contextual details you want to add to your assets. You can define any relevant properties here, associating them with corresponding AD fields [Contextual properties documentation](/xdr/features/collect/assets.md#contextual-properties).
 
-#### Example Configuration
+#### Example configuration
 
 Suppose you have a user in Active Directory with the following data:
 
@@ -98,7 +104,7 @@ Using the above `Asset Synchronization Configuration`, Sekoia will create or upd
 
 This configuration ensures that all relevant information about "John Doe" is consolidated into a single asset in Sekoia, regardless of how the user is identified across different data sources.
 
-## Asset Management Capabilities
+## Asset management capabilities
 
 The synchronization module can perform the following actions to maintain asset integrity:
 
@@ -108,6 +114,19 @@ The synchronization module can perform the following actions to maintain asset i
 
 By executing these actions, the synchronization process ensures that your Sekoia asset database accurately reflects the current state of your Active Directory, maintaining a single, comprehensive asset per real user.
 
-## Monitoring Synchronization Actions
+## Monitor synchronization actions
 
 You can monitor the actions performed by the synchronization playbook through the Run Tab. The output of the action run will provide detailed information about the changes made to assets, including creations, updates and merges of assets.
+
+## Result
+
+Your Sekoia asset database now keeps a single asset per real user, created, updated, or merged from your Active Directory records. Each asset carries the detection and contextual properties mapped from Active Directory, whatever identifier each data source uses.
+
+## Related articles
+
+- [Sekoia actions](/integration/action_library/sekoia-io.md#synchronize-assets-with-ad): Reference for the **Synchronize Assets with AD** action.
+- [Microsoft Active Directory actions](/integration/action_library/microsoft-active-directory.md#search-in-ad): Reference for the **Search in AD** action.
+- [Operators](/xdr/features/automate/operators.md#foreach): Reference for the **Foreach** operator.
+- [Triggers](/xdr/features/automate/triggers.md): Reference for the manual and scheduled playbook triggers.
+- [Assets](/xdr/features/collect/assets.md): Overview of assets, detection properties, and contextual properties.
+- [Microsoft Active Directory user asset connector](/integration/assets_categories/user/microsoft_ad_user.md): How to synchronize on-premises Active Directory user assets with an asset connector.

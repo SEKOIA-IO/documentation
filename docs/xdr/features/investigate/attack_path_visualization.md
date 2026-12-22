@@ -2,8 +2,7 @@
 
 _**[Reveal module](/xdr/features/modules/reveal_index.md)**  — This feature requires the Reveal add-on module._
 
-Attack path visualization is a graph-based view accessible from the [asset context panel](/xdr/features/investigate
-/asset_context_panel.md#attack-path-visualization). It maps observed authentication relationships between hosts and users to show how an attacker could move through an environment from a given asset. This article covers the graph structure, navigation controls, interpretation guidance, and remediation workflow in detail.
+Attack path visualization is a graph-based view accessible from the [asset context panel](../modules/reveal_asset_context_panel.md#attack-path-visualization-tab). It maps observed authentication relationships between hosts and users to show how an attacker could move through an environment from a given asset. This article covers the graph structure, navigation controls, interpretation guidance, and remediation workflow in detail.
 
 !!! note "Prerequisites"
     To use attack path visualization, your community must be subscribed to the Reveal add-on module, host and user assets must be available, and authentication telemetry related to those assets must be ingested. Enrichment quality depends on connected sources such as asset connectors, the Sekoia endpoint agent (with hygiene enabled), and other risk signals. Incomplete telemetry or missing integrations may reduce path completeness.
@@ -11,7 +10,7 @@ Attack path visualization is a graph-based view accessible from the [asset conte
 ## Open attack path visualization
 
 1. Open the **asset context panel** for a host or user asset: from an alert, event, case, or the asset listing.
-2. On the top right corner of the asset context panel, select the **Visualize the attack path for this asse** button.
+2. On the top right corner of the asset context panel, select the **Visualize the attack path for this asset** button.
 
 ![Attack Path Button](/assets/operation_center/attack_path_button.png)
 
@@ -113,7 +112,8 @@ In many cases, breaking a single relationship can disrupt the full path.
 
 ## Related links
 
-- [Asset context panel](/xdr/features/investigate/asset_context_panel.md) — Discover the other information accessible with the asset context panel, including hygiene, vulnerability, and security control data for the same asset.
-- [Points of interest](/xdr/features/detect/points_of_interest.md) — Behavioral signals surfaced on assets that can complement attack path analysis by adding context about unusual login patterns or anomalous activity.
-- [Asset connector health status and logs](/xdr/features/collect/asset_connector_health.md) — How to monitor and troubleshoot the asset connectors that provide the enrichment data powering the attack path graph.
-- [Collect — Assets](/xdr/features/collect/assets.md) — How assets are configured and discovered, which determines the data available in the graph.
+- [Asset context panel](/xdr/features/investigate/asset_context_panel.md): Discover the other information accessible with the asset context panel, including hygiene, vulnerability, and security control data for the same asset.
+- [Points of interest](/xdr/features/detect/points_of_interest.md): Behavioral signals surfaced on assets that can complement attack path analysis by adding context about unusual login patterns or anomalous activity.
+- [Asset connector health status and logs](/xdr/features/collect/asset_connector_health.md): How to monitor and troubleshoot the asset connectors that provide the enrichment data powering the attack path graph.
+- [Assets](/xdr/features/collect/assets.md): Overview of the asset model shared by all Sekoia SOC platform users, including asset types, categories, criticality, and asset properties.
+- [Understand passive asset discovery](/xdr/features/modules/reveal_asset_discovery.md): Overview of how Reveal creates and enriches assets from telemetry, which determines the data available in the graph.

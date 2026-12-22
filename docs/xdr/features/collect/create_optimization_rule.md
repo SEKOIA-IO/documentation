@@ -23,7 +23,7 @@ To create a new optimization rule, send a POST request to the configuration endp
 2. Prepare your JSON payload including a **description** and an **action**.
 3. Define the scope using **community_uuid** and optionally **dialect_uuid** or **intake_uuid**.
 4. Add your criteria in the **filters** array using a **field**, **operator**, and **value**.
-5. Send the request to `https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules.
+5. Send the request to `https://api.sekoia.io/v1/sic/conf/intakes/optimization_rules`.
 
 !!! warning "Respect field types"
 
@@ -77,6 +77,25 @@ To create a new optimization rule, send a POST request to the configuration endp
 ## Result
 
 Once created, the rule is applied to matching incoming events immediately. You can verify the reduction of ingestion volume on the platform's usage page if you used the **Ignore Event** action. There is no limit to the number of rules you can create.
+
+## Manage existing rules
+
+Use the base path `/v1/sic/conf/intakes/optimization_rules` with the following requests. See the [API documentation](/developer/api.md#/configuration/intakes) for details.
+
+| Action | Request |
+|---|---|
+| List rules and find the rule UUID | `GET` on the base path |
+| Read a rule's current configuration | `GET /{uuid}` |
+| Disable a rule without deleting it | `POST /{uuid}/disable` |
+| Re-enable a rule | `POST /{uuid}/enable` |
+| Permanently delete a rule | `DELETE /{uuid}` |
+
+Reads require **View intakes**; writes require **Manage intakes**. See [Prerequisites](#prerequisites) for global administrator permissions.
+
+Existing rules cannot be edited with `PATCH` or `PUT`. To change criteria or action, save the current configuration, create a replacement with `POST` on the base path, verify it, then disable the old rule and delete it only after verification.
+
+!!! warning "Plan the cutover"
+    New rules are enabled by default. Creating the replacement first can leave both rules active; disabling the old rule first can leave a gap in filtering. Disabling or deleting a rule does not restore events it already dropped.
 
 ## See also
 * [Optimization rules overview](/xdr/features/collect/optimization_rules_overview.md)

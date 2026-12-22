@@ -234,6 +234,8 @@
     | Command and Scripting Interpreter: PowerShell    |  42    |
     | Create or Modify System Process: Windows Service |  42    |
 
+For an example of filtering alerts by whether `threats.name` is empty or contains a non-null value, see [How to filter empty list fields](sol_how_to_guides.md#how-to-filter-empty-list-fields).
+
 ### Alerts per detection type
 
 === "Query"

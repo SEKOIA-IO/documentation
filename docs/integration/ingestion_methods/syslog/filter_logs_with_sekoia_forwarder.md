@@ -27,7 +27,7 @@ services:
   forwarder:
     image: ghcr.io/sekoia-io/sekoiaio-docker-concentrator:latest
     volumes:
-      - ./intake.yml:/intake.yml
+      - ./intakes.yaml:/intakes.yaml
       - ./extended_conf:/extended_conf    # ADD THIS LINE
 ````
 
@@ -39,8 +39,8 @@ mkdir extended_conf
 
 Any `.conf` file you place in this directory is loaded by Rsyslog when the container starts.
 
-!!! note "Remove the intake from intake.yml when using /extended_conf/ for that intake"
-    If you provide a custom Rsyslog configuration for an intake via `/extended_conf/`, remove that intake from `intake.yml` to avoid a configuration conflict. Two configurations targeting the same intake port will cause an error at startup.
+!!! note "Remove the intake from intakes.yaml when using /extended_conf/ for that intake"
+    If you provide a custom Rsyslog configuration for an intake via `/extended_conf/`, remove that intake from `intakes.yaml` to avoid a configuration conflict. Two configurations targeting the same intake port will cause an error at startup.
 
 ## Create a filter file
 
@@ -89,14 +89,14 @@ Any `.conf` file you place in this directory is loaded by Rsyslog when the conta
     }
     ````
 
-    Replace `YOUR_INTAKE_PORT` with the port used by this intake in `intake.yml`, and `YOUR_INTAKE_KEY` with the intake key from your Sekoia console.
+    Replace `YOUR_INTAKE_PORT` with the port used by this intake in `intakes.yaml`, and `YOUR_INTAKE_KEY` with the intake key from your Sekoia console.
 
 3. Save the file.
 
 4. Restart the Forwarder to apply the new configuration:
 
     ````bash
-    docker compose restart
+    docker compose up -d
     ````
 
 5. Check the Forwarder logs to confirm the configuration loaded without errors:
@@ -105,7 +105,7 @@ Any `.conf` file you place in this directory is loaded by Rsyslog when the conta
     docker logs <forwarder_container_name> 2>&1 | grep -i error
     ````
 
-    A configuration error at startup prevents the Forwarder from running. If you see errors, check the syntax of your `.conf` file and verify that the intake was removed from `intake.yml`.
+    A configuration error at startup prevents the Forwarder from running. If you see errors, check the syntax of your `.conf` file and verify that the intake was removed from `intakes.yaml`.
 
 ## Validate the impact
 

@@ -16,13 +16,18 @@ Skyhigh Secure Web Gateway (SWG) (previously McAfee Web Gateway (MWG)) is a web 
 
 #### Configure a Rule Set
 
-Prior to the configuration, download the “Rule Set” configuration [`SEKOIAIO_SKYHIGH_swg.xml`](/assets/integration/network/skyhigh_secure_web_gateway/SEKOIAIO_SKYHIGH_swg.xml).
+Prior to the configuration, download the “Rule Set” configuration file. You will import it into your SWG console in the next steps.
+
+[Download SEKOIAIO_SKYHIGH_swg.xml](/assets/integration/network/skyhigh_secure_web_gateway/SEKOIAIO_SKYHIGH_swg.xml){ .md-button .md-button--primary download="SEKOIAIO_SKYHIGH_swg.xml" }
+
+!!! warning
+    Import the downloaded file as-is. Do not copy and paste its content from your browser: the appliance will reject the import.
 
 In your SWG console:
 
 - Select `Policy` section then the `Rule sets` tab. From the menu, select `Log Handler`.
 - Right-click on the `Default` Log Handler in the tree then select `Add > Rule Set from Library...`.
-- Once the `Add from Rule Set library` window opened, under the `Rule Set Library` tree, click on the `Import from file...` button and import `SEKOIAIO_mwg.xml` file.
+- Once the `Add from Rule Set library` window opened, under the `Rule Set Library` tree, click on the `Import from file...` button and import the `SEKOIAIO_SKYHIGH_swg.xml` file.
 - Select the `Rule Set` `Sekoia.io` and ensure the rule `forward logs` is enabled.
 
 
@@ -65,7 +70,7 @@ Go to the Sekoia.io [playbook page](https://app.sekoia.io/operations/playbooks),
 {!_shared_content/operations_center/integrations/generated/40bac399-2d8e-40e3-af3b-f73a622c9687.md!}
 
 
-## Further readings
+## Related articles
 
 - [Skyhigh Secure Web Gateway (Cloud) Documentation](https://success.skyhighsecurity.com/Skyhigh_Secure_Web_Gateway_(Cloud))
 - [Region prefixes](https://success.skyhighsecurity.com/Skyhigh_Secure_Web_Gateway_(Cloud)/Using_the_Forensics_API_for_Reporting/Create_a_Report_with_the_Forensics_API)

@@ -204,7 +204,7 @@ Use the `render` operator to display query results as charts. Supported chart ty
 - `barchart` — Horizontal bar chart
 - `linechart` — Line chart
 - `sankey` — Flow chart
-- `geomap` — Geographic visualization
+- `geomap` — Geographic map with country shading or coordinate bubbles
 
 ### Basic chart
 
@@ -252,7 +252,7 @@ For the full operator reference, see [Render results in chart](sol_ref_operators
 
 ### Geographic visualization
 
-Use `geomap` to visualize event distribution by country or geographic coordinates. For a country-based map, provide a country column containing ISO 3166-1 alpha-2 codes or full English country names. For a coordinate-based map, provide latitude and longitude columns instead.
+Use `geomap` to visualize event distribution on a world map. For a country-based map, provide a country column containing ISO 3166-1 alpha-2 codes or full English country names. The map colors countries according to the `value` column. For a coordinate-based map, provide latitude and longitude columns instead. The map displays bubbles at those coordinates, with the `value` column determining the bubble size.
 
 === "By country"
 
@@ -370,6 +370,49 @@ You can combine null checks with other conditions in the same `where` clause:
 
 For the full reference, see [Where](sol_ref_operators.md#where).
 
+
+## How to filter empty list fields
+
+Use a list-field presence check to filter a list field. In the `alerts` datasource, `threats.name` is a relationship-backed list of threat names.
+
+For a list field, an empty list is not the same as a field whose value is SQL `NULL`. Use `not threats.name` to select alerts without a non-null threat name, and `not (not threats.name)` to select alerts with at least one non-null threat name. The `!= null` operator does not test whether the list is populated.
+
+### Select alerts without a non-null threat name
+
+Use `not threats.name` to keep alerts that have no related threat with a non-null name.
+
+```sol
+alerts
+| where not threats.name
+| select short_id, threats.name
+| limit 100
+```
+
+### Select alerts with at least one non-null threat name
+
+Use `not (not threats.name)` to keep alerts with at least one related threat with a non-null name.
+
+```sol
+alerts
+| where not (not threats.name)
+| select short_id, threats.name
+| limit 100
+```
+
+### Understand the list and null semantics
+
+The following table shows why the nested `not` expression is different from a null comparison:
+
+| Alert data | `not threats.name` | `not (not threats.name)` | What `threats.name != null` can also select |
+| --- | --- | --- | --- |
+| No related threat | Selects the alert | Does not select the alert | The alert, because no related threat has a null name |
+| One named related threat | Does not select the alert | Selects the alert | The alert, because the related name is not null |
+
+!!! note "List-field presence check"
+    These expressions work for `threats.name` because it is a relationship-backed list field. They check whether the list contains a non-null value. They are not generic list-length operators. Verify the behavior before applying this pattern to another list field.
+
+!!! warning "Do not use `!= null` as a non-empty-list test"
+    For a list field, `threats.name != null` keeps rows where no related threat has a null name. It can therefore select both an alert with no related threat and an alert with a named threat. It does not distinguish an empty list from a populated list. Likewise, `threats.name == null` does not reliably select alerts with no related threat.
 
 ## How to build a query library
 

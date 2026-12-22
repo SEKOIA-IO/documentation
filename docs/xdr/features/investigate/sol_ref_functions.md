@@ -345,7 +345,7 @@ extract(<regex>, <capture_group>, <source>)
 
 Returns the matched substring for the specified capture group. Returns `null` if the regex finds no match.
 
-!!! example " Extract the domain from a URL"
+!!! example "Extract the domain from a URL"
 
     === "Query"
 
