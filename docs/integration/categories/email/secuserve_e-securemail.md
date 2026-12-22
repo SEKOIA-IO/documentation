@@ -51,7 +51,7 @@ The connector pulls the events of one protected domain from the e-securemail SIE
 | `action` | `event.action`, `event.type` | Action taken on the message: `pass`, `blocked` (stopped by the filter, then held in quarantine or destroyed), `rejected` (refused during the SMTP session with a temporary `4xx` reply) or `bounced` (refused during the SMTP session with a permanent `5xx` reply). `pass` becomes the `allowed` event type, the other actions `denied`. |
 | `verdict` | `event.reason` | Filtering verdict: `valid`, `tagged`, `spam`, `phishing`, `bec` (business email compromise), `virus`, `content`, `oversize`, `malformed`, `advertising`, `newsletter`, `social`, `refused`, `rejected` or `unchecked`. |
 | `antispam_score` | `event.risk_score` | Antispam score of the message. |
-| `filter_info` | `secuserve.e_securemail.filter.info`, `secuserve.e_securemail.filter.rules` | Filtering details: either the rules triggered by the message as `RULE=score`, separated by commas (content filter) or by spaces (SMTP policy), whose names go to `secuserve.e_securemail.filter.rules`, or a plain note such as the name of a detected virus. |
+| `filter_info` | `secuserve.e_securemail.filter.info`, `secuserve.e_securemail.filter.rules`, `threat.software.name` | Filtering details: either the rules triggered by the message as `RULE=score`, separated by commas (content filter) or by spaces (SMTP policy), whose names go to `secuserve.e_securemail.filter.rules`, or a plain note. With a `virus` verdict, this note is the name of the detected virus, copied to `threat.software.name`. |
 | `delivery_status` | `secuserve.e_securemail.delivery.status`, `event.outcome` | Delivery towards the recipient server: `sent` becomes `success`; `bounced`, `rejected` and `disconnected` become `failure`; `deferred`, `quarantine`, `destroyed` and `unknown` stay `unknown`. `disconnected` means that the sending server left the SMTP session before transmitting the message. |
 | `delivery_info` | `secuserve.e_securemail.delivery.info`, `error.message`, `error.code` | SMTP reply of the recipient server, or of e-securemail when it refused the message, or a note such as `queued` or the trace of a disconnected session. On a failure (`bounced`, `rejected` or `disconnected` delivery status), it is copied to `error.message`, and its SMTP reply code, when it has one, to `error.code`. |
 | `message_id` | `email.message_id`, `email.local_id` | Identifier of the message: the `Message-ID` header when e-securemail could collect it, which goes to `email.message_id` without its angle brackets, otherwise the internal e-securemail identifier, which goes to `email.local_id`. |
@@ -61,7 +61,7 @@ The connector pulls the events of one protected domain from the e-securemail SIE
 | `recipient` | `email.to.address` | Recipient this event is about. |
 | `client_ip`, `client_name`, `client_country` | `source.ip`, `source.domain`, `source.geo.country_iso_code` | Server that sent the message to e-securemail. |
 | `delivery_to_ip`, `delivery_to_name` | `destination.ip`, `destination.domain` | Server that e-securemail delivered the message to. |
-| `stamp_delivery` | `email.delivery_timestamp` | Time of the delivery attempt. |
+| `stamp_delivery` | `event.end`, `email.delivery_timestamp` | Time of the last delivery attempt. It is copied to `email.delivery_timestamp` only when the recipient server accepted the message (`sent` delivery status). |
 
 ## Event samples
 
@@ -75,4 +75,4 @@ The connector pulls the events of one protected domain from the e-securemail SIE
 
 ## Further readings
 
-- [e-securemail - Product page](https://e-securemail.com/fr/)
+- [e-securemail - Product page](https://e-securemail.com/en/)
