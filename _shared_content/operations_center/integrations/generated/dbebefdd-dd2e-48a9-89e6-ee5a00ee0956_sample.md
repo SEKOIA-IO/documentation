@@ -40,6 +40,15 @@ In this section, you will find examples of raw logs as generated natively by the
 
 
 
+=== "event_04_001"
+
+
+    ```json
+	<14>1 2026-12-02T15:04:45.297577+01:00 VEEAM-SRV01 Veeam_MP - - [origin enterpriseId="31023"] [INF] [categoryId=0 instanceId=32120 JobID="3f2a9c1e-7b4d-4e8a-9c21-5d6e7f8a9b0c" JobType="0" Platform="N\A" JobName="Backup Job 1" ChangesXML="<changes><object id="a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"><Property internal="Name" collection="False" type="String">VM-PROXY01</Property></object></changes>" UserName="example.com\admin" VbrHostName="VEEAM-SRV01" VbrVersion="13.1.1.18" Version="1" Description="'1' objects has been deleted for 'Backup Job 1'."]
+    ```
+
+
+
 === "event_05"
 
 
@@ -236,6 +245,42 @@ In this section, you will find examples of raw logs as generated natively by the
 	{
         "timestamp": "2026-10-23T10:04:01.489837571Z",
         "message": "<14>1 2026-10-23T12:04:01.478959+02:00 veeam-gw01.example.org Veeam_MP - - [origin enterpriseId=\"30001\"] [categoryId=0 instanceId=10010 OibID=\"11111111-2222-4333-8444-555555555555\" OriginalOibID=\"11111111-2222-4333-8444-555555555555\" VmRef=\"vm-123456\" VmName=\"host1.example.org\" ServerName=\"veeam-srv01.example.org\" DateTime=\"10/23/2026 10:01:23\" IsCorrupted=\"False\" Platform=\"0\" StorageSize=\"32706068480\" RepositoryID=\"66666666-7777-4888-9999-aaaaaaaaaaaa\" IsFull=\"True\" VbrHostName=\"veeam-gw01.example.org\" VbrVersion=\"12.3.2.4854\" Version=\"1\" Description=\"VM 'host1.example.org' restore point has been created.\"]"
+    }
+    ```
+
+
+
+=== "session_log_01"
+
+
+    ```json
+	{
+        "@timestamp": "2026-12-08T09:04:21.830631574Z",
+        "message": "<12>1 2026-12-08T10:04:21.824530+01:00 VEEAM-SRV01 Veeam_Backup - - [origin enterpriseId=\"31023\"] Session BACKUP-JOB01 (Reverse Incremental) has been completed."
+    }
+    ```
+
+
+
+=== "session_log_02"
+
+
+    ```json
+	{
+        "@timestamp": "2026-12-08T09:04:13.978544545Z",
+        "message": "<12>1 2026-12-08T10:04:13.972815+01:00 VEEAM-SRV01 Veeam_Backup - - [origin enterpriseId=\"31023\"] VM (Host01) VM backup job \"BACKUP-JOB01\" is stopped with warning ID: 11111111-1111-1111-1111-111111111111"
+    }
+    ```
+
+
+
+=== "session_log_03"
+
+
+    ```json
+	{
+        "@timestamp": "2026-12-08T09:00:51.926611472Z",
+        "message": "<14>1 2026-12-08T10:00:51.920300+01:00 VEEAM-SRV01 Veeam_Backup - - [origin enterpriseId=\"31023\"] VM (Host01) VM backup job \"BACKUP-JOB01\" is started ID: 11111111-1111-1111-1111-111111111111"
     }
     ```
 
