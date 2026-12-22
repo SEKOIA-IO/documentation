@@ -35,6 +35,7 @@ Your subscription sets a monthly volume allowance, described in [Log volume and 
 | Event search results | 30 minutes by default, up to 24 hours through the API | After that, run the search again. |
 | SOL query results | 24 hours, for queries run outside a notebook | After that, run the query again. |
 | Export download link | 24 hours | Start a new export to get a new link. |
+| Risk score history, points of interest and risk signals | 90 days | Older entries are deleted. The asset timeline goes back 90 days at most. |
 
 ## Search and investigation
 
@@ -58,6 +59,7 @@ See [Export technical reference](/xdr/features/investigate/export_reference.md) 
 | Rows read from a datasource | 10,000 by default. A query can raise it up to 1,000,000 with `set internal_fetch_limit`. | Query | The query returns partial results with a warning. |
 | Distinct values of an aggregation | 10,000 | Aggregation | Some values are missing from the result, with a warning. |
 | Memory of `summarize`, `sort` and `join` | 3 GB | Query | The query fails. |
+| Run time of a query on `asset_vulnerabilities` | 60 seconds | Query | The query fails with a timeout. Add filters on the community or the asset to read fewer rows. |
 | Datasets | 5 on Defend Core, 20 on Defend Advanced, 100 on Defend Prime | Community | The dataset cannot be imported. |
 | Dataset file size | 100 MB | File | The file cannot be imported. |
 
@@ -99,6 +101,12 @@ See [Understand SOL performance](/xdr/features/investigate/sol_best_practices.md
 | Detection properties of one type | 50, such as 50 IPv4 addresses | Asset | New detection properties of that type are ignored. |
 | Detection properties per asset | 1000 | Asset | New detection properties are ignored |
 | Assets created from events | 10,000 hosts and 20,000 accounts per day, after the community's first 90 days | Community | Further assets are not created that day. |
+| Tags per asset | 100 | Asset | The change is refused with HTTP 400. |
+| Asset properties added to events | 30 | Asset | Only the first 30 properties of the asset are added to its events. The others stay on the asset. |
+| CVEs per vulnerability | 500 | Vulnerability | The 500 most severe CVEs, by CVSS score, are kept. |
+| Applications reported by the agent | 10,000 per host | Host | Applications with a CPE are kept first. Further applications are not added. |
+| Applications not reported by the agent | 14 days | Application | The application is removed from the asset. It comes back if the agent reports it again. |
+| Alerts, cases and points of interest in the risk score | Alerts and points of interest: 14 days. Cases: 30 days. | Asset | Their weight in the score goes down over that time and reaches zero at the end. |
 
 Asset connectors have their own rate limits and storage limits: see [Asset connector limits](/xdr/features/modules/reveal_asset_connectors_limits.md).
 
