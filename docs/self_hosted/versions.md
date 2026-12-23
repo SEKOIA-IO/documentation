@@ -9,17 +9,21 @@ Sekoia Self-Hosted documentation is published per minor version, such as 1.0 or 
 
 | Version | Latest patch | Status | Documentation |
 | :--- | :--- | :--- | :--- |
-| 1.0 | 1.0.2 | Current | [Read the documentation](/self_hosted/1.0/index.md) |
+| 1.1 | 1.1.0 | Current | [Read the documentation](/self_hosted/1.1/index.md) |
+| 1.0 | 1.0.2 | Previous | [Read the documentation](/self_hosted/1.0/index.md) |
 
-The current version is the one shown in the navigation menu. Superseded versions stay published and reachable from this page, but they are no longer updated and are excluded from the site search.
+Use the links in the table to open the documentation for your release. Earlier versions remain available for existing installations.
 
 ## Release notes
 
 | Version | Release notes |
 | :--- | :--- |
+| 1.1 | [Release notes v1.1](/self_hosted/1.1/release_notes.md) |
 | 1.0 | [Release notes v1.0](/self_hosted/1.0/release_notes.md), with the fixes of each patch release in [Patch releases](/self_hosted/1.0/release_notes.md#patch-releases) |
 
 ## Upgrading
+
+To upgrade from 1.0 to 1.1.0, follow [Upgrade the platform](/self_hosted/1.1/deployment/upgrade_guide.md). Starting with 1.1.0, each SHC image supports one platform release. Run `./run-shc.sh version` to identify that release.
 
 Sekoia Self-Hosted 1.0.1 is the first generally available release: you deploy it with a fresh installation. Sekoia Self-Hosted 1.0.2 is a patch release of 1.0: see [Patch releases](/self_hosted/1.0/release_notes.md#patch-releases).
 
