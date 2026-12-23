@@ -124,6 +124,9 @@ When a proxy inspects the TLS traffic of the agent, the agent must trust the cer
 
 3. Restart the agent (see [Edit the configuration file](#edit-the-configuration-file)).
 
+!!! note
+    On a local runner, the playbook actions and the asset connector jobs use this file too, and there it replaces the default trusted certificates. See [Configure a custom CA bundle](/xdr/features/automate/playbooks-on-premises.md#configure-a-custom-ca-bundle).
+
 ## Configure the local event buffer
 
 The agent saves events to a local buffer on disk when the internet connection is unavailable. Once connectivity is restored, buffered events are sent to Sekoia first. When the buffer is full, older events are replaced by newer ones.
@@ -241,6 +244,7 @@ Only the options below are supported for customers and partners. The agent reads
 | `EventBufferCacheSize` | int | `100` | All | Size in MB of the on-disk buffer that keeps events while Sekoia cannot be reached. See [Configure the local event buffer](#configure-the-local-event-buffer). |
 | `EnableDNSResolutions` | bool | `false` on Linux, `true` on macOS | Linux, macOS | Whether the agent collects DNS resolution events. See [Collect DNS resolution events](#collect-dns-resolution-events-linux-only). |
 | `HashesExcludedPaths` | list | None | All | Paths, as prefixes or glob patterns, whose files the agent does not hash. See [Exclude directories from hash computation](#exclude-directories-from-hash-computation). |
+| `NoProxyDomains` | list | None | All | Domains and IP addresses that the actions of a local runner reach without the proxy. See [Local runners](/xdr/features/automate/playbooks-on-premises.md#configure-proxy-support). |
 | `OptimizationRules` | list | None | All | Local rules that drop events before they are sent. See [Reduce event volume with the Sekoia Endpoint Agent](/integration/categories/endpoint/reduce_event_volume_endpoint_agent.md). |
 
 ## Related articles
