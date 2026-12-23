@@ -298,6 +298,7 @@ If applications show `OutOfSync` or `Degraded` after running `DebugArgoCD`, cont
 
 ## Related links
 
+
 - [Run platform diagnostics](/self_hosted/1.1/monitoring/run_diagnostics.md): Targeted Prometheus health checks for platform services.
 - [Use the SHC interface](/self_hosted/1.1/operations/controller_interface.md): Live node, cluster, storage, and diagnostics views in the interactive SHC interface.
 - [Debug your deployment](/self_hosted/1.1/troubleshooting/debug_tool.md): Full SHC debug command reference with remediation steps.

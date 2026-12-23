@@ -297,6 +297,7 @@ For a complete list of required ports and protocols, see [Network requirements](
 
 ## Related links
 
+
 - [Network requirements](/self_hosted/1.1/deployment/network_requirements.md): Full table of required network ports and protocols.
 - [Reference architecture](/self_hosted/1.1/architecture/architecture.md): Platform components and node roles.
 - [Debug your deployment](/self_hosted/1.1/troubleshooting/debug_tool.md): `CheckServerSpec` output and remediation for each failed requirement.

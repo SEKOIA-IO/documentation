@@ -226,6 +226,7 @@ The SHC handles the full platform lifecycle beyond initial installation.
 
 ## Related links
 
+
 - [Deploy the platform](/self_hosted/1.1/deployment/deployment_guide.md): Step-by-step installation instructions.
 - [Configure the deployment](/self_hosted/1.1/deployment/deployment_configuration.md): Starter configuration and required-field reference.
 - [Debug your deployment](/self_hosted/1.1/troubleshooting/debug_tool.md): Full SHC debug command reference.

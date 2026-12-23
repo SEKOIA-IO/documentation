@@ -384,6 +384,7 @@ To open the Sekoia interface, navigate to the URL set in `global.host` of your `
 
 ## Related links
 
+
 - [Upgrade the platform](/self_hosted/1.1/deployment/upgrade_guide.md) describes SHC image selection, upgrade steps, and failure recovery.
 - [Technical requirements](/self_hosted/1.1/deployment/deployment_prerequisites.md): Hardware and network prerequisites.
 - [Configure the deployment](/self_hosted/1.1/deployment/deployment_configuration.md): Starter configuration and required-field reference.

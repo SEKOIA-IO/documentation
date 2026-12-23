@@ -156,6 +156,7 @@ If a collection fails, the command still imports the other ones, skips the delet
 
 ## Related links
 
+
 - [Use the SHC interface](/self_hosted/1.1/operations/controller_interface.md): Run SHC commands and runtime overrides.
 - [Configure the deployment](/self_hosted/1.1/deployment/deployment_configuration.md): Set the release bucket credentials and endpoint.
 - [Deploy the platform](/self_hosted/1.1/deployment/deployment_guide.md): Download the release and prepare the SHC execution script.

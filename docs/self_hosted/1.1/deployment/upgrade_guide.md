@@ -57,5 +57,6 @@ If the run remains `pending` or `in_progress` after an interruption, follow [Rec
 
 ## Related links
 
+
 - [Deploy the platform](/self_hosted/1.1/deployment/deployment_guide.md): First installation and validation.
 - [Installation history](/self_hosted/1.1/troubleshooting/debug_tool.md#installation-history): Statuses, version checks, reset, and purge.

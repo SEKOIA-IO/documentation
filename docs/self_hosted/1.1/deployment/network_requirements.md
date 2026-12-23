@@ -135,7 +135,6 @@ These services may be inside the customer network. Use the port from the configu
 | Git over HTTPS | SHC checks and manifest pushes; ArgoCD synchronization | Orchestration node and all Kubernetes nodes | `utils.git.repo_url` | TCP | 443 |
 | OCI registry over HTTPS | Image and chart pushes and pulls | Orchestration node and all Kubernetes nodes | `utils.oci_registry.host` | TCP | 443 |
 | Platform S3 storage over HTTPS | Event storage of the ExaLog indexes | All Kubernetes nodes | `global.platform_storage.endpoint` | TCP | 443 |
-| Release storage over HTTPS | Release files download when they are not staged locally, and CTI database import | Orchestration node | `self-hosted.delivery.sekoia.io` | TCP | 443 |
 | Debian package repositories | Installation of `lvm2` on every node and `gettext-base` on the first manager node, when they are missing | All Kubernetes nodes | Customer package mirror or Debian repositories | TCP | 80, 443 |
 
 SMTP port 25 is the default. Allow the configured port instead when your server uses implicit TLS, STARTTLS, or a custom port, commonly TCP 465 or 587.
@@ -146,6 +145,7 @@ Allow the following flows only when you enable or use the corresponding feature.
 
 | Condition | Usage | Source | Destination | Protocol | Port |
 | :--- | :--- | :--- | :--- | :---: | :---: |
+| Online mode | Download release files, security content, and CTI exports over HTTPS | Orchestration node | `self-hosted.delivery.sekoia.io` | TCP | 443 |
 | Git uses plain HTTP | Access to a non-TLS Git endpoint set in `utils.git.repo_url` | Orchestration node and all Kubernetes nodes | Git server | TCP | 80 or configured port |
 | An HTTP or HTTPS proxy is configured | Proxied Git, image pull, or platform egress | Orchestration node and all Kubernetes nodes, as configured | Proxy server | TCP | Configured proxy port |
 | Loki is consumed outside the cluster | Direct access to the Loki NodePort, without authentication | Authorized monitoring clients only | Kubernetes nodes | TCP | 30011 |
@@ -168,6 +168,7 @@ After the release archive is staged locally, a fully air-gapped deployment does 
 The orchestration node pushes release artifacts to the local Git and OCI services. Kubernetes nodes and workloads then pull artifacts and access platform services entirely within the customer perimeter.
 
 ## Related links
+
 
 - [Technical requirements](/self_hosted/1.1/deployment/deployment_prerequisites.md): Hardware, OS, and operational prerequisites.
 - [Deploy the platform](/self_hosted/1.1/deployment/deployment_guide.md): Step-by-step installation instructions.

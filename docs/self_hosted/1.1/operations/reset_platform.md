@@ -131,6 +131,7 @@ The command first checks every node, and changes nothing until all nodes pass. I
 
 ## Related links
 
+
 - [Debug your deployment](/self_hosted/1.1/troubleshooting/debug_tool.md): Reference of the SHC commands, including `WipeStorageDisks` and `K3SUninstall`.
 - [The deployment process](/self_hosted/1.1/deployment/deployment_process.md): Lifecycle operations of the SHC.
 - [Deploy the platform](/self_hosted/1.1/deployment/deployment_guide.md): Reinstall the platform after a reset.

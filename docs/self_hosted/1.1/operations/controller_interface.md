@@ -174,6 +174,7 @@ You can drive the SHC, follow an installation, inspect your machines, cluster, a
 
 ## Related links
 
+
 - [The deployment process](/self_hosted/1.1/deployment/deployment_process.md): The modules the SHC exposes and the installation execution plan.
 - [Run platform diagnostics](/self_hosted/1.1/monitoring/run_diagnostics.md): The diagnostic targets and how to read a result.
 - [Debug your deployment](/self_hosted/1.1/troubleshooting/debug_tool.md): Full SHC debug command reference with remediation steps.

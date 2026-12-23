@@ -138,6 +138,7 @@ The registry credentials are used in two places. The nodes pull the container im
 
 ## Related links
 
+
 - [Configure the deployment](/self_hosted/1.1/deployment/deployment_configuration.md#tls-certificate): Certificate conditions and environment variables of the SHC.
 - [Back up the platform](/self_hosted/1.1/operations/backups.md): Backup S3 credentials and encryption keys.
 - [Run platform diagnostics](/self_hosted/1.1/monitoring/run_diagnostics.md): Check the certificate and the platform services after a rotation.

@@ -115,6 +115,7 @@ The following terms are used consistently throughout this documentation.
 
 ## Related links
 
+
 - [Technical requirements](/self_hosted/1.1/deployment/deployment_prerequisites.md): Hardware, OS, and network prerequisites for each node role.
 - [Network requirements](/self_hosted/1.1/deployment/network_requirements.md): Full table of required network flows and ports.
 - [The deployment process](/self_hosted/1.1/deployment/deployment_process.md): How the SHC orchestrates the installation.

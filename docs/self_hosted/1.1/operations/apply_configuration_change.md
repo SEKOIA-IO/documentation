@@ -121,6 +121,7 @@ The SHC rejects the following changes, or does not apply them with a run of `Ins
 
 ## Related links
 
+
 - [Configure the deployment](/self_hosted/1.1/deployment/deployment_configuration.md): Reference of the configuration fields and of the SHC configuration commands.
 - [The deployment process](/self_hosted/1.1/deployment/deployment_process.md): Installation execution plan, idempotency, and resume after a failure.
 - [Rotate the certificate and credentials](/self_hosted/1.1/operations/rotate_certificate_and_credentials.md): Dedicated procedures for the certificate and the credentials, and the components they restart.

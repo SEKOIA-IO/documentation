@@ -185,6 +185,7 @@ Version 1.1.0 is the first release of 1.1. When a patch becomes available, follo
 
 ## Related links
 
+
 - [Technical requirements](/self_hosted/1.1/deployment/deployment_prerequisites.md): Hardware and network prerequisites.
 - [Network requirements](/self_hosted/1.1/deployment/network_requirements.md): Network flows between the nodes and the external services.
 - [Deploy the platform](/self_hosted/1.1/deployment/deployment_guide.md): Step-by-step installation instructions.

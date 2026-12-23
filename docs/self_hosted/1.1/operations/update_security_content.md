@@ -115,6 +115,7 @@ When a synchronization fails or times out, the stacks already reference the new 
 
 ## Related links
 
+
 - [Import the CTI database](/self_hosted/1.1/operations/import_cti_database.md): Import and refresh the Sekoia CTI database.
 - [Configure the deployment](/self_hosted/1.1/deployment/deployment_configuration.md#release-download-and-security-content): Set the release bucket and the bundle versions.
 - [Deploy the platform](/self_hosted/1.1/deployment/deployment_guide.md): Install the security content shipped with the release.

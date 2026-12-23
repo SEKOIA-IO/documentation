@@ -76,6 +76,7 @@ The platform runs the new patch release. The components listed for this release 
 
 ## Related links
 
+
 - [Release notes v1.1](/self_hosted/1.1/release_notes.md#patch-releases): Fixes and updated components of each patch release.
 - [Upgrade the platform](/self_hosted/1.1/deployment/upgrade_guide.md): SHC image selection and interrupted-run recovery.
 - [Deploy the platform](/self_hosted/1.1/deployment/deployment_guide.md): Download, extraction, and SHC image steps that this procedure reuses.

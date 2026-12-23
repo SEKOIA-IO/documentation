@@ -141,5 +141,6 @@ This issue was observed with CNPG 1.25.4. The likely cause is a shared monitorin
 
 ## Related links
 
+
 - [Strimzi issue #12760](https://github.com/strimzi/strimzi-kafka-operator/issues/12760): Upstream report of a controller registration failure after startup.
 - [Argo CD resource health](https://argo-cd.readthedocs.io/en/stable/operator-manual/health/): How ArgoCD evaluates application health.

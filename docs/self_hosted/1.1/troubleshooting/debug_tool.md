@@ -653,6 +653,7 @@ When you escalate an issue to Sekoia L3 support, include the following in your r
 
 ## Related links
 
+
 - [Monitor your platform](/self_hosted/1.1/monitoring/monitoring_guide.md): Continuous monitoring with Grafana and on-demand diagnostic workflows.
 - [Deploy the platform](/self_hosted/1.1/deployment/deployment_guide.md): Post-deployment validation commands.
 - [Configure the deployment](/self_hosted/1.1/deployment/deployment_configuration.md): How to fix configuration errors flagged by `CheckLocalConfig`.

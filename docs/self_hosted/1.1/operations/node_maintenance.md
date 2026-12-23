@@ -15,6 +15,9 @@ The Ceph storage keeps two copies of the data on two different nodes. While one 
 !!! warning "Restart one node at a time"
     If two nodes holding the same data are down at the same time, the platform can no longer read or write that data. Never restart a node before the previous one is back and the storage has recovered.
 
+!!! warning "If maintenance stops"
+    If a drain, restart, or recovery step fails, stop before you take another node offline. Follow [Recover from interrupted maintenance](#recover-from-interrupted-maintenance).
+
 1. To prevent Ceph from moving data while a node is down, set the `noout` flag:
 
     ```bash
@@ -62,6 +65,24 @@ The Ceph storage keeps two copies of the data on two different nodes. While one 
 ### Result
 
 Every node runs the patched OS, the Ceph cluster reports `HEALTH_OK`, and the platform stayed available during the whole procedure.
+
+### Recover from interrupted maintenance
+
+1. Check which nodes are available and inspect the Ceph cluster.
+
+    ```bash
+    kubectl get nodes
+    kubectl exec -n rook-ceph deploy/rook-ceph-tools -- ceph status
+    kubectl exec -n rook-ceph deploy/rook-ceph-tools -- ceph osd dump | grep '^flags'
+    ```
+
+2. If you end maintenance, clear the `noout` flag you set for this procedure. First confirm that no other maintenance requires it. Leaving the flag set can delay recovery if a storage device stays offline.
+
+    ```bash
+    kubectl exec -n rook-ceph deploy/rook-ceph-tools -- ceph osd unset noout
+    ```
+
+3. Run `ceph status` in the toolbox again. If the node stays unavailable or recovery stalls, contact Sekoia support. Resume maintenance only when all nodes report `Ready` and all placement groups report `active+clean`.
 
 ## Run a cold restart of the whole cluster
 
@@ -112,6 +133,7 @@ A cold restart reboots every node, then restarts every pod in dependency order. 
 Every node is `Ready`, every pod is running, Vault is unsealed, and the platform accepts events and logins again.
 
 ## Related links
+
 
 - [Debug your deployment](/self_hosted/1.1/troubleshooting/debug_tool.md): Reference of the `RebootNodes` and `KubeCrashRecovery` commands.
 - [Use the SHC interface](/self_hosted/1.1/operations/controller_interface.md): The Storage tab shows the Ceph status.

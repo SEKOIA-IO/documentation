@@ -114,6 +114,7 @@ You have a diagnostic report for the selected platform areas. Use a `CRIT` resul
 
 ## Related links
 
+
 - [Monitor your platform](/self_hosted/1.1/monitoring/monitoring_guide.md): Daily monitoring and incident-response workflows.
 - [Platform alerts reference](/self_hosted/1.1/monitoring/platform_alerts.md): Platform alerts by type, and the diagnostic to run for each type.
 - [Debug your deployment](/self_hosted/1.1/troubleshooting/debug_tool.md): Additional SHC diagnostic commands and log collection guidance.

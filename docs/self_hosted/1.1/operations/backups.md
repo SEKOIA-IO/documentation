@@ -65,7 +65,7 @@ When a component is enabled, `PlatformConfigurationFile` stops if its key is mis
 
 ## Enable the backups
 
-To enable the backups of the four components, set the master switch in `config.yml`:
+To enable the backups of the four components, set the main switch in `config.yml`:
 
 ```yaml
 modules:
@@ -75,7 +75,7 @@ modules:
         enabled: true
 ```
 
-The master switch sets the default value of the `enabled` field of each component. To keep one component disabled, set its field to `false`, for example `backups.arango.enabled: false`. A disabled component needs no encryption key.
+The main switch sets the default value of the `enabled` field of each component. To keep one component disabled, set its field to `false`, for example `backups.arango.enabled: false`. A disabled component needs no encryption key.
 
 The following optional fields are under `modules.platform_configuration.config.backups`:
 
@@ -234,6 +234,7 @@ To restore the platform or one of its components from a backup, contact Sekoia s
 The restore needs the encryption keys of the Vault, ArangoDB, and ClickHouse backups. Keep the copy that you stored outside the platform at hand. See [Prepare the encryption keys](#prepare-the-encryption-keys).
 
 ## Related links
+
 
 - [Configure the deployment](/self_hosted/1.1/deployment/deployment_configuration.md#backups): Enable the backups and set the encryption keys at installation time.
 - [Rotate the certificate and credentials](/self_hosted/1.1/operations/rotate_certificate_and_credentials.md): Change the backup S3 credentials, and the keys that cannot change.

@@ -37,7 +37,7 @@ Alerts and diagnostics share the same queries and thresholds, but name their lev
 | [Console](#console) | Access to the console: credentials store, ingress and TLS, front, and authentication. | `console` |
 | [Indexation](#indexation) | The ExaLog indexation pipeline that makes events searchable. | `indexation` |
 | [Ingestion](#ingestion) | Event reception, the TLS certificate of the ingestion endpoints, and ingestion volumes. | `ingest` |
-| [Kafka](#kafka) | The Kafka message broker cluster and its Zookeeper dependency. | `kafka` |
+| [Kafka](#kafka) | The Kafka message broker cluster and its ZooKeeper dependency. | `kafka` |
 | [Nodes](#nodes) | The Kubernetes nodes and their local storage. | `node` |
 | [Detection](#detection) | The detection and correlation pipeline. | `sigma_workflow` |
 | [Playbooks](#playbooks) | The execution of playbooks by Symphony. | `symphony` |
@@ -168,7 +168,7 @@ exec Diagnostic --set modules.diagnostic.targets=ingest
 | IngestVolumeSpikeVsBaselineHttp | Warning, Error | An HTTP intake ingests more than 3 times (warning) or 10 times (error) its own baseline, for 15 minutes. | Processing, storage, and billing inflate, usually because of a misbehaving event source. |
 | IngestThrottlingActive | Warning | Ingestion is throttled for an intake, for 15 minutes. | The throttled events do not reach detection. |
 | IngestKafkaPublicationFailing | Error | Accepted events fail to be published to Kafka, for 5 minutes. | The events are lost before detection. |
-| IngestVolumeCollapseVsBaseline | Warning, Error | A community ingests less than 25% (warning) or 10% (error) of its own baseline, for 15 minutes. | The community has a detection blind spot. |
+| IngestVolumeCollapseVsBaseline | Warning, Error | A community ingests less than 25% (warning) or 10% (error) of its own baseline, for 15 minutes. | The community has a detection gap. |
 | IngestTlsConfiguredCertExpiring | Warning, Error | The configured TLS certificate expires within 21 days (warning) or 7 days (error), for 1 hour. | Once it expires, sources refuse the handshake and nothing is ingested over HTTPS or TLS syslog. |
 | IngestTlsServedCertExpiring | Warning, Error | The certificate served by Traefik expires within 21 days (warning) or 7 days (error), for 1 hour. | Once it expires, sources refuse the handshake and nothing is ingested over HTTPS or TLS syslog. |
 | IngestTlsSecretMissing | Critical | The Traefik TLS secret is missing or invalid, for 5 minutes. | Traefik serves its default certificate, and sources refuse to send events. |
@@ -183,7 +183,7 @@ The baseline of an intake or a community is its average rate over the 6 hours th
 
 ## Kafka
 
-This group monitors the health of the Kafka message broker cluster and its Zookeeper dependency. To learn more about an alert of this group and get remediation steps, run the Kafka diagnostic:
+This group monitors the health of the Kafka message broker cluster and its ZooKeeper dependency. To learn more about an alert of this group and get remediation steps, run the Kafka diagnostic:
 
 ```bash
 exec Diagnostic --set modules.diagnostic.targets=kafka
@@ -198,7 +198,7 @@ exec Diagnostic --set modules.diagnostic.targets=kafka
 | KafkaAbnormalControllerState | Critical | The cluster does not report exactly one active controller for 1 minute. | Cluster coordination is unstable, which can delay partition leader elections and metadata changes. |
 | KafkaOfflinePartitions | Critical | One or more partitions have no active leader for 1 minute. | Producers and consumers cannot read or write to the affected partitions. |
 | KafkaUnderReplicatedPartitions | Warning | One or more partitions have fewer in-sync replicas than configured, for 1 minute. | Kafka keeps two copies of each partition, so the affected partitions have a single copy left. A further broker failure can cause data loss or unavailability. |
-| KafkaZookeeperUnavailable | Critical | No Zookeeper pod is ready for 1 minute. | Kafka cluster coordination and broker registration are unavailable, which can prevent the cluster from recovering from other failures. |
+| KafkaZookeeperUnavailable | Critical | No ZooKeeper pod is ready for 1 minute. | Kafka cluster coordination and broker registration are unavailable, which can prevent the cluster from recovering from other failures. |
 | KafkaTopicBacklogGrowing | Error | The consumer backlog of a topic exceeds 500 messages and 2 minutes of consumption, and has kept growing over the last 10 minutes, for 5 minutes. | Everything downstream of the topic falls behind. |
 
 The `kafka_replica_isr_flapping` rule of the Kafka diagnostic has no matching alert. It reports replicas that keep leaving and re-entering the in-sync set, a sign of inter-node network latency or broker saturation, and is evaluated only when you run the Kafka diagnostic.
@@ -311,6 +311,7 @@ exec Diagnostic --set modules.diagnostic.targets=<target>
 -->
 
 ## Related links
+
 
 - [Monitor your platform](/self_hosted/1.1/monitoring/monitoring_guide.md): Daily monitoring and incident-response workflows, including the Grafana dashboard reference.
 - [Run platform diagnostics](/self_hosted/1.1/monitoring/run_diagnostics.md): Targeted Prometheus health checks to narrow an incident to the affected service.
