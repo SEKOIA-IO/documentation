@@ -452,6 +452,7 @@ nav:
       - FortiMail: integration/categories/email/fortimail.md
       - Gaetir Email Security: integration/categories/email/gaetir.md
       - Hornetsecurity 365 Total Protection: integration/categories/email/hornetsecurity_365_total_protection.md
+      - Microsoft 365 User-Reported Emails: integration/categories/email/microsoft_365_user_reported_emails.md
       - Mimecast Email Security: integration/categories/email/mimecast_email_security.md
       - Office 365: integration/categories/email/o365.md
       - Office 365 Message Trace (deprecated): integration/categories/email/message_trace.md
