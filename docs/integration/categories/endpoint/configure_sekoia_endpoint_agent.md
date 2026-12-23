@@ -241,7 +241,6 @@ Only the options below are supported for customers and partners. The agent reads
 | `EventBufferCacheSize` | int | `100` | All | Size in MB of the on-disk buffer that keeps events while Sekoia cannot be reached. See [Configure the local event buffer](#configure-the-local-event-buffer). |
 | `EnableDNSResolutions` | bool | `false` on Linux, `true` on macOS | Linux, macOS | Whether the agent collects DNS resolution events. See [Collect DNS resolution events](#collect-dns-resolution-events-linux-only). |
 | `HashesExcludedPaths` | list | None | All | Paths, as prefixes or glob patterns, whose files the agent does not hash. See [Exclude directories from hash computation](#exclude-directories-from-hash-computation). |
-| `NoProxyDomains` | list | None | All | Domains the Docker plugin of the playbook runner reaches without the proxy. |
 | `OptimizationRules` | list | None | All | Local rules that drop events before they are sent. See [Reduce event volume with the Sekoia Endpoint Agent](/integration/categories/endpoint/reduce_event_volume_endpoint_agent.md). |
 
 ## Related articles
