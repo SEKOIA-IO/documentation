@@ -110,6 +110,23 @@ The agent can route its HTTPS requests through a proxy server.
 
 3. Restart the agent (see [Edit the configuration file](#edit-the-configuration-file)).
 
+## Trust a custom certificate authority
+
+When a proxy inspects the TLS traffic of the agent, the agent must trust the certificate authority of the proxy. The agent trusts the certificate authorities of the system. To add others, give it a file of certificates in PEM format.
+
+1. Open the configuration file (see [Edit the configuration file](#edit-the-configuration-file)).
+
+2. Add the following line:
+
+    ```yaml
+    CABundlePath: "<PATH_TO_PEM_FILE>"
+    ```
+
+3. Restart the agent (see [Edit the configuration file](#edit-the-configuration-file)).
+
+!!! note
+    On a local runner, the playbook actions and the asset connector jobs use this file too, and there it replaces the default trusted certificates. See [Configure a custom CA bundle](/xdr/features/automate/playbooks-on-premises.md#configure-a-custom-ca-bundle).
+
 ## Configure the local event buffer
 
 The agent saves events to a local buffer on disk when the internet connection is unavailable. Once connectivity is restored, buffered events are sent to Sekoia first. When the buffer is full, older events are replaced by newer ones.
@@ -141,23 +158,19 @@ Download Sysmon from [microsoft.com](https://docs.microsoft.com/en-us/sysinterna
 
 A well-configured security log auditing policy allows the agent to collect a broader range of security events on Windows. Follow this guide for an optimal setup: [Configuring Security Log Audit Settings](https://github.com/Yamato-Security/EnableWindowsLogSettings/blob/main/ConfiguringSecurityLogAuditPolicies.md).
 
-### Collect DNS resolution events (Linux only)
+### Collect DNS resolution events (Linux and macOS) {#collect-dns-resolution-events-linux-only}
 
-DNS resolution events are not collected by default on Linux.
+DNS resolution events are not collected by default on Linux. On macOS, they are collected by default.
 
 1. Open the configuration file (see [Edit the configuration file](#edit-the-configuration-file)).
 
-2. Add the following option:
+2. Add the following option. Set it to `true` to collect these events on Linux, or to `false` to stop collecting them on macOS:
 
     ```yaml
     EnableDNSResolutions: true
     ```
 
-3. Restart the agent:
-
-    ```shell
-    sudo systemctl restart SEKOIAEndpointAgent.service
-    ```
+3. Restart the agent (see [Edit the configuration file](#edit-the-configuration-file)).
 
 ### Exclude directories from hash computation
 
@@ -197,6 +210,42 @@ The following options control this behavior:
     ```
 
 3. Restart the agent (see [Edit the configuration file](#edit-the-configuration-file)).
+
+### Change the level of the agent logs
+
+By default, the agent writes its own logs at the `info` level. The `LogLevel` option accepts `trace`, `debug`, `info`, `warn` and `error`.
+
+1. Open the configuration file (see [Edit the configuration file](#edit-the-configuration-file)).
+
+2. Add the following option:
+
+    ```yaml
+    LogLevel: "debug"
+    ```
+
+3. Restart the agent (see [Edit the configuration file](#edit-the-configuration-file)).
+
+!!! note
+    The `debug` and `trace` levels are verbose. Set `LogLevel` back to `info` once you have the logs you need.
+
+## Configuration reference
+
+Only the options below are supported for customers and partners. The agent reads other keys, written by the install command or reserved to Sekoia: changing them is not supported.
+
+| Option | Type | Default | Operating systems | Description |
+|---|---|---|---|---|
+| `LogLevel` | string | `info` | All | Level of the agent's own logs: `trace`, `debug`, `info`, `warn` or `error`. See [Change the level of the agent logs](#change-the-level-of-the-agent-logs). |
+| `LogMaxSize` | int | `100` | All | Size in MB of the agent log file before it is rotated. See [Customize agent log file rotation](#customize-agents-log-file-rotation). |
+| `LogMaxBackups` | int | `5` | All | Number of rotated agent log files kept. |
+| `LogCompress` | bool | `true` | All | Whether rotated agent log files are compressed. |
+| `LogFiles` | list | None | All | Log files the agent forwards to Sekoia, each with its `filepath` and the `intakekey` of its intake. See [Collect logs from files](#collect-logs-from-files). |
+| `HTTPProxyURL` | string | None | All | Proxy for the agent's HTTPS requests. See [Configure proxy support](#configure-proxy-support). |
+| `CABundlePath` | string | None | All | Path to a PEM file of certificate authorities trusted in addition to the system ones. See [Trust a custom certificate authority](#trust-a-custom-certificate-authority). |
+| `EventBufferCacheSize` | int | `100` | All | Size in MB of the on-disk buffer that keeps events while Sekoia cannot be reached. See [Configure the local event buffer](#configure-the-local-event-buffer). |
+| `EnableDNSResolutions` | bool | `false` on Linux, `true` on macOS | Linux, macOS | Whether the agent collects DNS resolution events. See [Collect DNS resolution events](#collect-dns-resolution-events-linux-only). |
+| `HashesExcludedPaths` | list | None | All | Paths, as prefixes or glob patterns, whose files the agent does not hash. See [Exclude directories from hash computation](#exclude-directories-from-hash-computation). |
+| `NoProxyDomains` | list | None | All | Domains and IP addresses that the actions of a local runner reach without the proxy. See [Local runners](/xdr/features/automate/playbooks-on-premises.md#configure-proxy-support). |
+| `OptimizationRules` | list | None | All | Local rules that drop events before they are sent. See [Reduce event volume with the Sekoia Endpoint Agent](/integration/categories/endpoint/reduce_event_volume_endpoint_agent.md). |
 
 ## Related articles
 
