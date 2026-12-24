@@ -33,7 +33,7 @@ The special feed ID to use is `d6092c37-d8d7-45c3-8aff-c4dc26030608`.
 
 ### Feed Creation
 
-The easiest way to create feed configurations is to use the Intelligence Center interface, by clicking on `Feeds` in the left menu. The dropdown next to the feed's name will allow you to copy the ID or the consumption URLs of the feed.
+The easiest way to create feed configurations is to use the Intelligence Center interface, in **Observe > Feeds**. The dropdown next to the feed's name will allow you to copy the ID or the consumption URLs of the feed.
 
 ![Sekoia.io Intelligence Center Feeds](/assets/intelligence_center/feeds.png){: style="width: 100%; max-width: 100%"}
 
@@ -54,6 +54,15 @@ The available formats are:
     - The template variables must follow the format: `$name` where `name` is the name of the attribute
     - Example: `ID: $id, name: $name, Observables: $observables`
 
+Each format has an export limit: the maximum number of objects that one call can return.
+
+| Format | Maximum objects per call |
+| --- | --- |
+| JSON / STIX | 2,000 |
+| CSV | 2,000 |
+| Text | 10,000 |
+| Custom export of a regular feed | 2,000 |
+| Custom export of an [IOC Collection](/cti/features/consume/ioccollections.md#template-behavior-and-limits) | 10,000 |
 
 ### Feed Consumption
 
@@ -65,8 +74,10 @@ Be aware that only the users belonging to the feed's community will be able to a
 
 #### Pagination
 
-The `objects` endpoint returns only 100 objects by default but this value can be increased up to 2000 objects per request
-with the `limit` parameter.
+The `objects` endpoint returns 100 objects per request by default. To get more objects per request, increase this value
+with the `limit` parameter, up to the export limit of the feed format: 2,000 objects for JSON / STIX, CSV, and custom exports
+of a regular feed, and 10,000 objects for Text and custom IOC Collection exports. See [Feed format](#feed-format).
+To retrieve more objects than one request returns, use the pagination cursor.
 
 i.e. `GET v2/inthreat/collections/{feed_id}/objects?limit=2000`
 
