@@ -246,7 +246,7 @@ Only the options below are supported for customers and partners. The agent reads
 | Option | Type | Default | Operating systems | Description |
 |---|---|---|---|---|
 | `LogLevel` | string | `info` | All | Level of the agent's own logs: `trace`, `debug`, `info`, `warn` or `error`. See [Change the level of the agent logs](#change-the-level-of-the-agent-logs). |
-| `LogMaxSize` | int | `100` | All | Size in MB of the agent log file before it is rotated. See [Customize agent log file rotation](#customize-agents-log-file-rotation). |
+| `LogMaxSize` | int | `100` | All | Size in MB of the agent log file before it is rotated. See [Customize agent log file rotation](#customize-agent-log-file-rotation). |
 | `LogMaxBackups` | int | `5` | All | Number of rotated agent log files kept. |
 | `LogCompress` | bool | `true` | All | Whether rotated agent log files are compressed. |
 | `LogFiles` | list | None | All | Log files the agent forwards to Sekoia, each with its `filepath` and the `intakekey` of its intake. See [Collect logs from files](#collect-logs-from-files). |
