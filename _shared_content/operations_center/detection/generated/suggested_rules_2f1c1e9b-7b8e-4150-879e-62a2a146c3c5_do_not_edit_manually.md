@@ -147,6 +147,72 @@ The following Sekoia.io built-in rules match the intake **Gatewatcher AionIQ V2.
     
     - **Effort:** master
 
+??? abstract "Gatewatcher AionIQ V2.5 AD Guardian"
+    
+    Detects when an event related to AD Guardian engine is raised by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Beacon Detect"
+    
+    Detects a suspicious beacon.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Critical Severity Event"
+    
+    Detects when a critical severity event is raised by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Dga Detect"
+    
+    Detects when an event related to dga is raised by gatewatcher.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Low Severity Event"
+    
+    Detects when a low severity event is raised by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Malcore"
+    
+    Detects a malcore alert by Gatewatcher AionIQ V2.5 related to documents with passwords.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Malicious Powershell Detect"
+    
+    Detects malicious powershell by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Network Behavior Analytics"
+    
+    Detects when network behavior analytics were requested.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Shellcode Detect"
+    
+    Detects when a suspicious shellcode is used.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Sigflow Alert"
+    
+    Detects a sigflow alert by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+
+??? abstract "Gatewatcher AionIQ V2.5 Suspicious Severity Event"
+    
+    Detects when a suspicious severity event is raised by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+
 ??? abstract "HackTools Suspicious Names"
     
     Quick-win rule to detect the default process names or file names of several HackTools.

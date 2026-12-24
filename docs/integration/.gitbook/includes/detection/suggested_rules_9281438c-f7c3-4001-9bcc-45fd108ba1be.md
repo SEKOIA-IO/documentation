@@ -625,6 +625,15 @@ Detects usage of cmdkey to look for cached credentials.
 </details>
 
 <details>
+<summary>Cobalt Strike DNS Beaconing</summary>
+
+Detects suspicious DNS queries known from Cobalt Strike beacons. The threshold is more than 50 suspicious DNS requests to avoid false positives.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
 <summary>Cobalt Strike Default Beacons Names</summary>
 
 Detects the default names of Cobalt Strike beacons / payloads.
@@ -1966,6 +1975,24 @@ Identifies when a terminal (tty) is spawned via Python. Attackers may upgrade a 
 </details>
 
 <details>
+<summary>Internet Scanner</summary>
+
+Detects known scanner IP addresses. Alert is only raised when the scan hits an opened port, on TCP or UDP. This could be a very noisy rule, so be careful to check your detection perimeter before activation.
+
+- **Effort:** master
+
+</details>
+
+<details>
+<summary>Internet Scanner Target</summary>
+
+Detects known scanner IP addresses. Alert is only raised when the scan hits an opened port, on TCP or UDP and group by target address. This could be a very noisy rule, so be careful to check your detection perimeter before activation.
+
+- **Effort:** master
+
+</details>
+
+<details>
 <summary>Invoke-TheHash Commandlets</summary>
 
 Detects suspicious Invoke-TheHash PowerShell commandlet used for performing pass the hash WMI and SMB tasks.
@@ -2176,6 +2203,15 @@ Detects a listing of systemd environment variables. This command could be used t
 <summary>Load Of dbghelp/dbgcore DLL From Suspicious Process</summary>
 
 Detects the load of dbghelp/dbgcore DLL (used to make memory dumps) by suspicious processes. Many tools import dbghelp.dll and / or dbgcore.dll to use the MiniDumpWriteDump function. As an example, SilentTrynity C2 Framework has a module that leverages this API to dump the contents of Lsass.exe and transfer it over the network back to the attacker's machine. Dumpert from OUTFLANK also uses this.
+
+- **Effort:** advanced
+
+</details>
+
+<details>
+<summary>Login Brute-Force Successful On Jumpcloud Portal</summary>
+
+A user has attempted to login several times (brute-force) on Jumpcloud Portal and succeeded to login.
 
 - **Effort:** advanced
 

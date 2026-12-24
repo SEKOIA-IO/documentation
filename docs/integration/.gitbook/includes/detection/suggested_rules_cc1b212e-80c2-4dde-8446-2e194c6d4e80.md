@@ -175,6 +175,15 @@ This rule detects a DNS server error in which a specified plugin DLL (in registr
 </details>
 
 <details>
+<summary>Discovery Commands Correlation</summary>
+
+Detects some frequent discovery commands used by some ransomware operators.
+
+- **Effort:** intermediate
+
+</details>
+
+<details>
 <summary>Domain Trust Created Or Removed</summary>
 
 A trust was created or removed to a domain. An attacker could perform that in order to do lateral movement easily between domains or shutdown the ability of two domains to communicate.

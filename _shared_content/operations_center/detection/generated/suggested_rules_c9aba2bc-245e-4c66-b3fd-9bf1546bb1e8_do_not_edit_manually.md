@@ -15,6 +15,36 @@ The following Sekoia.io built-in rules match the intake **Bitwarden Event Logs**
     
     - **Effort:** master
 
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+
+??? abstract "Bitwarden Individual Vault Exported"
+    
+    Detects a member of the organization exporting their individual vault (EventType 1007). The export file contains all of the user's credentials in a readable or password-protected form and can be used to take credentials outside of Bitwarden. False positives are possible when a user makes a personal backup or migrates to another client.
+    
+    - **Effort:** master
+
+??? abstract "Bitwarden Organization Policy Updated"
+    
+    Detects a change of an organization policy (EventType 1700), such as two-step login enforcement, master password requirements, vault export restriction or single organization. Weakening these policies is a way to lower the security of the whole organization. The event does not say which policy changed; check it in the Bitwarden admin console. False positives are expected during legitimate administration.
+    
+    - **Effort:** master
+
+??? abstract "Bitwarden Organization Vault Exported"
+    
+    Detects an export of the organization vault (EventType 1602). An export writes every shared credential the user can access to a local file, which is a common way to steal passwords at scale before leaving the company or after an account takeover. False positives are possible when administrators make planned backups or migrations; check the user and the source IP.
+    
+    - **Effort:** master
+
+??? abstract "Bitwarden Organization Vault Purged"
+    
+    Detects a purge of the organization vault (EventType 1601), which permanently deletes all items and collections owned by the organization. This is a destructive action that is very rarely legitimate in production and may indicate sabotage by a compromised or malicious owner.
+    
+    - **Effort:** master
+
 ??? abstract "Computer Account Deleted"
     
     Detects computer account deletion.
