@@ -140,6 +140,9 @@ The following lists show a non-exhaustive sample of events the agent detects. Th
     * Passwd operations
     * Suspicious activity (curl, Wireshark, and similar tools)
 
+!!! note "Long command lines on Windows"
+    Windows cuts the command line of a created process at 1,024 characters (512 on Windows Server 2016) before the agent receives it. From version 1.13.1, the agent reads the full command line from the process, up to 8,192 characters. When the process has already exited, `process.command_line` stays cut.
+
 ## Resource footprint
 
 The agent is designed to minimize impact on monitored systems.
