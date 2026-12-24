@@ -4,6 +4,10 @@ Keep separate configurations for the current and target versions. Run `Install` 
 
 ## Prepare the upgrade
 
+Upgrade one minor at a time, and complete that minor successfully before moving to the next. For example, `v1.1.3` to `v1.2.4` is allowed; `v1.1.3` to `v1.3.2` is not.
+
+To change major, first complete the current major's last minor successfully, then install minor `0` of the next major. For example, `v1.3.2` to `v2.0.6` is allowed if `1.3` is the last minor of major `1`.
+
 1. Follow the [archive preparation steps](/self_hosted/1.0/deployment/deployment_guide.md#preparation) using your target version for `SH_VERSION` (`v1.1.0` here). Download and extract that release, then load its SHC image.
 2. Copy the current configuration and select the new file:
 
@@ -33,9 +37,11 @@ Confirm that the target reports `success`, then complete [Post-deployment valida
 
 ## Diagnose and retry
 
-Run `./run-shc.sh exec VersionsHistory --verbose` to identify the failed step. Read the local SHC log or `upgrade-v1.1.0.log` for the full error and step output; these logs are not stored in Git.
+Run `./run-shc.sh exec VersionsHistory --last-run --verbose` to identify the failed step of the latest attempt. Read the local SHC log or `upgrade-v1.1.0.log` for the full error and step output; these logs are not stored in Git.
 
-Fix the cause and retry `Install` with the target configuration. A `check_failed` attempt leaves the minimum version unchanged. A `failed` attempt keeps the target as a minimum, so retry that version or a newer one.
+If `CheckVersion` refuses the target, read the command output or local SHC log for the reason. No installation attempt is recorded.
+
+Fix the cause and retry `Install` with the target configuration. A `check_failed` attempt leaves the minimum version unchanged. A `failed` attempt keeps the target as the minimum: retry it or a newer patch of the same minor. You can advance to the next minor only after a run of the current minor reports `success`.
 
 If the run remains `pending` or `in_progress` after an interruption, follow [Recover an interrupted installation](/self_hosted/1.0/troubleshooting/debug_tool.md#recover-an-interrupted-installation) before retrying.
 

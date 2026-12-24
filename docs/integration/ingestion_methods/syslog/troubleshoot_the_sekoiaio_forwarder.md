@@ -14,6 +14,22 @@ Before you start, make sure that:
 
 Sekoia releases new forwarder images regularly. Check the image tag in `docker-compose.yml` and compare it with the available versions in the [GitHub Container Registry](https://github.com/SEKOIA-IO/sekoiaio-docker-concentrator/pkgs/container/sekoiaio-docker-concentrator/versions?filters%5Bversion_type%5D=tagged).
 
+## Check the startup logs
+
+At startup, the forwarder prints its version, the rsyslog, RELP and TLS package versions, the open-file limit, the region, the endpoint, and the settings of each intake. These lines come first in the logs. Include them when you contact support:
+
+````bash
+sudo docker compose logs
+````
+
+If an intake key in `intakes.yaml` has an invalid format, the container stops and shows the following error:
+
+````text
+ERROR: The Intake Key provided for Intake Name <name> is incorrect. Exiting...
+````
+
+Copy the intake key of that intake again from your Sekoia community, then recreate the container with `sudo docker compose up -d`.
+
 ## Check that the forwarder receives events
 
 1. Enable debug logging for the affected intake in `intakes.yaml`:

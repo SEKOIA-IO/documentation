@@ -26,7 +26,7 @@ Defend operates across five areas:
 | **Collect** | Ingests logs from endpoints, cloud services, networks, and applications via intakes |
 | **Detect** | Applies detection rules to your event stream in real time to raise security alerts |
 | **Investigate** | Provides alert triage, event history search, and case management |
-| **Automate** | Runs playbooks to enrich alerts, trigger responses, and connect with external tools |
+| **Orchestrate** | Runs playbooks to enrich alerts, trigger responses, and connect with external tools |
 | **Report** | Surfaces dashboards to monitor security coverage and team performance |
 
 Defend is the foundation of Sekoia. All other products and modules integrate with it.
@@ -61,7 +61,7 @@ Security teams often operate multiple tools that do not communicate well with ea
 | Traditional tool | What it does | How Sekoia covers it |
 |---|---|---|
 | SIEM (Security Information and Event Management) | Collects and organizes logs, detects threats using static rules | Sekoia Defend (Collect + Detect) |
-| SOAR (Security Orchestration, Automation and Response) | Automates incident response workflows | Sekoia Defend (Automate, Playbooks) |
+| SOAR (Security Orchestration, Automation and Response) | Automates incident response workflows | Sekoia Defend (Orchestrate, Playbooks) |
 | CTI platform | Provides threat intelligence feeds and analysis | Sekoia Intelligence |
 | Asset inventory | Tracks and categorizes infrastructure assets | Sekoia Reveal (add-on) |
 

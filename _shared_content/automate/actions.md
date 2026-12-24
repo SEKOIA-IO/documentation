@@ -71,7 +71,6 @@ If you have an account in one of the listed tools below, you can easily extract 
 - [Censys](/integration/action_library/censys.md)
 - [GLIMPS](/integration/action_library/glimps.md)
 - [IKnowWhatYouDownloaded](/integration/action_library/iknowwhatyoudownload.md)
-- [Onyphe](/integration/action_library/onyphe.md)
 - [Public Suffix](/integration/action_library/public-suffix.md)
 - [Shodan](/integration/action_library/shodan.md)
 - [VirusTotal](/integration/action_library/virustotal.md)

@@ -15,6 +15,14 @@ The following table lists the data source offered by this integration.
 
 
 
+In details, the following table denotes the type of events produced by this integration.
+
+| Name | Values |
+| ---- | ------ |
+| Kind | `` |
+| Category | `process` |
+| Type | `` |
+
 
 
 
@@ -53,9 +61,6 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "veeam": {
             "instance": {
                 "id": 31000
-            },
-            "job": {
-                "object": "\"<changes><object><property"
             }
         }
     }
@@ -94,9 +99,6 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "veeam": {
             "instance": {
                 "id": 31000
-            },
-            "job": {
-                "object": "<changes><object /></changes>"
             }
         }
     }
@@ -171,8 +173,61 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             "job": {
                 "id": "11111111-2222-4333-4444-555555555555",
                 "name": "Agent Backup Job 1",
-                "object": "\"<changes><object",
+                "object": "11111111-2222-4333-4444-555555555555",
                 "type": "12003"
+            }
+        }
+    }
+    	
+	```
+
+
+=== "event_04_001.json"
+
+    ```json
+	
+    {
+        "message": "<14>1 2026-12-02T15:04:45.297577+01:00 VEEAM-SRV01 Veeam_MP - - [origin enterpriseId=\"31023\"] [INF] [categoryId=0 instanceId=32120 JobID=\"3f2a9c1e-7b4d-4e8a-9c21-5d6e7f8a9b0c\" JobType=\"0\" Platform=\"N\\A\" JobName=\"Backup Job 1\" ChangesXML=\"<changes><object id=\"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d\"><Property internal=\"Name\" collection=\"False\" type=\"String\">VM-PROXY01</Property></object></changes>\" UserName=\"example.com\\admin\" VbrHostName=\"VEEAM-SRV01\" VbrVersion=\"13.1.1.18\" Version=\"1\" Description=\"'1' objects has been deleted for 'Backup Job 1'.\"]",
+        "event": {
+            "category": [
+                "configuration"
+            ],
+            "reason": "'1' objects has been deleted for 'Backup Job 1'.",
+            "type": [
+                "deletion"
+            ]
+        },
+        "log": {
+            "level": "INF"
+        },
+        "observer": {
+            "hostname": "VEEAM-SRV01",
+            "product": "Veeam Backup & Replication",
+            "vendor": "Veeam",
+            "version": "13.1.1.18"
+        },
+        "related": {
+            "hosts": [
+                "VEEAM-SRV01"
+            ],
+            "user": [
+                "admin"
+            ]
+        },
+        "user": {
+            "domain": "example.com",
+            "name": "admin"
+        },
+        "veeam": {
+            "instance": {
+                "id": 32120
+            },
+            "job": {
+                "id": "3f2a9c1e-7b4d-4e8a-9c21-5d6e7f8a9b0c",
+                "name": "Backup Job 1",
+                "object": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+                "object_name": "VM-PROXY01",
+                "type": "0"
             }
         }
     }
@@ -215,7 +270,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             "job": {
                 "id": "11111111-2222-4333-4444-555555555555",
                 "name": "Agent Backup Job 1",
-                "object": "\"<changes><object",
+                "object": "11111111-2222-4333-4444-555555555555",
                 "type": "12003"
             }
         }
@@ -358,7 +413,7 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
             "job": {
                 "id": "11111111-2222-4333-4444-555555555555",
                 "name": "Agent Backup Job 1 - 127.0.0.1",
-                "object": "\"<changes><object",
+                "object": "11111111-2222-4333-4444-555555555555",
                 "type": "12000"
             }
         }
@@ -464,9 +519,6 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
         "veeam": {
             "instance": {
                 "id": 42290
-            },
-            "job": {
-                "object": "\"<changes><object><property"
             }
         }
     }
@@ -1016,6 +1068,133 @@ This section demonstrates how the raw logs will be transformed by our parsers. I
 	```
 
 
+=== "session_log_01.json"
+
+    ```json
+	
+    {
+        "message": "{\"@timestamp\":\"2026-12-08T09:04:21.830631574Z\",\"message\":\"<12>1 2026-12-08T10:04:21.824530+01:00 VEEAM-SRV01 Veeam_Backup - - [origin enterpriseId=\\\"31023\\\"] Session BACKUP-JOB01 (Reverse Incremental) has been completed.\"}",
+        "event": {
+            "category": [
+                "process"
+            ],
+            "outcome": "success",
+            "reason": "Session BACKUP-JOB01 (Reverse Incremental) has been completed.",
+            "type": [
+                "end"
+            ]
+        },
+        "@timestamp": "2026-12-08T09:04:21.824530Z",
+        "log": {
+            "level": "warning"
+        },
+        "observer": {
+            "hostname": "VEEAM-SRV01",
+            "product": "Veeam Backup & Replication",
+            "vendor": "Veeam"
+        },
+        "related": {
+            "hosts": [
+                "VEEAM-SRV01"
+            ]
+        },
+        "veeam": {
+            "job": {
+                "mode": "Reverse Incremental",
+                "name": "BACKUP-JOB01"
+            }
+        }
+    }
+    	
+	```
+
+
+=== "session_log_02.json"
+
+    ```json
+	
+    {
+        "message": "{\"@timestamp\":\"2026-12-08T09:04:13.978544545Z\",\"message\":\"<12>1 2026-12-08T10:04:13.972815+01:00 VEEAM-SRV01 Veeam_Backup - - [origin enterpriseId=\\\"31023\\\"] VM (Host01) VM backup job \\\"BACKUP-JOB01\\\" is stopped with warning ID: 11111111-1111-1111-1111-111111111111\"}",
+        "event": {
+            "category": [
+                "process"
+            ],
+            "reason": "VM (Host01) VM backup job \"BACKUP-JOB01\" is stopped with warning ID: 11111111-1111-1111-1111-111111111111",
+            "type": [
+                "end"
+            ]
+        },
+        "@timestamp": "2026-12-08T09:04:13.972815Z",
+        "host": {
+            "name": "Host01"
+        },
+        "log": {
+            "level": "warning"
+        },
+        "observer": {
+            "hostname": "VEEAM-SRV01",
+            "product": "Veeam Backup & Replication",
+            "vendor": "Veeam"
+        },
+        "related": {
+            "hosts": [
+                "VEEAM-SRV01"
+            ]
+        },
+        "veeam": {
+            "job": {
+                "id": "11111111-1111-1111-1111-111111111111",
+                "name": "BACKUP-JOB01"
+            }
+        }
+    }
+    	
+	```
+
+
+=== "session_log_03.json"
+
+    ```json
+	
+    {
+        "message": "{\"@timestamp\":\"2026-12-08T09:00:51.926611472Z\",\"message\":\"<14>1 2026-12-08T10:00:51.920300+01:00 VEEAM-SRV01 Veeam_Backup - - [origin enterpriseId=\\\"31023\\\"] VM (Host01) VM backup job \\\"BACKUP-JOB01\\\" is started ID: 11111111-1111-1111-1111-111111111111\"}",
+        "event": {
+            "category": [
+                "process"
+            ],
+            "reason": "VM (Host01) VM backup job \"BACKUP-JOB01\" is started ID: 11111111-1111-1111-1111-111111111111",
+            "type": [
+                "start"
+            ]
+        },
+        "@timestamp": "2026-12-08T09:00:51.920300Z",
+        "host": {
+            "name": "Host01"
+        },
+        "log": {
+            "level": "informational"
+        },
+        "observer": {
+            "hostname": "VEEAM-SRV01",
+            "product": "Veeam Backup & Replication",
+            "vendor": "Veeam"
+        },
+        "related": {
+            "hosts": [
+                "VEEAM-SRV01"
+            ]
+        },
+        "veeam": {
+            "job": {
+                "id": "11111111-1111-1111-1111-111111111111",
+                "name": "BACKUP-JOB01"
+            }
+        }
+    }
+    	
+	```
+
+
 
 
 
@@ -1028,10 +1207,12 @@ The following table lists the fields that are extracted, normalized under the EC
 |`@timestamp` | `date` | Date/time when the event originated. |
 |`agent.name` | `keyword` | Custom name of the agent. |
 |`event.category` | `keyword` | Event category. The second categorization field in the hierarchy. |
+|`event.outcome` | `keyword` | The outcome of the event. The lowest level categorization field in the hierarchy. |
 |`event.reason` | `keyword` | Reason why this event happened, according to the source |
 |`event.type` | `keyword` | Event type. The third categorization field in the hierarchy. |
 |`host.ip` | `ip` | Host ip addresses. |
 |`host.name` | `keyword` | Name of the host. |
+|`log.level` | `keyword` | Log level of the log event. |
 |`observer.hostname` | `keyword` | Hostname of the observer. |
 |`observer.name` | `keyword` | Custom name of the observer. |
 |`observer.product` | `keyword` | The product name of the observer. |
@@ -1042,8 +1223,10 @@ The following table lists the fields that are extracted, normalized under the EC
 |`veeam.credentials.id` | `keyword` | Credentials ID |
 |`veeam.instance.id` | `long` | Instance ID |
 |`veeam.job.id` | `keyword` | Job identifier |
+|`veeam.job.mode` | `keyword` | Backup mode of the job session (e.g. Reverse Incremental) |
 |`veeam.job.name` | `keyword` | Job name |
 |`veeam.job.object` | `keyword` | Job object |
+|`veeam.job.object_name` | `keyword` | Display name of the object (VM, container, tag, computer, share, protection group...) affected by the job change |
 |`veeam.job.type` | `keyword` | Job type |
 |`veeam.protection.group.id` | `keyword` | ID of the protection group |
 |`veeam.protection.group.name` | `keyword` | Name of the protection group |

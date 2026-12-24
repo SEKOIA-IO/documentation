@@ -143,9 +143,6 @@ The action runs on the host where the selected local runner is installed.
 
 ## Execute asset connector jobs with a local runner
 
-!!! note "Early Access"
-    This feature is currently in Early Access and is only available for Beta testers. Sekoia plans to roll out this functionality to all environments soon.
-
 Local runners can execute jobs for eligible asset connectors from inside your environment. This allows the connector to reach internal systems without requiring inbound access from Sekoia Cloud.
 
 - The asset connector supports local execution. Only some integrations support it, and custom integrations do not.

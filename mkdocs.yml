@@ -56,6 +56,7 @@ nav:
     - Understand your subscription: getting_started/understand_your_subscription.md
     - Monitor your usage: getting_started/monitor_your_usage.md
     - Log volume and fair use: getting_started/log_volume_and_fair_use.md
+    - Product limits: getting_started/product_limits.md
   - Set up your workspace (Admin):
     - Workspace setup overview: getting_started/workspace_setup_overview.md
     - Users and roles:
@@ -219,6 +220,7 @@ nav:
       - Sekoia Operating Language:
         - SOL overview: xdr/features/investigate/sol_overview.md
         - Getting started: xdr/features/investigate/sol_getting_started.md
+        - Generate a SOL query with AI: xdr/features/investigate/generate_sol_query_with_ai.md
         - Understand SOL performance: xdr/features/investigate/sol_best_practices.md
         - How-to guides: xdr/features/investigate/sol_how_to_guides.md
         - SOL Datasets: xdr/features/investigate/sol_datasets.md
@@ -236,19 +238,29 @@ nav:
         - Share dashboards: xdr/features/report/share_dashboards.md
         - Built-in widgets reference: xdr/features/report/built_in_widget_reference.md
       - Threat Landscape: xdr/features/report/threat_landscape.md
-    - Automate:
-      - Playbooks: xdr/features/automate/index.md
-      - Navigate playbooks: xdr/features/automate/navigate_playbooks.md
-      - Keyboard shortcuts in playbooks: xdr/features/investigate/keyboard_shortcuts_playbook.md
-      - Build playbooks: xdr/features/automate/build_playbooks.md
-      - Organize playbooks with custom fields: xdr/features/automate/organize_playbooks_with_custom_fields.md
-      - Local runners: xdr/features/automate/playbooks-on-premises.md
-      - Manage accounts in playbooks: xdr/features/automate/manage-accounts.md
-      - Restore a playbook version: xdr/features/automate/restore_a_playbook_version.md
-      - Triggers: xdr/features/automate/triggers.md
-      - Operators: xdr/features/automate/operators.md
-      - Actions: xdr/features/automate/actions.md
-      - Debug playbooks: xdr/features/automate/debug-playbooks.md
+    - Orchestrate:
+      - Playbooks overview: xdr/features/automate/index.md
+      - Create playbooks:
+        - Navigate playbooks: xdr/features/automate/navigate_playbooks.md
+        - Build playbooks: xdr/features/automate/build_playbooks.md
+        - Keyboard shortcuts in playbooks: xdr/features/investigate/keyboard_shortcuts_playbook.md
+        - Restore a playbook version: xdr/features/automate/restore_a_playbook_version.md
+      - Building blocks:
+        - Triggers: xdr/features/automate/triggers.md
+        - Operators: xdr/features/automate/operators.md
+        - Actions: xdr/features/automate/actions.md
+      - Ask an analyst for a decision: xdr/features/automate/ask_an_analyst_for_a_decision.md
+      - On-demand playbooks:
+        - On-demand playbooks overview: xdr/features/automate/on_demand_playbooks.md
+        - Create an on-demand playbook: xdr/features/automate/create_an_on_demand_playbook.md
+        - Call a playbook from another playbook: xdr/features/automate/call_a_playbook_from_another_playbook.md
+        - Call a playbook from an external tool: xdr/features/automate/call_a_playbook_from_an_external_tool.md
+        - Start a playbook from Slack or Microsoft Teams: xdr/features/automate/start_a_playbook_from_slack_or_microsoft_teams.md
+      - Manage and run playbooks:
+        - Organize playbooks with custom fields: xdr/features/automate/organize_playbooks_with_custom_fields.md
+        - Manage accounts in playbooks: xdr/features/automate/manage-accounts.md
+        - Local runners: xdr/features/automate/playbooks-on-premises.md
+        - Debug playbooks: xdr/features/automate/debug-playbooks.md
       - Playbooks JSON Schema: xdr/features/automate/playbooks_format_json_schema.md
     - External integrations:
       - FortiSOAR: xdr/features/integrations/fortisoar.md
@@ -417,6 +429,7 @@ nav:
       - Azure Activity Logs: integration/categories/applicative/azure_activity_logs.md
       - Azure Files: integration/categories/applicative/azure_files.md
       - Azure MySQL: integration/categories/applicative/azure_mysql.md
+      - BlackNoise AEV: integration/categories/applicative/blacknoise_aev.md
       - Cloudflare Audit Logs: integration/categories/applicative/cloudflare-audit-logs.md
       - Fastly WAF Audit logs: integration/categories/applicative/fastly_audit_waf.md
       - Github Audit Logs: integration/categories/applicative/github_audit_logs.md
@@ -437,7 +450,9 @@ nav:
       - Checkpoint Harmony Email and Collaboration: integration/categories/email/checkpoint_harmony_email_collaboration.md
       - Cisco Email Security Appliance: integration/categories/email/cisco_esa.md
       - FortiMail: integration/categories/email/fortimail.md
+      - Gaetir Email Security: integration/categories/email/gaetir.md
       - Hornetsecurity 365 Total Protection: integration/categories/email/hornetsecurity_365_total_protection.md
+      - Microsoft 365 User-Reported Emails: integration/categories/email/microsoft_365_user_reported_emails.md
       - Mimecast Email Security: integration/categories/email/mimecast_email_security.md
       - Office 365: integration/categories/email/o365.md
       - Office 365 Message Trace (deprecated): integration/categories/email/message_trace.md
@@ -446,6 +461,7 @@ nav:
       - Proofpoint On Demand: integration/categories/email/proofpoint_pod.md
       - Proofpoint Targeted Attack Protection: integration/categories/email/proofpoint_tap.md
       - Retarus Email Security: integration/categories/email/retarus_email_security.md
+      - SECUSERVE e-securemail: integration/categories/email/secuserve_e-securemail.md
       - SpamAssassin: integration/categories/email/spamassassin.md
       - Trend Micro Email Security: integration/categories/email/trend_micro_email_security.md
       - Vade Cloud: integration/categories/email/vade_cloud.md
@@ -741,7 +757,7 @@ nav:
       - MokN - Baits: integration/action_library/mokn-baits.md
       - Nextron Valhalla: integration/action_library/nextron-valhalla.md
       - OSINT: integration/action_library/osint.md
-      - Onyphe: integration/action_library/onyphe.md
+      - OpenCTI: integration/action_library/opencti.md
       - PolySwarm: integration/action_library/polyswarm.md
       - Public Suffix: integration/action_library/public-suffix.md
       - Shodan: integration/action_library/shodan.md
@@ -761,6 +777,7 @@ nav:
     - Device:
       - AWS EC2: integration/assets_categories/device/aws_ec2_device.md
       - Crowdstrike Falcon: integration/assets_categories/device/crowdstrike_falcon_device.md
+      - EasyVista Service Manager: integration/assets_categories/device/easyvista_device.md
       - ESET EDR: integration/assets_categories/device/eset_edr.md
       - Harfanglab EDR: integration/assets_categories/device/harfanglab_edr.md
       - Holm Security: integration/assets_categories/device/holm_security.md
@@ -769,6 +786,7 @@ nav:
       - Okta: integration/assets_categories/device/okta_device.md
       - SentinelOne EDR: integration/assets_categories/device/sentinelone_edr.md
       - Sophos EDR: integration/assets_categories/device/sophos_edr.md
+      - WithSecure Elements: integration/assets_categories/device/withsecure_elements.md
     - Software:
       - HarfangLab EDR: integration/assets_categories/software/harfanglab_software.md
       - Sekoia Endpoint Agent: integration/assets_categories/software/sekoia_endpoint_agent.md
@@ -785,7 +803,9 @@ nav:
       - Overview: integration/develop_integration/automation/overview.md
       - Action: integration/develop_integration/automation/action.md
       - Asset Connector: integration/develop_integration/automation/asset_connector.md
+      - Connectors: integration/develop_integration/automation/connectors.md
       - Create a Module: integration/develop_integration/automation/create_a_module.md
+      - Event Connector: integration/develop_integration/automation/event_connector.md
       - Development Guidelines: integration/develop_integration/automation/development_guideline.md
       - Module: integration/develop_integration/automation/module.md
       - Trigger: integration/develop_integration/automation/trigger.md

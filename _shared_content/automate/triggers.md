@@ -56,6 +56,12 @@ To start a playbook from a case and read its results, see [Run a playbook from a
 
 The **Cron** trigger starts a playbook on a recurring schedule. You define and configure the schedule when setting up the trigger.
 
+### On-demand trigger
+
+The **On-demand** trigger starts a playbook each time it is called: other playbooks call it with the **Call a playbook** operator, and, when its **External** option is selected, any external tool calls it through its URL, such as Slack, Microsoft Teams, an ITSM, or an EDR. The trigger declares the inputs that every caller fills in, and every path of the playbook ends on a **Return** operator. The **On-demand** trigger is currently not supported in meta-playbooks.
+
+To set it up, see [Create an on-demand playbook](/xdr/features/automate/create_an_on_demand_playbook.md). For an overview of internal and external calls, see [On-demand playbooks](/xdr/features/automate/on_demand_playbooks.md).
+
 ## Logs and errors
 
 Sekoia displays all trigger logs to help you understand configuration errors and diagnose playbooks that are not running as expected.
@@ -97,6 +103,8 @@ Logs are retained for different durations depending on their severity:
 ## Related articles
 
 [Run a playbook from a case](/xdr/features/investigate/run_playbook_case.md): How to start a playbook directly from a case and read the run results.
+
+[On-demand playbooks](/xdr/features/automate/on_demand_playbooks.md): Overview of the playbooks that other playbooks and the tools of your stack call.
 
 [Playbooks](/xdr/features/automate/build_playbooks.md): Overview of the playbook builder, including operators and actions.
 

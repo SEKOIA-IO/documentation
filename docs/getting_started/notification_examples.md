@@ -1,7 +1,7 @@
 ---
 title: "Notification examples"
 description: "Ready-to-use notification rule templates for the most common monitoring scenarios in Sekoia."
-keywords: [notification, examples, templates, intake monitoring, alerts, playbook error, rules catalog, reports]
+keywords: [notification, examples, templates, intake monitoring, alerts, cases, assignment, playbook error, rules catalog, reports]
 audience: all
 module: all
 type: reference
@@ -76,6 +76,37 @@ Receive an alert when an existing alert changes status or is updated by another 
 | **Trigger** | An alert is updated |
 | **Conditions** | Filter by urgency, asset, entity, or new status (optional) |
 | **Action** | In-app or email |
+
+## Alert assigned to you
+
+Receive a notification when an alert is assigned to you.
+
+| Setting | Value |
+|---|---|
+| **Trigger** | An alert is assigned |
+| **Conditions** | **Assigned to** is set to you by default. |
+| **Action** | In-app or email |
+
+## Case assigned to you
+
+Receive a notification when a case is assigned to you.
+
+| Setting | Value |
+|---|---|
+| **Trigger** | A case is assigned |
+| **Conditions** | **Assigned to** is set to you by default. |
+| **Action** | In-app or email |
+
+??? example "Cases assigned to me in one community"
+    **Trigger:** A case is assigned
+
+    **Conditions:**
+    - it concerns your production community
+    - Assigned to: you
+
+    **Action:** Send an email, with **Enrich email with contextual infos** turned on
+
+    **Result:** You receive an email each time a case of that community is assigned to you.
 
 ## Playbook error
 

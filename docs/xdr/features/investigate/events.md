@@ -8,7 +8,7 @@ In this documentation, we will dive into the different parts that constitute the
 - The [Search bar](#search-bar) and its filtering and sharing options
 - The [list of events](#log-listing) and the detailed view of your parsed events
 - The mechanism behind [events enrichment](#events-enrichment) or how events are contextualized in Sekoia.io
-- The [aggregation](#aggregation) feature and how to create an [anomaly detection rule](#create-anomaly-detection-rule-from-the-aggregation-view) from your query
+- The [aggregation](#aggregation) feature and how to create an [anomaly detection rule](#create-an-anomaly-detection-rule-from-an-aggregation) from your query
 
 !!! note
     To send your logs to Sekoia.io, please refer to this [section](https://docs.sekoia.com/integration/ingestion_methods/).
@@ -319,15 +319,15 @@ For each aggregate the chart displays the first value, last value, minimum, and 
 
 You can hover on the line graph to see the actual value of each point as well as the exact date of the point.
 
-### Create Anomaly Detection rule from the aggregation view
+### Create an anomaly detection rule from an aggregation
 
-![create-rule](/assets/operation_center/events/create-rule.png){ align=right }
+Use the aggregation view to test a query and an aggregation method before you turn them into an anomaly detection rule:
 
-You can create anomaly detection rules directly from this view.
+1. Copy your query and note the aggregation method (and field, if any).
+2. Go to **Rules Catalog** and click **+ New rule**.
+3. In **Specify your detection patterns**, select the **Anomaly** tab, paste the query and choose the same aggregation method.
 
-If you select `count` as aggregation method, a `Create new rule` button shows up next to the fields and the Rule Creation panel opens up with detection patterns automatically set to Anomaly, and with your events’ query and the chosen aggregation method.
-
-Learn more about Anomaly Detection rules in [this section](https://docs.sekoia.com/xdr/features/detect/anomaly/).
+Learn more in [Anomaly detection rules](../detect/anomaly.md).
 
 ## Related articles
 

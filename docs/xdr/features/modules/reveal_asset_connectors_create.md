@@ -12,11 +12,15 @@ Confirm that the following conditions are met:
 - Some integrations require specific permissions or scopes on the external system. Refer to the integration's documentation to check what the account you use needs.
 - You have the credentials required by the integration you want to connect (API key, client ID, service account, or equivalent).
 
+!!! note "For MSSPs"
+
+    An asset connector belongs to a customer community. It cannot belong to the parent MSSP workspace. From the workspace, select **New connector**, then pick the customer community in the **Community** field of the form. You can also switch to the customer community with the community selector and create the connector from there.
+
+    A customer community without Reveal shows a message asking you to subscribe in the **Community** field. If none of your customer communities has Reveal, the panel shows an upgrade button in place of **New connector**.
+
 !!! note "Run an asset connector with a local runner"
 
     Eligible asset connectors can run through a local runner from inside your environment. The local runner and asset connector must belong to the same community, and that community must have a Reveal subscription.
-
-    Asset connectors cannot be created in a workspace or parent MSSP community. To collect assets for a customer, create the connector and local runner in that customer's community.
 
     For local runner setup and connectivity configuration, see [Local runners](/xdr/features/automate/playbooks-on-premises.md).
 
@@ -46,6 +50,8 @@ The asset connectors panel opens and lists your existing connectors.
     You can reuse an existing account. Any account created here is shared with the account list, alongside those created for event connectors and playbook modules.
 
 Enter the required fields for the selected integration. The fields vary by integration type and typically include a connector name, and an Account to synchronize.
+
+In an MSSP workspace, the form also has a **Community** field: select the customer community the connector belongs to.
 
 ![!Asset connectors configuration form](/assets/connector_config.png){: style="width: 100%; max-width: 100%"} 
 

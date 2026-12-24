@@ -17,7 +17,7 @@ Sekoia offers two core products, which are sold and licensed separately.
 
 ### Sekoia Defend
 
-Sekoia Defend is the XDR product for detection and response operations. It is available in three plans: Core, Advanced, and Prime. Core provides Collect, Detect, Investigate, and Automate capabilities with standard retention and asset limits. Prime offers extended retention, higher asset limits, and priority access to new features.
+Sekoia Defend is the XDR product for detection and response operations. It is available in three plans: Core, Advanced, and Prime. Core provides Collect, Detect, Investigate, and Orchestrate capabilities with standard retention and asset limits. Prime offers extended retention, higher asset limits, and priority access to new features.
 
 #### Defend plan comparison
 

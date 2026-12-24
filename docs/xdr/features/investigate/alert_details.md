@@ -92,6 +92,9 @@ The tab contains two sections:
 
 The **Events** tab lists the events that triggered the alert, using the same display as the [Events page](/xdr/features/investigate/events.md).
 
+!!! note
+    The tab only lists the events attached to the alert. Some matching events are not attached, for example after 100 occurrences or beyond 1,000 events in a correlation alert. See [What are the limits on events attached to an alert?](/xdr/FAQ/Alerts_qa.md#what-are-the-limits-on-events-attached-to-an-alert).
+
 You can also use the **All dialects** dropdown to filter the alert events by one or more technologies. For details, see [Filter by dialect](/xdr/features/investigate/events.md#filter-by-dialect).
 
 ![events](/assets/operation_center/alerts/alert-events.png){: style="max-width:100%"}

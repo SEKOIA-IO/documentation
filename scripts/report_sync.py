@@ -8,7 +8,8 @@ created without assignee (the mention still notifies).
 
 The same actions are not reported again for REMIND_DAYS days: each report carries a fingerprint
 of its actions, compared with the last report in the issue. A clean sync closes the open issue,
-so that a later conflict opens a new one.
+so that a later conflict opens a new one, except when the issue reports a manual update of a
+detached include: that issue stays open until it is closed by hand.
 """
 
 import hashlib
@@ -19,13 +20,17 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 
-LOG_LINE = re.compile(r"^\s*(!|conflict:|new:|deleted at source:)")
+# "manual:" and "|" (diff of its source): a detached include, whose page is updated by hand
+LOG_LINE = re.compile(r"^\s*(!|\||conflict:|new:|deleted at source:|manual:)")
 # Blocks of the sync log that list actions: the port_changes.py report and the pages that
 # sync_from_branch.sh could not add to a SUMMARY.md
 ACTION_BLOCKS = ("Porting ", "== Pages still missing from SUMMARY.md")
 REMIND_DAYS = 7
+MAX_EXCERPT = 100   # lines of the log shown in the issue
+RANGE = re.compile(r"^Porting \S+ \(([0-9a-f]+)\.\.([0-9a-f]+)\)")
 FINGERPRINT = re.compile(r"<!-- gitbook-sync:([0-9a-f]+) -->")
 CONFLICT = re.compile(r"^\s*conflict:")
+DETACHED = re.compile(r"^\s*manual:")
 
 
 def parse_report(lines: list[str]) -> tuple[list[str], bool, bool]:
@@ -43,6 +48,26 @@ def parse_report(lines: list[str]) -> tuple[list[str], bool, bool]:
     conflict = any(CONFLICT.match(line) for line in report)
     manual = any(line.lstrip().startswith("!") for line in report)
     return report, conflict, manual
+
+
+def excerpt_of(report: list[str], lines: list[str]) -> list[str]:
+    """Lines of the action blocks shown in the issue, at most MAX_EXCERPT, then a line saying how
+    many were left out; failures before the report (no "Porting" block) fall back to the end of
+    the log."""
+    excerpt = [line for line in report if not line or line.startswith(ACTION_BLOCKS) or LOG_LINE.match(line)]
+    if not any(LOG_LINE.match(line) for line in excerpt):
+        return lines[-MAX_EXCERPT:]
+    if len(excerpt) <= MAX_EXCERPT:
+        return excerpt
+    more = len(excerpt) - MAX_EXCERPT
+    return excerpt[:MAX_EXCERPT] + [f"… truncated ({more} more lines): see the full source diff on main and the full log"]
+
+
+def source_diff_url(report: list[str]) -> "str | None":
+    """Comparison on GitHub of the source range ported by the sync, when run in GitHub Actions."""
+    repo, server = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+    ranges = [m.groups() for line in report if (m := RANGE.match(line))]
+    return f"{server}/{repo}/compare/{ranges[0][0]}...{ranges[0][1]}" if repo and ranges else None
 
 
 def fingerprint_of(report: list[str], conflict: bool, lines: list[str]) -> str:
@@ -64,6 +89,12 @@ def is_already_reported(previous: list[tuple[str, str]], fingerprint: str, now: 
     return last == fingerprint and age < timedelta(days=REMIND_DAYS)
 
 
+def has_manual_update(issue: dict) -> bool:
+    """Whether the issue reports a manual update (a detached include whose source changed)."""
+    bodies = [issue.get("body") or ""] + [c.get("body") or "" for c in issue.get("comments", [])]
+    return any(DETACHED.match(line) for body in bodies for line in body.splitlines())
+
+
 def gh(*args: str, text: "str | None" = None) -> str:
     return subprocess.run(["gh", *args], input=text, text=True, capture_output=True, check=True).stdout.strip()
 
@@ -80,7 +111,10 @@ def main() -> None:
     report, conflict, manual = parse_report(lines)
     number = open_issue_number()
     if status == "0" and not manual:
-        if number:
+        if number and has_manual_update(json.loads(gh("issue", "view", number, "--json", "body,comments"))):
+            # The page is updated by hand: a clean sync does not mean it was done
+            print(f"Clean sync: issue #{number} kept open (manual update to do, close it by hand).")
+        elif number:
             gh("issue", "close", number, "--comment", f"Clean sync again ({run_url}): closing.")
             print(f"Clean sync: issue #{number} closed.")
         else:
@@ -97,10 +131,15 @@ def main() -> None:
             "Locally: `scripts/sync_from_branch.sh main`, resolve the `<<<<<<<` markers, then `FINISH=1 scripts/sync_from_branch.sh main`.",
             "",
         ]
-    # Failures before the report (no "Porting" block) fall back to the end of the log.
-    excerpt = [line for line in report if not line or line.startswith(ACTION_BLOCKS) or LOG_LINE.match(line)]
-    excerpt = excerpt[:100] if any(LOG_LINE.match(line) for line in excerpt) else lines[-100:]
+    if any(DETACHED.match(line) for line in report):
+        body += [
+            "**Manual update: the source of a detached include changed on main.** Apply the diff below to the page in GitBook (`migration/detached_includes.tsv`).",
+            "",
+        ]
+    excerpt = excerpt_of(report, lines)
     body += ["```", *excerpt, "```"]
+    if excerpt and excerpt[-1].startswith("… truncated") and (url := source_diff_url(report)):
+        body += ["", f"Full source diff on main: {url}"]
     fingerprint = fingerprint_of(report, conflict, lines)
     body += ["", f"<!-- gitbook-sync:{fingerprint} -->"]
     text = "\n".join(body) + "\n"

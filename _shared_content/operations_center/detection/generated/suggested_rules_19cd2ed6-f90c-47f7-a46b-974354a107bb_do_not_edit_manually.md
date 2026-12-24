@@ -369,6 +369,12 @@ The following Sekoia.io built-in rules match the intake **Microsoft Entra ID / A
     
     - **Effort:** master
 
+??? abstract "Microsoft Entra ID Generic Roadtx Machine Joining"
+    
+    Find roadtx joining machines to Entra ID with a default user agent.
+    
+    - **Effort:** intermediate
+
 ??? abstract "Nimbo-C2 User Agent"
     
     Nimbo-C2 Uses an unusual User-Agent format in its implants.
