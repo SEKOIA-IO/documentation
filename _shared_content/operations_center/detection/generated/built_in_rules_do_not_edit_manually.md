@@ -1,4 +1,4 @@
-Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-12-10_](rules_changelog.md)).
+Rules catalog includes **1154 built-in detection rules** ([_last update on 2026-12-22_](rules_changelog.md)).
 ## Reconnaissance
 **Gather Victim Identity Information**
 
@@ -95,6 +95,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 23/11/2026 - minor - Adding filter on Suricata events.
             
+??? abstract "Gatewatcher AionIQ V2.5 Network Behavior Analytics"
+    
+    Detects when network behavior analytics were requested.
+    
+    - **Effort:** master
+    
 ??? abstract "Internet Scanner"
     
     Detects known scanner IP addresses. Alert is only raised when the scan hits an opened port, on TCP or UDP. This could be a very noisy rule, so be careful to check your detection perimeter before activation.
@@ -256,6 +262,30 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
 ??? abstract "Fortigate IPS High Severity Alert"
     
     Fortigate intrusion detection alert with high severity.
+    
+    - **Effort:** master
+    
+??? abstract "Gatewatcher AionIQ V2.5 AD Guardian"
+    
+    Detects when an event related to AD Guardian engine is raised by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+    
+??? abstract "Gatewatcher AionIQ V2.5 Critical Severity Event"
+    
+    Detects when a critical severity event is raised by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+    
+??? abstract "Gatewatcher AionIQ V2.5 Low Severity Event"
+    
+    Detects when a low severity event is raised by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+    
+??? abstract "Gatewatcher AionIQ V2.5 Suspicious Severity Event"
+    
+    Detects when a suspicious severity event is raised by Gatewatcher AionIQ V2.5.
     
     - **Effort:** master
     
@@ -1085,6 +1115,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 14/08/2025 - major - Excluding Wiz Audit Logs format to avoid false positives
         - 29/10/2026 - major - Excluding Entra ID following parser changes to avoid false positives. A dedicated rule for Entra ID exists and is called "Microsoft Entra ID (Azure AD) Impossible Travel".
             
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+    
 ??? abstract "Broadcom Edge Secure Web Gateway High Threat"
     
     Detects when a high threat is detected by Broadcom Edge Secure Web Gateway.
@@ -2846,6 +2882,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 23/11/2026 - minor - Adding filter on Suricata events.
             
+??? abstract "Gatewatcher AionIQ V2.5 Shellcode Detect"
+    
+    Detects when a suspicious shellcode is used.
+    
+    - **Effort:** master
+    
 ??? abstract "Generic-reverse-shell-oneliner"
     
     To bypass some security equipement or for a sack of simplicity attackers can open raw reverse shell using shell commands
@@ -3942,6 +3984,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 05/03/2026 - minor - Update rule type to integration
             
+??? abstract "Anomaly Excessive Share Access"
+    
+    Detects a high number of share with different names.
+    
+    - **Effort:** master
+    
 ??? abstract "Bitdefender GravityZone Endpoint Detection"
     
     Bitdefender GravityZone detected a malicious activity on an endpoint
@@ -4357,6 +4405,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 23/11/2026 - minor - Adding filter on Suricata events.
             
+??? abstract "Gatewatcher AionIQ V2.5 Malcore"
+    
+    Detects a malcore alert by Gatewatcher AionIQ V2.5 related to documents with passwords.
+    
+    - **Effort:** master
+    
 ??? abstract "Google Workspace Anomaly File Downloads"
     
     Detects a large number of file downloads.
@@ -6892,6 +6946,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 14/08/2025 - major - Excluding Wiz Audit Logs format to avoid false positives
         - 29/10/2026 - major - Excluding Entra ID following parser changes to avoid false positives. A dedicated rule for Entra ID exists and is called "Microsoft Entra ID (Azure AD) Impossible Travel".
             
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+    
 ??? abstract "Broadcom Edge Secure Web Gateway High Threat"
     
     Detects when a high threat is detected by Broadcom Edge Secure Web Gateway.
@@ -8456,6 +8516,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
     - **Effort:** elementary
     
+??? abstract "Bitwarden Organization Policy Updated"
+    
+    Detects a change of an organization policy (EventType 1700), such as two-step login enforcement, master password requirements, vault export restriction or single organization. Weakening these policies is a way to lower the security of the whole organization. The event does not say which policy changed; check it in the Bitwarden admin console. False positives are expected during legitimate administration.
+    
+    - **Effort:** master
+    
 ??? abstract "Google Workspace MFA changed"
     
     Detects when the settings for the MFA are modified.
@@ -8942,6 +9008,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 14/08/2025 - major - Excluding Wiz Audit Logs format to avoid false positives
         - 29/10/2026 - major - Excluding Entra ID following parser changes to avoid false positives. A dedicated rule for Entra ID exists and is called "Microsoft Entra ID (Azure AD) Impossible Travel".
             
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+    
 ??? abstract "Broadcom Edge Secure Web Gateway High Threat"
     
     Detects when a high threat is detected by Broadcom Edge Secure Web Gateway.
@@ -10786,6 +10858,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 14/08/2025 - major - Excluding Wiz Audit Logs format to avoid false positives
         - 29/10/2026 - major - Excluding Entra ID following parser changes to avoid false positives. A dedicated rule for Entra ID exists and is called "Microsoft Entra ID (Azure AD) Impossible Travel".
             
+??? abstract "Bitwarden Failed Two-Step Login"
+    
+    Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+    
+    - **Effort:** master
+    
 ??? abstract "Brute Force WALLIX Bastion"
     
     Detects a successful login after many failed attempts by the same user.
@@ -11232,6 +11310,18 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
         - 08/04/2024 - minor - change field name on query
         - 12/06/2024 - minor - Adding new fields to be displayed in alerts.
             
+??? abstract "Bitwarden Individual Vault Exported"
+    
+    Detects a member of the organization exporting their individual vault (EventType 1007). The export file contains all of the user's credentials in a readable or password-protected form and can be used to take credentials outside of Bitwarden. False positives are possible when a user makes a personal backup or migrates to another client.
+    
+    - **Effort:** master
+    
+??? abstract "Bitwarden Organization Vault Exported"
+    
+    Detects an export of the organization vault (EventType 1602). An export writes every shared credential the user can access to a local file, which is a common way to steal passwords at scale before leaving the company or after an account takeover. False positives are possible when administrators make planned backups or migrations; check the user and the source IP.
+    
+    - **Effort:** master
+    
 ??? abstract "Credential Harvesting Via Vaultcmd.exe"
     
     Detects when the process vaultcmd is used for credential harvesting.
@@ -11287,6 +11377,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     Detects alternative credentials material adding. Attackers can abuse msDS-KeyCredentialLink and create a key pair to obtain a persistent and stealthy access to the target user or computer.
     
     - **Effort:** elementary
+    
+??? abstract "Bitwarden Organization Policy Updated"
+    
+    Detects a change of an organization policy (EventType 1700), such as two-step login enforcement, master password requirements, vault export restriction or single organization. Weakening these policies is a way to lower the security of the whole organization. The event does not say which policy changed; check it in the Bitwarden admin console. False positives are expected during legitimate administration.
+    
+    - **Effort:** master
     
 ??? abstract "Google Workspace MFA changed"
     
@@ -12664,6 +12760,14 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 18/04/2023 - minor - Use more specific patterns to fix false positives.
             
+**Data from Information Repositories**
+
+??? abstract "Bitwarden Organization Vault Exported"
+    
+    Detects an export of the organization vault (EventType 1602). An export writes every shared credential the user can access to a local file, which is a common way to steal passwords at scale before leaving the company or after an account takeover. False positives are possible when administrators make planned backups or migrations; check the user and the source IP.
+    
+    - **Effort:** master
+    
 **Data from Cloud Storage**
 
 ??? abstract "Netskope DLP Alert"
@@ -13480,6 +13584,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 23/11/2026 - minor - Adding filter on Suricata events.
             
+??? abstract "Gatewatcher AionIQ V2.5 Dga Detect"
+    
+    Detects when an event related to dga is raised by gatewatcher.
+    
+    - **Effort:** master
+    
 **Non-Standard Port**
 
 ??? abstract "RDP Port Change Using Powershell"
@@ -13672,6 +13782,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 23/11/2026 - minor - Adding filter on Suricata events.
             
+??? abstract "Gatewatcher AionIQ V2.5 Malicious Powershell Detect"
+    
+    Detects malicious powershell by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+    
 **Exfiltration Over C2 Channel**
 
 ??? abstract "Claroty xDome Network Threat Detection Alert"
@@ -13786,6 +13902,18 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 05/03/2026 - minor - Update rule type to integration
             
+??? abstract "Gatewatcher AionIQ V2.5 Beacon Detect"
+    
+    Detects a suspicious beacon.
+    
+    - **Effort:** master
+    
+??? abstract "Gatewatcher AionIQ V2.5 Sigflow Alert"
+    
+    Detects a sigflow alert by Gatewatcher AionIQ V2.5.
+    
+    - **Effort:** master
+    
 ??? abstract "Netsh Port Forwarding"
     
     Detects netsh commands that enable a port forwarding between to hosts. This can be used by attackers to tunnel RDP or SMB shares for example.
@@ -13975,6 +14103,12 @@ Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-
     
         - 26/03/2024 - major - Rule's pattern field changed
             
+??? abstract "Bitwarden Organization Vault Purged"
+    
+    Detects a purge of the organization vault (EventType 1601), which permanently deletes all items and collections owned by the organization. This is a destructive action that is very rarely legitimate in production and may indicate sabotage by a compromised or malicious owner.
+    
+    - **Effort:** master
+    
 ??? abstract "Commonly Used Commands To Stop Services And Remove Backups"
     
     Detects specific commands used regularly by ransomwares to stop services or remove backups

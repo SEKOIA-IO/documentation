@@ -121,6 +121,7 @@
     * [Query builder form mode reference](defend/investigate/query_builder/query-builder-form-reference.md)
   * [Sekoia Operating Language](defend/investigate/sekoia-operating-language/README.md)
     * [Getting started](defend/investigate/sekoia-operating-language/sol-getting-started.md)
+    * [Generate a SOL query with AI](defend/investigate/generate-sol-query-with-ai.md)
     * [Understand SOL performance](defend/investigate/sekoia-operating-language/sol-best-practices.md)
     * [How-to guides](defend/investigate/sekoia-operating-language/sol-how-to-guides.md)
     * [SOL Datasets](defend/investigate/sekoia-operating-language/sol-datasets.md)

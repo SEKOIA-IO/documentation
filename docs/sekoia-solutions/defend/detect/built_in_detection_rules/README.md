@@ -7,7 +7,7 @@ Please check the [dedicated FAQ page](https://docs.sekoia.com/faq/detection/dete
 For Windows-related rules, Sekoia.io automatically produces [this regularly updated list](built-in-detection-rules-eventids.md) of the needed EventIDs by rule but also globally as some statistics are provided.
 
 <!-- include:_shared_content/operations_center/detection/generated/built_in_rules_do_not_edit_manually.md -->
-Rules catalog includes **1137 built-in detection rules** ([_last update on 2026-12-10_](rules-changelog.md)).
+Rules catalog includes **1154 built-in detection rules** ([_last update on 2026-12-22_](rules-changelog.md)).
 ## Reconnaissance
 **Gather Victim Identity Information**
 
@@ -140,6 +140,15 @@ Detects when network behavior analytics were requested with a medium severity an
 
 </details>
             
+<details>
+<summary>Gatewatcher AionIQ V2.5 Network Behavior Analytics</summary>
+
+Detects when network behavior analytics were requested.
+
+- **Effort:** master
+
+</details>
+    
 <details>
 <summary>Internet Scanner</summary>
 
@@ -368,6 +377,42 @@ Fortigate intrusion detection alert with critical severity.
 <summary>Fortigate IPS High Severity Alert</summary>
 
 Fortigate intrusion detection alert with high severity.
+
+- **Effort:** master
+
+</details>
+    
+<details>
+<summary>Gatewatcher AionIQ V2.5 AD Guardian</summary>
+
+Detects when an event related to AD Guardian engine is raised by Gatewatcher AionIQ V2.5.
+
+- **Effort:** master
+
+</details>
+    
+<details>
+<summary>Gatewatcher AionIQ V2.5 Critical Severity Event</summary>
+
+Detects when a critical severity event is raised by Gatewatcher AionIQ V2.5.
+
+- **Effort:** master
+
+</details>
+    
+<details>
+<summary>Gatewatcher AionIQ V2.5 Low Severity Event</summary>
+
+Detects when a low severity event is raised by Gatewatcher AionIQ V2.5.
+
+- **Effort:** master
+
+</details>
+    
+<details>
+<summary>Gatewatcher AionIQ V2.5 Suspicious Severity Event</summary>
+
+Detects when a suspicious severity event is raised by Gatewatcher AionIQ V2.5.
 
 - **Effort:** master
 
@@ -1463,6 +1508,15 @@ Detects impossible travel when performing authentication from a source IP addres
 
 </details>
             
+<details>
+<summary>Bitwarden Failed Two-Step Login</summary>
+
+Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+
+- **Effort:** master
+
+</details>
+    
 <details>
 <summary>Broadcom Edge Secure Web Gateway High Threat</summary>
 
@@ -3876,6 +3930,15 @@ Detects when a suspicious shellcode is used with a medium severity and with a fi
 </details>
             
 <details>
+<summary>Gatewatcher AionIQ V2.5 Shellcode Detect</summary>
+
+Detects when a suspicious shellcode is used.
+
+- **Effort:** master
+
+</details>
+    
+<details>
 <summary>Generic-reverse-shell-oneliner</summary>
 
 To bypass some security equipement or for a sack of simplicity attackers can open raw reverse shell using shell commands
@@ -5347,6 +5410,15 @@ Detects a high severity alert raised by SesameIT.
 </details>
             
 <details>
+<summary>Anomaly Excessive Share Access</summary>
+
+Detects a high number of share with different names.
+
+- **Effort:** master
+
+</details>
+    
+<details>
 <summary>Bitdefender GravityZone Endpoint Detection</summary>
 
 Bitdefender GravityZone detected a malicious activity on an endpoint
@@ -5881,6 +5953,15 @@ Detects a malcore alert by Gatewatcher AionIQ V103 with a medium severity relate
 
 </details>
             
+<details>
+<summary>Gatewatcher AionIQ V2.5 Malcore</summary>
+
+Detects a malcore alert by Gatewatcher AionIQ V2.5 related to documents with passwords.
+
+- **Effort:** master
+
+</details>
+    
 <details>
 <summary>Google Workspace Anomaly File Downloads</summary>
 
@@ -9224,6 +9305,15 @@ Detects impossible travel when performing authentication from a source IP addres
 </details>
             
 <details>
+<summary>Bitwarden Failed Two-Step Login</summary>
+
+Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+
+- **Effort:** master
+
+</details>
+    
+<details>
 <summary>Broadcom Edge Secure Web Gateway High Threat</summary>
 
 Detects when a high threat is detected by Broadcom Edge Secure Web Gateway.
@@ -11349,6 +11439,15 @@ Detects alternative credentials material adding. Attackers can abuse msDS-KeyCre
 </details>
     
 <details>
+<summary>Bitwarden Organization Policy Updated</summary>
+
+Detects a change of an organization policy (EventType 1700), such as two-step login enforcement, master password requirements, vault export restriction or single organization. Weakening these policies is a way to lower the security of the whole organization. The event does not say which policy changed; check it in the Bitwarden admin console. False positives are expected during legitimate administration.
+
+- **Effort:** master
+
+</details>
+    
+<details>
 <summary>Google Workspace MFA changed</summary>
 
 Detects when the settings for the MFA are modified.
@@ -11996,6 +12095,15 @@ Detects impossible travel when performing authentication from a source IP addres
 
 </details>
             
+<details>
+<summary>Bitwarden Failed Two-Step Login</summary>
+
+Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+
+- **Effort:** master
+
+</details>
+    
 <details>
 <summary>Broadcom Edge Secure Web Gateway High Threat</summary>
 
@@ -14492,6 +14600,15 @@ Detects impossible travel when performing authentication from a source IP addres
 </details>
             
 <details>
+<summary>Bitwarden Failed Two-Step Login</summary>
+
+Detects a login that failed at the two-step login step (EventType 1006). The master password was correct, so the password may be known by an attacker who is now blocked by the second factor. False positives are possible when a user mistypes a code or uses an expired one.
+
+- **Effort:** master
+
+</details>
+    
+<details>
 <summary>Brute Force WALLIX Bastion</summary>
 
 Detects a successful login after many failed attempts by the same user.
@@ -15097,6 +15214,24 @@ The rule detects abnormally high access to secrets store folder
 </details>
             
 <details>
+<summary>Bitwarden Individual Vault Exported</summary>
+
+Detects a member of the organization exporting their individual vault (EventType 1007). The export file contains all of the user's credentials in a readable or password-protected form and can be used to take credentials outside of Bitwarden. False positives are possible when a user makes a personal backup or migrates to another client.
+
+- **Effort:** master
+
+</details>
+    
+<details>
+<summary>Bitwarden Organization Vault Exported</summary>
+
+Detects an export of the organization vault (EventType 1602). An export writes every shared credential the user can access to a local file, which is a common way to steal passwords at scale before leaving the company or after an account takeover. False positives are possible when administrators make planned backups or migrations; check the user and the source IP.
+
+- **Effort:** master
+
+</details>
+    
+<details>
 <summary>Credential Harvesting Via Vaultcmd.exe</summary>
 
 Detects when the process vaultcmd is used for credential harvesting.
@@ -15176,6 +15311,15 @@ Detects when the MFA for 1Password is disabled.
 Detects alternative credentials material adding. Attackers can abuse msDS-KeyCredentialLink and create a key pair to obtain a persistent and stealthy access to the target user or computer.
 
 - **Effort:** elementary
+
+</details>
+    
+<details>
+<summary>Bitwarden Organization Policy Updated</summary>
+
+Detects a change of an organization policy (EventType 1700), such as two-step login enforcement, master password requirements, vault export restriction or single organization. Weakening these policies is a way to lower the security of the whole organization. The event does not say which policy changed; check it in the Bitwarden admin console. False positives are expected during legitimate administration.
+
+- **Effort:** master
 
 </details>
     
@@ -17026,6 +17170,17 @@ Detects audio capture via PowerShell Cmdlet
 
 </details>
             
+**Data from Information Repositories**
+
+<details>
+<summary>Bitwarden Organization Vault Exported</summary>
+
+Detects an export of the organization vault (EventType 1602). An export writes every shared credential the user can access to a local file, which is a common way to steal passwords at scale before leaving the company or after an account takeover. False positives are possible when administrators make planned backups or migrations; check the user and the source IP.
+
+- **Effort:** master
+
+</details>
+    
 **Data from Cloud Storage**
 
 <details>
@@ -18151,6 +18306,15 @@ Detects when an event related to dga is raised by gatewatcher with a medium seve
 
 </details>
             
+<details>
+<summary>Gatewatcher AionIQ V2.5 Dga Detect</summary>
+
+Detects when an event related to dga is raised by gatewatcher.
+
+- **Effort:** master
+
+</details>
+    
 **Non-Standard Port**
 
 <details>
@@ -18409,6 +18573,15 @@ Detects malicious powershell by Gatewatcher V103 with a medium severity and with
 
 </details>
             
+<details>
+<summary>Gatewatcher AionIQ V2.5 Malicious Powershell Detect</summary>
+
+Detects malicious powershell by Gatewatcher AionIQ V2.5.
+
+- **Effort:** master
+
+</details>
+    
 **Exfiltration Over C2 Channel**
 
 <details>
@@ -18559,6 +18732,24 @@ Detects a sigflow alert by Gatewatcher AionIQ V103.
 
 </details>
             
+<details>
+<summary>Gatewatcher AionIQ V2.5 Beacon Detect</summary>
+
+Detects a suspicious beacon.
+
+- **Effort:** master
+
+</details>
+    
+<details>
+<summary>Gatewatcher AionIQ V2.5 Sigflow Alert</summary>
+
+Detects a sigflow alert by Gatewatcher AionIQ V2.5.
+
+- **Effort:** master
+
+</details>
+    
 <details>
 <summary>Netsh Port Forwarding</summary>
 
@@ -18811,6 +19002,15 @@ The rule detects when the Backup Catalog has been deleted. It means the administ
 
 </details>
             
+<details>
+<summary>Bitwarden Organization Vault Purged</summary>
+
+Detects a purge of the organization vault (EventType 1601), which permanently deletes all items and collections owned by the organization. This is a destructive action that is very rarely legitimate in production and may indicate sabotage by a compromised or malicious owner.
+
+- **Effort:** master
+
+</details>
+    
 <details>
 <summary>Commonly Used Commands To Stop Services And Remove Backups</summary>
 
