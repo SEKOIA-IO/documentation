@@ -43,3 +43,4 @@ docs/xdr/features/automate/call_a_playbook_from_another_playbook.md	docs/sekoia-
 docs/xdr/features/automate/create_an_on_demand_playbook.md	docs/sekoia-solutions/defend/automate/create_an_on_demand_playbook.md
 docs/xdr/features/automate/on_demand_playbooks.md	docs/sekoia-solutions/defend/automate/on_demand_playbooks.md
 docs/xdr/features/automate/start_a_playbook_from_slack_or_microsoft_teams.md	docs/sekoia-solutions/defend/automate/start_a_playbook_from_slack_or_microsoft_teams.md
+docs/xdr/features/investigate/generate_sol_query_with_ai.md	docs/sekoia-solutions/defend/investigate/generate-sol-query-with-ai.md

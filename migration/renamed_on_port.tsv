@@ -1,3 +1,5 @@
 # path on the source branch	path on gitbook (new page renamed by the sync)
 docs/getting_started/product_limits.md	docs/getting-started/product-limits.md
 docs/xdr/features/investigate/sol_overview.md	docs/sekoia-solutions/defend/investigate/sekoia-operating-language/README.md
+docs/xdr/features/automate/actions.md	docs/sekoia-solutions/defend/automate/building-blocks/actions.md
+docs/xdr/features/investigate/generate_sol_query_with_ai.md	docs/sekoia-solutions/defend/investigate/generate-sol-query-with-ai.md
