@@ -40032,7 +40032,7 @@
           }
         },
         "summary": "List intake formats",
-        "description": "This paginated endpoint can be used to retrieve the supported formats. A set of filters can be\nspecified to focus on certain formats.\n\nOne can filter intake formats given\n* the name of the format (`match[name]`),\n* the uuid of the format (`match[uuid]`),\n* the uuid of the module (`match[module_uuid]`),\n* uuid of the community  (`match[community_uuid]`),\n* uuid of the datasource (`match[datasource_uuid]`),\n* name of the datasouce  (`match[datasource_name]`).\n* uuid of the automation module (`match[automation_module_uuid]`), is an alias for the module_uuid.\n* uuid of the automation connector (`match[automation_connector_uuid]`).\n\n\nOne can list only intakes updated after a certain date\nby using the `updated_after` filter\n\nOne can also add a “search” term that will search in multiple\nplaces for that term.\n\nThe `name` filter accepts joker denoted by char '*'.\n\nA filter parameter defines filtering on the specified `field`.\nA filter parameter can be specified any number of times, where each filter instance specifies\nan additional filter to be applied to the resulting data. Said another way,\nall filter fields are ANDed together. Each `field` MUST NOT occur more than once in a request.\n\nIt should be noted that each `match[]` MAY contain one or more values. Multiple values are separated by a comma\n(U+002C COMMA, “,”) without any spaces. If multiple values are present, the match is treated as a logical OR.\n\nThe following permissions are required:\n - “View intakes” (`2f0da527-2cf1-4a00-8f4c-033bfb43ddeb`)\n - “View events” (`1cbb91c7-e380-4d9a-98d1-6c850fda8e98`)",
+        "description": "This paginated endpoint can be used to retrieve the supported formats. A set of filters can be\nspecified to focus on certain formats.\n\nOne can filter intake formats given\n* the name of the format (`match[name]`),\n* the uuid of the format (`match[uuid]`),\n* the uuid of the module (`match[module_uuid]`),\n* uuid of the community  (`match[community_uuid]`),\n* uuid of the datasource (`match[datasource_uuid]`),\n* name of the datasouce  (`match[datasource_name]`).\n* uuid of the automation module (`match[automation_module_uuid]`), is an alias for the module_uuid.\n* uuid of the automation connector (`match[automation_connector_uuid]`).\n\n\nOne can list only intakes updated after a certain date\nby using the `updated_after` filter\n\nOne can also add a “search” term that will search in multiple\nplaces for that term.\n\nTo read the whole list while formats are created or deleted, page with `after_uuid` instead of `offset`:\nstart with an empty `after_uuid`, then pass the uuid of the last format received.\n`total` then counts the formats left from that page on, so the last page is the one that holds `total`\nformats. A format present during the whole read is returned exactly once.\n\nThe `name` filter accepts joker denoted by char '*'.\n\nA filter parameter defines filtering on the specified `field`.\nA filter parameter can be specified any number of times, where each filter instance specifies\nan additional filter to be applied to the resulting data. Said another way,\nall filter fields are ANDed together. Each `field` MUST NOT occur more than once in a request.\n\nIt should be noted that each `match[]` MAY contain one or more values. Multiple values are separated by a comma\n(U+002C COMMA, “,”) without any spaces. If multiple values are present, the match is treated as a logical OR.\n\nThe following permissions are required:\n - “View intakes” (`2f0da527-2cf1-4a00-8f4c-033bfb43ddeb`)\n - “View events” (`1cbb91c7-e380-4d9a-98d1-6c850fda8e98`)",
         "operationId": "ingest_get_formats_resource",
         "parameters": [
           {
@@ -40146,6 +40146,15 @@
             "in": "query",
             "name": "search",
             "description": "Search for intake formats by string",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_uuid",
+            "description": "Return the intake formats sorted by uuid: those whose uuid is greater than this one, or from the first one when it is empty. `offset` is ignored.",
             "required": false,
             "schema": {
               "type": "string"
@@ -61758,30 +61767,30 @@
       "ObservableType": {
         "type": "string",
         "enum": [
-          "mutex",
-          "software",
-          "organization",
-          "domain-name",
-          "file",
-          "observable-relationship",
-          "artifact",
-          "x509-certificate",
-          "ipv6-addr",
-          "ipv4-addr",
-          "phone-number",
-          "process",
           "address",
-          "directory",
-          "email-message",
-          "user-account",
+          "autonomous-system",
+          "organization",
           "individual",
           "filename",
-          "autonomous-system",
-          "windows-registry-key",
-          "mac-addr",
-          "email-addr",
           "url",
-          "text"
+          "mutex",
+          "ipv4-addr",
+          "artifact",
+          "ipv6-addr",
+          "windows-registry-key",
+          "x509-certificate",
+          "directory",
+          "email-addr",
+          "domain-name",
+          "email-message",
+          "process",
+          "text",
+          "mac-addr",
+          "file",
+          "user-account",
+          "software",
+          "observable-relationship",
+          "phone-number"
         ],
         "title": "ObservableType"
       },
