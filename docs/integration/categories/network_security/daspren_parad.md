@@ -4,15 +4,22 @@ type: intake
 
 ## Overview
 
-Daspren is the only Data Detection and Response (DDR) that integrates detection and blocking of cyber attacks. Daspren goes deep, using our patented data-centric AI to meticulously dissect and analyze every data access. It seamlessly intercepts and scrutinizes these access requests, ensuring that only legitimate, authorized applications can access your data, keeping it secure and protected.
+Daspren is a French cybersecurity software vendor providing a unified Data Security Posture Management (DSPM) and Data Loss Prevention (DLP) platform designed to deliver real-time visibility, governance and protection of data in the AI era.
+
+Daspren continuously maps and classifies data, monitors interactions between users, applications and AI agents, and enforces data access and usage policies in real time. The platform enables organizations to maintain control over their sensitive data, detect and block data leakage, and secure the adoption of AI technologies while supporting regulatory compliance and digital sovereignty.
 
 - **Vendor**: Daspren
 - **Supported environment**: On Premise
-- **Detection based on**: Telemetry
-- **Supported application or feature**: Parad is the data protection solution from Daspren. It monitors data activity and use AI to prevent data breaches coming from both the inside and the outside of your organization:
-    - File created, opened, deleted, moved or modified,
-    - Access rules breach attempts,
-    - Malicious processes detected.
+- **Detection based on**: Real-time data telemetry, contextual analysis and behavioral monitoring.
+- **Supported application or feature**: Parad, Daspren's data security platform, provides the following capabilities and use cases:
+  - Dynamic Data Mapping: Continuous visibility into data location, movement and usage;
+  - Data Classification: Automated and continuous identification and classification of sensitive data;
+  - Shadow IT, Shadow AI and Shadow Data: Identification of unauthorized applications, AI tools and unmanaged data;
+  - AI & Agentic AI Security: Control of data access and usage by generative AI applications and autonomous AI agents, preventing unauthorized access and sensitive data leakage;
+  - Data Activity Monitoring: Real-time monitoring of file creation, access, modification, movement and deletion;
+  - Data Access & Usage Control: Enforcement of data security policies across users, applications and AI agents;
+  - Real-Time Data Blocking: Detection and blocking of data leakage from both internal and external threats;
+  - Regulatory Compliance: Actionable evidence to support security audits and regulatory requirements, including NIS2, DORA and GDPR.
 
 ## High-Level Architecture Diagram
 
@@ -22,7 +29,7 @@ Daspren is the only Data Detection and Response (DDR) that integrates detection 
 
 ### Prerequisites
 
-- **Permissions**: Administrator or Root access to the Parad CLI
+- **Permissions**: Administrator or Root access to the Parad Dashboard
 
 ### Transport Protocol/Method
 
@@ -35,30 +42,29 @@ Daspren is the only Data Detection and Response (DDR) that integrates detection 
 - **Supported verbosity level**: Informational
 
 !!! Note
-    This is a description of the log level based on the taxonomy of the [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424) for standardization purpose. Please adapt to the wording used by the editor.
+This is a description of the log level based on the taxonomy of the [RFC5424](https://datatracker.ietf.org/doc/html/rfc5424) for standardization purpose. Please adapt to the wording used by the editor.
 
 ## Step-by-Step Configuration Procedure
 
 ### Instruction on Sekoia
 
-{!_shared_content/integration/intake_configuration.md!}
+{!\_shared_content/integration/intake_configuration.md!}
 
 ### Instructions on the 3rd Party Solution
 
-  1. **Open the Parad CLI**:
-  2. **Create a Sink from the CLI**:
-    - Go to `Sinks > Add Sink`.
-    - Select the Sekoia Sink Variant.
-    - Type a `Name` and paste the `Intake key` from the previous step.
-  3. **Create a Reporter from the CLI**:
-    - Go to `Reporters > Add Reporter`.
-  4. **Create a Link**:
-    - Link the previously created Sink and Reporter.
+1. **Open the Parad Dashboard**.
 
-{!_shared_content/operations_center/integrations/generated/23813540-b658-48dd-b030-e9b92168bbf4_sample.md!}
+2. **Access the Sinks administration page**.
 
-{!_shared_content/integration/detection_section.md!}
+3. **Add a new Sink**:
+   - Click on `Add a new Sink`.
+   - Select the `Sekoia Sink Variant`.
+   - Enter a `Name` and paste the `Intake key` copied from the previous step.
 
-{!_shared_content/operations_center/detection/generated/suggested_rules_23813540-b658-48dd-b030-e9b92168bbf4_do_not_edit_manually.md!}
+{!\_shared_content/operations_center/integrations/generated/23813540-b658-48dd-b030-e9b92168bbf4_sample.md!}
 
-{!_shared_content/operations_center/integrations/generated/23813540-b658-48dd-b030-e9b92168bbf4.md!}
+{!\_shared_content/integration/detection_section.md!}
+
+{!\_shared_content/operations_center/detection/generated/suggested_rules_23813540-b658-48dd-b030-e9b92168bbf4_do_not_edit_manually.md!}
+
+{!\_shared_content/operations_center/integrations/generated/23813540-b658-48dd-b030-e9b92168bbf4.md!}
