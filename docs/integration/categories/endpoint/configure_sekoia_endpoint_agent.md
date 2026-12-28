@@ -110,6 +110,9 @@ The agent can route its HTTPS requests through a proxy server.
 
 3. Restart the agent (see [Edit the configuration file](#edit-the-configuration-file)).
 
+!!! note
+    A proxy that inspects TLS traffic opens its own connection to Sekoia, so the post-quantum key exchange then depends on the proxy. See [Connection encryption](/integration/categories/endpoint/sekoiaio.md#connection-encryption).
+
 ## Trust a custom certificate authority
 
 When a proxy inspects the TLS traffic of the agent, the agent must trust the certificate authority of the proxy. The agent trusts the certificate authorities of the system. To add others, give it a file of certificates in PEM format.
