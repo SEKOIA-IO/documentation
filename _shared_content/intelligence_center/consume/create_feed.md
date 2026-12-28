@@ -8,14 +8,17 @@ You must have the necessary permissions within your community to manage CTI conf
 
 **Procedure**
 
-1. Navigate to the **Feeds** page from the main menu.
-2. At the top right of the page, click **+ Feed**.
+!!! tip "Preview a source"
+    To see which objects a source provides before you add it to a feed, go to **Observe > Intelligence**, select **Filters**, then filter on **Sources**.
+
+1. In the navigation menu, select **Observe > Feeds**.
+2. Click **+ New Feed**.
 3. In the **Define your feed** section, select the **Object type** filters to include specific STIX objects.
 
     !!! note "Relationship handling"
         The feed includes only the selected object types. Relationships between objects are excluded. If you leave this field empty, all object types are included.
 
-4. Select the **Intelligence sources** to scope the data.
+4. To scope the data, select the **Sources**.
 5. Select the allowed **TLP levels**: White, Green, Amber, or Red.
 6. Select whether to exclude indicators that are expired or revoked.
 7. Click **Next**.
@@ -25,10 +28,10 @@ You must have the necessary permissions within your community to manage CTI conf
 9. Select the output **Format** and configure its specific parameters.
 
     ??? example "Feed format specifications"
-        * **JSON / STIX** — Standard for CTI platforms. Maximum 10,000 objects per call.
-        * **Text** — One object per line. Ideal for firewall EDLs. Maximum 2,000 objects per call.
-        * **CSV** — Customizable spreadsheet format. Maximum 2,000 objects per call.
-        * **Custom** — User-defined template using variables such as `$tlp`, `$id`, `$name`, and `$observables`. Maximum 2,000 objects per call.
+        * **JSON / STIX**: Standard for CTI platforms. Maximum 2,000 objects per call.
+        * **Text**: One object per line. Ideal for firewall EDLs. Maximum 10,000 objects per call.
+        * **CSV**: Customizable spreadsheet format. Maximum 2,000 objects per call.
+        * **Custom**: User-defined template using variables such as `$tlp`, `$id`, `$name`, and `$observables`. Maximum 2,000 objects per call for a regular feed.
 
 10. Click **Save**.
 

@@ -16,6 +16,7 @@ Use organization-specific intelligence and automated alert analysis to improve d
 
 - [Detect threats with your own CTI](/xdr/usecases/use_your_own_cti.md): Import indicators into an IOC Collection and use them in detection rules.
 - [Reduce alert fatigue with Sekoia Elevate](/xdr/usecases/reduce_alert_fatigue_with_elevate.md): Analyze relevant alerts automatically, review the evidence, and keep the final decision with analysts.
+- [Choose the right CTI source scope for your security workflow](/xdr/usecases/choose_cti_source_scope_for_an_operational_feed.md): Decide between the complete feed and a source-filtered feed, then match sources and formats to the consuming tool.
 
 ## Investigate and respond
 
