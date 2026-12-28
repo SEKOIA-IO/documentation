@@ -1,6 +1,6 @@
 # Manage assets
 
-The **Assets** page lists the hosts, accounts, and networks in your inventory and lets you update them individually or in bulk. This article explains how to review and filter the inventory, apply bulk actions, and create an asset manually.
+The **Assets** page lists the hosts, accounts, and networks in your inventory and lets you update them individually or in bulk. This article explains how to review and filter the inventory, apply bulk actions, revoke assets, and create an asset manually.
 
 ## Review the asset inventory
 
@@ -30,12 +30,44 @@ To update several assets at once, select them in the table and choose one of the
 | Action | Effect |
 | --- | --- |
 | Add tags | Applies one or more tags to the selected assets. |
-| Revoke assets | Removes the selected assets from the inventory. |
+| Revoke assets | Removes the selected assets from the inventory. Sekoia then ignores them. See [Understand revoked assets](#understand-revoked-assets). |
 | Change criticality | Sets the same criticality on the selected assets. |
 | Change status | Sets the selected assets to reviewed or not reviewed. |
 
 !!! note
     An action on a large number of assets, such as 10,000, runs in the background. The changes appear progressively while the operation runs.
+
+## Understand revoked assets
+
+When you revoke an asset, Sekoia ignores it. The asset keeps its [detection properties](/xdr/features/collect/assets.md#detection-properties), which has the following effects:
+
+- Events recognized by these detection properties do not trigger any detection.
+- With the Reveal add-on module, the asset is not created again. Passive asset discovery, asset connectors, and the Sekoia Endpoint Agent ignore the detection properties of a revoked asset.
+- The vulnerabilities and software that an asset connector or the agent reports for a revoked host are not stored.
+
+To use a revoked asset again, open it and click **Restore**.
+
+### Let Sekoia create a new asset
+
+To replace a revoked asset with a new one, detach its detection properties. Sekoia creates a new asset the next time a source reports them.
+
+- Before you revoke the asset, edit it and remove its detection properties.
+- After you revoke the asset, detach each detection property with the API:
+
+    ```bash
+    curl -X POST "https://app.sekoia.io/api/v2/asset-management/assets/<asset_uuid>/detach" \
+      -H "Authorization: Bearer <api_key>" \
+      -H "Content-Type: application/json" \
+      -d '{"atom_type": "email", "atom": "user@example.com"}'
+    ```
+
+The API key requires the permission to update assets. The following table lists the values of `atom_type`:
+
+| Asset type | Values |
+| --- | --- |
+| Host | `hostname`, `fqdn`, `ipv4`, `ipv6`, `serial`, `custom` |
+| Account | `username`, `email`, `sid`, `custom` |
+| Network | `cidrv4`, `cidrv6`, `custom` |
 
 ## Create an asset manually
 

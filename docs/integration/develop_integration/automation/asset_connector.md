@@ -324,10 +324,13 @@ A custom asset connector updates the assets your community already has, whatever
 
 | Item | Matched to | When nothing matches |
 |---|---|---|
-| Device | The host asset with the same hostname, regardless of case. Revoked assets are excluded. | A new host asset is created. |
+| Device | The host asset with the same hostname, regardless of case. | A new host asset is created. |
 | User | The account asset with the same email when the username is an email address, or the same username otherwise. | A new account asset is created. |
 | Software | The application with the same name and version, on the host asset with the same hostname as the device the item carries. A software without a name is ignored. | A new application is created. A new version creates a new application. |
 | Vulnerability finding | The finding whose CVEs include all the CVEs it carries, or with the same `finding_info.uid` when it has no CVE, on the host asset with the same hostname as the device the finding carries. | A new finding is created. |
+
+!!! note "Revoked assets"
+    An item that matches a revoked asset is ignored, and no new asset is created. The software and the findings of a revoked host are ignored too. The other items of the push are accepted. To let your connector create a new asset, detach the detection properties of the revoked asset. See [Understand revoked assets](/xdr/features/collect/manage_assets.md#understand-revoked-assets).
 
 Give each software and each finding the device it belongs to, with the same hostname as the device item of that machine. [How a push updates an existing asset](/xdr/features/modules/reveal_asset_connector_category_mapping.md#how-a-push-updates-an-existing-asset) says which properties a push overwrites, clears or keeps.
 
