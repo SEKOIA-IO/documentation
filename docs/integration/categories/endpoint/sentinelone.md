@@ -129,17 +129,18 @@ For each new alert of a scheduled rule, the playbook adds a comment with the row
 ]
 ```
 
-If the output `is_truncated` is `true`, SentinelOne cut the table because it was too long. To see all the rows, run the query in SentinelOne.
+If the output `is_truncated` is `true`, SentinelOne cut the table because it was too long. To see all the rows, run the query in SentinelOne. [TO CONFIRM: result with a long table]
 
 !!! tip "Alerts that show Unknown Device in SentinelOne"
     By default, SentinelOne shows **Unknown Device** in the alerts of a scheduled rule. To show the device, add the column that identifies it to **Entities Mapping**, in the **Configurations** step of the scheduled rule.
 
 ### Fix "The alert was not found"
 
-The action fails with `The alert <number> was not found` when your SentinelOne account cannot access the alert, or when the alert is not available yet. SentinelOne can send the event a few seconds before the alert is available.
+The action fails with `The alert <number> was not found` when your SentinelOne account cannot access the alert.
 
-1. Check that the API token of your SentinelOne account comes from the console and the scope of the scheduled rule.
-2. To give SentinelOne time to create the alert, add a **Wait** block with a `duration` of `60` before **Get scheduled rule results**. [TO CONFIRM: need for this block]
+To fix the error, check that the API token of your SentinelOne account comes from the console of the scheduled rule, and that its scope includes the rule.
+
+[TO CONFIRM: whether the alert can also be missing because SentinelOne sent the event before the alert was available. In this case, add a **Wait** block with a `duration` of `60` before **Get scheduled rule results**.]
 
 {!_shared_content/integration/detection_section.md!}
 
