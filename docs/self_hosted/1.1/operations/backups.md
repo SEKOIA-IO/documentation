@@ -441,7 +441,15 @@ If SHC reports a `-missing.list` file, check access to MinIO. Restore the missin
 ### Check the Quickwit import
 
 1. Go to **Backup & Restore > Recovery status**. Select the saved session and select **View status**.
-2. Find `Application check quickwit_import`. When the status is `completed`, add `copied` and `unchanged`. The sum must match the split count in the plan. Compare `documents` with the document count in the plan.
+
+    ![Recovery session dialog with the saved session selected and View status in focus.](/assets/self_hosted/1.1/backups/session.png){: style="max-width:100%"}
+
+2. Scroll to `Application check quickwit_import`. When the status is `completed`, add `copied` and `unchanged`. The sum must match the split count in the plan. Compare `documents` with the document count in the plan.
+
+    ![Quickwit import result with two unchanged splits, two documents, and two Kafka partitions.](/assets/self_hosted/1.1/backups/import.png){: style="max-width:100%"}
+
+    In this example, both splits were already on the destination. SHC kept them (`unchanged=2`) and had no files to copy (`copied=0`). For files that you restored yourself, SHC checks the size only. Use your storage backup tool to verify their contents.
+
 3. Before you reopen intake, search for a known event from before the backup. If you saved events in a case, check that you can open those events from the case.
 
 !!! warning "If the import stops"
