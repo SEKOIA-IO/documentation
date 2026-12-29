@@ -62,6 +62,85 @@ In the [Sekoia.io Operation Center](https://app.sekoia.io/operations/intakes):
 {!_shared_content/operations_center/integrations/generated/07c556c0-0675-478c-9803-e7990afe78b6_sample.md!}
 
 
+## Get the results of scheduled rules
+
+In SentinelOne, a scheduled rule runs a query at regular intervals and raises an alert when the result reaches a threshold. The event that Sekoia collects for this alert identifies the rule, but SentinelOne does not include the rows that the query returned.
+
+To get these rows in Sekoia, create a detection rule that raises an alert for each alert of your scheduled rules. Then create a playbook that adds the rows to the alert with the **Get scheduled rule results** action.
+
+### Prerequisites
+
+- An intake that collects the events of your SentinelOne console. See [Create a SentinelOne intake](#create-a-sentinelone-intake).
+- A [SentinelOne account for your playbooks](/xdr/features/automate/manage-accounts.md), with the API token of a `Service User`. The `Viewer` role is enough to get the rows.
+
+### Create the detection rule
+
+By default, Sekoia can group several alerts of your scheduled rules into one alert, and the playbook then runs for the first one only. The similarity strategy in this procedure creates one alert in Sekoia for each alert in SentinelOne.
+
+!!! warning "Scheduled rules with one alert per row"
+    When **Generate alert per row** is selected in a scheduled rule, SentinelOne raises one alert for each row. If this creates 30 alerts in Sekoia within 30 seconds, [Alert Storm Control](/xdr/FAQ/Alerts_qa.md#alert-storm-control) stops the new alerts of your detection rule for 30 minutes. If your query returns many rows, clear **Generate alert per row**: the action then returns all the rows for a single alert. [TO CONFIRM: result of a rule without one alert per row]
+
+1. In the **Rules Catalog**, [create a custom rule](/xdr/features/detect/rules_catalog.md#create-custom-rules).
+2. In the detection pattern, select **Sigma**.
+3. Enter the following pattern:
+
+    ```yaml
+    detection:
+      selection:
+        sekoiaio.intake.dialect_uuid: 07c556c0-0675-478c-9803-e7990afe78b6
+        action.type: "3757"
+      condition: selection
+    ```
+
+    [TO CONFIRM: value of `action.type` for scheduled rules that query endpoint data. The built-in rule **SentinelOne EDR Custom Rule Alert** detects `3608`.]
+
+4. In **Similarity strategy**, select `sentinelone.data.alertid`.
+5. Fill in the other fields of the rule.
+6. Save the rule, then enable it.
+
+### Create the playbook
+
+[TO CONFIRM: run of the whole playbook, from the event to the comment]
+
+1. [Create a playbook](/xdr/features/automate/build_playbooks.md#build-a-playbook-from-scratch) with the following blocks, in this order:
+
+    | Block | Parameter | Value |
+    | --- | --- | --- |
+    | **Alert created** | `rule_filter` | The name of your detection rule |
+    | **Get Alert** | `uuid` | `{{ node.0['alert_uuid'] }}` |
+    | **Get Events** | `query` | `alert_short_ids:"{{ node.1['short_id'] }}"` |
+    | | `earliest_time` | `{{ node.1['first_seen_at'] }}` |
+    | | `latest_time` | `{{ node.1['last_seen_at'] }}` |
+    | **Get scheduled rule results** | `alert_id` | `{{ node.2['events'][0]['sentinelone.data.alertid'] }}` |
+    | **Comment Alert** | `uuid` | `{{ node.0['alert_uuid'] }}` |
+    | | `content` | `{{ node.3['rows'] }}` |
+
+    In these expressions, the number after `node` is the ID of a block: `0` for **Alert created**, `1` for **Get Alert**, `2` for **Get Events**, and `3` for **Get scheduled rule results**. If your blocks have other IDs, replace the numbers.
+
+2. In **Get scheduled rule results**, select your SentinelOne account.
+3. Save the playbook, then set it to **On**.
+
+For each new alert of a scheduled rule, the playbook adds a comment with the rows to the alert in Sekoia. The action returns the rows with the column names of your query, for example:
+
+```json
+[
+  {"src_ip": "192.0.2.1", "logins": 3},
+  {"src_ip": "192.0.2.2", "logins": 1}
+]
+```
+
+If the output `is_truncated` is `true`, SentinelOne cut the table because it was too long. To see all the rows, run the query in SentinelOne.
+
+!!! tip "Alerts that show Unknown Device in SentinelOne"
+    By default, SentinelOne shows **Unknown Device** in the alerts of a scheduled rule. To show the device, add the column that identifies it to **Entities Mapping**, in the **Configurations** step of the scheduled rule.
+
+### Fix "The alert was not found"
+
+The action fails with `The alert <number> was not found` when your SentinelOne account cannot access the alert, or when the alert is not available yet. SentinelOne can send the event a few seconds before the alert is available.
+
+1. Check that the API token of your SentinelOne account comes from the console and the scope of the scheduled rule.
+2. To give SentinelOne time to create the alert, add a **Wait** block with a `duration` of `60` before **Get scheduled rule results**. [TO CONFIRM: need for this block]
+
 {!_shared_content/integration/detection_section.md!}
 
 {!_shared_content/operations_center/detection/generated/suggested_rules_07c556c0-0675-478c-9803-e7990afe78b6_do_not_edit_manually.md!}
