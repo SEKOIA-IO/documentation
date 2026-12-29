@@ -77,7 +77,7 @@ list
     PlatformInstallation       Run the platform installation via a single installer job
 
     Operations
-    Backups                    Create a full backup (-m create), check status, run jobs (-m run_now), list or publish sets
+    Backups                    Create a backup (-m create, optional --include-quickwit-splits), check status, list or publish sets
     GetKubeconfig              Retrieve kubeconfig from the first K3s manager node
     GetServerStatus            Fetch live status (CPU/RAM/disk/load) for all servers, read-only
     ImportArangoCollection     Import one or more ArangoDB collections from S3 or a local directory (mirrors arango-export)
