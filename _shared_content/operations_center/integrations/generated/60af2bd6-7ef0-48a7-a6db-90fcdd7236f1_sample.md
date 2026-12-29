@@ -124,6 +124,14 @@ In this section, you will find examples of raw logs as generated natively by the
 
 
 
+=== "smtp_event_to_ip_pool_reply"
+
+    ```
+	time=10:15:42.123 device_id=TestDeviceId eventtime=1797000000000000000 tz="+0100" log_id=0003000000 type=event subtype=smtp pri=information user=mail ui=mail action=NONE status=N/A session_id="testsessionid" msg="to=<jane.doe@example.com>, delay=00:00:05(xdelay=00:00:05), xdelay=00:00:05, mailer=esmtp, pri=123456, relay=mx1.example.net. [192.0.2.10], ip-pool=out-pool(<192.0.2.20>), dsn=5.0.0, reply=550 5.1.1 User unknown, see https://help.example.net/err/?code=TEST&ip=<192.0.2.30>&id=test-reply-id, stat=User unknown (550 5.1.1 User unknown, see https://help.example.net/err/?code=TEST&ip=<192.0.2.30>&id=test-reply-id)"
+    ```
+
+
+
 === "smtp_event_to_user_unknown"
 
     ```
