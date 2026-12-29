@@ -168,6 +168,20 @@ When a rule file of a target fails to load, the interface shows a `Failed to loa
 
 When you escalate a diagnostic result, copy the full report and attach the timestamped SHC log shown at the bottom of the TUI. Include the target name, or state that you ran all diagnostics, and the time at which you ran it. Before you share them, redact the credentials, tokens, private hostnames, and customer data that the report or the log contain.
 
+## Use the Backup & Restore tab
+
+Press `Shift+Tab` to reach **Backup & Restore**. Select an action with the arrow keys and press `Enter`.
+
+| Action | Use |
+| :--- | :--- |
+| **Backup status** | Check each component against its backup schedule. |
+| **Create backup** | Back up all four components and eternal events. Choose whether SHC also copies ordinary events. |
+| **Browse backups** | Check a backup ID and its component archives in the catalog. |
+| **Restore backup** | [Select a recovery point](/self_hosted/1.1/operations/backups.md#select-the-recovery-point) and review the plan before you approve any changes. |
+| **Recovery status** | Select a session to check progress and [verify the Quickwit import](/self_hosted/1.1/operations/backups.md#check-the-quickwit-import). |
+
+See [Start a backup now](/self_hosted/1.1/operations/backups.md#start-a-backup-now) for the prerequisites, confirmation screen, and verification steps.
+
 ## Result
 
 You can drive the SHC, follow an installation, inspect your machines, cluster, and storage, and run platform diagnostics from one interface without leaving the orchestration node. Use the one-shot CLI when the same operations need to run in a script or unattended process.
