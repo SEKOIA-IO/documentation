@@ -177,6 +177,8 @@ Press `Shift+Tab` to reach **Backup & Restore**. Select an action with the arrow
 | **Backup status** | Check each component against its backup schedule. |
 | **Create backup** | Back up all four components and eternal events. Choose whether SHC also copies ordinary events. |
 | **Browse backups** | Check a backup ID and its component archives in the catalog. |
+| **Restore backup** | [Select a recovery point](/self_hosted/1.1/operations/backups.md#select-the-recovery-point) and review the plan before you approve any changes. |
+| **Recovery status** | Select a session to check progress and [verify the Quickwit import](/self_hosted/1.1/operations/backups.md#check-the-quickwit-import). |
 
 See [Start a backup now](/self_hosted/1.1/operations/backups.md#start-a-backup-now) for the prerequisites, confirmation screen, and verification steps.
 

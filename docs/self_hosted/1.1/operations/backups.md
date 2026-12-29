@@ -431,7 +431,21 @@ If SHC reports a `-missing.list` file, check access to MinIO. Restore the missin
 
     ![Select a recovery point with a verified run and its component archives.](/assets/self_hosted/1.1/backups/choose.png){: style="max-width:100%"}
 
-4. Review the destination, components, workloads, and warnings in the plan. Creating a plan does not start the restore. Confirm the destination and isolate the original writers before you approve any changes.
+4. On **Review restore**, check the destination, cluster ID, and backup ID. Save the session ID. Creating a plan does not start the restore.
+
+    ![Restore plan with the Quickwit split and document counts and the Kafka checkpoint policy.](/assets/self_hosted/1.1/backups/review.png){: style="max-width:100%"}
+
+5. If you selected PostgreSQL, compare the Quickwit split and document counts with the backup. Check the Kafka checkpoint policy. Each checkpoint records the last message that Quickwit processed. The default policy (`inspect`) checks that Kafka can supply the next message. It leaves the checkpoints unchanged.
+6. Review the components, workloads, and warnings. Isolate the original writers before you approve any changes.
+
+### Check the Quickwit import
+
+1. Go to **Backup & Restore > Recovery status**. Select the saved session and select **View status**.
+2. Find `Application check quickwit_import`. When the status is `completed`, add `copied` and `unchanged`. The sum must match the split count in the plan. Compare `documents` with the document count in the plan.
+3. Before you reopen intake, search for a known event from before the backup. If you saved events in a case, check that you can open those events from the case.
+
+!!! warning "If the import stops"
+    Keep writers and intake stopped. Save the session ID and status for Sekoia support. If the status is `needs_review`, include the `unknown` and `incompatible` Kafka partition counts. Do not repeat the import or reset Kafka positions.
 
 ## Related articles
 
