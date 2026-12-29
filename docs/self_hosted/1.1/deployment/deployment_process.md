@@ -77,7 +77,7 @@ list
     PlatformInstallation       Run the platform installation via a single installer job
 
     Operations
-    Backups                    Check (-m status) or trigger (-m run_now) Vault, PostgreSQL, ArangoDB and ClickHouse backups
+    Backups                    Create a full backup (-m create), check status, run jobs (-m run_now), list or publish sets
     GetKubeconfig              Retrieve kubeconfig from the first K3s manager node
     GetServerStatus            Fetch live status (CPU/RAM/disk/load) for all servers, read-only
     ImportArangoCollection     Import one or more ArangoDB collections from S3 or a local directory (mirrors arango-export)
@@ -215,7 +215,7 @@ The SHC handles the full platform lifecycle beyond initial installation.
 | Live node resource usage | `GetServerStatus` |
 | Service health check per platform area | `Diagnostic` |
 | Import the CTI database | `ImportArangoCollection`. See [Import the CTI database](/self_hosted/1.1/operations/import_cti_database.md). |
-| Check or trigger the backups | `Backups`. See [Back up the platform](/self_hosted/1.1/operations/backups.md). |
+| Create, list, or check backups | `Backups`. See [Back up the platform](/self_hosted/1.1/operations/backups.md). |
 | Update the detection rules and the intake formats | `UpdatePlatformData`. See [Update the security content](/self_hosted/1.1/operations/update_security_content.md). |
 | Rotate the platform certificate or credentials | `PlatformConfigurationFile`, `PlatformInstallation`, `RestartAllMicroservices`. See [Rotate the certificate and credentials](/self_hosted/1.1/operations/rotate_certificate_and_credentials.md). |
 | Object storage performance benchmark, at the request of Sekoia support | `CheckS3Performance` |
