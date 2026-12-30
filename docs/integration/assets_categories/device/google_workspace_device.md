@@ -16,9 +16,10 @@ This asset connector collects the devices of a Google Workspace domain, and the 
 
 ### Collection
 
-The connector runs once a day. Each run lists every device of the domain and sends to Sekoia.io only the devices that are new or changed since the previous run. A device that synced with Google since the previous run is sent again, as its last seen date changed.
+The connector runs once a day. Each run lists the devices assigned to users of the domain and sends to Sekoia.io only the devices that are new or changed since the previous run. A device that synced with Google since the previous run is sent again, as its last seen date changed.
 
 !!! Note
+    - Company-owned devices that were imported in the Google Workspace inventory but are not assigned to a user are not collected.
     - Only devices with a hostname are collected. Google may not report one, for mobile devices in particular.
     - Devices removed from Google Workspace are not removed from Sekoia.io.
 
