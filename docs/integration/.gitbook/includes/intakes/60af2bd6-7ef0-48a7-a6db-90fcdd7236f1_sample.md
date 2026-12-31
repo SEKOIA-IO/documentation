@@ -97,6 +97,12 @@ time=14:25:48.564 device_id=123 log_id=0000 type=event subtype=smtp pri=informat
 ```
 {% endtab %}
 
+{% tab title="smtp_event_to_ip_pool_reply" %}
+```text
+time=10:15:42.123 device_id=TestDeviceId eventtime=1797000000000000000 tz="+0100" log_id=0003000000 type=event subtype=smtp pri=information user=mail ui=mail action=NONE status=N/A session_id="testsessionid" msg="to=<jane.doe@example.com>, delay=00:00:05(xdelay=00:00:05), xdelay=00:00:05, mailer=esmtp, pri=123456, relay=mx1.example.net. [192.0.2.10], ip-pool=out-pool(<192.0.2.20>), dsn=5.0.0, reply=550 5.1.1 User unknown, see https://help.example.net/err/?code=TEST&ip=<192.0.2.30>&id=test-reply-id, stat=User unknown (550 5.1.1 User unknown, see https://help.example.net/err/?code=TEST&ip=<192.0.2.30>&id=test-reply-id)"
+```
+{% endtab %}
+
 {% tab title="smtp_event_to_user_unknown" %}
 ```text
 time=10:50:36.931 device_id=FEVM020000087260 log_id=0003008733 type=event subtype=smtp pri=information  user=mail ui=mail action=NONE status=N/A session_id="1548fVq5008733-1548fVq5008733" msg="to=user@example.com, delay=00:00:50, mailer=local, pri=58900, dsn=5.1.1, stat=User unknown(Reason from remote:550 5.1.1 User unknown)"
