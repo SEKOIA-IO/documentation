@@ -39,7 +39,7 @@ These instructions are illustrated and more detailed [here](https://learn.micros
 ### Create the intake in Sekoia.io
 
 1. Go to the [intake page](https://app.sekoia.io/operations/intakes) and create a new intake from the format `Azure Application Gateway`.
-2. Set up the intake configuration with the EventHub's `Connection string-primary key`, the hub name, the consumer group, the storage's `Connection string-primary key` and the container name.
+2. Set up the intake configuration with the EventHub's `Connection string-primary key`, the hub name, a consumer group used by no other intake, the storage's `Connection string-primary key` and the container name.
 
 {!_shared_content/operations_center/integrations/generated/6967b0ca-f27e-480a-b124-fa4ab0b9d889_sample.md!}
 

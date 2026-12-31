@@ -9,9 +9,12 @@ Sekoia.io does not read your logs directly from the Microsoft product. The produ
 | Event Hub Namespace | Container for one or several Event Hubs. It carries the capacity settings (pricing tier, throughput units). |
 | Event Hub | Buffer that receives the events sent by the Microsoft product and keeps them for the configured retention time. This is the only place where your events transit. |
 | Shared Access Policy | Gives Sekoia.io the right to read (`Listen`) the Event Hub through its connection string. |
-| Consumer Group | Reading view of the Event Hub dedicated to Sekoia.io. Use one consumer group per intake, and do not share it with another tool. |
+| Consumer Group | Reading view of the Event Hub dedicated to one Sekoia intake. Each intake needs its own consumer group. Don't share it with another intake or another tool. |
 | Storage Account | Hosts the Blob Container below. Sekoia.io never stores your events in it. |
 | Blob Container | Stores the **checkpoints** of the intake: small blobs that record, for each partition of the Event Hub, the position of the last event forwarded to Sekoia.io. |
+
+!!! warning
+    Use a unique consumer group for each intake. When several intakes read the same Event Hub through the same consumer group, Azure splits the Event Hub partitions between them, and each intake collects only part of the events. This also applies to intakes in different communities and to the default `sekoiaio` value of the `hub_consumer_group` field.
 
 **Checkpoints**
 
@@ -120,7 +123,7 @@ These two ways will create an Azure Event Hub and a Storage Account.
     | --- | --- | --- | --- |
     | hub_name | **To be completed at step 3** | Name of the Event Hub | sekoia_event_hub |
     | hub_connection_string | **To be completed at step 4** | Connection string–primary key | Endpoint=sb://company-eventhub.servicebus.windows.net/;SharedAccessKeyName=sekoiaio;SharedAccessKey=XXXXXX;EntityPath=sekoia_event_hub |
-    | hub_consumer_group | **To be completed at step 5** | Name of the comsumer group | consumergroup_sekoiaio |
+    | hub_consumer_group | **To be completed at step 5** | Name of the consumer group | sekoiaio-entra-id |
     | storage_container_name | **To be completed at step 6** | Name of your container | sekoiaio |
     | storage_connection_string | **To be completed at step 7** | Storage connection string | DefaultEndpointsProtocol=https;AccountName=sekoiaiocheckpoint;AccountKey=XXXXX |
 
@@ -186,14 +189,17 @@ These two ways will create an Azure Event Hub and a Storage Account.
 
     **Step 5: Create a Consumer group**
 
+    !!! warning
+        Create a new consumer group for each intake. Don't reuse the `$Default` consumer group or a consumer group that another intake or tool already reads.
+
     1. Navigate to [Home > Event Hubs](https://portal.azure.com/#view/HubsExtension/BrowseResource/resourceType/Microsoft.EventHub%2Fnamespaces) > company-eventhubnamespace > eventhubname | Consumer groups.
-    2. Create a **Consumer group** (e.g. `consumergroup_sekoiaio`).
+    2. Create a **Consumer group** with a name that identifies the intake (e.g. `sekoiaio-entra-id`).
     <div style="text-align: center;">
         <img width="90%" alt="image" src="/assets/integration/cloud_and_saas/event_hub/consumer_group.png">
     </div>
 
     !!! info
-        Carefully store the **Consumer group** name that will be used for the intake configuration. Set this exact name in the `hub_consumer_group` field of the intake: the default value of this field (`sekoiaio`) may not match it.
+        Carefully store the **Consumer group** name that will be used for the intake configuration. Set this exact name in the `hub_consumer_group` field of the intake. If you keep the default value (`sekoiaio`) on several intakes, they share the same consumer group.
 
     **Step 6: Create a Storage Account with a container**
 

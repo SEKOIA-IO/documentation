@@ -34,7 +34,10 @@ Navigate to: `Home > Event Hubs > company-eventhub - Shared access policies`. Fr
 Navigate to: `Home > Event Hubs > company-eventhub > o365-event - Shared access policies`. From there, you can create a policy (e.g. sekoiaio) with the claim `Listen`.
 > Once created, click on the policy and save the `Connection string-primary key` — it will be used when configuring the Sekoia.io playbook.
 
-Navigate to: `Home > Event Hubs > company-eventhub > o365-event - Consumer groups`. From there, create a consumer group (e.g. sekoiaio).
+!!! warning
+    Create a new consumer group for each intake. Don't reuse the `$Default` consumer group or a consumer group that another intake or tool already reads.
+
+Navigate to: `Home > Event Hubs > company-eventhub > o365-event - Consumer groups`. From there, create a consumer group with a name that identifies the intake (e.g. `sekoiaio-o365`).
 
 ### B. Stream M365 Unified Audit logs (Exchange, SharePoint, General)
 
@@ -73,7 +76,7 @@ Exchange, SharePoint and General audit events are part of the **M365 Unified Aud
     | **categories** | Leave empty to collect all event categories, or specify a subset |
     | **Chunk Size** | `1000` (default) |
     | **Hub Connection String** | The `Connection string-primary key` from the `Listen` policy on your Event Hub |
-    | **Hub Consumer Group** | `sekoiaio` (or the consumer group created in section A) |
+    | **Hub Consumer Group** | The consumer group created in section A |
     | **Hub Name** | The name of your Event Hub (e.g. `o365-event`) |
     | **Intake Key** | The Intake Key copied from the intake created above |
     | **Intake Server** | `https://intake.sekoia.io` (default) |

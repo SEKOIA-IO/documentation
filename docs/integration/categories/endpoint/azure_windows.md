@@ -55,8 +55,12 @@ PS Azure:\> az eventhubs eventhub create --resource-group company-resource-group
     -  From there, you can create a **policy** (e.g. `sekoiaio`) with the claims `Listen`
     - Once created, click on the policy and save the **Connection string-primary key**, to be sent to Sekoia.io
 
-5. Navigate to `Home`> `Event Hubs`> `company-eventhub`> `mysql-event - Consumer groups`
-    - From there, you can create a **consumer group** (e.g. `sekoiaio`)
+5. Navigate to `Home`> `Event Hubs`> `company-eventhub`> `windows-event - Consumer groups`
+
+    !!! warning
+        Create a new consumer group for each intake. Don't reuse the `$Default` consumer group or a consumer group that another intake or tool already reads.
+
+    - From there, you can create a **consumer group** with a name that identifies the intake (e.g. `sekoiaio-azure-windows`)
 
 #### Create a Blob Storage for Checkpointing
 
@@ -198,7 +202,7 @@ If you do not know how to use and configure it, please check [SwiftOnSecurity gi
 Finally, please send to Sekoia.io the following information:
 
 - Azure Event Hub’s **Connection string-primary key** (e.g. `"Endpoint=sb://company-eventhub.servicebus.windows.net/;SharedAccessKeyName=sekoiaio;SharedAccessKey=XXXXXX;EntityPath=windows-event"`).
-- Azure Event Hub’s **consumer group name** (e.g. `sekoiaio`).
+- Azure Event Hub’s **consumer group name** (e.g. `sekoiaio-azure-windows`).
 - Azure Blob Storage’s **connection string** (e.g. `"DefaultEndpointsProtocol=https;AccountName=sekoiaiocheckpoint;AccountKey=XXXXX"`).
 
 {!_shared_content/operations_center/integrations/generated/2815eaab-2425-4eff-8038-3f7d5a3b8b11_sample.md!}
