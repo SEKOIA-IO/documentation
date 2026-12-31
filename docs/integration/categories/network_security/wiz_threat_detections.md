@@ -21,6 +21,15 @@ As a SaaS platform, Wiz integrates with CI/CD pipelines and cloud services for c
 
 To setup the integration, you need to have access to `Wiz Console`.
 
+{% hint style="warning" %}
+**Sensitive data in Wiz events**
+
+Wiz events can contain sensitive data from your environment. For example, if a password is written in plain text in a Kubernetes manifest, Wiz can include it in the details of a detection. Sekoia collects these details unchanged and stores them with the event.
+
+- Store passwords, tokens, and keys in a secret manager or in [Kubernetes Secrets](https://kubernetes.io/docs/concepts/configuration/secret/), and reference them in your manifests.
+- Review who can access these events in Sekoia.
+{% endhint %}
+
 ### Create Client ID and Client Secret
 
 - Log in the Wiz console
